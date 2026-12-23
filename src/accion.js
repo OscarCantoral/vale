@@ -9,7 +9,7 @@ function prepararAccion(q,m){
   prepararTurno(q,m);
 }
 function prepararTurno(q,m){
-  const p=q.retos[m.i],valor=M.producto(p),max=niveles[s.d].max;
+  const p=q.retos[m.i],valor=M.producto(p),max=niveles[dificultad(q)].max;
   m.turno++;m.t=0;m.entrada='';m.disparo=null;m.brinca=null;m.acierto=null;
   const posibles=M.cartas(max,64).filter(o=>M.producto(o)!==valor);
   const orden=n=>M.barajar([p,...posibles.slice(0,n-1)]);
@@ -23,7 +23,7 @@ function prepararTurno(q,m){
     m.tocado=false;
   }
   if(q.tipo==='topos'){
-    const n=[3,4,5][s.d],indices=M.barajar(M.rango(s.d?9:6));
+    const n=[3,4,5][dificultad(q)],indices=M.barajar(M.rango(dificultad(q)?9:6));
     m.objetivos=orden(n);m.agujeros=indices.map((_,i)=>indices.indexOf(i)<n?indices.indexOf(i):-1);
   }
 }
@@ -71,7 +71,7 @@ function pantallaAccion(q,m){
   if(t==='tren'){
     elementos=`<div class="rieles"></div>
      ${m.objetivos.map((o,i)=>boton('soltar',piezas.globo+numeral(formulaCorta(o)),'aerostato pos'+i,i,`style="left:${carril(i)}%" aria-label="Soltar ${formulaCorta(o)}"`)).join('')}
-     <div class="locomotora">${piezas.tren}${numeral(valor)}</div>
+     <div class="locomotora"><span class="vapor" aria-hidden="true"><i></i><i></i><i></i></span>${piezas.tren}${numeral(valor)}</div>
      <div class="carga" hidden></div>`;
   }
   if(t==='topos'){
@@ -126,6 +126,7 @@ function terminarTurno(ok,motivo='',demora=670){
   if(t==='baile')$('.notaJuego').classList.add(ok?'aTiempo':'fuera');
   $('.vidas b').textContent=m.vidas;
   destacar(ok,texto);
+  impacto(t,ok,m);
   if(finalNinja)$('.zona').classList.add('aSalvo');
   despues(finalNinja?1280:ok?demora:Math.max(1080,demora),()=>{
     if(ok||fijo)m.i++;
@@ -137,6 +138,27 @@ function terminarTurno(ok,motivo='',demora=670){
     }
     m.ultima='';prepararTurno(q,m);actualizarJuego();
   });
+}
+// La reacción se produce donde se resolvió el ejercicio. Se mantiene libre el marcador.
+function impacto(t,ok,m){
+  if(sinMovimiento())return;
+  const zona=$('.zona');
+  if(!ok){
+    animar(zona,[{translate:'0'},{translate:'-4px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],230);
+    animar($('.vidas'),[{scale:'1'},{scale:'1.16'},{scale:'1'}],310);
+    return;
+  }
+  const objetivos={avion:'.avioneta',carrera:'.jugador',cesta:'.jugador',salto:'.corredor',
+    canon:'.globoTiro.roto',topos:'.animal.tocado',baile:'.notaJuego',ninja:'.vuelo.pos0',tren:'.locomotora .valor'};
+  const objeto=objetivos[t]&&$(objetivos[t]);
+  if(!objeto)return;
+  if(t==='ninja')efectoEn(objeto,370,el=>premio(el,12));
+  else premio(objeto,12);
+  if(['cesta','carrera','avion','salto'].includes(t)){
+    animar(objeto,[{translate:'0 0'},{translate:'0 -10px'},{translate:'0 0'}],390,0,'ease-out');
+    const otros=zona.querySelectorAll('.movil');
+    otros.forEach((el,i)=>animar(el,[{opacity:1},{opacity:0,filter:'brightness(1.75)'}],i===m.pos?240:410));
+  }
 }
 function procesarCifra(q,m,n){
   const campo=$('#tecladoAccion');
@@ -203,7 +225,7 @@ function posicionTren(q,m){
   return -25+153*(r+Math.sin(r*4*Math.PI)*.042);
 }
 function saltoDino(q,m){
-  const dur=([1.78,1.56,1.44][s.d])*(s.repaso?1.35:1);
+  const dur=([1.78,1.56,1.44][dificultad(q)])*(s.repaso?1.35:1);
   let alto=0;
   if(m.brinca!==null){
     const u=(m.t-m.brinca)/dur;

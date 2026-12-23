@@ -59,6 +59,7 @@ function escogerLetra(q,m,i){
   const path=paso?M.rango(1+Math.abs(d)/paso).map(x=>a+x*paso*Math.sign(d)):[];
   const palabra=path.map(j=>q.celdas[j]).join('');
   if(palabra===p.palabra||[...palabra].reverse().join('')===p.palabra){
+    for(const j of [path[0],path.at(-1)])premio($('.sopaGrid').children[j],6);
     m.letras.push(...path);m.buscando=false;m.ultima=M.formula(p);m.i++;
     if(m.i===q.meta)return calificar(true,'¡Todas las palabras!',false,'Encontraste '+q.meta+' resultados en la sopa.');
     tocar();
@@ -80,7 +81,7 @@ function colocar(q,m,a,v){
   const i=m.destino,k=m.origen;
   if(i!==null&&k!==null){
     if(M.esperada(q.pistas[i])===q.fichas[k]){
-      m.completas[i]=k;m.usadas.push(k);m.i++;m.ultima='¡Encaja! '+M.formula(q.pistas[i]);
+      premio($('.igualdades').children[i],7);m.completas[i]=k;m.usadas.push(k);m.i++;m.ultima='¡Encaja! '+M.formula(q.pistas[i]);
       if(m.i===q.meta)return calificar(true,'¡Todo en su sitio!',false,'Completaste '+q.meta+' igualdades.');
       tocar();
     }else{anotarError(q.pistas[i]);m.ultima='Esa ficha no encaja. Prueba otra vez.'}
@@ -103,7 +104,7 @@ function probarClave(q,m){
     m.ultima='Sigue cerrado. Comprueba cada pista.';tocar(false);actualizarJuego();return;
   }
   const codigo=m.digitos.join('');
-  $('.cerradura').classList.add('abierto');tocar();
+  premio($('.cerradura'),14);$('.cerradura').classList.add('abierto');tocar();
   despues(680,()=>{
     m.i++;
     if(m.i===q.meta)return calificar(true,'¡Caja abierta!',false,'La última clave fue '+codigo+'.');
@@ -131,7 +132,7 @@ function validarGiro(q,m){
   if(m.pasos!==p.sentido*M.esperada(p)){
     m.ultima='Revisa el sentido y la cantidad de pasos.';tocar(false);
   }else{
-    m.rotacion+=m.pasos;m.pasos=0;m.i++;m.ultima='¡Giro correcto!';
+    premio($('.dial'),10);m.rotacion+=m.pasos;m.pasos=0;m.i++;m.ultima='¡Giro correcto!';
     if(m.i===q.meta)return calificar(true,'¡Bóveda abierta!',false,'Completaste los '+q.meta+' giros de la combinación.');
     tocar();
   }

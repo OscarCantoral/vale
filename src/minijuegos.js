@@ -1,7 +1,7 @@
 /* Minijuegos de la ronda final. El reloj empieza después de leer las reglas. */
 function ficha(q){
   if(M.nuevos[q.tipo])return fichaNueva(q);
-  const n=niveles[s.d];
+  const n=niveles[dificultad(q)];
   const datos={
     memoria:['Memoria espacial','memoria','Voltea una carta de arriba y otra de abajo. Une cada multiplicación con su resultado. Los pares que aciertes se quedan descubiertos.',n.pares+' pares'],
     cuadro:['Completa el cuadro','cuadro','Toca un espacio vacío. Multiplica el número de su fila por el de su columna, escribe el resultado y confírmalo. Pasarás a la siguiente casilla vacía.',(q.huecos?.length||0)+' por completar'],
@@ -118,6 +118,7 @@ function voltear(i){
   carta.classList.add(ok?'visible':'distinta');
   carta.removeAttribute('aria-label');carta.textContent=n;
   tocar(ok);
+  if(ok){premio(carta,7);premio($('.cartas').children[m.arriba],7)}
   despues(ok?430:980,()=>{
     if(ok){m.pares.push(n);m.ultima=M.formula(par)}
     else{m.ultima='Recuerda la posición y busca otra vez.';m.errores++}
@@ -129,7 +130,7 @@ function voltear(i){
 function tableroCuadro(q,m){
   const faltan=q.huecos.filter(i=>!m.completas[i]);
   if(!faltan.includes(m.seleccion))m.seleccion=faltan[0];
-  const par=M.celda(m.seleccion),max=niveles[s.d].max;
+  const par=M.celda(m.seleccion),max=niveles[dificultad()].max;
   const fila=M.rango(8,2);
   return `<p class="consigna">${faltan.length===1?'Falta una casilla':'Faltan '+faltan.length+' casillas'}. Toca una para resolverla.</p>
   <div class="cuadroZona"><div class="matriz" aria-label="Cuadro de multiplicar">
@@ -151,6 +152,7 @@ function digito(v,q,m){
     if(Number(m.valor)!==M.producto(par)){
       anotarError(par);m.valor='';actualizarJuego();mensaje('Inténtalo otra vez.');return;
     }
+    premio($('.casilla.activa'),6);
     m.completas[m.seleccion]=true;m.valor='';m.ultima=M.formula(par);
     const faltan=q.huecos.filter(i=>!m.completas[i]);
     if(!faltan.length)return calificar(true,'¡Cuadro completo!',false,'Resolviste '+q.huecos.length+(q.huecos.length===1?' casilla.':' casillas.'));
@@ -158,58 +160,6 @@ function digito(v,q,m){
   }else if(v===-1)m.valor=m.valor.slice(0,-1);
   else if(m.valor.length<2)m.valor+=v;
   actualizarJuego();
-}
-function ruleta(q,m){
-  const nums=M.rango(niveles[s.d].max-1,2), paso=360/nums.length;
-  const angulo=-(nums.indexOf(m.b||m.a||2)*paso);
-  const colores=['#6058e5','#1684b0','#8e41c0','#0a867e','#af376c','#4359cc','#be4b20','#0876a2'];
-  return `<div class="ruedaBase"><div class="rueda" style="transform:rotate(${angulo}deg);background:conic-gradient(from ${-paso/2}deg,${nums.map((n,i)=>colores[i]+' '+i*paso+'deg '+(i+1)*paso+'deg').join(',')})">
-  ${nums.map((n,i)=>`<b style="transform:rotate(${i*paso}deg)">${n}</b>`).join('')}<span>${estrella(28)}</span></div></div>`;
-}
-function dado(n){
-  const valores=M.rango(niveles[s.d].max-1,2);
-  return `<div class="perspectiva"><div class="dado">${M.rango(6).map(i=>`<b style="--cara:${i}">${i===0?n||'?':valores[(i+(n||0))%valores.length]}</b>`).join('')}</div></div>`;
-}
-function maquina(m){
-  return `<div class="maquina">${[m.a,'×',m.b].map((n,i)=>`<div><span class="${i===1?'signo':'rodillo'}">${n||'?'}</span></div>`).join('')}<i></i></div>`;
-}
-function sorteo(q,m){
-  const r=q.tipo==='ruleta',d=q.tipo==='dados';
-  const txt=r?(m.a?'Girar por el segundo número':'Girar por el primer número'):d?'Lanzar dados':'Girar rodillos';
-  const visual=r?ruleta(q,m):d?`<div class="cubos">${dado(m.a)}${dado(m.b)}</div>`:maquina(m);
-  return `<p class="consigna">Ronda ${m.i+1} de ${q.rondas}</p>${visual}
-    <div class="factores">${m.a||'?'} × ${m.b||'?'} = ?</div>
-    ${m.b?entrada(false,'Escribe el producto',s.borrador):boton('azar',icono('repetir',19)+txt,'primario amplio')}`;
-}
-function lanzar(q,m){
-  if(m.b)return;
-  const max=niveles[s.d].max,n=M.azar(2,max);
-  let segundo=null;
-  if(q.tipo==='ruleta'){
-    const pieza=$('.rueda');
-    pieza.style.transform='rotate('+(1440-(n-2)*360/(max-1))+'deg)';
-  }else{
-    segundo=M.azar(2,max);
-    if(q.tipo==='dados'){
-      document.querySelectorAll('.dado').forEach((c,i)=>{
-        c.firstElementChild.textContent=[n,segundo][i];
-        c.classList.add('lanzado');
-      });
-    }else{
-      const piezas=document.querySelectorAll('.rodillo');
-      piezas.forEach((c,i)=>{
-        c.innerHTML=[...M.barajar(M.rango(max-1,2)),...[n,segundo].slice(i,i+1)].map(x=>'<b>'+x+'</b>').join('');
-        c.style.setProperty('--n',max-1);c.classList.add('rodar');
-      });
-      $('.maquina').classList.add('accionada');
-    }
-  }
-  $('[data-accion="azar"]').disabled=true;
-  despues(q.tipo==='ruleta'?1150:930,()=>{
-    if(m.a)m.b=n;
-    else{m.a=n;m.b=segundo}
-    actualizarJuego();
-  });
 }
 function caja(q,m){
   const p=q.lista[m.i], [nombre,emoji,u]=M.alimentos[p.item];
@@ -226,7 +176,7 @@ function tres(q,m){
   return `<p class="consigna">Tú juegas con <b class="equis">X</b> · La computadora juega con <b class="circulo">O</b></p>
   <div class="gato">${q.casillas.map((p,i)=>{
     const ficha=m.tablero[i];
-    const estado=(ficha==='X'?'equis':ficha==='O'?'circulo':m.elegida===i?'elegida':'')+(ganar.includes(i)?' ganadora':'');
+    const estado=(ficha==='X'?'equis':ficha==='O'?'circulo':m.elegida===i?'elegida':'')+(ganar.includes(i)?' ganadora':'')+(m.ultimaJugada===i?' reciente':'');
     return boton('elegir',ficha||p.a+' × '+p.b,'fichaGato '+estado,i,ficha?'disabled':'');
   }).join('')}</div>${eleccion?entrada(false,eleccion.a+' × '+eleccion.b+' = ?',s.borrador,'Marcar X'):'<p class="consigna">Elige una casilla para resolverla.</p>'}`;
 }
@@ -242,13 +192,13 @@ function turno(q,m){
   return true;
 }
 function ponerX(q,m){
-  m.tablero[m.elegida]='X';m.elegida=null;m.bien++;s.borrador='';
+  m.ultimaJugada=m.elegida;m.tablero[m.elegida]='X';m.elegida=null;m.bien++;s.borrador='';
   if(turno(q,m))return;
   $('.panel').innerHTML=`<div class="juego tres">${tres(q,m)}</div>`;
   $('.gato + p').textContent='La computadora está pensando…';
   despues(530,()=>{
-    const i=M.jugada(m.tablero,s.d,m.bien,m.errores);
-    m.tablero[i]='O';
+    const i=M.jugada(m.tablero,dificultad(q),m.bien,m.errores);
+    m.ultimaJugada=i;m.tablero[i]='O';
     if(!turno(q,m))actualizarJuego();
   });
 }
@@ -268,11 +218,11 @@ function avanzarPuente(q,m,lado){
   const p=q.filas[m.i][lado];
   const casilla=$('.tramo.activo').children[lado];
   if(p.valor!==M.producto(p)){
-    anotarError(p);casilla.classList.add('rota');casilla.disabled=true;
+    anotarError(p);premio(casilla,10,false);casilla.classList.add('rota');casilla.disabled=true;
     m.ultima='¡Cuidado! '+M.formula(p)+'. Prueba el otro cristal.';
     $('.ultimo').textContent=m.ultima;guardar();return;
   }
-  tocar();casilla.classList.add('firme');
+  tocar();casilla.classList.add('firme');efectoEn(casilla,300,el=>premio(el,9));
   const rect=casilla.getBoundingClientRect(),peon=$('.peon'),origen=peon.getBoundingClientRect();
   peon.style.transform=`translate(${rect.left+rect.width/2-origen.left-origen.width/2}px,${rect.top+rect.height/2-origen.top-origen.height/2}px)`;
   despues(430,()=>{

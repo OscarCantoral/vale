@@ -375,6 +375,66 @@ summary{cursor:pointer;list-style-position:inside}
   body.partida{overflow-x:clip}
   .estado:has(#tiempo){position:sticky;top:0;z-index:3;background:linear-gradient(#171747,#1c1d54);border-radius:12px;padding:5px 7px}
 }
+
+/* La partida mixta tiene su propio mundo y usa el color de cada reto durante la partida. */
+.d3{--tono:#fb93eb;--profundo:#9d42bd;--tinte:233,98,243;--cara:#491c5d;--brillo:#ffb6ef;--borde:#ed71f5}
+.d3 .planeta{animation-delay:-3.9s}
+.d3 .estrellas svg:nth-child(3n+1){transform:scale(.84) translateY(3px)}
+nav [data-accion=efectos][aria-pressed=true]{color:#ffe07a}
+.portada{max-width:1180px}
+@media(min-width:960px){
+ .mundos{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+ .mundo{padding-inline:clamp(12px,1.55vw,24px)}
+ .datos strong{font-size:clamp(28px,2.6vw,36px)}
+ .d3 .datos strong{font-size:clamp(24px,2.23vw,32px);line-height:1.4;white-space:nowrap}
+ .planeta{width:clamp(163px,16.3vw,218px)}
+ .estrellas svg{height:28px;width:28px}
+}
+@media(min-width:761px) and (max-width:959px){
+ .portada{max-width:790px;padding-top:6px}
+ .mundos{grid-template-columns:1fr 1fr;gap:25px 16px;margin-top:28px}
+ .mundo{display:grid;grid-template-columns:39% 61%;grid-template-rows:1fr auto;gap:8px 0;padding:13px 16px 15px 0;border-radius:24px}
+ .ilustracion{grid-row:1/3;grid-column:1;margin:0}
+ .estrellas{height:22px;margin:0}
+ .estrellas svg{height:22px;width:22px}
+ .datos,.jugar{grid-column:2}
+ .datos strong{font-size:25px}
+ .datos>span{margin-top:2px;font-size:16px}
+ .datos .duracion{margin-top:5px}
+ .jugar{margin:0;height:40px}
+ .progresoGuardado{bottom:-22px}
+}
+@media(max-width:760px){
+ .portada{max-width:475px;padding-top:3px}
+ .mundos{margin-top:17px;gap:12px}
+ .mundo{padding:10px 14px 10px 0;row-gap:6px;grid-template-columns:37% 63%}
+ .planeta{max-width:128px}
+ .d3 .datos strong{font-size:clamp(20px,6.4vw,27px)}
+ .datos strong{font-size:clamp(23px,6.7vw,28px)}
+ .jugar{height:37px}
+ .datos .duracion{margin-top:3px}
+ .estrellas{height:20px}
+ .estrellas svg{height:20px;width:20px}
+ .bienvenida p{margin-top:7px}
+ .pie{margin-top:14px}
+ .mixta .lugar b{font-size:16px}
+}
+@media(max-width:380px){
+ .mixta .lugar b{font-size:14px}
+ .mixta .racha{display:none}
+ .mundo{padding-right:10px}
+ .datos .duracion{font-size:13px}
+ .marca,.partida .marca{font-size:22px}
+ nav{gap:6px}
+ .redondo{width:38px;height:38px}
+ .marca svg,.partida .marca svg{width:32px;height:32px}
+}
+@media(max-width:345px){
+ .marca,.partida .marca{font-size:20px;gap:1px}
+ .jugar{height:36px}
+ .datos .duracion{font-size:12px}
+ .mixta .lugar span{font-size:11px}
+}
 /* Minijuegos */
 .presentacion p{max-width:490px}
 .insignia{width:110px;height:110px;border-radius:32px;display:grid;place-items:center;background:#efedff;margin:0 auto 18px}
@@ -415,34 +475,6 @@ summary{cursor:pointer;list-style-position:inside}
 .tecla.listo{background:#27c896;color:#102e39;box-shadow:0 3px #0c9069}
 .operando{font-size:26px;color:#353275;margin-bottom:10px}
 .operando b{color:#613ad1}
-.ruedaBase{width:clamp(195px,32vh,255px);aspect-ratio:1;position:relative;margin:22px auto 0}
-.ruedaBase:after{content:"";position:absolute;top:-12px;left:calc(50% - 17px);border:17px solid transparent;border-top:32px solid #ffbd2d;filter:drop-shadow(0 4px 1px #72390860)}
-.rueda{position:absolute;inset:0;border-radius:50%;border:7px solid #39347e;color:white;box-shadow:0 5px #282362,inset 0 0 0 3px #ffffff60;transition:transform 1.08s cubic-bezier(.13,.66,.21,1)}
-.rueda b{position:absolute;inset:0;padding-top:10%;font-size:27px;text-shadow:0 2px 0 #1b113f66}
-.rueda span{position:absolute;inset:39%;background:white;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px #13092c50}
-.factores{font-size:33px;line-height:1.15;margin:20px auto 0;color:#353275}
-.cubos{display:flex;justify-content:center;gap:48px;margin:38px auto 31px;--lado:clamp(70px,21vw,103px)}
-.perspectiva{perspective:630px;width:var(--lado);height:var(--lado);filter:drop-shadow(0 15px 9px #35226435)}
-.dado{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-19deg) rotateY(-22deg) rotateZ(4deg)}
-.perspectiva:nth-child(2) .dado{transform:rotateX(-16deg) rotateY(22deg) rotateZ(-4deg)}
-.dado b{position:absolute;inset:0;display:grid;place-items:center;border:2px solid #d3cdff;border-radius:14%;font-size:calc(var(--lado)*.55);color:white;background:linear-gradient(145deg,#9378ff,#5943c6);transform:rotateY(calc(90deg * var(--cara))) translateZ(calc(var(--lado) / 2));backface-visibility:hidden}
-.dado b:not(:first-child){background:#423590;color:#c4b9ff;font-size:calc(var(--lado)*.4)}
-.dado b:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--lado) / 2));background:#b9aeff;color:#7961d3}
-.dado b:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--lado) / 2))}
-.perspectiva:nth-child(2) b{background:linear-gradient(145deg,#21c5db,#2170ca);border-color:#c4faff}
-.perspectiva:nth-child(2) b:not(:first-child){background:#105599;color:#99dbff}
-.perspectiva:nth-child(2) b:nth-child(5){background:#8ce3fd;color:#3ca5e0}
-.dado.lanzado{animation:cubito .86s ease-out}
-@keyframes cubito{0%{transform:rotateX(0) rotateY(0)}40%{transform:translateY(-20px) rotateX(330deg) rotateY(210deg)}95%{transform:translateY(3px) rotateX(700deg) rotateY(340deg)}100%{transform:rotateX(705deg) rotateY(350deg)}}
-.maquina{margin:30px auto 0;display:flex;gap:5px;width:min(85%,344px);padding:12px 22px;background:linear-gradient(#ad6718,#ffd354 24%,#fff2a0 40%,#ffc038 68%,#9f4f0a 95%);border:3px solid #924810;border-radius:35px;box-shadow:0 5px #67341d,0 12px 18px #753f2130;position:relative;--alto:clamp(76px,24vw,110px)}
-.maquina>div{height:var(--alto);background:linear-gradient(#af91bf,#fff8e5 32%,#fffbea 61%,#ad97b8);border-radius:8px;overflow:hidden;flex:1;box-shadow:0 0 0 3px #6d3727}
-.maquina span,.rodillo b{display:block;font-size:clamp(36px,10vw,56px);line-height:var(--alto);font-weight:900}
-.maquina i{position:absolute;right:-13px;top:42%;height:46%;width:9px;background:#84658d;border-radius:6px;transform:rotate(12deg) translateY(-60%);transform-origin:bottom}
-.maquina i:before{content:"";position:absolute;top:-10px;left:-9px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 24%,#fff,#fb5559 36%,#af283c 90%)}
-.maquina.accionada i{animation:palanca .56s ease-in-out}
-.rodar{animation:rodar .86s ease-out forwards}
-@keyframes rodar{to{transform:translateY(calc(-1 * var(--n) * var(--alto)))}}
-@keyframes palanca{50%{transform:rotate(18deg) translateY(-16%) scaleY(.45)}}
 .ticket{background:#fffbeb;width:min(100%,380px);border:2px dashed #ead28f;border-radius:18px;padding:15px 22px;margin:auto;box-shadow:0 5px 0 #f9f2da}
 .producto{font-size:41px;line-height:1.15}
 .ticket h2{margin:5px 0 13px}
@@ -500,10 +532,8 @@ summary{cursor:pointer;list-style-position:inside}
   .cartas[style="--cols:5"]{gap:3px}
   .cartas .carta{border-radius:9px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;transition:none!important}
-  #fiesta{display:none}
-}
+.reducido *,.reducido *:before,.reducido *:after{animation:none!important;transition:none!important}
+.reducido #fiesta{display:none}
 /* Recibo y juegos de lógica */
 .sello{font-size:30px;line-height:1.15}
 .insignia .sello{font-size:58px}
@@ -766,6 +796,151 @@ body:has(dialog[open]) .zona *{animation-play-state:paused!important}
  .guiaAccion{font-size:14px;margin:5px 0}
  .digitar{margin:7px 0}
 }
+/* Escenario de los sorteos */
+.panel:has(.sorteo){padding:clamp(16px,2.4vw,25px)}
+.sorteo{max-width:555px;margin:auto}
+.sorteo .consigna{margin:5px auto 12px;font-size:16px}
+.pistaSorteo{position:relative;isolation:isolate;container-type:inline-size;width:100%;height:clamp(232px,34svh,292px);display:grid;grid-template-columns:100%;place-items:center;overflow:hidden;overflow:clip;
+ background:radial-gradient(ellipse 70% 90% at 50% 65%,#5344b5 0%,#302778 61%,#1a1a51 100%);border-radius:23px;box-shadow:0 4px 0 #d8d7fc,inset 0 -5px #13183a5e}
+.cieloSorteo{position:absolute;overflow:hidden;overflow:clip;inset:0;z-index:-1;pointer-events:none}
+.cieloSorteo:before{content:"";position:absolute;inset:-110%;opacity:.45;background:repeating-conic-gradient(#fff1 0 9deg,transparent 9deg 23deg);mask-image:radial-gradient(ellipse,#000 4%,transparent 27%);animation:rayosLuz 74s linear infinite}
+.cieloSorteo i{position:absolute;border-radius:50%;background:#fff;width:3px;height:3px;box-shadow:0 0 7px #cffaff;animation:brillar 2.1s ease-in-out infinite alternate;animation-delay:calc(-.25s * var(--i))}
+.cieloSorteo i:nth-child(3n){width:10px;height:14px;background:#ffe47d;clip-path:polygon(50% 0,63% 37%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 37%)}
+.cieloSorteo i:nth-child(4n){background:#96e3ff;scale:.72}
+@keyframes brillar{from{opacity:.32}to{opacity:1;transform:scale(1.26)}}
+@keyframes rayosLuz{to{transform:rotate(360deg)}}
+.factores{display:flex;justify-content:center;align-items:center;gap:14px;font-size:29px;line-height:1;margin:20px auto 0;color:#504784;font-variant-numeric:tabular-nums}
+.factores b,.factores strong{display:grid;place-items:center;border-radius:13px;width:48px;height:45px;color:#6552bf;background:#f6f5ff;border:2px dashed #c7bbff}
+.factores b.revelado{background:#ebe5ff;border:2px solid #cec4ff;box-shadow:0 3px #c4b6f9;color:#4b289d}
+.factores b.revelado:nth-child(2){background:#daf9ff;border-color:#91e3f6;box-shadow:0 3px #9ad6ed;color:#036298}
+.factores strong{color:#353162;background:transparent;border:none;width:auto}
+.sorteo .accionar{margin-top:18px}
+.sorteo .accionar:disabled{color:#fafaff;background:#8276cb;box-shadow:0 4px #5a50a1}
+.sorteo #resolver{margin-top:14px;max-width:400px}
+/* Caja de los rodillos, palanca y bombillas */
+.maquina{width:min(77%,340px);position:relative;transform:translate(-3%,5%);--oro:linear-gradient(#fff5a1 0%,#ffb829 19%,#ec8517 39%,#ffc63f 69%,#ffed7d 85%,#de7010);filter:drop-shadow(0 12px 12px #0d063955)}
+.gabinete{position:relative;background:var(--oro);border-radius:17%/32%;border:3px solid #ffde62;padding:0 7%;box-shadow:0 5px #cc6417,0 8px #8a3925,inset 0 3px #ffffcd,inset 0 -2px #fd941a}
+.gabinete:before,.gabinete:after{content:"";position:absolute;border-radius:18px;top:24%;width:3%;height:53%;background:linear-gradient(#9a340c,#a14210 18%,#ffc535);box-shadow:0 1px #fff2a9}
+.gabinete:before{left:1.75%}.gabinete:after{right:1.75%}
+.copete{position:absolute;width:49%;height:36%;left:25.5%;top:-19%;display:flex;justify-content:center;align-items:flex-start;gap:4%;background:linear-gradient(#ff6981,#bb193b);border-radius:45% 45% 15% 15%/72% 72% 15% 15%;border:4px solid #ffbf37;box-shadow:inset 0 2px #ffb39e,0 -2px #fff799}
+.copete svg{width:18%;height:auto;filter:drop-shadow(0 2px #ba4223);transform:rotate(-13deg) translateY(-14%)}
+.copete svg+svg{width:25%;transform:translateY(-31%)}
+.copete svg:last-child{width:18%;transform:rotate(13deg) translateY(-14%)}
+.bombillas{display:flex;align-items:center;justify-content:space-evenly;height:clamp(16px,5.1cqw,22px);padding:0 4%}
+.bombillas i,.orla i:before{width:clamp(5px,1.8cqw,9px);aspect-ratio:1;display:block;border-radius:50%;background:#ffffdb;box-shadow:0 0 5px 2px #fffc85,0 1px 2px #b8480c;animation:encender 1.7s ease-in-out infinite;animation-delay:calc(-.16s * var(--i))}
+.enMarcha .bombillas i,.enMarcha .orla i:before{animation-duration:.5s}
+.enMarcha .copete svg{animation:pulsoEstrella .49s ease-in-out infinite alternate}
+@keyframes encender{0%,100%{background:#ffbd32;box-shadow:0 1px #ac5326}40%,65%{background:white;box-shadow:0 0 9px 3px #fffaa4}}
+@keyframes pulsoEstrella{to{filter:drop-shadow(0 0 5px #fff9a6);scale:1.16}}
+.ventanas{--h:clamp(78px,26cqw,116px);display:grid;grid-template-columns:1fr .78fr 1fr;gap:clamp(4px,1.4cqw,8px);background:linear-gradient(#51263e,#342046 68%,#633046);border-radius:15px;padding:clamp(5px,1.8cqw,9px);box-shadow:0 2px #ffed92,0 -2px #aa421e}
+.ventana{height:var(--h);position:relative;border-radius:9px;background:linear-gradient(#9b89ae,#ebdfef 13%,#fffefa 37%,#fffcea 66%,#f4dcca 85%,#b6859e);overflow:hidden;overflow:clip;color:#41216d;box-shadow:inset 0 3px 5px #45143999}
+.ventana:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#47316844 0,#fff3 24%,transparent 38%,transparent 64%,#6b1e563b 100%);box-shadow:inset 0 1px 4px #1a11462b}
+.rodillo,.signo,.ventana b{height:100%;width:100%;display:block}
+.ventana b{display:grid;place-items:center;color:inherit;font-size:calc(var(--h)*.6);line-height:1;letter-spacing:-.05em;font-weight:900;-webkit-text-stroke:.035em;text-shadow:0 3px 0 #28135926}
+.ventana:last-child{color:#19599e}
+.centroX b{font-size:calc(var(--h)*.48);color:#e33559}
+.ventana.fijado{box-shadow:inset 0 0 0 4px #ffd54d,0 0 11px #ffe299}
+.maquina .palanca{position:absolute;z-index:-1;top:0;right:-12%;width:18%;height:94%;overflow:visible}
+.maquina .palanca:before{content:"";position:absolute;right:37%;top:50%;width:68%;height:27%;background:linear-gradient(#c25618,#fff798,#ffac1b,#973627);border-radius:6px;box-shadow:0 4px #562246}
+.palanca i{position:absolute;bottom:34%;left:54%;width:21%;height:52%;background:linear-gradient(90deg,#795c91,#fffade 46%,#8b7494);border-radius:8px;transform-origin:center bottom;transform:rotate(-9deg)}
+.palanca i:before{content:"";position:absolute;bottom:81%;left:-115%;width:330%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff 2%,#ffafae 13%,#ff4d5c 35%,#d0184c 69%,#77193f 77%);box-shadow:inset 0 -2px 1px #751742,0 3px 7px #280d4060}
+.palanca:not(:disabled):hover i:before{filter:brightness(1.14)}
+
+
+/* Dos cubos independientes en perspectiva, con seis caras y sombra en el suelo */
+.cubos{--lado:clamp(60px,22cqw,106px);display:flex;gap:calc(var(--lado)*.67);position:relative;margin-top:calc(var(--lado)*.24)}
+.cubos:before{content:"";left:-13%;bottom:-32%;width:126%;height:57%;position:absolute;background:linear-gradient(#6928ae33,#9187ff30);border:2px solid #b3ccff6e;border-radius:50%;box-shadow:inset 0 -6px 18px #aa5df385,0 4px #22164350,0 6px 16px #12113433}
+.molde{position:relative;width:var(--lado);height:var(--lado);--claro:#b79cfd;--luz:#9372ff;--sombra:#5122b5;--costado:#341277;--borde:#decaff;--tapa:#9968fb;--giro:-23deg;--z:5deg}
+.cubo1{--claro:#8efdfd;--luz:#27cbe7;--sombra:#0465cd;--costado:#06387f;--borde:#bcffff;--tapa:#46def9;--giro:23deg;--z:-5deg}
+.sombraDado{position:absolute;left:-10%;width:120%;height:29%;bottom:-21%;border-radius:50%;background:radial-gradient(ellipse,#0d002bda,#1c063900 70%);filter:blur(3px)}
+.saltoDado,.perspectiva,.dado{width:100%;height:100%}
+.perspectiva{perspective:680px}
+.dado{position:relative;transform-style:preserve-3d;transform:rotateX(-17deg) rotateY(var(--giro)) rotateZ(var(--z))}
+.dado b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border-radius:12%;color:white;font-weight:900;line-height:1;
+ border:2px solid var(--borde);font-size:calc(var(--lado)*.63);text-shadow:0 4px 1px #230b6566;-webkit-text-stroke:.03em;
+ background:linear-gradient(140deg,var(--claro),var(--luz) 29%,var(--sombra) 89%);
+ box-shadow:inset 0 2px 2px #ffffff94,inset 0 -5px 2px #27176325;
+ transform:rotateY(calc(90deg * var(--cara))) translateZ(calc(var(--lado) / 2 - .5px))}
+.dado b:before{content:"";position:absolute;inset:5%;border:1.5px solid #ffffff49;border-radius:10%}
+.dado b:not(:first-child){background:linear-gradient(142deg,var(--sombra),var(--costado));color:var(--claro);font-size:calc(var(--lado)*.43);border-color:var(--luz)}
+.dado b:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--lado) / 2 - .5px));background:linear-gradient(135deg,var(--claro),var(--tapa));color:var(--sombra);border-color:var(--borde);text-shadow:none}
+.dado b:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--lado) / 2 - .5px))}
+/* Rueda dentada, iluminada desde el aro exterior */
+.ruleta .pistaSorteo{height:clamp(273px,40svh,347px)}
+.ruedaBase{width:min(83cqw,clamp(213px,33svh,288px));aspect-ratio:1;position:relative;border-radius:50%;background:linear-gradient(#fff99b,#ffb735 33%,#e57410 69%,#ffe885);box-shadow:0 -2px 0 #fff8cf,0 5px #a53c14,0 12px 21px #0c062e8c;isolation:isolate}
+.orla i{position:absolute;inset:0;transform:rotate(calc(var(--i)*15deg));pointer-events:none}
+.orla i:before{content:"";width:2.9%;margin:1.5% auto 0;animation-delay:calc(-.1s * var(--i))}
+.pieRueda{position:absolute;bottom:-8%;width:33%;height:11%;left:33.5%;background:linear-gradient(#884230,#624266 45%,#ffd772 48%,#eb8b18 80%,#a53c14 82%);clip-path:polygon(21% 0,79% 0,90% 55%,98% 56%,100% 100%,0 100%,2% 56%,10% 55%);border-radius:7px;z-index:-1}
+.rueda{position:absolute;inset:5.7%;border-radius:50%;border:4px solid #5e2857;color:white;box-shadow:inset 0 0 0 2px #ffffff6d}
+.rueda:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0e115a2e 11%,transparent 39%,transparent 61%,#fff2 64%,#140a3b44 70%);pointer-events:none}
+.rueda b,.rueda i{position:absolute;inset:0;font-size:clamp(25px,8.3cqw,33px);text-shadow:0 3px 0 #1b113f44;line-height:1;padding-top:8%;-webkit-text-stroke:.035em}
+.rueda i:before{content:"";position:absolute;top:0;left:calc(50% - 1px);height:50%;width:2px;background:#fffd}
+.rueda i:after{content:"";position:absolute;top:1.7%;left:calc(50% - 3px);height:6px;width:6px;border-radius:50%;background:#fff8b1;box-shadow:0 2px #5a1c5f55}
+.eje{position:absolute;inset:40%;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px #391d55aa,inset 0 0 0 3px #ffd355,0 0 0 2px #6b304b;background:#3b226e}
+.eje svg{width:63%;height:63%}
+.aguja{position:absolute;width:15%;height:19%;top:-6%;left:42.5%;transform-origin:50% 26%;filter:drop-shadow(0 3px 2px #39133366)}
+.aguja i,.aguja i:after{content:"";position:absolute;inset:0;background:#fffcbd;clip-path:polygon(0 18%,18% 2%,82% 2%,100% 18%,50% 100%)}
+.aguja i:after{inset:7% 10% 12%;background:linear-gradient(90deg,#ff797a,#ff525d 48%,#ce1546 50%)}
+.aguja:after{content:"";position:absolute;top:13%;left:37.5%;width:25%;aspect-ratio:1;border-radius:50%;background:#fff49d;box-shadow:0 1px #803d32}
+@media(max-width:600px){
+ .panel:has(.sorteo){padding:15px 13px 20px}
+ .sorteo .consigna{font-size:15px;margin:5px auto 11px}
+ .pistaSorteo{height:clamp(196px,29svh,245px);border-radius:17px}
+ .ruleta .pistaSorteo{height:clamp(250px,38svh,315px)}
+ .ruedaBase{width:min(78cqw,clamp(198px,31svh,256px))}
+ .factores{margin-top:17px;font-size:25px;gap:10px}
+ .factores b,.factores strong{width:41px;height:39px}
+ .sorteo .accionar{margin-top:15px}
+ .sorteo #resolver{margin-top:11px}
+ .maquina{width:78%}
+}
+@media(max-height:720px){
+ .ruleta .pistaSorteo{height:254px}
+ .ruedaBase{width:min(78cqw,206px)}
+ .rueda b{font-size:24px}
+ .cubos{--lado:clamp(59px,22cqw,84px)}
+}
+
+.particulas{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.particulas i{position:absolute;width:11px;height:11px;clip-path:polygon(50% 0,63% 35%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 35%)}
+.particulas i:nth-child(2n){width:6px;height:6px;border-radius:50%;clip-path:none}
+
+/* Respuestas visuales de los otros juegos. */
+.fichaGato.reciente{animation:trazar .36s ease-out}
+.fichaGato.ganadora{animation:alinear .7s ease-out}
+@keyframes trazar{0%{scale:.69;rotate:-12deg}65%{scale:1.08;rotate:3deg}100%{scale:1;rotate:0deg}}
+@keyframes alinear{50%{background:#ffec6b;box-shadow:inset 0 0 10px #fc980c}}
+.baldosa.rota{animation:crujir .38s ease-out}
+@keyframes crujir{20%{rotate:-4deg}45%{rotate:4deg;translate:0 3px}68%{rotate:-2deg}100%{rotate:0deg;translate:0}}
+.caja .boleta li:last-child,.caja .ticket .producto,.impresa{animation:imprimir .32s ease-out}
+@keyframes imprimir{from{opacity:.4;translate:0 -7px}to{opacity:1;translate:0}}
+.matriz .activa,.pieza.seleccionada{animation:seleccion .24s ease-out}
+@keyframes seleccion{from{scale:.92}60%{scale:1.06}to{scale:1}}
+.enemigo canvas{transform-origin:50% 92%}
+.zona:not(.tiro):not(.mordida) .enemigo canvas{animation:caminarZ 1.06s ease-in-out infinite alternate}
+@keyframes caminarZ{from{rotate:-2.1deg}to{rotate:2.1deg}}
+.vapor{position:absolute;left:86%;top:13%;height:90%;width:12%;pointer-events:none}
+.vapor i{position:absolute;width:65%;aspect-ratio:1;border-radius:50%;background:#fff;left:5%;top:-16%;animation:humo 1.8s linear infinite}
+.vapor i+i{animation-delay:-.6s}
+.vapor i:last-child{animation-delay:-1.2s}
+@keyframes humo{0%{opacity:.97;transform:translate(0,0) scale(.44)}100%{opacity:0;transform:translate(-290%,-265%) scale(2.1)}}
+.avioneta svg{animation:surcar 1.9s ease-in-out alternate infinite}
+@keyframes surcar{from{translate:0 -3px;rotate:-3deg}to{translate:0 3px;rotate:2deg}}
+.vuelo svg,.aerostato svg{animation:flotarGlobo 2.3s ease-in-out infinite alternate}
+.pos1 svg{animation-delay:-.9s}
+.pos2 svg{animation-delay:-1.6s}
+@keyframes flotarGlobo{from{translate:0 -2px;rotate:-1.5deg}to{translate:0 2px;rotate:1.5deg}}
+.pelota:before{content:"";position:absolute;inset:3%;border:2px dashed #fff7;border-radius:50%;animation:rodarBalon 2.1s linear infinite}
+@keyframes rodarBalon{to{rotate:360deg}}
+.globoTiro{animation:oscilar 1.4s ease-in-out alternate infinite}
+.globoTiro.pos1{animation-delay:-1.1s}
+.globoTiro.pos2{animation-delay:-.7s}
+@keyframes oscilar{from{translate:-3px 0}to{translate:3px 0}}
+.baile .notaJuego.aTiempo{animation:compas .45s ease-out forwards}
+.baile .notaJuego.fuera{animation:fueraRitmo .54s ease-out forwards}
+@keyframes compas{50%{box-shadow:0 0 22px #6fffe5;border-color:white}100%{translate:0 -15px;opacity:.4}}
+@keyframes fueraRitmo{to{translate:0 -36px;rotate:9deg;opacity:0}}
+.reducido .vapor{display:none}
 </style>
 </head>
 <body>
@@ -788,6 +963,8 @@ const Motor = (() => {
     {nombre:'Intermedio', max:6, final:20, reloj:[30,60], rondas:5, pares:5, productos:6, filas:8},
     {nombre:'Avanzado', max:9, final:23, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
   ];
+  const SUPER=niveles.length;
+  const modos=[...niveles,{nombre:'Súper aleatorio',max:9}];
   const cantidades = [0,0,13,14,15,17,17,19,19,19];
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const nuevos={
@@ -1005,7 +1182,42 @@ const Motor = (() => {
   }
   const esperada=q=>q.tipo==='primero'?q.a:q.tipo==='segundo'?q.b:producto(q);
   const enLetras=q=>q.tipo==='palabras'||!!q.enLetras;
-  function camino(d,guiones){
+  // El modo mixto tiene su propio guardado. La dificultad se conserva en cada reto.
+  function superAleatorio(escena,formatos,total){
+    const cuantos=Math.floor(total/2)+1;
+    const orden=rango(total).map(i=>i<cuantos);
+    let mezcla;
+    for(let intento=0;intento<15;intento++){
+      mezcla=barajar(orden);
+      if(!/0{6}|1{6}/.test(mezcla.map(Number).join('')))break;
+    }
+    function bolsa(lista){
+      let cola=[],ultimo;
+      return ()=>{
+        if(!cola.length){
+          cola=barajar(lista);
+          if(cola.at(-1)===ultimo)cola.reverse();
+        }
+        return ultimo=cola.pop();
+      };
+    }
+    const juego=bolsa(juegos),nivelJuego=bolsa(rango(3)),nivelEjercicio=bolsa(rango(3));
+    const tablas=niveles.map(n=>bolsa(rango(n.max-1,2)));
+    const multiplicadores=niveles.map(n=>bolsa(rango(n.max-1,2)));
+    let formatosPendientes=[];
+    const retos=mezcla.map(esJuego=>{
+      const d=esJuego?nivelJuego():nivelEjercicio();
+      let q;
+      if(esJuego)q=minijuego(juego(),d);
+      else{
+        if(!formatosPendientes.length)formatosPendientes=formatos(13);
+        q=ejercicio(formatosPendientes.pop(),tablas[d](),multiplicadores[d](),d,escena);
+      }
+      return {...q,dificultad:d};
+    });
+    return [{tabla:null,super:true,retos}];
+  }
+  function camino(d,guiones,sortearTotal=azar){
     const nivel=niveles[d], etapas=[];
     // Sacar de bolsas sin reposición conserva variedad incluso en recorridos breves.
     const nuevas=guiones.map((s,i)=>i).filter(i=>guiones[i].destacada);
@@ -1025,6 +1237,7 @@ const Motor = (() => {
       const extras=['historia','historia','directa','directa','circulos','palabras','alternativas','falso','segundo'];
       return barajar([...bloque,...barajar(extras).slice(0,Math.max(n-bloque.length,0))]).slice(0,n);
     }
+    if(d===SUPER)return superAleatorio(escena,formatos,sortearTotal(60,140));
     for(let a=2;a<=nivel.max;a++){
       // Cada grupo recorre todos los multiplicadores antes de repetir.
       const n=cantidades[a], factores=[];
@@ -1057,12 +1270,14 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,SUPER,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;
 /* Ilustraciones vectoriales de la galaxia y controles. */
+const destellos='<path d="M10 3c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM18 2v5m-2.5-2.5h5M20 16v4m-2-2h4"/>';
 const trazos={
+  efectos:destellos,sinEfectos:destellos+'<path d="M2 2 22 22"/>',
   sonido:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/>',
   silencio:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/>',
   ayuda:'<circle cx="12" cy="12" r="9.6"/><path d="M9 9a3 3 0 1 1 4.6 2.5c-1.2.8-1.6 1.2-1.6 2.1M12 17h.01"/>',
@@ -1100,8 +1315,10 @@ function estrella(tam=24){
 }
 function planeta(d,clave=''){
   const id='orbe'+d+clave;
-  const colores=[['#dcff71','#76ed67','#0ac69b','#007b93','#124790'],['#9ffffd','#3edcff','#548bff','#5243cf','#302078'],['#fff482','#ffbb40','#ff753d','#e03446','#8b2069']][d];
-  const fondo=[
+  const colores=[['#dcff71','#76ed67','#0ac69b','#007b93','#124790'],['#9ffffd','#3edcff','#548bff','#5243cf','#302078'],['#fff482','#ffbb40','#ff753d','#e03446','#8b2069'],['#ffddf9','#ff88de','#de45d7','#962bd5','#391e8f']][d];
+  const fondo=d===3?`<g fill="#f595fb" opacity=".48">
+    <path d="M38 66Q102 85 180 42L180 76Q119 108 34 87ZM35 130Q89 117 150 94L195 120Q134 132 85 151Z"/></g>
+    <path d="M60 112l4 6 8 1-7 4-1 7-3-7-7-2 6-3ZM141 43l3 5 6 1-5 4-1 6-3-5-6-1 5-4Z" fill="#ffdbf6"/>`:[
   `<path fill="#05cfa5" d="M46 50Q65 84 90 76T139 80Q153 95 184 75L190 123Q157 110 146 133T92 146Q51 127 36 124Z"/>
    <path fill="#1bb3ae" d="M29 83Q53 62 71 90T114 125Q145 124 142 140L94 173 40 151Z"/>
    <path fill="#9cf14f" d="M53 40Q94 32 90 49Q88 56 101 60Q103 69 84 68C70 66 71 76 62 76L44 71ZM149 38Q126 58 154 66Q161 70 177 64L174 38Z"/>
@@ -1115,7 +1332,14 @@ function planeta(d,clave=''){
    <g fill="#2627ba" opacity=".24"><ellipse cx="74" cy="65" rx="7" ry="5" transform="rotate(-34 74 65)"/><circle cx="64" cy="77" r="3.5"/><circle cx="145" cy="60" r="4"/></g>`,
   `<path d="M32 74Q67 31 101 58T160 65T188 78M45 107Q83 88 67 119T102 154M142 136Q123 117 168 109T177 135" fill="none" stroke="#ef4725" opacity=".3" stroke-width="13"/>
   <g fill="#cf3d25" opacity=".36"><ellipse cx="68" cy="75" rx="9" ry="7" transform="rotate(-35 68 75)"/><circle cx="78" cy="61" r="3.7"/><circle cx="150" cy="64" r="6"/><ellipse cx="132" cy="134" rx="11" ry="7"/><circle cx="154" cy="122" r="4"/></g>`][d];
-  const detalle=[
+  const detalle=d===3?`<g fill="none" stroke-linecap="round">
+    <path d="M37 96C29-5 177-14 183 76" stroke="#3c267f" stroke-width="15"/>
+    <path d="M37 93C29-9 177-17 183 73" stroke="#9deeff" stroke-width="7"/>
+    <path d="M47 122l-4-36M182 109l-4-36" stroke="#2a205e" stroke-width="27"/>
+    <path d="M39 120l-4-32M189 106l-4-32" stroke="#ffb431" stroke-width="18"/>
+    <path d="M37 112l-3-22M188 98l-3-22" stroke="#fff295" stroke-width="6"/>
+    <path d="M18 56V35l-12 5M202 49V23l14 4" stroke="#ffe185" stroke-width="4"/></g>
+    <g fill="#ffdc54"><ellipse cx="14" cy="56" rx="6" ry="5"/><ellipse cx="198" cy="49" rx="6" ry="5"/></g>`:[
    `<g stroke="#0f9763" stroke-width="4" stroke-linecap="round" fill="none"><path d="M112 37q-4-15-17-20M110 35q1-16 12-19"/></g>
     <path fill="#22d457" d="M107 27C91 31 81 20 76 5Q105 1 107 27Z"/><path fill="#bdff61" d="M76 5Q105 1 107 27Q93 12 76 5Z"/>
     <path fill="#52ed54" d="M112 23Q114-1 145 5Q136 28 112 23"/><path fill="#caff5d" d="M112 23Q114-1 145 5Q123 10 112 23"/>
@@ -1124,7 +1348,7 @@ function planeta(d,clave=''){
     <path fill="none" d="M15 91C-8 134 228 133 205 91" transform="rotate(-19 110 91) translate(0 4)" stroke="#94bcff" stroke-width="12"/>
     <path fill="none" d="M15 91C-8 134 228 133 205 91" transform="rotate(-19 110 91) translate(0 2)" stroke="#ecfcff" stroke-width="7"/>`,
     ''][d];
-  const atras=['',
+  const atras=d===3?'':['',
     `<ellipse cx="110" cy="95" rx="96" ry="29" transform="rotate(-19 110 95)" fill="none" stroke="#9fa7ff" stroke-width="12"/>`,
     `<path fill="#fd5133" d="M61 132Q30 104 36 52L54 66Q47 38 68 11L76 34Q109 23 125 0Q137 16 128 32Q166 25 167 9Q177 34 168 52L188 42Q175 70 179 95L154 129Z"/>
     <path fill="#ff9e18" d="M63 114Q45 90 50 71L63 78Q56 45 70 32L79 48Q106 25 120 15L113 40Q146 39 162 25L157 68L177 58L159 105Z"/>`][d];
@@ -1142,7 +1366,7 @@ function planeta(d,clave=''){
   <path d="M60 61q8-16 30-25" stroke="white" opacity=".52" stroke-width="6" stroke-linecap="round" fill="none"/>
   <circle cx="99" cy="33" r="2.7" fill="#fff" opacity=".67"/></g>
   <circle cx="110" cy="91" r="64" stroke="white" opacity=".23" fill="none" stroke-width="2"/>
-  <g transform="rotate(${[-6,-8,6][d]} 110 93) translate(0 ${d===1?-9:0})">${mirada}</g>${detalle}
+  <g transform="rotate(${[-6,-8,6,-7][d]} 110 93) translate(0 ${d===1?-9:0})">${mirada}</g>${detalle}
   </g></svg>`;
 }
 function cielo(){
@@ -1174,7 +1398,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const boton=(accion,txt,clase='primario',valor='',extra='')=>`<button type="button" class="${clase}" data-accion="${accion}" data-valor="${valor}" ${extra}>${txt}</button>`;
 const redondo=(accion,nombre,alt)=>boton(accion,icono(nombre,22),'redondo','',`title="${alt}" aria-label="${alt}"`);
 const tiempo=seg=>Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');
-const nombreEtapa=e=>e.tabla?'Tabla del '+e.tabla:'Ronda aleatoria';
+const nombreEtapa=e=>e.super?M.modos[M.SUPER].nombre:e.tabla?'Tabla del '+e.tabla:'Ronda aleatoria';
 const clave=d=>'multiquest.4.partida.'+d;
 const guardados={};
 let s=null, marca=0, pendiente=null, audio, silenciarAviso;
@@ -1209,7 +1433,12 @@ function tocar(ok=true){
     });
   }catch{}
 }
-const sinMovimiento=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sistemaReduce=matchMedia('(prefers-reduced-motion: reduce)');
+let preferenciaEfectos=leer('multiquest.efectos');
+const sinMovimiento=()=>preferenciaEfectos===undefined||preferenciaEfectos===null?sistemaReduce.matches:!preferenciaEfectos;
+const ajustarEfectos=()=>document.documentElement.classList.toggle('reducido',sinMovimiento());
+ajustarEfectos();
+sistemaReduce.addEventListener?.('change',()=>{ajustarEfectos();barra()});
 function celebrar(){
   if(sinMovimiento())return;
   const capa=$('#fiesta');
@@ -1218,7 +1447,7 @@ function celebrar(){
 }
 function barra(){
   $('#barra').innerHTML=`<div class="marca">${cohete}<span>Multi<b>Quest</b></span></div>
-  <nav aria-label="Opciones">${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
+  <nav aria-label="Opciones">${boton('efectos',icono(sinMovimiento()?'sinEfectos':'efectos',22),'redondo','',`title="${sinMovimiento()?'Activar':'Reducir'} animaciones" aria-label="Animaciones" aria-pressed="${!sinMovimiento()}"`)}${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
   ${s?redondo('pausa',s.pantalla==='fin'?'casa':'pausa',s.pantalla==='fin'?'Volver al inicio':'Pausar partida'):redondo('ayuda','ayuda','Cómo jugar')}</nav>`;
 }
 function inicio(){
@@ -1227,15 +1456,15 @@ function inicio(){
   app.innerHTML=`<div class="portada">
   <div class="bienvenida"><h1>Elige tu <em>nivel</em></h1>
     <p>Practica las tablas de multiplicar y descubre los minijuegos.</p></div>
-  <div class="mundos">${niveles.map((n,d)=>{
+  <div class="mundos">${M.modos.map((n,d)=>{
     const partida=leer(clave(d));
     const enCurso=partida&&partida.pantalla!=='fin';
     const texto=enCurso?'Continuar':partida?'Volver a jugar':'Jugar';
-    const info=enCurso?nombreEtapa(partida.ruta[partida.etapa]):partida?'Nivel completado':'';
+    const info=enCurso?(d===M.SUPER?'Reto '+(partida.paso+1)+' de '+partida.ruta[0].retos.length:nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(n.reloj?'reloj':'infinito',18)} ${n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.SUPER?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.SUPER?'Más minijuegos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -1258,10 +1487,10 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> Empiezas por la tabla del 2 y avanzas una tabla a la vez. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Súper aleatorio</b> se mezclan las tres dificultades desde el comienzo. Hay de 60 a 140 retos y algo más de la mitad son minijuegos. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene mientras lees.</span></p>
-  <p>${icono('juego')}<span><b>Llega a la ronda aleatoria.</b> Hay 22 minijuegos posibles. Al final del nivel se mezclan preguntas y minijuegos. Si hay reloj, los juegos tienen tiempo extra.</span></p>
+  <p>${icono('juego')}<span><b>Descubre 22 minijuegos.</b> En los tres primeros niveles aparecen en la ronda final. El botón de destellos activa o reduce las animaciones.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
@@ -1269,7 +1498,7 @@ function pausar(){
   if(s.pantalla==='fin'){inicio();return}
   descontar();completarAccion();
   marca=0;guardar();
-  abrir('En pausa',`<p>${niveles[s.d].nombre} · ${s.repaso?'Repaso':nombreEtapa(etapa())}</p>
+  abrir('En pausa',`<p>${M.modos[s.d].nombre} · ${s.repaso?'Repaso':s.d===M.SUPER?'Reto '+(s.paso+1)+' de '+total():nombreEtapa(etapa())}</p>
     <p>${s.repaso?'Puedes volver al resumen para empezar el repaso otra vez.':duradero?'Tu avance queda guardado en este navegador.':'El navegador solo permite conservar la partida en esta pestaña.'}</p>`,'pausa',
     boton('cerrar',icono('jugar',17)+' Seguir jugando')+boton('inicio',icono('casa',18)+' Volver al inicio','suave')+
     (s.repaso?boton('volverResumen','Volver al resumen','texto'):boton('confirmarReinicio','Reiniciar nivel','texto')));
@@ -1297,6 +1526,7 @@ function partida(d,nueva=false,repaso=null){
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
 }
 const etapa=()=>s.ruta[s.etapa], actual=()=>etapa().retos[s.paso];
+const dificultad=(q=actual())=>q.dificultad??s.d;
 const total=()=>s.ruta.reduce((a,e)=>a+e.retos.length,0);
 function comenzar(){
   cancelarAnimacion();marca=0;
@@ -1329,7 +1559,7 @@ function progreso(){
   const q=actual(),e=etapa(),resuelto=s.pantalla==='lectura',cuenta=s.paso+(resuelto?1:0);
   const limite=!s.repaso&&q.segundos&&s.pantalla==='reto';
   return `<div class="estado">
-    <div class="filaEstado"><div class="lugar"><span>${niveles[s.d].nombre}</span><b>${s.repaso?'Repaso':nombreEtapa(e)}</b></div>
+    <div class="filaEstado"><div class="lugar"><span>${niveles[dificultad(q)].nombre}</span><b>${s.repaso?'Repaso':nombreEtapa(e)}</b></div>
     <div class="marcas"><span class="puntos" title="Aciertos">${estrella(21)} ${s.puntos}</span>
     ${limite?`<span class="reloj">${icono('reloj',19)}<time id="tiempo">${tiempo(Math.ceil(s.ms/1000))}</time></span>`:`<span class="racha">Racha · ${s.racha}</span>`}</div></div>
     <div class="pasos"><div role="progressbar" aria-label="Progreso de la etapa" aria-valuemin="0" aria-valuemax="${e.retos.length}" aria-valuenow="${cuenta}"><i style="width:${cuenta*100/e.retos.length}%"></i></div>
@@ -1337,7 +1567,7 @@ function progreso(){
 }
 function render(){
   barra();
-  document.body.className='partida d'+s.d;
+  document.body.className='partida d'+dificultad()+(s.d===M.SUPER?' mixta':'');
   let html;
   switch(s.pantalla){
     case 'entre':html=entre();break;
@@ -1466,7 +1696,7 @@ function final(){
   const acciones=(revisar.length?boton('repaso',icono('repetir',18)+' Repasar errores sin reloj','primario amplio'):'')+
     boton('otra','Volver a jugar','suave amplio')+boton('inicio','Volver al inicio','texto');
   return `<div class="centro resumen">${planeta(s.d,'fin')}
-  ${cabecera(niveles[s.d].nombre,s.repaso?'¡Repaso terminado!':'¡Nivel completado!')}
+  ${cabecera(M.modos[s.d].nombre,s.repaso?'¡Repaso terminado!':'¡Nivel completado!')}
   <div class="marcador">${estrella(40)} ${s.puntos} / ${total()}</div><p>Retos acertados · Mejor racha de ${s.mejor}</p>
   ${acciones}
   ${revisar.length?`<div class="fallos"><h2>Para seguir practicando</h2>${revisar.map(({q,respuesta})=>`<div><b>${q.juego?ficha(q).nombre:M.formula(q)}</b> <span>${esc(respuesta)}</span></div>`).join('')}</div>`:''}</div>`;
@@ -1485,6 +1715,10 @@ function imprimir(d){
 function pulsar(el){
   const a=el.dataset.accion, v=Number(el.dataset.valor);
   if(el.disabled||(!modal.contains(el)&&modal.open))return;
+  if(a==='efectos'){
+    preferenciaEfectos=sinMovimiento();escribir('multiquest.efectos',preferenciaEfectos);
+    ajustarEfectos();barra();aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
+  }
   if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);barra();tocar();return}
   if(a==='ayuda')return ayuda();
   if(a==='cerrar')return cerrar();
@@ -1496,7 +1730,7 @@ function pulsar(el){
   if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?','<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.SUPER?'<p>Se borrará el avance de esta partida y se sortearán entre 60 y 140 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
   if(a==='siguiente')return siguiente();
@@ -1544,7 +1778,7 @@ function iniciar(){
 /* Minijuegos de la ronda final. El reloj empieza después de leer las reglas. */
 function ficha(q){
   if(M.nuevos[q.tipo])return fichaNueva(q);
-  const n=niveles[s.d];
+  const n=niveles[dificultad(q)];
   const datos={
     memoria:['Memoria espacial','memoria','Voltea una carta de arriba y otra de abajo. Une cada multiplicación con su resultado. Los pares que aciertes se quedan descubiertos.',n.pares+' pares'],
     cuadro:['Completa el cuadro','cuadro','Toca un espacio vacío. Multiplica el número de su fila por el de su columna, escribe el resultado y confírmalo. Pasarás a la siguiente casilla vacía.',(q.huecos?.length||0)+' por completar'],
@@ -1661,6 +1895,7 @@ function voltear(i){
   carta.classList.add(ok?'visible':'distinta');
   carta.removeAttribute('aria-label');carta.textContent=n;
   tocar(ok);
+  if(ok){premio(carta,7);premio($('.cartas').children[m.arriba],7)}
   despues(ok?430:980,()=>{
     if(ok){m.pares.push(n);m.ultima=M.formula(par)}
     else{m.ultima='Recuerda la posición y busca otra vez.';m.errores++}
@@ -1672,7 +1907,7 @@ function voltear(i){
 function tableroCuadro(q,m){
   const faltan=q.huecos.filter(i=>!m.completas[i]);
   if(!faltan.includes(m.seleccion))m.seleccion=faltan[0];
-  const par=M.celda(m.seleccion),max=niveles[s.d].max;
+  const par=M.celda(m.seleccion),max=niveles[dificultad()].max;
   const fila=M.rango(8,2);
   return `<p class="consigna">${faltan.length===1?'Falta una casilla':'Faltan '+faltan.length+' casillas'}. Toca una para resolverla.</p>
   <div class="cuadroZona"><div class="matriz" aria-label="Cuadro de multiplicar">
@@ -1694,6 +1929,7 @@ function digito(v,q,m){
     if(Number(m.valor)!==M.producto(par)){
       anotarError(par);m.valor='';actualizarJuego();mensaje('Inténtalo otra vez.');return;
     }
+    premio($('.casilla.activa'),6);
     m.completas[m.seleccion]=true;m.valor='';m.ultima=M.formula(par);
     const faltan=q.huecos.filter(i=>!m.completas[i]);
     if(!faltan.length)return calificar(true,'¡Cuadro completo!',false,'Resolviste '+q.huecos.length+(q.huecos.length===1?' casilla.':' casillas.'));
@@ -1701,58 +1937,6 @@ function digito(v,q,m){
   }else if(v===-1)m.valor=m.valor.slice(0,-1);
   else if(m.valor.length<2)m.valor+=v;
   actualizarJuego();
-}
-function ruleta(q,m){
-  const nums=M.rango(niveles[s.d].max-1,2), paso=360/nums.length;
-  const angulo=-(nums.indexOf(m.b||m.a||2)*paso);
-  const colores=['#6058e5','#1684b0','#8e41c0','#0a867e','#af376c','#4359cc','#be4b20','#0876a2'];
-  return `<div class="ruedaBase"><div class="rueda" style="transform:rotate(${angulo}deg);background:conic-gradient(from ${-paso/2}deg,${nums.map((n,i)=>colores[i]+' '+i*paso+'deg '+(i+1)*paso+'deg').join(',')})">
-  ${nums.map((n,i)=>`<b style="transform:rotate(${i*paso}deg)">${n}</b>`).join('')}<span>${estrella(28)}</span></div></div>`;
-}
-function dado(n){
-  const valores=M.rango(niveles[s.d].max-1,2);
-  return `<div class="perspectiva"><div class="dado">${M.rango(6).map(i=>`<b style="--cara:${i}">${i===0?n||'?':valores[(i+(n||0))%valores.length]}</b>`).join('')}</div></div>`;
-}
-function maquina(m){
-  return `<div class="maquina">${[m.a,'×',m.b].map((n,i)=>`<div><span class="${i===1?'signo':'rodillo'}">${n||'?'}</span></div>`).join('')}<i></i></div>`;
-}
-function sorteo(q,m){
-  const r=q.tipo==='ruleta',d=q.tipo==='dados';
-  const txt=r?(m.a?'Girar por el segundo número':'Girar por el primer número'):d?'Lanzar dados':'Girar rodillos';
-  const visual=r?ruleta(q,m):d?`<div class="cubos">${dado(m.a)}${dado(m.b)}</div>`:maquina(m);
-  return `<p class="consigna">Ronda ${m.i+1} de ${q.rondas}</p>${visual}
-    <div class="factores">${m.a||'?'} × ${m.b||'?'} = ?</div>
-    ${m.b?entrada(false,'Escribe el producto',s.borrador):boton('azar',icono('repetir',19)+txt,'primario amplio')}`;
-}
-function lanzar(q,m){
-  if(m.b)return;
-  const max=niveles[s.d].max,n=M.azar(2,max);
-  let segundo=null;
-  if(q.tipo==='ruleta'){
-    const pieza=$('.rueda');
-    pieza.style.transform='rotate('+(1440-(n-2)*360/(max-1))+'deg)';
-  }else{
-    segundo=M.azar(2,max);
-    if(q.tipo==='dados'){
-      document.querySelectorAll('.dado').forEach((c,i)=>{
-        c.firstElementChild.textContent=[n,segundo][i];
-        c.classList.add('lanzado');
-      });
-    }else{
-      const piezas=document.querySelectorAll('.rodillo');
-      piezas.forEach((c,i)=>{
-        c.innerHTML=[...M.barajar(M.rango(max-1,2)),...[n,segundo].slice(i,i+1)].map(x=>'<b>'+x+'</b>').join('');
-        c.style.setProperty('--n',max-1);c.classList.add('rodar');
-      });
-      $('.maquina').classList.add('accionada');
-    }
-  }
-  $('[data-accion="azar"]').disabled=true;
-  despues(q.tipo==='ruleta'?1150:930,()=>{
-    if(m.a)m.b=n;
-    else{m.a=n;m.b=segundo}
-    actualizarJuego();
-  });
 }
 function caja(q,m){
   const p=q.lista[m.i], [nombre,emoji,u]=M.alimentos[p.item];
@@ -1769,7 +1953,7 @@ function tres(q,m){
   return `<p class="consigna">Tú juegas con <b class="equis">X</b> · La computadora juega con <b class="circulo">O</b></p>
   <div class="gato">${q.casillas.map((p,i)=>{
     const ficha=m.tablero[i];
-    const estado=(ficha==='X'?'equis':ficha==='O'?'circulo':m.elegida===i?'elegida':'')+(ganar.includes(i)?' ganadora':'');
+    const estado=(ficha==='X'?'equis':ficha==='O'?'circulo':m.elegida===i?'elegida':'')+(ganar.includes(i)?' ganadora':'')+(m.ultimaJugada===i?' reciente':'');
     return boton('elegir',ficha||p.a+' × '+p.b,'fichaGato '+estado,i,ficha?'disabled':'');
   }).join('')}</div>${eleccion?entrada(false,eleccion.a+' × '+eleccion.b+' = ?',s.borrador,'Marcar X'):'<p class="consigna">Elige una casilla para resolverla.</p>'}`;
 }
@@ -1785,13 +1969,13 @@ function turno(q,m){
   return true;
 }
 function ponerX(q,m){
-  m.tablero[m.elegida]='X';m.elegida=null;m.bien++;s.borrador='';
+  m.ultimaJugada=m.elegida;m.tablero[m.elegida]='X';m.elegida=null;m.bien++;s.borrador='';
   if(turno(q,m))return;
   $('.panel').innerHTML=`<div class="juego tres">${tres(q,m)}</div>`;
   $('.gato + p').textContent='La computadora está pensando…';
   despues(530,()=>{
-    const i=M.jugada(m.tablero,s.d,m.bien,m.errores);
-    m.tablero[i]='O';
+    const i=M.jugada(m.tablero,dificultad(q),m.bien,m.errores);
+    m.ultimaJugada=i;m.tablero[i]='O';
     if(!turno(q,m))actualizarJuego();
   });
 }
@@ -1811,11 +1995,11 @@ function avanzarPuente(q,m,lado){
   const p=q.filas[m.i][lado];
   const casilla=$('.tramo.activo').children[lado];
   if(p.valor!==M.producto(p)){
-    anotarError(p);casilla.classList.add('rota');casilla.disabled=true;
+    anotarError(p);premio(casilla,10,false);casilla.classList.add('rota');casilla.disabled=true;
     m.ultima='¡Cuidado! '+M.formula(p)+'. Prueba el otro cristal.';
     $('.ultimo').textContent=m.ultima;guardar();return;
   }
-  tocar();casilla.classList.add('firme');
+  tocar();casilla.classList.add('firme');efectoEn(casilla,300,el=>premio(el,9));
   const rect=casilla.getBoundingClientRect(),peon=$('.peon'),origen=peon.getBoundingClientRect();
   peon.style.transform=`translate(${rect.left+rect.width/2-origen.left-origen.width/2}px,${rect.top+rect.height/2-origen.top-origen.height/2}px)`;
   despues(430,()=>{
@@ -1854,6 +2038,203 @@ function accionJuego(accion,v){
     case 'elegir':m.elegida=v;actualizarJuego();$('#respuesta')?.focus();break;
     case 'cruzar':avanzarPuente(q,m,v);break;
   }
+}
+/* Los tres sorteos comparten la misma presentación, el reloj y la entrega de resultados.
+   El giro termina en los valores sorteados. Los efectos nunca deciden la respuesta. */
+const gamaRueda=['#8543e8','#0987dc','#05ada5','#ef4b6c','#ee841d','#6450e2','#118db4','#cd429a'];
+const numerosDeJuego=()=>M.rango(niveles[dificultad()].max-1,2);
+function luces(n){
+  return M.rango(n).map(i=>`<i style="--i:${i}"></i>`).join('');
+}
+function ruleta(q,m){
+  const nums=numerosDeJuego(),paso=360/nums.length;
+  const angulo=-(nums.indexOf(m.b||m.a||2)*paso);
+  const sectores=nums.map((n,i)=>gamaRueda[i]+' '+i*paso+'deg '+(i+1)*paso+'deg').join(',');
+  return `<div class="ruedaBase">
+    <div class="pieRueda"></div>
+    <div class="orla" aria-hidden="true">${luces(24)}</div>
+    <div class="rueda" data-angulo="${angulo}" style="transform:rotate(${angulo}deg);background:conic-gradient(from ${-paso/2}deg,${sectores})">
+      ${nums.map((n,i)=>`<b style="transform:rotate(${i*paso}deg)">${n}</b><i style="transform:rotate(${(i+.5)*paso}deg)"></i>`).join('')}
+    </div>
+    <div class="eje" aria-hidden="true">${estrella(28)}</div>
+    <div class="aguja" aria-hidden="true"><i></i></div>
+  </div>`;
+}
+function dado(n,i){
+  const valores=numerosDeJuego(),inicio=valores.indexOf(n);
+  const caras=M.rango(6).map(k=>k?valores[(Math.max(0,inicio)+k)%valores.length]:n||'?');
+  return `<div class="molde cubo${i}"><div class="sombraDado"></div><div class="saltoDado"><div class="perspectiva">
+  <div class="dado">${caras.map((x,k)=>`<b style="--cara:${k}" ${k?'aria-hidden="true"':''}>${x}</b>`).join('')}</div>
+  </div></div></div>`;
+}
+function maquina(m){
+  return `<div class="maquina">
+   <div class="copete" aria-hidden="true">${estrella(22)}${estrella(31)}${estrella(22)}</div>
+   <div class="gabinete">
+      <div class="bombillas" aria-hidden="true">${luces(11)}</div>
+      <div class="ventanas">
+       ${[m.a,'×',m.b].map((n,i)=>`<div class="ventana ${i===1?'centroX':''}"><span class="${i===1?'signo':'rodillo'}"><b>${n||'?'}</b></span></div>`).join('')}
+      </div>
+      <div class="bombillas" aria-hidden="true">${luces(11)}</div>
+   </div>
+   ${boton('azar','<i></i>','palanca',0,'aria-label="Bajar la palanca" '+(m.b?'disabled':''))}
+  </div>`;
+}
+function sorteo(q,m){
+  const r=q.tipo==='ruleta',d=q.tipo==='dados';
+  const txt=r?(m.a?'Girar por el segundo número':'Girar por el primer número'):d?'Lanzar dados':'Girar rodillos';
+  const visual=r?ruleta(q,m):d?`<div class="cubos">${dado(m.a,0)}${dado(m.b,1)}</div>`:maquina(m);
+  const factor=n=>`<b class="${n?'revelado':'porSalir'}">${n||'?'}</b>`;
+  const estrellas=M.rango(24).map(i=>`<i style="left:${(13+47*i)%98}%;top:${(8+61*i)%94}%;--i:${i}"></i>`).join('');
+  return `<div class="sorteo">
+    <p class="consigna">Ronda ${m.i+1} de ${q.rondas}</p>
+    <div class="pistaSorteo ${m.b?'resuelto':''}">
+      <div class="cieloSorteo" aria-hidden="true">${estrellas}</div>
+      ${visual}
+    </div>
+    <div class="factores" aria-live="polite">${factor(m.a)} × ${factor(m.b)} = <strong>?</strong></div>
+    ${m.b?entrada(false,'Escribe el producto',s.borrador):boton('azar',icono('repetir',19)+txt,'primario amplio accionar')}
+    </div>`;
+}
+function animar(el,cuadros,ms,espera=0,curva='linear'){
+  if(!el||!el.animate||sinMovimiento())return;
+  return el.animate(cuadros,{duration:ms,delay:espera,easing:curva,fill:'forwards'});
+}
+function golpeSonoro(hz,vol=.032){
+  if(!sonido||!audio)return;
+  try{
+    const os=audio.createOscillator(),ganancia=audio.createGain(),t=audio.currentTime;
+    os.type='triangle';os.frequency.value=hz;
+    os.frequency.exponentialRampToValueAtTime(hz*.59,t+.08);
+    ganancia.gain.setValueAtTime(vol,t);
+    ganancia.gain.exponentialRampToValueAtTime(.0001,t+.09);
+    os.connect(ganancia);ganancia.connect(audio.destination);os.start(t);os.stop(t+.1);
+  }catch{}
+}
+function efectoEn(el,ms,fn){
+  setTimeout(()=>{if(el.isConnected&&!modal.open&&!sinMovimiento())fn(el)},ms);
+}
+function girarDisco(n){
+  const disco=$('.rueda'),puntero=$('.aguja');
+  const paso=360/numerosDeJuego().length,desde=+disco.dataset.angulo;
+  const hasta=360*5-(n-2)*paso;
+  const rot=angulo=>'rotate('+angulo+'deg)';
+  animar(disco,[
+    {transform:rot(desde),offset:0,easing:'cubic-bezier(.28,0,.64,1)'},
+    {transform:rot(hasta+3),offset:.946,easing:'ease-out'},
+    {transform:rot(hasta),offset:1}],2120);
+  // Los pequeños golpes de la flecha se espacian al frenar el disco.
+  for(const t of [110,220,316,397,475,545,612,678,746,816,886,957,1035,1115,1200,1294,1398,1516,1670,1870]){
+    efectoEn(puntero,t,el=>{
+      animar(el,[{transform:'rotate(-16deg)'},{transform:'rotate(0deg)'}],66,0,'ease-out');
+      golpeSonoro(745,.018);
+    });
+  }
+  efectoEn(disco,2100,el=>premio(el.parentNode.querySelector('.eje'),8));
+  return 2260;
+}
+function cintaDeNumeros(valor,pasos){
+  const cinta=['?'],nums=numerosDeJuego();
+  for(let i=1;i<pasos;i++){
+    const alternativas=nums.filter(x=>x!==cinta.at(-1)&&(i<pasos-1||x!==valor));
+    cinta.push(M.elegir(alternativas));
+  }
+  return [...cinta,valor];
+}
+function girarRodillos(valores){
+  const maquina=$('.maquina');
+  animar($('.palanca i'),[{transform:'rotate(-9deg)'},{transform:'rotate(17deg) scaleY(.24)',offset:.45},{transform:'rotate(-9deg)'}],540,0,'ease-in-out');
+  golpeSonoro(245);
+  maquina.querySelectorAll('.rodillo').forEach((el,i)=>{
+    const cantidad=i?21:15;
+    const lista=cintaDeNumeros(valores[i],cantidad);
+    el.innerHTML=lista.map(x=>'<b>'+x+'</b>').join('');
+    const tiempo=i?1930:1460,retraso=100+i*55;
+    const mover=v=>'translate3d(0,'+(-100*v)+'%,0)';
+    animar(el,[
+      {transform:mover(0),offset:0,easing:'cubic-bezier(.2,0,.4,.17)'},
+      {transform:mover(cantidad*.14),offset:.21},
+      {transform:mover(cantidad-3),offset:.62,easing:'cubic-bezier(.2,.65,.5,1)'},
+      {transform:mover(cantidad+.07),offset:.93,easing:'ease-in-out'},
+      {transform:mover(cantidad),offset:1}],tiempo,retraso);
+    efectoEn(el,retraso+tiempo-65,nodo=>{
+      nodo.parentNode.classList.add('fijado');golpeSonoro(i?890:580,.068);
+      premio(nodo.parentNode,7);
+    });
+  });
+  for(let j=0;j<16;j++)efectoEn(maquina,144+j*85,()=>golpeSonoro(390+(j%3)*56,.016));
+  return 2250;
+}
+function rodarDados(valores){
+  document.querySelectorAll('.molde').forEach((el,i)=>{
+    const cubo=el.querySelector('.dado'),salto=el.querySelector('.saltoDado'),sombra=el.querySelector('.sombraDado');
+    const signo=i?1:-1,ms=i?1660:1460,retardo=i?125:0;
+    const nums=numerosDeJuego(),indice=nums.indexOf(valores[i]);
+    [...cubo.children].forEach((cara,k)=>cara.textContent=nums[(indice+k)%nums.length]);
+    const rot=(x,y,z)=>`rotateX(${x-17}deg) rotateY(${signo*(y+23)}deg) rotateZ(${signo*(z-5)}deg)`;
+    animar(cubo,[
+      {transform:rot(0,0,0),offset:0,easing:'cubic-bezier(.19,.1,.52,.94)'},
+      {transform:rot(i?-710:708,694,9),offset:.68,easing:'ease-out'},
+      {transform:rot(i?-728:727,728,-5),offset:.84,easing:'ease-in-out'},
+      {transform:rot(i?-720:720,720,0),offset:1}],ms,retardo);
+    const eje=(x,y)=>`translate(${signo*x}%,${y}%)`;
+    animar(salto,[
+      {transform:eje(0,0),easing:'ease-out',offset:0},
+      {transform:eje(9,-54),easing:'ease-in',offset:.29},
+      {transform:eje(-4,4),easing:'ease-out',offset:.56},
+      {transform:eje(2,-17),easing:'ease-in',offset:.69},
+      {transform:eje(3,2),easing:'ease-out',offset:.8},
+      {transform:eje(1,-4),offset:.9},
+      {transform:eje(0,0),offset:1}],ms,retardo);
+    animar(sombra,[{opacity:.72,transform:'scaleX(1)'},{opacity:.28,transform:'scaleX(.64)',offset:.29},
+      {opacity:.92,transform:'scaleX(1.07)',offset:.56},{opacity:.51,transform:'scaleX(.9)',offset:.69},{opacity:.72,transform:'scaleX(1)'}],ms,retardo);
+    efectoEn(el,retardo+ms*.56,nodo=>{golpeSonoro(207,.066);premio(nodo,6)});
+    efectoEn(el,retardo+ms*.8,()=>golpeSonoro(285,.044));
+  });
+  return 1900;
+}
+function lanzar(q,m){
+  if(m.b||pendiente)return;
+  const max=niveles[dificultad(q)].max,n=M.azar(2,max),rueda=q.tipo==='ruleta';
+  const segundo=rueda?null:M.azar(2,max);
+  document.querySelectorAll('[data-accion="azar"]').forEach(el=>el.disabled=true);
+  $('.accionar').textContent=rueda?'Girando…':q.tipo==='dados'?'Lanzando…':'Girando rodillos…';
+  $('.pistaSorteo').classList.add('enMarcha');
+  if(sonido){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}}
+  let duracion=180;
+  if(!sinMovimiento()){
+    duracion=rueda?girarDisco(n):q.tipo==='dados'?rodarDados([n,segundo]):girarRodillos([n,segundo]);
+  }
+  despues(duracion,()=>{
+    if(m.a)m.b=n;
+    else{m.a=n;m.b=segundo}
+    actualizarJuego();
+    golpeSonoro(m.b?1050:795,.062);
+    const c=$('.factores').children[m.b?1:0];
+    animar(c,[{transform:'scale(.72)'},{transform:'scale(1.17)',offset:.53},{transform:'scale(1)'}],310);
+  });
+}
+
+
+/* Destellos breves y localizados en el objeto que se acaba de tocar. */
+function premio(elemento,cantidad=9,ok=true){
+  if(!elemento||!elemento.isConnected||sinMovimiento()||!elemento.animate)return;
+  const rect=elemento.getBoundingClientRect(),px=rect.left+rect.width/2,py=rect.top+rect.height/2;
+  const colores=ok?['#ffcc42','#a994ff','#45efcc','#ff81bb','#9efaff']:['#ff748b','#f49669','#fffacf'];
+  const capa=document.createElement('div');capa.className='particulas';capa.setAttribute('aria-hidden','true');
+  document.body.append(capa);
+  for(let i=0;i<cantidad;i++){
+    const angulo=(i+.23)*Math.PI*2/cantidad,r=Math.max(13,Math.min(42,rect.width*.3));
+    const x=Math.cos(angulo),y=Math.sin(angulo);
+    const punto=document.createElement('i');
+    punto.style.cssText=`left:${px+x*r}px;top:${py+y*r}px;background:${colores[i%colores.length]}`;
+    capa.append(punto);
+    const salto=28+i%4*8;
+    animar(punto,[{transform:'translate(-50%,-50%) scale(.45)',opacity:0},
+      {transform:`translate(${x*salto*.36}px,${y*salto*.36-5}px) scale(1.2) rotate(45deg)`,opacity:1,offset:.23},
+      {transform:`translate(${x*salto}px,${y*salto+6}px) scale(.3) rotate(160deg)`,opacity:0}],495+i%3*42,0,'ease-out');
+  }
+  setTimeout(()=>capa.remove(),650);
 }
 /* Retos de lógica y comprobante de la tienda */
 function fichaNueva(q){
@@ -1916,6 +2297,7 @@ function escogerLetra(q,m,i){
   const path=paso?M.rango(1+Math.abs(d)/paso).map(x=>a+x*paso*Math.sign(d)):[];
   const palabra=path.map(j=>q.celdas[j]).join('');
   if(palabra===p.palabra||[...palabra].reverse().join('')===p.palabra){
+    for(const j of [path[0],path.at(-1)])premio($('.sopaGrid').children[j],6);
     m.letras.push(...path);m.buscando=false;m.ultima=M.formula(p);m.i++;
     if(m.i===q.meta)return calificar(true,'¡Todas las palabras!',false,'Encontraste '+q.meta+' resultados en la sopa.');
     tocar();
@@ -1937,7 +2319,7 @@ function colocar(q,m,a,v){
   const i=m.destino,k=m.origen;
   if(i!==null&&k!==null){
     if(M.esperada(q.pistas[i])===q.fichas[k]){
-      m.completas[i]=k;m.usadas.push(k);m.i++;m.ultima='¡Encaja! '+M.formula(q.pistas[i]);
+      premio($('.igualdades').children[i],7);m.completas[i]=k;m.usadas.push(k);m.i++;m.ultima='¡Encaja! '+M.formula(q.pistas[i]);
       if(m.i===q.meta)return calificar(true,'¡Todo en su sitio!',false,'Completaste '+q.meta+' igualdades.');
       tocar();
     }else{anotarError(q.pistas[i]);m.ultima='Esa ficha no encaja. Prueba otra vez.'}
@@ -1960,7 +2342,7 @@ function probarClave(q,m){
     m.ultima='Sigue cerrado. Comprueba cada pista.';tocar(false);actualizarJuego();return;
   }
   const codigo=m.digitos.join('');
-  $('.cerradura').classList.add('abierto');tocar();
+  premio($('.cerradura'),14);$('.cerradura').classList.add('abierto');tocar();
   despues(680,()=>{
     m.i++;
     if(m.i===q.meta)return calificar(true,'¡Caja abierta!',false,'La última clave fue '+codigo+'.');
@@ -1988,7 +2370,7 @@ function validarGiro(q,m){
   if(m.pasos!==p.sentido*M.esperada(p)){
     m.ultima='Revisa el sentido y la cantidad de pasos.';tocar(false);
   }else{
-    m.rotacion+=m.pasos;m.pasos=0;m.i++;m.ultima='¡Giro correcto!';
+    premio($('.dial'),10);m.rotacion+=m.pasos;m.pasos=0;m.i++;m.ultima='¡Giro correcto!';
     if(m.i===q.meta)return calificar(true,'¡Bóveda abierta!',false,'Completaste los '+q.meta+' giros de la combinación.');
     tocar();
   }
@@ -2167,7 +2549,7 @@ function prepararAccion(q,m){
   prepararTurno(q,m);
 }
 function prepararTurno(q,m){
-  const p=q.retos[m.i],valor=M.producto(p),max=niveles[s.d].max;
+  const p=q.retos[m.i],valor=M.producto(p),max=niveles[dificultad(q)].max;
   m.turno++;m.t=0;m.entrada='';m.disparo=null;m.brinca=null;m.acierto=null;
   const posibles=M.cartas(max,64).filter(o=>M.producto(o)!==valor);
   const orden=n=>M.barajar([p,...posibles.slice(0,n-1)]);
@@ -2181,7 +2563,7 @@ function prepararTurno(q,m){
     m.tocado=false;
   }
   if(q.tipo==='topos'){
-    const n=[3,4,5][s.d],indices=M.barajar(M.rango(s.d?9:6));
+    const n=[3,4,5][dificultad(q)],indices=M.barajar(M.rango(dificultad(q)?9:6));
     m.objetivos=orden(n);m.agujeros=indices.map((_,i)=>indices.indexOf(i)<n?indices.indexOf(i):-1);
   }
 }
@@ -2229,7 +2611,7 @@ function pantallaAccion(q,m){
   if(t==='tren'){
     elementos=`<div class="rieles"></div>
      ${m.objetivos.map((o,i)=>boton('soltar',piezas.globo+numeral(formulaCorta(o)),'aerostato pos'+i,i,`style="left:${carril(i)}%" aria-label="Soltar ${formulaCorta(o)}"`)).join('')}
-     <div class="locomotora">${piezas.tren}${numeral(valor)}</div>
+     <div class="locomotora"><span class="vapor" aria-hidden="true"><i></i><i></i><i></i></span>${piezas.tren}${numeral(valor)}</div>
      <div class="carga" hidden></div>`;
   }
   if(t==='topos'){
@@ -2284,6 +2666,7 @@ function terminarTurno(ok,motivo='',demora=670){
   if(t==='baile')$('.notaJuego').classList.add(ok?'aTiempo':'fuera');
   $('.vidas b').textContent=m.vidas;
   destacar(ok,texto);
+  impacto(t,ok,m);
   if(finalNinja)$('.zona').classList.add('aSalvo');
   despues(finalNinja?1280:ok?demora:Math.max(1080,demora),()=>{
     if(ok||fijo)m.i++;
@@ -2295,6 +2678,27 @@ function terminarTurno(ok,motivo='',demora=670){
     }
     m.ultima='';prepararTurno(q,m);actualizarJuego();
   });
+}
+// La reacción se produce donde se resolvió el ejercicio. Se mantiene libre el marcador.
+function impacto(t,ok,m){
+  if(sinMovimiento())return;
+  const zona=$('.zona');
+  if(!ok){
+    animar(zona,[{translate:'0'},{translate:'-4px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],230);
+    animar($('.vidas'),[{scale:'1'},{scale:'1.16'},{scale:'1'}],310);
+    return;
+  }
+  const objetivos={avion:'.avioneta',carrera:'.jugador',cesta:'.jugador',salto:'.corredor',
+    canon:'.globoTiro.roto',topos:'.animal.tocado',baile:'.notaJuego',ninja:'.vuelo.pos0',tren:'.locomotora .valor'};
+  const objeto=objetivos[t]&&$(objetivos[t]);
+  if(!objeto)return;
+  if(t==='ninja')efectoEn(objeto,370,el=>premio(el,12));
+  else premio(objeto,12);
+  if(['cesta','carrera','avion','salto'].includes(t)){
+    animar(objeto,[{translate:'0 0'},{translate:'0 -10px'},{translate:'0 0'}],390,0,'ease-out');
+    const otros=zona.querySelectorAll('.movil');
+    otros.forEach((el,i)=>animar(el,[{opacity:1},{opacity:0,filter:'brightness(1.75)'}],i===m.pos?240:410));
+  }
 }
 function procesarCifra(q,m,n){
   const campo=$('#tecladoAccion');
@@ -2361,7 +2765,7 @@ function posicionTren(q,m){
   return -25+153*(r+Math.sin(r*4*Math.PI)*.042);
 }
 function saltoDino(q,m){
-  const dur=([1.78,1.56,1.44][s.d])*(s.repaso?1.35:1);
+  const dur=([1.78,1.56,1.44][dificultad(q)])*(s.repaso?1.35:1);
   let alto=0;
   if(m.brinca!==null){
     const u=(m.t-m.brinca)/dur;

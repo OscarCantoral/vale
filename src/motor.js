@@ -6,6 +6,8 @@ const Motor = (() => {
     {nombre:'Intermedio', max:6, final:20, reloj:[30,60], rondas:5, pares:5, productos:6, filas:8},
     {nombre:'Avanzado', max:9, final:23, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
   ];
+  const SUPER=niveles.length;
+  const modos=[...niveles,{nombre:'Súper aleatorio',max:9}];
   const cantidades = [0,0,13,14,15,17,17,19,19,19];
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const nuevos={
@@ -223,7 +225,42 @@ const Motor = (() => {
   }
   const esperada=q=>q.tipo==='primero'?q.a:q.tipo==='segundo'?q.b:producto(q);
   const enLetras=q=>q.tipo==='palabras'||!!q.enLetras;
-  function camino(d,guiones){
+  // El modo mixto tiene su propio guardado. La dificultad se conserva en cada reto.
+  function superAleatorio(escena,formatos,total){
+    const cuantos=Math.floor(total/2)+1;
+    const orden=rango(total).map(i=>i<cuantos);
+    let mezcla;
+    for(let intento=0;intento<15;intento++){
+      mezcla=barajar(orden);
+      if(!/0{6}|1{6}/.test(mezcla.map(Number).join('')))break;
+    }
+    function bolsa(lista){
+      let cola=[],ultimo;
+      return ()=>{
+        if(!cola.length){
+          cola=barajar(lista);
+          if(cola.at(-1)===ultimo)cola.reverse();
+        }
+        return ultimo=cola.pop();
+      };
+    }
+    const juego=bolsa(juegos),nivelJuego=bolsa(rango(3)),nivelEjercicio=bolsa(rango(3));
+    const tablas=niveles.map(n=>bolsa(rango(n.max-1,2)));
+    const multiplicadores=niveles.map(n=>bolsa(rango(n.max-1,2)));
+    let formatosPendientes=[];
+    const retos=mezcla.map(esJuego=>{
+      const d=esJuego?nivelJuego():nivelEjercicio();
+      let q;
+      if(esJuego)q=minijuego(juego(),d);
+      else{
+        if(!formatosPendientes.length)formatosPendientes=formatos(13);
+        q=ejercicio(formatosPendientes.pop(),tablas[d](),multiplicadores[d](),d,escena);
+      }
+      return {...q,dificultad:d};
+    });
+    return [{tabla:null,super:true,retos}];
+  }
+  function camino(d,guiones,sortearTotal=azar){
     const nivel=niveles[d], etapas=[];
     // Sacar de bolsas sin reposición conserva variedad incluso en recorridos breves.
     const nuevas=guiones.map((s,i)=>i).filter(i=>guiones[i].destacada);
@@ -243,6 +280,7 @@ const Motor = (() => {
       const extras=['historia','historia','directa','directa','circulos','palabras','alternativas','falso','segundo'];
       return barajar([...bloque,...barajar(extras).slice(0,Math.max(n-bloque.length,0))]).slice(0,n);
     }
+    if(d===SUPER)return superAleatorio(escena,formatos,sortearTotal(60,140));
     for(let a=2;a<=nivel.max;a++){
       // Cada grupo recorre todos los multiplicadores antes de repetir.
       const n=cantidades[a], factores=[];
@@ -275,7 +313,7 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,SUPER,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

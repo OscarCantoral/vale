@@ -12,9 +12,9 @@ for historia in historias:
     assert dialogo.count('{a}') == dialogo.count('{b}') == 1, historia['titulo']
     assert not re.search(r'\d', dialogo + historia['pregunta']), historia['titulo']
 html = leer('base.html')
-for nombre in ['motor', 'arte', 'app', 'minijuegos', 'retos', 'escenas', 'accion']:
+for nombre in ['motor', 'arte', 'app', 'minijuegos', 'sorteos', 'retos', 'escenas', 'accion']:
     html = html.replace('/* @' + nombre + ' */', leer(nombre + '.js'))
-html = html.replace('/* @estilos */', leer('estilos.css') + '\n' + leer('juegos.css') + '\n' + leer('retos.css') + '\n' + leer('accion.css'))
+html = html.replace('/* @estilos */', leer('estilos.css') + '\n' + leer('juegos.css') + '\n' + leer('retos.css') + '\n' + leer('accion.css') + '\n' + leer('sorteos.css'))
 for nombre in ('zombi','impacto','mordida','pistola'):
     png = (SRC/'recursos'/(nombre+'.png')).read_bytes()
     html = html.replace('@png-'+nombre,'data:image/png;base64,'+base64.b64encode(png).decode('ascii'))

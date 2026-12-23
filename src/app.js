@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const boton=(accion,txt,clase='primario',valor='',extra='')=>`<button type="button" class="${clase}" data-accion="${accion}" data-valor="${valor}" ${extra}>${txt}</button>`;
 const redondo=(accion,nombre,alt)=>boton(accion,icono(nombre,22),'redondo','',`title="${alt}" aria-label="${alt}"`);
 const tiempo=seg=>Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');
-const nombreEtapa=e=>e.tabla?'Tabla del '+e.tabla:'Ronda aleatoria';
+const nombreEtapa=e=>e.super?M.modos[M.SUPER].nombre:e.tabla?'Tabla del '+e.tabla:'Ronda aleatoria';
 const clave=d=>'multiquest.4.partida.'+d;
 const guardados={};
 let s=null, marca=0, pendiente=null, audio, silenciarAviso;
@@ -41,7 +41,12 @@ function tocar(ok=true){
     });
   }catch{}
 }
-const sinMovimiento=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sistemaReduce=matchMedia('(prefers-reduced-motion: reduce)');
+let preferenciaEfectos=leer('multiquest.efectos');
+const sinMovimiento=()=>preferenciaEfectos===undefined||preferenciaEfectos===null?sistemaReduce.matches:!preferenciaEfectos;
+const ajustarEfectos=()=>document.documentElement.classList.toggle('reducido',sinMovimiento());
+ajustarEfectos();
+sistemaReduce.addEventListener?.('change',()=>{ajustarEfectos();barra()});
 function celebrar(){
   if(sinMovimiento())return;
   const capa=$('#fiesta');
@@ -50,7 +55,7 @@ function celebrar(){
 }
 function barra(){
   $('#barra').innerHTML=`<div class="marca">${cohete}<span>Multi<b>Quest</b></span></div>
-  <nav aria-label="Opciones">${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
+  <nav aria-label="Opciones">${boton('efectos',icono(sinMovimiento()?'sinEfectos':'efectos',22),'redondo','',`title="${sinMovimiento()?'Activar':'Reducir'} animaciones" aria-label="Animaciones" aria-pressed="${!sinMovimiento()}"`)}${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
   ${s?redondo('pausa',s.pantalla==='fin'?'casa':'pausa',s.pantalla==='fin'?'Volver al inicio':'Pausar partida'):redondo('ayuda','ayuda','Cómo jugar')}</nav>`;
 }
 function inicio(){
@@ -59,15 +64,15 @@ function inicio(){
   app.innerHTML=`<div class="portada">
   <div class="bienvenida"><h1>Elige tu <em>nivel</em></h1>
     <p>Practica las tablas de multiplicar y descubre los minijuegos.</p></div>
-  <div class="mundos">${niveles.map((n,d)=>{
+  <div class="mundos">${M.modos.map((n,d)=>{
     const partida=leer(clave(d));
     const enCurso=partida&&partida.pantalla!=='fin';
     const texto=enCurso?'Continuar':partida?'Volver a jugar':'Jugar';
-    const info=enCurso?nombreEtapa(partida.ruta[partida.etapa]):partida?'Nivel completado':'';
+    const info=enCurso?(d===M.SUPER?'Reto '+(partida.paso+1)+' de '+partida.ruta[0].retos.length:nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(n.reloj?'reloj':'infinito',18)} ${n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.SUPER?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.SUPER?'Más minijuegos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -90,10 +95,10 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> Empiezas por la tabla del 2 y avanzas una tabla a la vez. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Súper aleatorio</b> se mezclan las tres dificultades desde el comienzo. Hay de 60 a 140 retos y algo más de la mitad son minijuegos. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene mientras lees.</span></p>
-  <p>${icono('juego')}<span><b>Llega a la ronda aleatoria.</b> Hay 22 minijuegos posibles. Al final del nivel se mezclan preguntas y minijuegos. Si hay reloj, los juegos tienen tiempo extra.</span></p>
+  <p>${icono('juego')}<span><b>Descubre 22 minijuegos.</b> En los tres primeros niveles aparecen en la ronda final. El botón de destellos activa o reduce las animaciones.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
@@ -101,7 +106,7 @@ function pausar(){
   if(s.pantalla==='fin'){inicio();return}
   descontar();completarAccion();
   marca=0;guardar();
-  abrir('En pausa',`<p>${niveles[s.d].nombre} · ${s.repaso?'Repaso':nombreEtapa(etapa())}</p>
+  abrir('En pausa',`<p>${M.modos[s.d].nombre} · ${s.repaso?'Repaso':s.d===M.SUPER?'Reto '+(s.paso+1)+' de '+total():nombreEtapa(etapa())}</p>
     <p>${s.repaso?'Puedes volver al resumen para empezar el repaso otra vez.':duradero?'Tu avance queda guardado en este navegador.':'El navegador solo permite conservar la partida en esta pestaña.'}</p>`,'pausa',
     boton('cerrar',icono('jugar',17)+' Seguir jugando')+boton('inicio',icono('casa',18)+' Volver al inicio','suave')+
     (s.repaso?boton('volverResumen','Volver al resumen','texto'):boton('confirmarReinicio','Reiniciar nivel','texto')));
@@ -129,6 +134,7 @@ function partida(d,nueva=false,repaso=null){
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
 }
 const etapa=()=>s.ruta[s.etapa], actual=()=>etapa().retos[s.paso];
+const dificultad=(q=actual())=>q.dificultad??s.d;
 const total=()=>s.ruta.reduce((a,e)=>a+e.retos.length,0);
 function comenzar(){
   cancelarAnimacion();marca=0;
@@ -161,7 +167,7 @@ function progreso(){
   const q=actual(),e=etapa(),resuelto=s.pantalla==='lectura',cuenta=s.paso+(resuelto?1:0);
   const limite=!s.repaso&&q.segundos&&s.pantalla==='reto';
   return `<div class="estado">
-    <div class="filaEstado"><div class="lugar"><span>${niveles[s.d].nombre}</span><b>${s.repaso?'Repaso':nombreEtapa(e)}</b></div>
+    <div class="filaEstado"><div class="lugar"><span>${niveles[dificultad(q)].nombre}</span><b>${s.repaso?'Repaso':nombreEtapa(e)}</b></div>
     <div class="marcas"><span class="puntos" title="Aciertos">${estrella(21)} ${s.puntos}</span>
     ${limite?`<span class="reloj">${icono('reloj',19)}<time id="tiempo">${tiempo(Math.ceil(s.ms/1000))}</time></span>`:`<span class="racha">Racha · ${s.racha}</span>`}</div></div>
     <div class="pasos"><div role="progressbar" aria-label="Progreso de la etapa" aria-valuemin="0" aria-valuemax="${e.retos.length}" aria-valuenow="${cuenta}"><i style="width:${cuenta*100/e.retos.length}%"></i></div>
@@ -169,7 +175,7 @@ function progreso(){
 }
 function render(){
   barra();
-  document.body.className='partida d'+s.d;
+  document.body.className='partida d'+dificultad()+(s.d===M.SUPER?' mixta':'');
   let html;
   switch(s.pantalla){
     case 'entre':html=entre();break;
@@ -298,7 +304,7 @@ function final(){
   const acciones=(revisar.length?boton('repaso',icono('repetir',18)+' Repasar errores sin reloj','primario amplio'):'')+
     boton('otra','Volver a jugar','suave amplio')+boton('inicio','Volver al inicio','texto');
   return `<div class="centro resumen">${planeta(s.d,'fin')}
-  ${cabecera(niveles[s.d].nombre,s.repaso?'¡Repaso terminado!':'¡Nivel completado!')}
+  ${cabecera(M.modos[s.d].nombre,s.repaso?'¡Repaso terminado!':'¡Nivel completado!')}
   <div class="marcador">${estrella(40)} ${s.puntos} / ${total()}</div><p>Retos acertados · Mejor racha de ${s.mejor}</p>
   ${acciones}
   ${revisar.length?`<div class="fallos"><h2>Para seguir practicando</h2>${revisar.map(({q,respuesta})=>`<div><b>${q.juego?ficha(q).nombre:M.formula(q)}</b> <span>${esc(respuesta)}</span></div>`).join('')}</div>`:''}</div>`;
@@ -317,6 +323,10 @@ function imprimir(d){
 function pulsar(el){
   const a=el.dataset.accion, v=Number(el.dataset.valor);
   if(el.disabled||(!modal.contains(el)&&modal.open))return;
+  if(a==='efectos'){
+    preferenciaEfectos=sinMovimiento();escribir('multiquest.efectos',preferenciaEfectos);
+    ajustarEfectos();barra();aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
+  }
   if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);barra();tocar();return}
   if(a==='ayuda')return ayuda();
   if(a==='cerrar')return cerrar();
@@ -328,7 +338,7 @@ function pulsar(el){
   if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?','<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.SUPER?'<p>Se borrará el avance de esta partida y se sortearán entre 60 y 140 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
   if(a==='siguiente')return siguiente();

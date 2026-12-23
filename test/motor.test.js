@@ -135,3 +135,40 @@ for(let i=0;i<100;i++){
   assert([3,4,6].includes(M.jugada(['X','O','O','','','X','','X','O'],i%3,i%4,1)));
 }
 console.log('Pruebas superadas.',historias.length,'guiones y',casos.size,'combinaciones de nivel y minijuego.');
+
+// Recorridos mixtos. Forzamos solo el sorteo inicial para probar las 81 longitudes.
+assert.equal(M.modos[M.SUPER].nombre,'Súper aleatorio');
+for(let total=60;total<=140;total++){
+  for(let intento=0;intento<5;intento++){
+    const ruta=M.camino(M.SUPER,historias,()=>total);
+    assert.equal(ruta.length,1);
+    const mezcla=ruta[0].retos;
+    assert.equal(mezcla.length,total);
+    const juegos=mezcla.filter(q=>q.juego),preguntas=mezcla.filter(q=>!q.juego);
+    assert.equal(juegos.length,Math.floor(total/2)+1);
+    assert(juegos.length>preguntas.length);
+    assert.deepEqual([...new Set(preguntas.map(q=>q.a))].sort(),M.rango(8,2));
+    for(let i=0;i<juegos.length;i+=22){
+      const lote=juegos.slice(i,i+22);
+      assert.equal(new Set(lote.map(q=>q.tipo)).size,lote.length);
+    }
+    for(const lista of [juegos,preguntas]){
+      const cuenta=M.niveles.map((_,d)=>lista.filter(q=>q.dificultad===d).length);
+      assert(Math.max(...cuenta)-Math.min(...cuenta)<=1);
+      for(const [i,q] of lista.entries()){
+        const n=M.niveles[q.dificultad];assert(n);
+        assert.equal(q.segundos===0,q.dificultad===0);
+        if(q.juego){
+          if(i)assert.notEqual(q.tipo,lista[i-1].tipo);
+          if(q.accion)assert.equal(q.meta,M.nuevos[q.tipo][2][q.dificultad]);
+          if(q.rondas)assert.equal(q.rondas,n.rondas);
+        }else{
+          assert(Math.min(q.a,q.b)>=2&&Math.max(q.a,q.b)<=n.max);
+          if(n.reloj)assert(q.segundos>=n.reloj[0]&&q.segundos<=n.reloj[1]);
+        }
+      }
+    }
+  }
+}
+console.log('Súper aleatorio · 405 recorridos y todas las longitudes de 60 a 140 verificadas.');
+

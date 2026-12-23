@@ -1,0 +1,146 @@
+/* Escenario de los sorteos */
+.panel:has(.sorteo){padding:clamp(16px,2.4vw,25px)}
+.sorteo{max-width:555px;margin:auto}
+.sorteo .consigna{margin:5px auto 12px;font-size:16px}
+.pistaSorteo{position:relative;isolation:isolate;container-type:inline-size;width:100%;height:clamp(232px,34svh,292px);display:grid;grid-template-columns:100%;place-items:center;overflow:hidden;overflow:clip;
+ background:radial-gradient(ellipse 70% 90% at 50% 65%,#5344b5 0%,#302778 61%,#1a1a51 100%);border-radius:23px;box-shadow:0 4px 0 #d8d7fc,inset 0 -5px #13183a5e}
+.cieloSorteo{position:absolute;overflow:hidden;overflow:clip;inset:0;z-index:-1;pointer-events:none}
+.cieloSorteo:before{content:"";position:absolute;inset:-110%;opacity:.45;background:repeating-conic-gradient(#fff1 0 9deg,transparent 9deg 23deg);mask-image:radial-gradient(ellipse,#000 4%,transparent 27%);animation:rayosLuz 74s linear infinite}
+.cieloSorteo i{position:absolute;border-radius:50%;background:#fff;width:3px;height:3px;box-shadow:0 0 7px #cffaff;animation:brillar 2.1s ease-in-out infinite alternate;animation-delay:calc(-.25s * var(--i))}
+.cieloSorteo i:nth-child(3n){width:10px;height:14px;background:#ffe47d;clip-path:polygon(50% 0,63% 37%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 37%)}
+.cieloSorteo i:nth-child(4n){background:#96e3ff;scale:.72}
+@keyframes brillar{from{opacity:.32}to{opacity:1;transform:scale(1.26)}}
+@keyframes rayosLuz{to{transform:rotate(360deg)}}
+.factores{display:flex;justify-content:center;align-items:center;gap:14px;font-size:29px;line-height:1;margin:20px auto 0;color:#504784;font-variant-numeric:tabular-nums}
+.factores b,.factores strong{display:grid;place-items:center;border-radius:13px;width:48px;height:45px;color:#6552bf;background:#f6f5ff;border:2px dashed #c7bbff}
+.factores b.revelado{background:#ebe5ff;border:2px solid #cec4ff;box-shadow:0 3px #c4b6f9;color:#4b289d}
+.factores b.revelado:nth-child(2){background:#daf9ff;border-color:#91e3f6;box-shadow:0 3px #9ad6ed;color:#036298}
+.factores strong{color:#353162;background:transparent;border:none;width:auto}
+.sorteo .accionar{margin-top:18px}
+.sorteo .accionar:disabled{color:#fafaff;background:#8276cb;box-shadow:0 4px #5a50a1}
+.sorteo #resolver{margin-top:14px;max-width:400px}
+/* Caja de los rodillos, palanca y bombillas */
+.maquina{width:min(77%,340px);position:relative;transform:translate(-3%,5%);--oro:linear-gradient(#fff5a1 0%,#ffb829 19%,#ec8517 39%,#ffc63f 69%,#ffed7d 85%,#de7010);filter:drop-shadow(0 12px 12px #0d063955)}
+.gabinete{position:relative;background:var(--oro);border-radius:17%/32%;border:3px solid #ffde62;padding:0 7%;box-shadow:0 5px #cc6417,0 8px #8a3925,inset 0 3px #ffffcd,inset 0 -2px #fd941a}
+.gabinete:before,.gabinete:after{content:"";position:absolute;border-radius:18px;top:24%;width:3%;height:53%;background:linear-gradient(#9a340c,#a14210 18%,#ffc535);box-shadow:0 1px #fff2a9}
+.gabinete:before{left:1.75%}.gabinete:after{right:1.75%}
+.copete{position:absolute;width:49%;height:36%;left:25.5%;top:-19%;display:flex;justify-content:center;align-items:flex-start;gap:4%;background:linear-gradient(#ff6981,#bb193b);border-radius:45% 45% 15% 15%/72% 72% 15% 15%;border:4px solid #ffbf37;box-shadow:inset 0 2px #ffb39e,0 -2px #fff799}
+.copete svg{width:18%;height:auto;filter:drop-shadow(0 2px #ba4223);transform:rotate(-13deg) translateY(-14%)}
+.copete svg+svg{width:25%;transform:translateY(-31%)}
+.copete svg:last-child{width:18%;transform:rotate(13deg) translateY(-14%)}
+.bombillas{display:flex;align-items:center;justify-content:space-evenly;height:clamp(16px,5.1cqw,22px);padding:0 4%}
+.bombillas i,.orla i:before{width:clamp(5px,1.8cqw,9px);aspect-ratio:1;display:block;border-radius:50%;background:#ffffdb;box-shadow:0 0 5px 2px #fffc85,0 1px 2px #b8480c;animation:encender 1.7s ease-in-out infinite;animation-delay:calc(-.16s * var(--i))}
+.enMarcha .bombillas i,.enMarcha .orla i:before{animation-duration:.5s}
+.enMarcha .copete svg{animation:pulsoEstrella .49s ease-in-out infinite alternate}
+@keyframes encender{0%,100%{background:#ffbd32;box-shadow:0 1px #ac5326}40%,65%{background:white;box-shadow:0 0 9px 3px #fffaa4}}
+@keyframes pulsoEstrella{to{filter:drop-shadow(0 0 5px #fff9a6);scale:1.16}}
+.ventanas{--h:clamp(78px,26cqw,116px);display:grid;grid-template-columns:1fr .78fr 1fr;gap:clamp(4px,1.4cqw,8px);background:linear-gradient(#51263e,#342046 68%,#633046);border-radius:15px;padding:clamp(5px,1.8cqw,9px);box-shadow:0 2px #ffed92,0 -2px #aa421e}
+.ventana{height:var(--h);position:relative;border-radius:9px;background:linear-gradient(#9b89ae,#ebdfef 13%,#fffefa 37%,#fffcea 66%,#f4dcca 85%,#b6859e);overflow:hidden;overflow:clip;color:#41216d;box-shadow:inset 0 3px 5px #45143999}
+.ventana:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#47316844 0,#fff3 24%,transparent 38%,transparent 64%,#6b1e563b 100%);box-shadow:inset 0 1px 4px #1a11462b}
+.rodillo,.signo,.ventana b{height:100%;width:100%;display:block}
+.ventana b{display:grid;place-items:center;color:inherit;font-size:calc(var(--h)*.6);line-height:1;letter-spacing:-.05em;font-weight:900;-webkit-text-stroke:.035em;text-shadow:0 3px 0 #28135926}
+.ventana:last-child{color:#19599e}
+.centroX b{font-size:calc(var(--h)*.48);color:#e33559}
+.ventana.fijado{box-shadow:inset 0 0 0 4px #ffd54d,0 0 11px #ffe299}
+.maquina .palanca{position:absolute;z-index:-1;top:0;right:-12%;width:18%;height:94%;overflow:visible}
+.maquina .palanca:before{content:"";position:absolute;right:37%;top:50%;width:68%;height:27%;background:linear-gradient(#c25618,#fff798,#ffac1b,#973627);border-radius:6px;box-shadow:0 4px #562246}
+.palanca i{position:absolute;bottom:34%;left:54%;width:21%;height:52%;background:linear-gradient(90deg,#795c91,#fffade 46%,#8b7494);border-radius:8px;transform-origin:center bottom;transform:rotate(-9deg)}
+.palanca i:before{content:"";position:absolute;bottom:81%;left:-115%;width:330%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff 2%,#ffafae 13%,#ff4d5c 35%,#d0184c 69%,#77193f 77%);box-shadow:inset 0 -2px 1px #751742,0 3px 7px #280d4060}
+.palanca:not(:disabled):hover i:before{filter:brightness(1.14)}
+
+
+/* Dos cubos independientes en perspectiva, con seis caras y sombra en el suelo */
+.cubos{--lado:clamp(60px,22cqw,106px);display:flex;gap:calc(var(--lado)*.67);position:relative;margin-top:calc(var(--lado)*.24)}
+.cubos:before{content:"";left:-13%;bottom:-32%;width:126%;height:57%;position:absolute;background:linear-gradient(#6928ae33,#9187ff30);border:2px solid #b3ccff6e;border-radius:50%;box-shadow:inset 0 -6px 18px #aa5df385,0 4px #22164350,0 6px 16px #12113433}
+.molde{position:relative;width:var(--lado);height:var(--lado);--claro:#b79cfd;--luz:#9372ff;--sombra:#5122b5;--costado:#341277;--borde:#decaff;--tapa:#9968fb;--giro:-23deg;--z:5deg}
+.cubo1{--claro:#8efdfd;--luz:#27cbe7;--sombra:#0465cd;--costado:#06387f;--borde:#bcffff;--tapa:#46def9;--giro:23deg;--z:-5deg}
+.sombraDado{position:absolute;left:-10%;width:120%;height:29%;bottom:-21%;border-radius:50%;background:radial-gradient(ellipse,#0d002bda,#1c063900 70%);filter:blur(3px)}
+.saltoDado,.perspectiva,.dado{width:100%;height:100%}
+.perspectiva{perspective:680px}
+.dado{position:relative;transform-style:preserve-3d;transform:rotateX(-17deg) rotateY(var(--giro)) rotateZ(var(--z))}
+.dado b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border-radius:12%;color:white;font-weight:900;line-height:1;
+ border:2px solid var(--borde);font-size:calc(var(--lado)*.63);text-shadow:0 4px 1px #230b6566;-webkit-text-stroke:.03em;
+ background:linear-gradient(140deg,var(--claro),var(--luz) 29%,var(--sombra) 89%);
+ box-shadow:inset 0 2px 2px #ffffff94,inset 0 -5px 2px #27176325;
+ transform:rotateY(calc(90deg * var(--cara))) translateZ(calc(var(--lado) / 2 - .5px))}
+.dado b:before{content:"";position:absolute;inset:5%;border:1.5px solid #ffffff49;border-radius:10%}
+.dado b:not(:first-child){background:linear-gradient(142deg,var(--sombra),var(--costado));color:var(--claro);font-size:calc(var(--lado)*.43);border-color:var(--luz)}
+.dado b:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--lado) / 2 - .5px));background:linear-gradient(135deg,var(--claro),var(--tapa));color:var(--sombra);border-color:var(--borde);text-shadow:none}
+.dado b:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--lado) / 2 - .5px))}
+/* Rueda dentada, iluminada desde el aro exterior */
+.ruleta .pistaSorteo{height:clamp(273px,40svh,347px)}
+.ruedaBase{width:min(83cqw,clamp(213px,33svh,288px));aspect-ratio:1;position:relative;border-radius:50%;background:linear-gradient(#fff99b,#ffb735 33%,#e57410 69%,#ffe885);box-shadow:0 -2px 0 #fff8cf,0 5px #a53c14,0 12px 21px #0c062e8c;isolation:isolate}
+.orla i{position:absolute;inset:0;transform:rotate(calc(var(--i)*15deg));pointer-events:none}
+.orla i:before{content:"";width:2.9%;margin:1.5% auto 0;animation-delay:calc(-.1s * var(--i))}
+.pieRueda{position:absolute;bottom:-8%;width:33%;height:11%;left:33.5%;background:linear-gradient(#884230,#624266 45%,#ffd772 48%,#eb8b18 80%,#a53c14 82%);clip-path:polygon(21% 0,79% 0,90% 55%,98% 56%,100% 100%,0 100%,2% 56%,10% 55%);border-radius:7px;z-index:-1}
+.rueda{position:absolute;inset:5.7%;border-radius:50%;border:4px solid #5e2857;color:white;box-shadow:inset 0 0 0 2px #ffffff6d}
+.rueda:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0e115a2e 11%,transparent 39%,transparent 61%,#fff2 64%,#140a3b44 70%);pointer-events:none}
+.rueda b,.rueda i{position:absolute;inset:0;font-size:clamp(25px,8.3cqw,33px);text-shadow:0 3px 0 #1b113f44;line-height:1;padding-top:8%;-webkit-text-stroke:.035em}
+.rueda i:before{content:"";position:absolute;top:0;left:calc(50% - 1px);height:50%;width:2px;background:#fffd}
+.rueda i:after{content:"";position:absolute;top:1.7%;left:calc(50% - 3px);height:6px;width:6px;border-radius:50%;background:#fff8b1;box-shadow:0 2px #5a1c5f55}
+.eje{position:absolute;inset:40%;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px #391d55aa,inset 0 0 0 3px #ffd355,0 0 0 2px #6b304b;background:#3b226e}
+.eje svg{width:63%;height:63%}
+.aguja{position:absolute;width:15%;height:19%;top:-6%;left:42.5%;transform-origin:50% 26%;filter:drop-shadow(0 3px 2px #39133366)}
+.aguja i,.aguja i:after{content:"";position:absolute;inset:0;background:#fffcbd;clip-path:polygon(0 18%,18% 2%,82% 2%,100% 18%,50% 100%)}
+.aguja i:after{inset:7% 10% 12%;background:linear-gradient(90deg,#ff797a,#ff525d 48%,#ce1546 50%)}
+.aguja:after{content:"";position:absolute;top:13%;left:37.5%;width:25%;aspect-ratio:1;border-radius:50%;background:#fff49d;box-shadow:0 1px #803d32}
+@media(max-width:600px){
+ .panel:has(.sorteo){padding:15px 13px 20px}
+ .sorteo .consigna{font-size:15px;margin:5px auto 11px}
+ .pistaSorteo{height:clamp(196px,29svh,245px);border-radius:17px}
+ .ruleta .pistaSorteo{height:clamp(250px,38svh,315px)}
+ .ruedaBase{width:min(78cqw,clamp(198px,31svh,256px))}
+ .factores{margin-top:17px;font-size:25px;gap:10px}
+ .factores b,.factores strong{width:41px;height:39px}
+ .sorteo .accionar{margin-top:15px}
+ .sorteo #resolver{margin-top:11px}
+ .maquina{width:78%}
+}
+@media(max-height:720px){
+ .ruleta .pistaSorteo{height:254px}
+ .ruedaBase{width:min(78cqw,206px)}
+ .rueda b{font-size:24px}
+ .cubos{--lado:clamp(59px,22cqw,84px)}
+}
+
+.particulas{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.particulas i{position:absolute;width:11px;height:11px;clip-path:polygon(50% 0,63% 35%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 35%)}
+.particulas i:nth-child(2n){width:6px;height:6px;border-radius:50%;clip-path:none}
+
+/* Respuestas visuales de los otros juegos. */
+.fichaGato.reciente{animation:trazar .36s ease-out}
+.fichaGato.ganadora{animation:alinear .7s ease-out}
+@keyframes trazar{0%{scale:.69;rotate:-12deg}65%{scale:1.08;rotate:3deg}100%{scale:1;rotate:0deg}}
+@keyframes alinear{50%{background:#ffec6b;box-shadow:inset 0 0 10px #fc980c}}
+.baldosa.rota{animation:crujir .38s ease-out}
+@keyframes crujir{20%{rotate:-4deg}45%{rotate:4deg;translate:0 3px}68%{rotate:-2deg}100%{rotate:0deg;translate:0}}
+.caja .boleta li:last-child,.caja .ticket .producto,.impresa{animation:imprimir .32s ease-out}
+@keyframes imprimir{from{opacity:.4;translate:0 -7px}to{opacity:1;translate:0}}
+.matriz .activa,.pieza.seleccionada{animation:seleccion .24s ease-out}
+@keyframes seleccion{from{scale:.92}60%{scale:1.06}to{scale:1}}
+.enemigo canvas{transform-origin:50% 92%}
+.zona:not(.tiro):not(.mordida) .enemigo canvas{animation:caminarZ 1.06s ease-in-out infinite alternate}
+@keyframes caminarZ{from{rotate:-2.1deg}to{rotate:2.1deg}}
+.vapor{position:absolute;left:86%;top:13%;height:90%;width:12%;pointer-events:none}
+.vapor i{position:absolute;width:65%;aspect-ratio:1;border-radius:50%;background:#fff;left:5%;top:-16%;animation:humo 1.8s linear infinite}
+.vapor i+i{animation-delay:-.6s}
+.vapor i:last-child{animation-delay:-1.2s}
+@keyframes humo{0%{opacity:.97;transform:translate(0,0) scale(.44)}100%{opacity:0;transform:translate(-290%,-265%) scale(2.1)}}
+.avioneta svg{animation:surcar 1.9s ease-in-out alternate infinite}
+@keyframes surcar{from{translate:0 -3px;rotate:-3deg}to{translate:0 3px;rotate:2deg}}
+.vuelo svg,.aerostato svg{animation:flotarGlobo 2.3s ease-in-out infinite alternate}
+.pos1 svg{animation-delay:-.9s}
+.pos2 svg{animation-delay:-1.6s}
+@keyframes flotarGlobo{from{translate:0 -2px;rotate:-1.5deg}to{translate:0 2px;rotate:1.5deg}}
+.pelota:before{content:"";position:absolute;inset:3%;border:2px dashed #fff7;border-radius:50%;animation:rodarBalon 2.1s linear infinite}
+@keyframes rodarBalon{to{rotate:360deg}}
+.globoTiro{animation:oscilar 1.4s ease-in-out alternate infinite}
+.globoTiro.pos1{animation-delay:-1.1s}
+.globoTiro.pos2{animation-delay:-.7s}
+@keyframes oscilar{from{translate:-3px 0}to{translate:3px 0}}
+.baile .notaJuego.aTiempo{animation:compas .45s ease-out forwards}
+.baile .notaJuego.fuera{animation:fueraRitmo .54s ease-out forwards}
+@keyframes compas{50%{box-shadow:0 0 22px #6fffe5;border-color:white}100%{translate:0 -15px;opacity:.4}}
+@keyframes fueraRitmo{to{translate:0 -36px;rotate:9deg;opacity:0}}
+.reducido .vapor{display:none}
+

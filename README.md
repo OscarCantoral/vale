@@ -4,15 +4,17 @@ Abre **index.html** con el navegador del celular o de la computadora. El archivo
 
 ## Jugar en familia
 
-1. Elige un nivel y empieza por la tabla del 2. En las historias pueden repartirse los dos cargos o leer ambos papeles en voz alta. Cada círculo representa una unidad.
+1. Elige uno de los tres niveles por tablas o entra en **Súper aleatorio** para mezclar preguntas y minijuegos desde el comienzo. En las historias pueden repartirse los dos cargos o leer ambos papeles en voz alta. Cada círculo representa una unidad.
 2. Si los números están escritos con letras, responde con letras. Se aceptan mayúsculas y palabras sin tildes. Si una igualdad es falsa, corrige el producto en el formato indicado.
 3. Al terminar cada ejercicio se muestra la multiplicación completa, incluso si hubo un error o se agotó el tiempo. Lee la igualdad en voz alta y pulsa **Ya lo leí**. El reloj se detiene durante la lectura.
-4. Al final de cada nivel, los minijuegos se mezclan con las preguntas. Lee las instrucciones y pulsa **Empezar** cuando estés listo.
+4. En Fácil, Intermedio y Avanzado, los minijuegos aparecen en la ronda final. Lee las instrucciones y pulsa **Empezar** cuando estés listo.
 5. Al terminar el nivel puedes repasar los retos fallados sin el reloj general. Los juegos de movimiento dan más tiempo por acción en el repaso.
 
 **Pausa** permite seguir jugando, volver al inicio o reiniciar el nivel. También puedes usar Esc. Al cambiar de pestaña, el juego se pausa. Se conserva una partida por nivel en el mismo navegador cuando el almacenamiento local está disponible. Si cambias de navegador, mueves o renombras el archivo, borras los datos o usas una ventana privada, podrías perder acceso a esa partida.
 
-Al abrir una partida en curso de la edición anterior, se conservan la etapa, la posición y los puntos. Se renuevan los retos pendientes, incluido el minijuego que estuviera a medias. Para obtener una mezcla completamente nueva, reinicia el nivel.
+Las partidas de la versión que ya tenía 22 minijuegos conservan la ruta, la posición y los puntos. Si vuelves desde la versión de ocho juegos, se conserva tu posición y se renuevan los retos pendientes. Para obtener una mezcla nueva, reinicia el nivel.
+
+El **botón de destellos** junto al sonido activa o reduce las animaciones. Al abrir el juego por primera vez se usa la preferencia de movimiento del dispositivo. Puedes cambiarla en el juego y se recordará en este navegador. Si activas el sonido también se oyen los giros y las caídas de los dados.
 
 **Imprimir ejercicios** genera 30 historias con las soluciones al final. Los precios son de juego. Las historias de las clínicas usan peluches, muñecos y unidades imaginarias.
 
@@ -28,6 +30,16 @@ Cada tabla recorre los multiplicadores del 2 al 9 en orden aleatorio antes de re
 
 El juego sortea la cantidad de minijuegos, cuáles aparecen y en qué lugares van. Cada uno ocupa un reto y aparece como máximo una vez en esa ronda. El resto son ejercicios. Por ejemplo, si salen 6 minijuegos en Fácil, quedan 9 preguntas.
 
+## Súper aleatorio
+
+El planeta rosa con audífonos abre una partida independiente de **60 a 140 retos**. La cantidad se sortea al iniciar una partida nueva y se conserva al continuar. Cada minijuego ocupa un solo lugar, aunque incluya varias rondas.
+
+Hay una ligera mayoría de minijuegos. La cantidad es la mitad del total redondeada hacia abajo más uno. Por ejemplo, con 60 retos hay 31 minijuegos y 29 ejercicios. Con 121, hay 61 minijuegos y 60 ejercicios. Con 140, hay 71 minijuegos y 69 ejercicios.
+
+- El juego intercala ambas clases de retos desde el principio. Cada tanda de 22 minijuegos recorre todo el catálogo en orden aleatorio. Al completar la tanda se vuelve a barajar.
+- El distintivo de color indica si el reto actual es Fácil, Intermedio o Avanzado. Se aplican las tablas, vidas, objetivos y tiempos de ese nivel. A lo largo de la partida se practican todas las tablas del 2 al 9.
+- La pausa, el guardado y el repaso están disponibles igual que en los tres niveles por tablas.
+
 ## Los 22 minijuegos
 
 Las cantidades de las tres últimas columnas indican los objetivos de cada partida. En los juegos de acción, la barra amarilla muestra cuánto falta para que llegue el siguiente objeto o venza la oportunidad de responder. El tren pasa una y otra vez.
@@ -36,10 +48,10 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 | --- | --- | ---: | ---: | ---: |
 | Memoria espacial | Voltea una operación arriba y su resultado abajo. | 3 pares | 5 pares | 8 pares |
 | Completa el cuadro | Elige una casilla y confirma el producto con ✓ o Intro. Pueden faltar desde una casilla hasta todas las disponibles. | Hasta el 4 | Hasta el 6 | Completo |
-| La ruleta | Gira dos veces y multiplica los factores. | 2 | 5 | 8 |
+| La ruleta | Gira dos veces y multiplica los números que indica la flecha. | 2 | 5 | 8 |
 | Dados mágicos | Lanza los dos dados y multiplica los números que ves al frente. | 2 | 5 | 8 |
 | Caja del súper | Cobra cantidad por precio. Cada cobro queda arriba junto al subtotal. Al terminar verás la boleta completa en soles. | 3 productos | 6 productos | 9 productos |
-| Tragamonedas | Gira los rodillos y calcula el producto. | 2 | 5 | 8 |
+| Tragamonedas | Toca la palanca o el botón. Espera a que cada rodillo se detenga y calcula el producto. | 2 | 5 | 8 |
 | Tres en raya | Resuelve una casilla para marcar X. La computadora juega con O y adapta su estrategia a tus aciertos y errores. | 3 × 3 | 3 × 3 | 3 × 3 |
 | Puente de cristal | Elige la única igualdad correcta de cada fila. | 4 filas | 8 filas | 16 filas |
 | Vuelo entre nubes | Con ↑ y ↓ elige el producto o la operación que corresponda. | 5 | 8 | 12 |
@@ -74,7 +86,8 @@ En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según s
 | `src/historias.json` | Guiones con dos cargos, cuatro intervenciones, pregunta, unidad y materiales. |
 | `src/motor.js` | Niveles, límites de minijuegos, vidas, rondas, velocidades, tableros, números en letras y cálculo de tiempos. |
 | `src/app.js` | Pantallas, lectura, reloj, sonido, repaso, impresión y guardado local. |
-| `src/minijuegos.js` | Inicio y cierre de minijuegos, los ocho originales y sus controles. |
+| `src/minijuegos.js` | Inicio y cierre de minijuegos, memoria, cuadro, caja, tres en raya y puente. |
+| `src/sorteos.js`, `src/sorteos.css` | Animaciones de los rodillos, dados 3D, ruleta y efectos de los demás juegos. |
 | `src/retos.js` | Boleta, sopa de letras, fichas, candados y bóveda. |
 | `src/accion.js` | Movimiento, colisiones, controles y vidas de los diez juegos de acción. |
 | `src/arte.js`, `src/escenas.js` | Ilustraciones vectoriales, iconos y dibujo de personajes. |
@@ -83,7 +96,7 @@ En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según s
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-Para cambiar la frecuencia de los minijuegos modifica `limites` en `src/motor.js`. Las cantidades de los nuevos juegos se encuentran en `nuevos`, los segundos por movimiento en `demoras` y las vidas en `ampliar`. Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado.
+Para cambiar la frecuencia de los minijuegos de los primeros tres niveles modifica `limites` en `src/motor.js`. La función `superAleatorio` controla la mezcla del cuarto nivel. El intervalo de 60 a 140 se define en `camino`. Las cantidades de los nuevos juegos se encuentran en `nuevos`, los segundos por movimiento en `demoras` y las vidas en `ampliar`. Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado.
 
 Para añadir una historia, copia un objeto de `src/historias.json`. Usa una vez `{a}` para la cantidad por grupo y una vez `{b}` para el número de grupos. Por ejemplo, «Preparé {b} cajas» y «En cada caja van {a} manzanas». En la variante visual, el juego sustituye `{b}` por círculos.
 
