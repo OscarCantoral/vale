@@ -1,0 +1,2168 @@
+[
+  {
+    "titulo": "¡Se acerca la carrera!",
+    "categoria": "Deportes",
+    "icono": "🏃",
+    "cargos": [
+      "Encargada de logística",
+      "Organizador de la carrera"
+    ],
+    "dialogo": [
+      "Jefe, el martes es el evento de la carrera.",
+      "¡Uy! Gracias por recordármelo. ¿Cuántos atletas se inscribieron?",
+      "Son {b} participantes.",
+      "Compra {a} botellas de agua por participante. ¡Ni una más!"
+    ],
+    "pregunta": "¿Cuántas botellas debes comprar?",
+    "unidad": "botellas",
+    "materiales": "Personas y botellas de agua"
+  },
+  {
+    "titulo": "Regalos de Navidad",
+    "categoria": "Empresa",
+    "icono": "🎄",
+    "cargos": [
+      "Secretaria",
+      "Jefe de la empresa"
+    ],
+    "dialogo": [
+      "Jefe, los trabajadores están esperando su sorpresa navideña.",
+      "¡Cierto! ¿Cuántos trabajadores tenemos en esta sede?",
+      "Tenemos {b}. Ya preparé la lista.",
+      "Quiero regalar {a} manzanas a cada trabajador. Encárgate de comprar las necesarias."
+    ],
+    "pregunta": "¿Cuántas manzanas hay que comprar?",
+    "unidad": "manzanas",
+    "materiales": "Trabajadores y manzanas"
+  },
+  {
+    "titulo": "¡Pan recién salido!",
+    "categoria": "Panadería",
+    "icono": "🥖",
+    "cargos": [
+      "Vendedora",
+      "Dueño de la panadería"
+    ],
+    "dialogo": [
+      "Acaba de entrar un cliente y quiere aprovechar la oferta.",
+      "Hoy damos {a} panes por cada sol. ¿Cuánto dinero trajo?",
+      "Me entregó {b} soles. Quiere gastarlos todos.",
+      "Entonces prepara su pedido. Que no le falte ni un pan."
+    ],
+    "pregunta": "¿Cuántos panes le entregarás?",
+    "unidad": "panes",
+    "materiales": "Panes y monedas de un sol"
+  },
+  {
+    "titulo": "Camisetas para la final",
+    "categoria": "Deportes",
+    "icono": "⚽",
+    "cargos": [
+      "Encargada de compras",
+      "Entrenador"
+    ],
+    "dialogo": [
+      "¡Profe! Llegamos a la final y nos faltan los uniformes.",
+      "Compremos una camiseta para cada jugador. ¿Cuántos son?",
+      "En el equipo hay {b} jugadores.",
+      "Cada camiseta cuesta {a} soles. ¡Lleva el dinero exacto!"
+    ],
+    "pregunta": "¿Cuántos soles costarán las camisetas de todo el equipo?",
+    "unidad": "soles",
+    "materiales": "Personas, camisetas y dinero",
+    "destacada": true
+  },
+  {
+    "titulo": "Caja abierta",
+    "categoria": "Supermercado",
+    "icono": "🛒",
+    "cargos": [
+      "Cajera",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Bienvenido! ¿Encontró todo lo que buscaba?",
+      "Sí, traje estas {b} botellas de agua para una reunión.",
+      "El sistema indica {a} soles por botella.",
+      "Muy bien, dime cuánto debo pagar y te doy el dinero exacto."
+    ],
+    "pregunta": "¿Cuántos soles debes cobrar?",
+    "unidad": "soles",
+    "materiales": "Botellas y dinero"
+  },
+  {
+    "titulo": "La frutera de confianza",
+    "categoria": "Mercado",
+    "icono": "🍎",
+    "cargos": [
+      "Compradora",
+      "Vendedor del mercado"
+    ],
+    "dialogo": [
+      "¡Buenos días! Hoy quiero preparar una ensalada de frutas.",
+      "¡Tengo manzanas fresquitas! Cada una cuesta {a} soles.",
+      "Me llevaré {b}. Tengo que cuidar mi presupuesto.",
+      "Cuenta cuánto necesitas y hacemos la compra."
+    ],
+    "pregunta": "¿Cuántos soles gastarás en manzanas?",
+    "unidad": "soles",
+    "materiales": "Manzanas y dinero"
+  },
+  {
+    "titulo": "La clase sorpresa",
+    "categoria": "Escuela",
+    "icono": "📚",
+    "cargos": [
+      "Profesora",
+      "Director"
+    ],
+    "dialogo": [
+      "¡Vamos a pintar! Los estudiantes van a empezar un proyecto de arte.",
+      "¿Cuántos estudiantes hay en tu grupo?",
+      "Hoy vinieron {b} estudiantes. Necesitan materiales nuevos.",
+      "Te autorizo a pedir {a} cuadernos por estudiante."
+    ],
+    "pregunta": "¿Cuántos cuadernos necesitas en total?",
+    "unidad": "cuadernos",
+    "materiales": "Escolares y cuadernos"
+  },
+  {
+    "titulo": "Lápices para dibujar",
+    "categoria": "Librería",
+    "icono": "✏️",
+    "cargos": [
+      "Vendedora",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Hola! Tengo lápices nuevos para tu próximo dibujo.",
+      "Genial, necesito {b} lápices para mi equipo.",
+      "Cada lápiz cuesta {a} soles.",
+      "¿Me dices cuánto es en total? Así preparo mis monedas."
+    ],
+    "pregunta": "¿Cuánto cuestan todos los lápices?",
+    "unidad": "soles",
+    "materiales": "Lápices y dinero"
+  },
+  {
+    "titulo": "Una fiesta de perritos",
+    "categoria": "Mascotas",
+    "icono": "🐶",
+    "cargos": [
+      "Cuidadora de animales",
+      "Encargado del refugio"
+    ],
+    "dialogo": [
+      "Los perritos del refugio están moviendo la cola.",
+      "Es la hora de sus premios. ¿Cuántos perritos tenemos hoy?",
+      "Hay {b}, todos esperando tranquilos.",
+      "Prepara {a} premios de juguete por perrito para nuestra actividad imaginaria."
+    ],
+    "pregunta": "¿Cuántos premios de juguete prepararás?",
+    "unidad": "premios",
+    "materiales": "Papelitos como premios y dibujos de perros"
+  },
+  {
+    "titulo": "El hotel de gatitos",
+    "categoria": "Mascotas",
+    "icono": "🐱",
+    "cargos": [
+      "Recepcionista",
+      "Dueño del hotel"
+    ],
+    "dialogo": [
+      "¡Tenemos reservas para nuestros huéspedes peludos!",
+      "¡Miau! ¿Cuántos gatos llegarán?",
+      "Llegarán {b}. Ya están listas sus habitaciones.",
+      "Coloca {a} juguetes en cada habitación, una habitación por gato."
+    ],
+    "pregunta": "¿Cuántos juguetes harán falta?",
+    "unidad": "juguetes",
+    "materiales": "Papelitos o fichas separadas"
+  },
+  {
+    "titulo": "Huevos de la granja",
+    "categoria": "Granja",
+    "icono": "🐔",
+    "cargos": [
+      "Encargada de los pedidos",
+      "Granjero"
+    ],
+    "dialogo": [
+      "Hoy nos encargaron varias cajas de huevos.",
+      "Revisa la orden, ¿cuántas cajas hay que preparar?",
+      "Hay {b} cajas.",
+      "Cada caja debe llevar {a} huevos. Cuenta los necesarios antes de empacar."
+    ],
+    "pregunta": "¿Cuántos huevos se necesitan?",
+    "unidad": "huevos",
+    "materiales": "Papelitos y cajas dibujadas"
+  },
+  {
+    "titulo": "El reparto de leche",
+    "categoria": "Granja",
+    "icono": "🐮",
+    "cargos": [
+      "Repartidora",
+      "Granjero"
+    ],
+    "dialogo": [
+      "La leche ya está en botellas y llegó el pedido del pueblo.",
+      "¿A cuántas tiendas debemos llevarla?",
+      "A {b} tiendas.",
+      "Deja {a} botellas en cada tienda. Organiza el pedido antes de salir."
+    ],
+    "pregunta": "¿Cuántas botellas tienes que cargar?",
+    "unidad": "botellas",
+    "materiales": "Botellas de agua como leche imaginaria"
+  },
+  {
+    "titulo": "Construyendo un obby",
+    "categoria": "Roblox",
+    "icono": "🎮",
+    "cargos": [
+      "Constructora de mundos",
+      "Diseñador del juego"
+    ],
+    "dialogo": [
+      "¡A mi circuito de saltos le faltan obstáculos!",
+      "Me encanta la idea. ¿Cuántas zonas vas a construir?",
+      "Tengo espacio para {b} zonas.",
+      "Pon {a} plataformas de salto en cada zona. ¡Que empiece la aventura!"
+    ],
+    "pregunta": "¿Cuántas plataformas necesitas?",
+    "unidad": "plataformas",
+    "materiales": "Dibujos de bloques o papelitos"
+  },
+  {
+    "titulo": "Casas para los avatares",
+    "categoria": "Roblox",
+    "icono": "🧱",
+    "cargos": [
+      "Diseñadora de casas",
+      "Arquitecto virtual"
+    ],
+    "dialogo": [
+      "Los avatares quieren decorar sus nuevas casas.",
+      "¿Cuántas casas vas a diseñar en nuestro mundo imaginario?",
+      "Voy a hacer {b}.",
+      "Coloca {a} ventanas en cada casa. Reúne todas las piezas primero."
+    ],
+    "pregunta": "¿Cuántas ventanas necesitas?",
+    "unidad": "ventanas",
+    "materiales": "Papelitos cuadrados"
+  },
+  {
+    "titulo": "La búsqueda del tesoro",
+    "categoria": "Roblox",
+    "icono": "💎",
+    "cargos": [
+      "Creadora de niveles",
+      "Diseñador de misiones"
+    ],
+    "dialogo": [
+      "¡Busquemos gemas en el mapa!",
+      "¿Cuántos cofres esconderemos?",
+      "Esconderé {b}.",
+      "Cada cofre debe contener {a} gemas ficticias del juego. Prepara el botín."
+    ],
+    "pregunta": "¿Cuántas gemas esconderás?",
+    "unidad": "gemas",
+    "materiales": "Fichas o papelitos"
+  },
+  {
+    "titulo": "El baile viral imaginario",
+    "categoria": "Videos y tendencias",
+    "icono": "📱",
+    "cargos": [
+      "Coreógrafa",
+      "Director de videos"
+    ],
+    "dialogo": [
+      "Inventé un baile divertido para nuestro video de mentira.",
+      "¡A ensayar! ¿Cuántas secuencias tendrá?",
+      "Serán {b} secuencias.",
+      "Incluye {a} pasos en cada secuencia. Practiquemos sin grabar ni publicar."
+    ],
+    "pregunta": "¿Cuántos pasos tendrá el baile?",
+    "unidad": "pasos",
+    "materiales": "Dibujos de pasos o dedos"
+  },
+  {
+    "titulo": "Mini estudio de TikTok",
+    "categoria": "Videos y tendencias",
+    "icono": "🎬",
+    "cargos": [
+      "Editora de videos",
+      "Director del estudio"
+    ],
+    "dialogo": [
+      "Estoy inventando una colección de videos de animalitos, solo de juego.",
+      "¡Qué gracioso! ¿Cuántos videos imaginarios prepararás?",
+      "Prepararé {b}.",
+      "Dibuja {a} stickers para cada video. No hace falta usar redes sociales."
+    ],
+    "pregunta": "¿Cuántos stickers tienes que dibujar?",
+    "unidad": "stickers",
+    "materiales": "Papelitos o dibujos"
+  },
+  {
+    "titulo": "La tienda de celulares",
+    "categoria": "Tecnología",
+    "icono": "📲",
+    "cargos": [
+      "Vendedora de accesorios",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Bienvenido! Tenemos fundas de muchos colores.",
+      "Quiero {b} fundas para unos celulares de demostración.",
+      "Están en oferta a {a} soles cada una.",
+      "Excelente, prepara la boleta y dime el total."
+    ],
+    "pregunta": "¿Cuánto debes cobrar por las fundas?",
+    "unidad": "soles",
+    "materiales": "Papelitos como fundas y dinero"
+  },
+  {
+    "titulo": "La feria tecnológica",
+    "categoria": "Tecnología",
+    "icono": "🎧",
+    "cargos": [
+      "Encargada del stand",
+      "Organizador"
+    ],
+    "dialogo": [
+      "Ya llegaron las mesas de la feria tecnológica.",
+      "¿Cuántas mesas tenemos disponibles?",
+      "Hay {b} mesas listas.",
+      "Pon {a} audífonos de demostración en cada mesa."
+    ],
+    "pregunta": "¿Cuántos audífonos necesitas?",
+    "unidad": "audífonos",
+    "materiales": "Papelitos como audífonos"
+  },
+  {
+    "titulo": "Un outfit para cada amigo",
+    "categoria": "Moda",
+    "icono": "👕",
+    "cargos": [
+      "Asesora de moda",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Bienvenido a nuestra tienda! Hoy hay ofertas de camisetas.",
+      "Me llevaré {b} camisetas para unos amigos.",
+      "Cada camiseta cuesta {a} soles, precio de nuestro juego.",
+      "¡Qué buena oferta! Dime el total y te pago."
+    ],
+    "pregunta": "¿Cuánto cuestan todas las camisetas?",
+    "unidad": "soles",
+    "materiales": "Camisetas y dinero"
+  },
+  {
+    "titulo": "Accesorios de tendencia",
+    "categoria": "Moda",
+    "icono": "🎀",
+    "cargos": [
+      "Decoradora de escaparates",
+      "Dueño de la boutique"
+    ],
+    "dialogo": [
+      "Quiero que la vitrina se vea increíble.",
+      "¿Cuántos maniquíes vas a decorar?",
+      "Tengo {b} maniquíes de cartón.",
+      "Coloca {a} accesorios en cada uno. Prepara todo antes de abrir."
+    ],
+    "pregunta": "¿Cuántos accesorios necesitas?",
+    "unidad": "accesorios",
+    "materiales": "Personas y papelitos"
+  },
+  {
+    "titulo": "Cumpleaños sorpresa",
+    "categoria": "Fiestas",
+    "icono": "🎂",
+    "cargos": [
+      "Encargada de regalos",
+      "Organizador"
+    ],
+    "dialogo": [
+      "¡Que no nos escuche nadie! La fiesta sorpresa es hoy.",
+      "¿Cuántos invitados recibirán bolsitas de regalo?",
+      "Serán {b} invitados.",
+      "Pon {a} naranjas en cada bolsita, una por invitado."
+    ],
+    "pregunta": "¿Cuántas naranjas necesitas para los regalos?",
+    "unidad": "naranjas",
+    "materiales": "Personas y naranjas"
+  },
+  {
+    "titulo": "La sopa de la abuela",
+    "categoria": "Restaurante",
+    "icono": "🥕",
+    "cargos": [
+      "Ayudante de cocina",
+      "Cocinero"
+    ],
+    "dialogo": [
+      "¡Chef! Llegaron los pedidos de sopa familiar.",
+      "¿Cuántas ollas debemos preparar?",
+      "Son {b} ollas de sopa.",
+      "Cada receta necesita {a} zanahorias por olla. Ve al mercado."
+    ],
+    "pregunta": "¿Cuántas zanahorias hay que comprar?",
+    "unidad": "zanahorias",
+    "materiales": "Zanahorias y recipientes dibujados"
+  },
+  {
+    "titulo": "Papas para llevar",
+    "categoria": "Restaurante",
+    "icono": "🥔",
+    "cargos": [
+      "Cocinera",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Hola! Hoy tenemos papas al horno para compartir.",
+      "Me gustaría pedir {b} porciones familiares.",
+      "Preparamos cada porción con {a} papas.",
+      "Perfecto, organiza los ingredientes y avísame."
+    ],
+    "pregunta": "¿Cuántas papas llevarán todas las porciones?",
+    "unidad": "papas",
+    "materiales": "Papas y platos dibujados"
+  },
+  {
+    "titulo": "Jugo para el verano",
+    "categoria": "Juguería",
+    "icono": "🍊",
+    "cargos": [
+      "Preparadora de jugos",
+      "Dueño de la juguería"
+    ],
+    "dialogo": [
+      "Con este calor todos quieren jugo de naranja.",
+      "¿Cuántas jarras debemos llenar?",
+      "Tenemos pedidos de {b} jarras.",
+      "Nuestra receta usa {a} naranjas por jarra. Cuenta las frutas."
+    ],
+    "pregunta": "¿Cuántas naranjas vas a exprimir?",
+    "unidad": "naranjas",
+    "materiales": "Naranjas y vasos dibujados"
+  },
+  {
+    "titulo": "La oferta de plátanos",
+    "categoria": "Mercado",
+    "icono": "🍌",
+    "cargos": [
+      "Compradora",
+      "Vendedor"
+    ],
+    "dialogo": [
+      "Necesito plátanos para la casa.",
+      "Cada uno está a {a} soles, precio de nuestro mercado de juguete.",
+      "Entonces me llevaré {b}.",
+      "Cuenta tu dinero antes de pagarme."
+    ],
+    "pregunta": "¿Cuántos soles cuestan todos los plátanos?",
+    "unidad": "soles",
+    "materiales": "Plátanos y dinero"
+  },
+  {
+    "titulo": "Reponiendo el estante",
+    "categoria": "Supermercado",
+    "icono": "📦",
+    "cargos": [
+      "Reponedora",
+      "Gerente"
+    ],
+    "dialogo": [
+      "Jefe, el estante de cuadernos quedó casi vacío.",
+      "Tenemos {b} espacios para colocar pilas de cuadernos.",
+      "Ya los limpié. ¿Cuántos pongo en cada espacio?",
+      "Coloca {a} cuadernos en cada uno para que queden iguales."
+    ],
+    "pregunta": "¿Cuántos cuadernos necesitas?",
+    "unidad": "cuadernos",
+    "materiales": "Cuadernos y espacios en la mesa"
+  },
+  {
+    "titulo": "Entrenamiento de vóley",
+    "categoria": "Deportes",
+    "icono": "🏐",
+    "cargos": [
+      "Capitana",
+      "Entrenador"
+    ],
+    "dialogo": [
+      "¡Profe! Todos están listos para practicar.",
+      "¿Cuántos grupos de entrenamiento tenemos?",
+      "Formamos {b} grupos.",
+      "Para todo el entrenamiento reserva {a} pelotas por grupo."
+    ],
+    "pregunta": "¿Cuántas pelotas vas a reservar?",
+    "unidad": "pelotas",
+    "materiales": "Pelotas y personas"
+  },
+  {
+    "titulo": "Puestos de hidratación",
+    "categoria": "Deportes",
+    "icono": "💧",
+    "cargos": [
+      "Encargada de logística",
+      "Organizador"
+    ],
+    "dialogo": [
+      "Ya marcamos la ruta de la carrera.",
+      "¿Cuántos kilómetros tendrá? Habrá un puesto al final de cada kilómetro.",
+      "Tendrá {b} kilómetros y se inscribieron {a} atletas.",
+      "Reserva una botella por participante en cada puesto. Prepara el pedido completo."
+    ],
+    "pregunta": "¿Cuántas botellas llevarás para toda la carrera?",
+    "unidad": "botellas",
+    "materiales": "Personas y botellas"
+  },
+  {
+    "titulo": "Pedidos para el desayuno",
+    "categoria": "Panadería",
+    "icono": "🛍️",
+    "cargos": [
+      "Empacadora",
+      "Dueño"
+    ],
+    "dialogo": [
+      "Los vecinos hicieron pedidos para desayunar.",
+      "¿Cuántas bolsas debemos preparar?",
+      "Tenemos {b} pedidos, una bolsa por pedido.",
+      "Pon {a} panes en cada bolsa y revisa que todas tengan lo mismo."
+    ],
+    "pregunta": "¿Cuántos panes necesitas?",
+    "unidad": "panes",
+    "materiales": "Panes y bolsas dibujadas"
+  },
+  {
+    "titulo": "El bono de juguete",
+    "categoria": "Empresa",
+    "icono": "💰",
+    "cargos": [
+      "Secretaria",
+      "Jefe"
+    ],
+    "dialogo": [
+      "Jefe, hoy toca entregar el bono simbólico de nuestro juego.",
+      "¿Cuántos trabajadores participan?",
+      "Tenemos {b} trabajadores en la lista.",
+      "Reparte {a} soles de juguete por persona. Prepara el dinero."
+    ],
+    "pregunta": "¿Cuántos soles se repartirán en total?",
+    "unidad": "soles",
+    "materiales": "Trabajadores y dinero"
+  },
+  {
+    "titulo": "Jardín de conejitos",
+    "categoria": "Mascotas",
+    "icono": "🐰",
+    "cargos": [
+      "Cuidadora",
+      "Diseñador del parque"
+    ],
+    "dialogo": [
+      "Quiero decorar el parque de los conejitos de juguete.",
+      "¿Cuántas casitas de juguete hay?",
+      "Tenemos {b} casitas.",
+      "Pon {a} zanahorias de papel frente a cada casita como decoración."
+    ],
+    "pregunta": "¿Cuántas zanahorias de papel necesitas?",
+    "unidad": "zanahorias",
+    "materiales": "Zanahorias y casitas dibujadas"
+  },
+  {
+    "titulo": "La feria de caballitos",
+    "categoria": "Granja",
+    "icono": "🐴",
+    "cargos": [
+      "Decoradora",
+      "Organizador de la feria"
+    ],
+    "dialogo": [
+      "La feria de caballitos de juguete empieza pronto.",
+      "¿Cuántos corrales vamos a decorar?",
+      "Hay {b} corrales.",
+      "Coloca {a} manzanas de papel como decoración en cada corral."
+    ],
+    "pregunta": "¿Cuántas manzanas de papel cortarás?",
+    "unidad": "manzanas",
+    "materiales": "Manzanas y corrales dibujados"
+  },
+  {
+    "titulo": "El reto de las estrellas",
+    "categoria": "Videos y tendencias",
+    "icono": "🌟",
+    "cargos": [
+      "Diseñadora del reto",
+      "Presentador"
+    ],
+    "dialogo": [
+      "Inventé un reto de estrellas para jugar en casa.",
+      "¿Cuántas rondas tendrá?",
+      "Habrá {b} rondas.",
+      "En cada ronda se pueden ganar {a} estrellas. Prepara las estrellas de todas las rondas."
+    ],
+    "pregunta": "¿Cuántas estrellas se pueden ganar en total?",
+    "unidad": "estrellas",
+    "materiales": "Estrellas dibujadas"
+  },
+  {
+    "titulo": "Cargadores de emergencia",
+    "categoria": "Tecnología",
+    "icono": "🔋",
+    "cargos": [
+      "Cajera",
+      "Cliente"
+    ],
+    "dialogo": [
+      "Bienvenido, hoy hay una oferta ficticia de cables USB.",
+      "Quiero comprar {b} cables.",
+      "Cada cable cuesta {a} soles en nuestro juego.",
+      "Dime el total para poder pagar."
+    ],
+    "pregunta": "¿Cuántos soles debes cobrar?",
+    "unidad": "soles",
+    "materiales": "Papelitos y dinero"
+  },
+  {
+    "titulo": "Zapatillas de exposición",
+    "categoria": "Moda",
+    "icono": "👟",
+    "cargos": [
+      "Encargada de inventario",
+      "Dueño de la tienda"
+    ],
+    "dialogo": [
+      "Llegaron las zapatillas de exhibición.",
+      "¿Cuántos estantes vamos a llenar?",
+      "Tenemos {b} estantes.",
+      "Pon {a} pares de zapatillas en cada estante."
+    ],
+    "pregunta": "¿Cuántos pares de zapatillas necesitas?",
+    "unidad": "pares",
+    "materiales": "Dibujos de pares de zapatillas"
+  },
+  {
+    "titulo": "La exposición de arte",
+    "categoria": "Escuela",
+    "icono": "🎨",
+    "cargos": [
+      "Profesora de arte",
+      "Director"
+    ],
+    "dialogo": [
+      "Director, los estudiantes terminaron sus dibujos.",
+      "¿Cuántos paneles tenemos para exponerlos?",
+      "Tenemos {b} paneles.",
+      "Coloca {a} dibujos por panel. Que todos queden iguales."
+    ],
+    "pregunta": "¿Cuántos dibujos podrás exponer?",
+    "unidad": "dibujos",
+    "materiales": "Papelitos con dibujos"
+  },
+  {
+    "titulo": "Decoración de la fiesta",
+    "categoria": "Fiestas",
+    "icono": "🎈",
+    "cargos": [
+      "Decoradora",
+      "Organizador"
+    ],
+    "dialogo": [
+      "Las mesas de la fiesta se ven demasiado vacías.",
+      "¿Cuántas mesas tenemos?",
+      "Hay {b} mesas.",
+      "Coloca {a} globos de papel en cada mesa. ¡Quedará genial!"
+    ],
+    "pregunta": "¿Cuántos globos hacen falta?",
+    "unidad": "globos",
+    "materiales": "Globos dibujados"
+  },
+  {
+    "titulo": "Misión espacial de bloques",
+    "categoria": "Roblox",
+    "icono": "🚀",
+    "cargos": [
+      "Piloto constructora",
+      "Diseñador del mapa"
+    ],
+    "dialogo": [
+      "Construyamos una estación espacial en nuestro mundo de bloques.",
+      "¿Cuántas naves vamos a construir?",
+      "Planeo construir {b} naves.",
+      "Cada nave necesita {a} bloques especiales de energía imaginaria."
+    ],
+    "pregunta": "¿Cuántos bloques necesitas?",
+    "unidad": "bloques",
+    "materiales": "Papelitos cuadrados"
+  },
+  {
+    "titulo": "Cuadernos de colección",
+    "categoria": "Librería",
+    "icono": "📒",
+    "cargos": [
+      "Cajera",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Hola! Llegaron unos cuadernos de diseños divertidos.",
+      "Voy a llevar {b} cuadernos para mis proyectos.",
+      "Cada cuaderno cuesta {a} soles.",
+      "Calcula el total, por favor."
+    ],
+    "pregunta": "¿Cuánto cuestan los cuadernos?",
+    "unidad": "soles",
+    "materiales": "Cuadernos y dinero"
+  },
+  {
+    "titulo": "La lavandería misteriosa",
+    "categoria": "Vida cotidiana",
+    "icono": "🧺",
+    "cargos": [
+      "Inspectora de ropa",
+      "Dueño de lavandería"
+    ],
+    "dialogo": [
+      "La lavadora parece haberse comido un calcetín.",
+      "¡Investiguemos! ¿Cuántas bolsas de ropa nos dejaron?",
+      "Tenemos {b} bolsas y cada una trae {a} prendas.",
+      "Antes de lavar, anota cuántas prendas recibimos. ¡Nada de perder más calcetines!"
+    ],
+    "pregunta": "¿Cuántas prendas hay en total?",
+    "unidad": "prendas",
+    "materiales": "Papelitos como prendas y bolsas"
+  },
+  {
+    "titulo": "El paseo en minibús",
+    "categoria": "Vida cotidiana",
+    "icono": "🚌",
+    "cargos": [
+      "Encargada de transporte",
+      "Coordinador del paseo"
+    ],
+    "dialogo": [
+      "¡Ya casi salimos de excursión!",
+      "Reservé {b} minibuses pequeños para el paseo.",
+      "Cada minibús tiene {a} asientos disponibles.",
+      "Entonces revisa cuántas personas pueden viajar sentadas."
+    ],
+    "pregunta": "¿Cuántos asientos disponibles hay en todos los minibuses?",
+    "unidad": "asientos",
+    "materiales": "Personas y papelitos como asientos"
+  },
+  {
+    "titulo": "Mesa lista para la visita",
+    "categoria": "Vida cotidiana",
+    "icono": "🍽️",
+    "cargos": [
+      "Anfitriona",
+      "Invitado encargado de la mesa"
+    ],
+    "dialogo": [
+      "¡La familia viene a almorzar y hay que poner la mesa!",
+      "Tenemos {b} mesas pequeñas. ¿Qué falta?",
+      "En cada mesa quiero colocar {a} platos.",
+      "Perfecto, trae todos los platos de la cocina de una vez."
+    ],
+    "pregunta": "¿Cuántos platos necesitas?",
+    "unidad": "platos",
+    "materiales": "Papelitos como platos y mesas dibujadas"
+  },
+  {
+    "titulo": "La tienda de medias",
+    "categoria": "Vida cotidiana",
+    "icono": "🧦",
+    "cargos": [
+      "Vendedora",
+      "Cliente"
+    ],
+    "dialogo": [
+      "Tenemos una oferta especial de paquetes de medias.",
+      "Me llevo {b} paquetes para mi familia.",
+      "Cada paquete cuesta {a} soles.",
+      "¿Me preparas la cuenta? Tengo mi dinero listo."
+    ],
+    "pregunta": "¿Cuántos soles debe pagar el cliente?",
+    "unidad": "soles",
+    "materiales": "Monedas y fichas"
+  },
+  {
+    "titulo": "El jardín de la abuela",
+    "categoria": "Vida cotidiana",
+    "icono": "🌱",
+    "cargos": [
+      "Ayudante de jardinería",
+      "Jardinero"
+    ],
+    "dialogo": [
+      "La abuela quiere que su jardín parezca un arcoíris.",
+      "Tenemos {b} macetas vacías.",
+      "Voy a sembrar {a} semillas en cada maceta.",
+      "¡Trae las semillas necesarias, sin que sobre ninguna!"
+    ],
+    "pregunta": "¿Cuántas semillas deben preparar?",
+    "unidad": "semillas",
+    "materiales": "Fichas y macetas dibujadas"
+  },
+  {
+    "titulo": "Loncheras para el paseo",
+    "categoria": "Vida cotidiana",
+    "icono": "🧃",
+    "cargos": [
+      "Encargada de loncheras",
+      "Padre organizador ficticio"
+    ],
+    "dialogo": [
+      "¡Las loncheras están listas, pero faltan las bebidas!",
+      "Prepararemos {b} bolsitas familiares.",
+      "En cada bolsita pondremos {a} cajitas de jugo.",
+      "Ayúdame a sacar las cajitas del almacén."
+    ],
+    "pregunta": "¿Cuántas cajitas de jugo hacen falta?",
+    "unidad": "cajitas",
+    "materiales": "Papelitos como jugos y bolsas"
+  },
+  {
+    "titulo": "Zapatillas bajo el mar",
+    "categoria": "Brainrot",
+    "icono": "🦈",
+    "cargos": [
+      "Vendedora de zapatillas",
+      "Tiburón cliente"
+    ],
+    "dialogo": [
+      "Bienvenido a la tienda más absurda del océano.",
+      "Quiero {b} paquetes de zapatillas de juguete para mis amigos tiburones.",
+      "Cada paquete cuesta {a} monedas de nuestro mundo imaginario.",
+      "¡Haz la cuenta antes de que me vaya nadando!"
+    ],
+    "pregunta": "¿Cuántas monedas debe pagar el tiburón?",
+    "unidad": "monedas",
+    "materiales": "Dinero de juguete"
+  },
+  {
+    "titulo": "La academia de baile",
+    "categoria": "Brainrot",
+    "icono": "☕",
+    "cargos": [
+      "Bailarina",
+      "Director del espectáculo"
+    ],
+    "dialogo": [
+      "¡Necesito decorar el escenario para mi baile de café!",
+      "Tenemos {b} tarimas diminutas.",
+      "Pondré {a} estrellas de papel en cada tarima.",
+      "Genial. Que ninguna estrella termine dentro de una taza."
+    ],
+    "pregunta": "¿Cuántas estrellas de papel necesita la bailarina?",
+    "unidad": "estrellas",
+    "materiales": "Estrellas de papel"
+  },
+  {
+    "titulo": "La mensajería del cocodrilo volador",
+    "categoria": "Brainrot",
+    "icono": "🐊",
+    "cargos": [
+      "Controladora del aeropuerto",
+      "Cocodrilo piloto de fantasía"
+    ],
+    "dialogo": [
+      "Capitán, tenemos pedidos urgentes de calcetines para las nubes.",
+      "Haré {b} vuelos con mi avioncito de juguete.",
+      "En cada vuelo transportarás {a} paquetes.",
+      "¡Calcula toda la carga y despeguemos sin olvidar nada!"
+    ],
+    "pregunta": "¿Cuántos paquetes llevará en todos los vuelos?",
+    "unidad": "paquetes",
+    "materiales": "Fichas y aviones dibujados"
+  },
+  {
+    "titulo": "El ganso con Wi-Fi",
+    "categoria": "Brainrot",
+    "icono": "🪿",
+    "cargos": [
+      "Ingeniera de memes",
+      "Ganso inventor"
+    ],
+    "dialogo": [
+      "¡Tu invento habla, pero solo dice cuac!",
+      "Es porque instalé {b} antenas de cartón.",
+      "Cada antena necesita {a} pegatinas para decorarla.",
+      "Cuenta todas las pegatinas antes de activar el cuac-fi."
+    ],
+    "pregunta": "¿Cuántas pegatinas necesitamos?",
+    "unidad": "pegatinas",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "El plátano que se creyó influencer",
+    "categoria": "Brainrot",
+    "icono": "🍌",
+    "cargos": [
+      "Productora de memes",
+      "Plátano famoso"
+    ],
+    "dialogo": [
+      "¡Señor Plátano! Sus videos imaginarios necesitan una intro.",
+      "Haré {b} episodios de mi serie de baile absurdo.",
+      "Voy a dibujar {a} caritas graciosas para cada episodio.",
+      "¡Que empiece la producción de caritas!"
+    ],
+    "pregunta": "¿Cuántas caritas debe dibujar la productora?",
+    "unidad": "caritas",
+    "materiales": "Papel y lápices"
+  },
+  {
+    "titulo": "La tortuga con motor de pizza",
+    "categoria": "Brainrot",
+    "icono": "🐢",
+    "cargos": [
+      "Piloto de tortuga",
+      "Mecánico de fantasía"
+    ],
+    "dialogo": [
+      "Mi tortuga de cartón perdió sus ruedas de pizza.",
+      "Tenemos {b} tortugas de juguete para reparar.",
+      "Cada una necesita {a} pegatinas redondas para decorarse.",
+      "¡Calcula cuántas debemos cortar antes de la carrera!"
+    ],
+    "pregunta": "¿Cuántas pegatinas redondas hacen falta?",
+    "unidad": "pegatinas",
+    "materiales": "Círculos de papel"
+  },
+  {
+    "titulo": "Las palomas organizan un picnic",
+    "categoria": "Animales parlantes",
+    "icono": "🕊️",
+    "cargos": [
+      "Paloma cocinera",
+      "Paloma anfitriona"
+    ],
+    "dialogo": [
+      "¡Cucurrucú! El parque está perfecto para un picnic.",
+      "Invité a {b} palomas. Solo las invitadas comerán granitos.",
+      "Reservaré {a} granitos de juguete para cada invitada.",
+      "¡Prepara la cuenta antes de que lleguen las hambrientas!"
+    ],
+    "pregunta": "¿Cuántos granitos de juguete prepararán?",
+    "unidad": "granitos",
+    "materiales": "Fichas como granitos"
+  },
+  {
+    "titulo": "El juicio de los gatos",
+    "categoria": "Animales parlantes",
+    "icono": "🐈",
+    "cargos": [
+      "Gata detective",
+      "Gato juez"
+    ],
+    "dialogo": [
+      "Miau, señor juez. ¡Alguien escondió los juguetes!",
+      "La detective encontró {b} cajas sospechosas.",
+      "Cada caja guarda {a} ratoncitos de peluche.",
+      "Anota cuántos encontramos y se cierra el caso."
+    ],
+    "pregunta": "¿Cuántos ratoncitos de peluche encontraron?",
+    "unidad": "ratoncitos",
+    "materiales": "Papelitos y cajas dibujadas"
+  },
+  {
+    "titulo": "Los perros abren una zapatería",
+    "categoria": "Animales parlantes",
+    "icono": "🐕",
+    "cargos": [
+      "Perra vendedora",
+      "Perro cliente"
+    ],
+    "dialogo": [
+      "¡Guau! Tenemos zapatos de juguete para perros elegantes.",
+      "Voy a comprar {b} pares para la exposición.",
+      "Cada par cuesta {a} monedas de mentira.",
+      "Haz la cuenta, que estoy moviendo la cola de emoción."
+    ],
+    "pregunta": "¿Cuántas monedas debe pagar el perro?",
+    "unidad": "monedas",
+    "materiales": "Dinero de juguete"
+  },
+  {
+    "titulo": "Los loros dan un concierto",
+    "categoria": "Animales parlantes",
+    "icono": "🦜",
+    "cargos": [
+      "Lora cantante",
+      "Loro director"
+    ],
+    "dialogo": [
+      "¡Repite conmigo! ¡Concierto, concierto!",
+      "Habrá {b} grupos de loros artistas.",
+      "Cada grupo cantará {a} canciones distintas.",
+      "Calcula cuántas canciones escuchará el público."
+    ],
+    "pregunta": "¿Cuántas canciones habrá en todo el concierto?",
+    "unidad": "canciones",
+    "materiales": "Papelitos como canciones"
+  },
+  {
+    "titulo": "Las ranas y el campeonato de saltos",
+    "categoria": "Animales parlantes",
+    "icono": "🐸",
+    "cargos": [
+      "Rana árbitra",
+      "Rana comentarista"
+    ],
+    "dialogo": [
+      "¡Croac! Hoy tenemos torneo en el estanque imaginario.",
+      "Participarán {b} ranas saltarinas.",
+      "Cada rana tendrá que realizar {a} saltos.",
+      "Registra cuántos saltos habrá si todas terminan."
+    ],
+    "pregunta": "¿Cuántos saltos realizarán en total?",
+    "unidad": "saltos",
+    "materiales": "Fichas y dibujos de ranas"
+  },
+  {
+    "titulo": "La heladería de los pingüinos",
+    "categoria": "Animales parlantes",
+    "icono": "🐧",
+    "cargos": [
+      "Pingüina heladera",
+      "Pingüino cliente"
+    ],
+    "dialogo": [
+      "¡Brrr! Tenemos helados de fantasía para el festival.",
+      "Quiero {b} vasitos de helado.",
+      "En cada vasito pondré {a} bolitas diminutas.",
+      "¡No olvides contar todas las bolitas!"
+    ],
+    "pregunta": "¿Cuántas bolitas de helado prepararás?",
+    "unidad": "bolitas",
+    "materiales": "Fichas como bolitas"
+  },
+  {
+    "titulo": "La biblioteca del bosque",
+    "categoria": "Animales parlantes",
+    "icono": "🦊",
+    "cargos": [
+      "Ardilla lectora",
+      "Zorro bibliotecario"
+    ],
+    "dialogo": [
+      "¡Encontré libros de aventuras bajo un árbol!",
+      "Los guardé en {b} estantes de nuestra biblioteca.",
+      "Cada estante tiene {a} libros.",
+      "Haz el inventario antes de la hora del cuento."
+    ],
+    "pregunta": "¿Cuántos libros hay en la biblioteca?",
+    "unidad": "libros",
+    "materiales": "Cuadernos y fichas"
+  },
+  {
+    "titulo": "Delfines en la radio",
+    "categoria": "Animales parlantes",
+    "icono": "🐬",
+    "cargos": [
+      "Delfina productora",
+      "Delfín locutor"
+    ],
+    "dialogo": [
+      "¡Bienvenidos a Radio Océano! ¿Qué prepararemos hoy?",
+      "Grabaremos {b} programas imaginarios.",
+      "Cada programa tendrá {a} chistes submarinos.",
+      "Cuenta todos los chistes y enciende el micrófono de mentira."
+    ],
+    "pregunta": "¿Cuántos chistes necesitamos preparar?",
+    "unidad": "chistes",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "La cooperativa de vacas",
+    "categoria": "Granja",
+    "icono": "🐄",
+    "cargos": [
+      "Encargada de despacho",
+      "Administrador de granja"
+    ],
+    "dialogo": [
+      "¡El camión ya llegó a recoger la leche!",
+      "Tenemos {b} cajas listas para cargar.",
+      "Cada caja contiene {a} botellas de leche.",
+      "Anota cuántas botellas salen de la granja."
+    ],
+    "pregunta": "¿Cuántas botellas de leche transportará el camión?",
+    "unidad": "botellas",
+    "materiales": "Botellas de papel y cajas"
+  },
+  {
+    "titulo": "Gallinas con sombrero",
+    "categoria": "Granja",
+    "icono": "🐔",
+    "cargos": [
+      "Diseñadora de disfraces",
+      "Granjero"
+    ],
+    "dialogo": [
+      "¡Las gallinas tendrán un desfile de sombreros de papel!",
+      "Preparé {b} bandejas para organizar los accesorios.",
+      "En cada bandeja pondré {a} sombreros de papel.",
+      "Cuenta todo antes de empezar el desfile imaginario."
+    ],
+    "pregunta": "¿Cuántos sombreros de papel necesita preparar?",
+    "unidad": "sombreros",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "La feria de ovejitas",
+    "categoria": "Granja",
+    "icono": "🐑",
+    "cargos": [
+      "Organizadora",
+      "Encargado de la feria"
+    ],
+    "dialogo": [
+      "¡Las ovejitas de peluche quieren participar en nuestra feria!",
+      "Tenemos {b} corrales dibujados.",
+      "En cada corral colocaremos {a} ovejitas de juguete.",
+      "Haz el inventario para que ninguna quede fuera."
+    ],
+    "pregunta": "¿Cuántas ovejitas de juguete necesitamos?",
+    "unidad": "ovejitas",
+    "materiales": "Fichas o dibujos de ovejas"
+  },
+  {
+    "titulo": "Los cerditos pintores",
+    "categoria": "Granja",
+    "icono": "🐷",
+    "cargos": [
+      "Pintora de carteles",
+      "Dueño de granja ficticia"
+    ],
+    "dialogo": [
+      "¡Nuestros cerditos imaginarios necesitan un festival de arte!",
+      "Colocaremos {b} mesas para pintar.",
+      "En cada mesa dejaré {a} pinceles de juguete.",
+      "Calcula los pinceles antes de que lleguen los artistas."
+    ],
+    "pregunta": "¿Cuántos pinceles debemos preparar?",
+    "unidad": "pinceles",
+    "materiales": "Lápices como pinceles"
+  },
+  {
+    "titulo": "El parque de hámsteres",
+    "categoria": "Mascotas",
+    "icono": "🐹",
+    "cargos": [
+      "Arquitecta",
+      "Diseñador de parque de juguete"
+    ],
+    "dialogo": [
+      "¡Los hámsteres de peluche necesitan un parque enorme!",
+      "Construiremos {b} zonas con cartón.",
+      "En cada zona instalaré {a} túneles de papel.",
+      "¡Calcula cuántos túneles cortaremos!"
+    ],
+    "pregunta": "¿Cuántos túneles tendrá el parque?",
+    "unidad": "túneles",
+    "materiales": "Tubitos o papelitos"
+  },
+  {
+    "titulo": "La peluquería de mascotas",
+    "categoria": "Mascotas",
+    "icono": "🐾",
+    "cargos": [
+      "Peluquera de mascotas",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Hoy tenemos lazos de juguete para mascotas de peluche!",
+      "Llevaré {b} paquetes para decorar mis muñecos.",
+      "Cada paquete cuesta {a} soles.",
+      "Dime cuánto pago y elegimos los colores."
+    ],
+    "pregunta": "¿Cuántos soles cuestan todos los paquetes?",
+    "unidad": "soles",
+    "materiales": "Dinero de juguete"
+  },
+  {
+    "titulo": "La pecera de cartón",
+    "categoria": "Mascotas",
+    "icono": "🐠",
+    "cargos": [
+      "Decoradora",
+      "Diseñador de acuarios imaginarios"
+    ],
+    "dialogo": [
+      "¡Esta pecera de cartón parece demasiado vacía!",
+      "Haremos {b} peceras dibujadas para la exposición.",
+      "En cada una pondré {a} plantas de papel.",
+      "Cuenta las plantas antes de recortar."
+    ],
+    "pregunta": "¿Cuántas plantas de papel necesitas?",
+    "unidad": "plantas",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "El inventario de mochilas",
+    "categoria": "Free Fire",
+    "icono": "🎮",
+    "cargos": [
+      "Organizadora de equipo",
+      "Diseñador de desafío ficticio"
+    ],
+    "dialogo": [
+      "¡Vamos a preparar un reto imaginario inspirado en Free Fire!",
+      "Tenemos {b} mochilas dibujadas para el equipo.",
+      "Guardaré {a} tarjetas de suministros ficticios en cada una.",
+      "Cuenta las tarjetas para preparar el inventario."
+    ],
+    "pregunta": "¿Cuántas tarjetas de suministros necesitamos?",
+    "unidad": "tarjetas",
+    "materiales": "Tarjetas de papel"
+  },
+  {
+    "titulo": "El torneo de emotes",
+    "categoria": "Free Fire",
+    "icono": "🏆",
+    "cargos": [
+      "Directora de baile",
+      "Comentarista de torneo ficticio"
+    ],
+    "dialogo": [
+      "¡Hoy el torneo imaginario será de emotes divertidos!",
+      "Inscribí {b} equipos.",
+      "Cada equipo presentará {a} bailes.",
+      "¡Prepara el programa completo del espectáculo!"
+    ],
+    "pregunta": "¿Cuántos bailes habrá en total?",
+    "unidad": "bailes",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "Paracaídas de colores",
+    "categoria": "Free Fire",
+    "icono": "🪂",
+    "cargos": [
+      "Artista de tarjetas",
+      "Diseñador de accesorios ficticios"
+    ],
+    "dialogo": [
+      "¡Mis avatares de papel necesitan paracaídas originales!",
+      "Haremos {b} colecciones de diseños.",
+      "Dibujaré {a} paracaídas diferentes en cada colección.",
+      "Calcula cuántos diseños necesita el catálogo."
+    ],
+    "pregunta": "¿Cuántos diseños de paracaídas dibujarás?",
+    "unidad": "diseños",
+    "materiales": "Papel y lápices"
+  },
+  {
+    "titulo": "Premios para el torneo",
+    "categoria": "Free Fire",
+    "icono": "🎁",
+    "cargos": [
+      "Encargada de premios",
+      "Organizador de juego ficticio"
+    ],
+    "dialogo": [
+      "¡Terminó nuestro torneo de mesa inspirado en Free Fire!",
+      "Premiaremos a {b} equipos participantes.",
+      "Cada equipo recibirá {a} estrellas de papel.",
+      "Prepara las estrellas, que aquí no se compra nada real."
+    ],
+    "pregunta": "¿Cuántas estrellas de papel debemos entregar?",
+    "unidad": "estrellas",
+    "materiales": "Fichas como estrellas"
+  },
+  {
+    "titulo": "La nariz roja desaparecida",
+    "categoria": "Pataclaun",
+    "icono": "🤡",
+    "cargos": [
+      "Payasa detective",
+      "Payaso investigador"
+    ],
+    "dialogo": [
+      "¡La nariz roja del elenco desapareció justo antes del show!",
+      "Encontré {b} cajas de utilería.",
+      "Cada caja contiene {a} narices de papel.",
+      "Cuenta todas las narices, ¡seguro tenemos suficientes!"
+    ],
+    "pregunta": "¿Cuántas narices de papel hay?",
+    "unidad": "narices",
+    "materiales": "Círculos de papel"
+  },
+  {
+    "titulo": "El ensayo de la casa disparatada",
+    "categoria": "Pataclaun",
+    "icono": "🎭",
+    "cargos": [
+      "Actriz cómica",
+      "Director de comedia"
+    ],
+    "dialogo": [
+      "¡Nos faltan carteles para el ensayo de comedia!",
+      "Vamos a representar {b} escenas distintas.",
+      "Para cada escena prepararé {a} carteles graciosos.",
+      "¡Que estén listos antes de que se abra el telón!"
+    ],
+    "pregunta": "¿Cuántos carteles debes preparar?",
+    "unidad": "carteles",
+    "materiales": "Papel y lápices"
+  },
+  {
+    "titulo": "Entradas para la función cómica",
+    "categoria": "Pataclaun",
+    "icono": "🎟️",
+    "cargos": [
+      "Boletera",
+      "Espectador"
+    ],
+    "dialogo": [
+      "¡Bienvenido a la función de narices rojas!",
+      "Quiero reservar {b} entradas para mis amigos.",
+      "Cada entrada de nuestro teatro de juguete cuesta {a} soles.",
+      "¿Cuánto tengo que pagar antes de entrar?"
+    ],
+    "pregunta": "¿Cuántos soles debe cobrar la boletera?",
+    "unidad": "soles",
+    "materiales": "Dinero de juguete"
+  },
+  {
+    "titulo": "La feria de autos",
+    "categoria": "Vehículos",
+    "icono": "🚗",
+    "cargos": [
+      "Vendedora de autos de juguete",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Llegaron autos de juguete de todos los tamaños!",
+      "Me llevaré {b} autos para mi colección.",
+      "Cada auto de juguete cuesta {a} soles.",
+      "Calcula el total, por favor. ¡Haré una gran exhibición!"
+    ],
+    "pregunta": "¿Cuántos soles debe pagar el cliente?",
+    "unidad": "soles",
+    "materiales": "Dinero y autos dibujados"
+  },
+  {
+    "titulo": "El concesionario de la ciudad",
+    "categoria": "Vehículos",
+    "icono": "🚙",
+    "cargos": [
+      "Vendedora de autos",
+      "Gerente del concesionario ficticio"
+    ],
+    "dialogo": [
+      "¡Llegaron los pedidos de nuestra agencia imaginaria!",
+      "Vendimos {b} autos pequeños.",
+      "Cada auto vale {a} mil soles en nuestra historia.",
+      "Calcula el valor total expresado en miles de soles."
+    ],
+    "pregunta": "¿Cuántos miles de soles suman todas las ventas?",
+    "unidad": "miles de soles",
+    "materiales": "Papelitos como miles de soles"
+  },
+  {
+    "titulo": "Bicicletas para la familia",
+    "categoria": "Vehículos",
+    "icono": "🚲",
+    "cargos": [
+      "Vendedora de bicicletas",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Tenemos bicicletas de juguete para todos los gustos!",
+      "Voy a llevar {b} bicicletas en miniatura.",
+      "Cada bicicleta cuesta {a} soles en nuestra tienda de juguete.",
+      "Dime el total y las llevaré a casa."
+    ],
+    "pregunta": "¿Cuántos soles cuestan las bicicletas de juguete?",
+    "unidad": "soles",
+    "materiales": "Dinero y dibujos"
+  },
+  {
+    "titulo": "El taller de bicicletas",
+    "categoria": "Vehículos",
+    "icono": "🛠️",
+    "cargos": [
+      "Encargada de repuestos",
+      "Mecánico"
+    ],
+    "dialogo": [
+      "¡Necesitamos organizar las reparaciones del taller!",
+      "Hay {b} cajas de repuestos en el almacén.",
+      "Cada caja contiene {a} timbres.",
+      "Cuenta los timbres antes de abrir las puertas."
+    ],
+    "pregunta": "¿Cuántos timbres hay en total?",
+    "unidad": "timbres",
+    "materiales": "Fichas"
+  },
+  {
+    "titulo": "La tienda de sillas",
+    "categoria": "Tiendas",
+    "icono": "🪑",
+    "cargos": [
+      "Vendedora de muebles",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Bienvenido a nuestra tienda de muebles para muñecos!",
+      "Necesito {b} sillas en miniatura.",
+      "Cada silla cuesta {a} soles.",
+      "Calcula cuánto debo pagar para amueblar la casita."
+    ],
+    "pregunta": "¿Cuántos soles debes cobrar?",
+    "unidad": "soles",
+    "materiales": "Dinero y sillas dibujadas"
+  },
+  {
+    "titulo": "Muebles para la sala",
+    "categoria": "Tiendas",
+    "icono": "🛋️",
+    "cargos": [
+      "Encargada de almacén",
+      "Dueño de mueblería"
+    ],
+    "dialogo": [
+      "¡El almacén necesita un inventario!",
+      "Tenemos {b} estantes de accesorios.",
+      "Cada estante tiene {a} cojines.",
+      "Cuenta los cojines antes de ponerlos en oferta."
+    ],
+    "pregunta": "¿Cuántos cojines hay en el almacén?",
+    "unidad": "cojines",
+    "materiales": "Fichas o dibujos"
+  },
+  {
+    "titulo": "La boutique de accesorios",
+    "categoria": "Tiendas",
+    "icono": "🛍️",
+    "cargos": [
+      "Asesora de moda",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Las pulseras de fantasía están de moda en nuestro juego!",
+      "Me llevo {b} pulseras para regalar.",
+      "Cada una cuesta {a} soles.",
+      "¿Me preparas el recibo, por favor?"
+    ],
+    "pregunta": "¿Cuántos soles debe pagar el cliente?",
+    "unidad": "soles",
+    "materiales": "Dinero de juguete"
+  },
+  {
+    "titulo": "Fundas de celulares",
+    "categoria": "Tiendas",
+    "icono": "📱",
+    "cargos": [
+      "Vendedora de fundas",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Tengo fundas de colores para celulares de cartón!",
+      "Me llevo {b} fundas para decorar los celulares del juego.",
+      "Cada funda cuesta {a} soles.",
+      "Haz la cuenta y te pago con estas monedas."
+    ],
+    "pregunta": "¿Cuántos soles cuestan todas las fundas?",
+    "unidad": "soles",
+    "materiales": "Dinero y celulares de cartón"
+  },
+  {
+    "titulo": "La tienda de adornos navideños",
+    "categoria": "Navidad",
+    "icono": "🎄",
+    "cargos": [
+      "Vendedora de adornos",
+      "Cliente"
+    ],
+    "dialogo": [
+      "¡Ya llegaron las esferas navideñas de papel!",
+      "Quiero {b} paquetes para decorar el árbol.",
+      "Cada paquete trae {a} esferas.",
+      "Antes de llevarlos, dime cuántas esferas tendré."
+    ],
+    "pregunta": "¿Cuántas esferas navideñas hay en total?",
+    "unidad": "esferas",
+    "materiales": "Círculos de papel"
+  },
+  {
+    "titulo": "La fábrica de juguetes",
+    "categoria": "Navidad",
+    "icono": "🎅",
+    "cargos": [
+      "Jefa de producción",
+      "Repartidor de regalos"
+    ],
+    "dialogo": [
+      "¡Jo, jo, jo! El trineo casi está listo, ¿qué falta?",
+      "Tengo {b} cajas de regalos por preparar.",
+      "Pondremos {a} juguetes de papel en cada caja.",
+      "¡Cuenta los juguetes antes de que parta el trineo!"
+    ],
+    "pregunta": "¿Cuántos juguetes de papel debemos preparar?",
+    "unidad": "juguetes",
+    "materiales": "Fichas y cajas"
+  },
+  {
+    "titulo": "Los duendes reparten cartas",
+    "categoria": "Navidad",
+    "icono": "🧝",
+    "cargos": [
+      "Duende supervisora",
+      "Duende cartero"
+    ],
+    "dialogo": [
+      "¡El buzón del Polo Norte está lleno de cartas imaginarias!",
+      "Tenemos {b} sacos de correo listos.",
+      "En cada saco hay {a} cartas.",
+      "Anota cuántas cartas entregaremos."
+    ],
+    "pregunta": "¿Cuántas cartas hay en los sacos?",
+    "unidad": "cartas",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "Los renos y el mapa del cielo",
+    "categoria": "Navidad",
+    "icono": "🦌",
+    "cargos": [
+      "Navegante del trineo",
+      "Entrenador de renos"
+    ],
+    "dialogo": [
+      "¡Los renos necesitan un mapa de la ruta!",
+      "Dibujé {b} tramos del camino.",
+      "Marcaré {a} estrellas en cada tramo.",
+      "Cuenta las estrellas para completar el mapa."
+    ],
+    "pregunta": "¿Cuántas estrellas marcarás?",
+    "unidad": "estrellas",
+    "materiales": "Papel y lápices"
+  },
+  {
+    "titulo": "Un vecino generoso",
+    "categoria": "Navidad",
+    "icono": "💚",
+    "cargos": [
+      "Organizadora de regalos",
+      "Vecino de la villa"
+    ],
+    "dialogo": [
+      "¿Qué haces con todas esas bolsas?",
+      "Esta vez quiero repartirlas, no esconderlas. Tengo {b} bolsas.",
+      "Podemos poner {a} adornos de papel en cada bolsa.",
+      "¡Bien! Calcula cuántos adornos necesito para compartir la Navidad."
+    ],
+    "pregunta": "¿Cuántos adornos debes preparar?",
+    "unidad": "adornos",
+    "materiales": "Fichas y bolsas"
+  },
+  {
+    "titulo": "La fiesta de la villa",
+    "categoria": "Navidad",
+    "icono": "🎁",
+    "cargos": [
+      "Decoradora de fiestas",
+      "Anfitrión"
+    ],
+    "dialogo": [
+      "¡El salón de la villa necesita un toque de color!",
+      "He preparado {b} mesas. No quiero que estén vacías.",
+      "Colocaré {a} adornos de papel en cada mesa.",
+      "¡Cuenta los adornos y hagamos una fiesta sin travesuras!"
+    ],
+    "pregunta": "¿Cuántos adornos se necesitan?",
+    "unidad": "adornos",
+    "materiales": "Fichas"
+  },
+  {
+    "titulo": "El concurso de dibujo",
+    "categoria": "Televisión",
+    "icono": "🐲",
+    "cargos": [
+      "Conductora",
+      "Presentador"
+    ],
+    "dialogo": [
+      "Hoy tenemos un concurso de dibujos en nuestro programa imaginario.",
+      "Participarán {b} equipos.",
+      "Cada equipo recibirá {a} lápices.",
+      "Calcula los lápices antes de iniciar el concurso."
+    ],
+    "pregunta": "¿Cuántos lápices necesitas preparar?",
+    "unidad": "lápices",
+    "materiales": "Lápices y fichas"
+  },
+  {
+    "titulo": "El festival de canciones",
+    "categoria": "Televisión",
+    "icono": "🎤",
+    "cargos": [
+      "Conductora",
+      "Productor musical"
+    ],
+    "dialogo": [
+      "¡Vamos a inventar un festival musical para el público de juguete!",
+      "Invité a {b} grupos de cantantes.",
+      "Cada grupo interpretará {a} canciones.",
+      "¡Prepara la lista de canciones para el festival!"
+    ],
+    "pregunta": "¿Cuántas canciones interpretarán en total?",
+    "unidad": "canciones",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "La fiesta de los globos",
+    "categoria": "Televisión",
+    "icono": "🎈",
+    "cargos": [
+      "Decoradora",
+      "Presentador"
+    ],
+    "dialogo": [
+      "¡Nuestro escenario imaginario necesita globos de papel!",
+      "Decoraremos {b} columnas.",
+      "Colocaré {a} globos de papel en cada columna.",
+      "Cuenta todos los globos antes de decorar."
+    ],
+    "pregunta": "¿Cuántos globos de papel debemos preparar?",
+    "unidad": "globos",
+    "materiales": "Círculos de papel"
+  },
+  {
+    "titulo": "La competencia de estrellas",
+    "categoria": "Televisión",
+    "icono": "⭐",
+    "cargos": [
+      "Conductora",
+      "Jurado"
+    ],
+    "dialogo": [
+      "¡Hoy todos los equipos del programa tendrán premio!",
+      "Participaron {b} equipos de juguete.",
+      "Cada equipo recibirá {a} estrellas de cartón.",
+      "¡Reparte las estrellas después de calcular cuántas hay que cortar!"
+    ],
+    "pregunta": "¿Cuántas estrellas de cartón necesitamos?",
+    "unidad": "estrellas",
+    "materiales": "Estrellas de papel"
+  },
+  {
+    "titulo": "El conejo y el almacén",
+    "categoria": "Fantasía",
+    "icono": "🐰",
+    "cargos": [
+      "Encargada del almacén",
+      "Conejo vendedor"
+    ],
+    "dialogo": [
+      "Llegaron las zanahorias para tu tienda imaginaria.",
+      "Tenemos {b} cajas de zanahorias de papel.",
+      "Cada caja contiene {a} zanahorias.",
+      "¡Cuenta la mercancía antes de que se me antoje el inventario!"
+    ],
+    "pregunta": "¿Cuántas zanahorias hay en el almacén?",
+    "unidad": "zanahorias",
+    "materiales": "Zanahorias recortadas"
+  },
+  {
+    "titulo": "El espectáculo del pato",
+    "categoria": "Fantasía",
+    "icono": "🦆",
+    "cargos": [
+      "Productora del espectáculo",
+      "Pato actor"
+    ],
+    "dialogo": [
+      "¡Por fin tenemos listo el escenario!",
+      "Necesito {b} escenas para mi gran espectáculo.",
+      "En cada escena usaremos {a} carteles de papel.",
+      "¡Cuenta los carteles y que comience la función!"
+    ],
+    "pregunta": "¿Cuántos carteles se necesitan?",
+    "unidad": "carteles",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "Los dibujos del pajarito",
+    "categoria": "Fantasía",
+    "icono": "🐤",
+    "cargos": [
+      "Artista de la exposición",
+      "Pajarito pintor"
+    ],
+    "dialogo": [
+      "¡Tus dibujos son muy graciosos!",
+      "Quiero preparar {b} paneles para mostrarlos.",
+      "Pondré {a} dibujos en cada panel.",
+      "Cuenta todos los dibujos antes de inaugurar la exposición."
+    ],
+    "pregunta": "¿Cuántos dibujos habrá en la exposición?",
+    "unidad": "dibujos",
+    "materiales": "Papel y lápices"
+  },
+  {
+    "titulo": "El bazar de lazos",
+    "categoria": "Fantasía",
+    "icono": "🐭",
+    "cargos": [
+      "Vendedora de lazos",
+      "Cliente del bazar"
+    ],
+    "dialogo": [
+      "¡Bienvenido al bazar de lazos de juguete!",
+      "Me llevaré {b} lazos para mis muñecos.",
+      "Cada lazo cuesta {a} soles.",
+      "¿Cuánto dinero debo sacar de mi monedero?"
+    ],
+    "pregunta": "¿Cuántos soles cuestan todos los lazos?",
+    "unidad": "soles",
+    "materiales": "Dinero de juguete"
+  },
+  {
+    "titulo": "La exposición de invierno",
+    "categoria": "Fantasía",
+    "icono": "❄️",
+    "cargos": [
+      "Diseñadora de copos",
+      "Muñeco de nieve"
+    ],
+    "dialogo": [
+      "El salón de invierno necesita decoración.",
+      "Tenemos {b} ventanas de cartón.",
+      "Pegaré {a} copos de papel en cada ventana.",
+      "¡Cuenta los copos antes de que empiece la exposición!"
+    ],
+    "pregunta": "¿Cuántos copos de papel debemos cortar?",
+    "unidad": "copos",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "La fiesta de la sabana",
+    "categoria": "Fantasía",
+    "icono": "🦁",
+    "cargos": [
+      "Organizadora de la sabana",
+      "León anfitrión"
+    ],
+    "dialogo": [
+      "Hoy tendremos una fiesta imaginaria en la sabana.",
+      "Preparé {b} zonas para los invitados.",
+      "Cada zona tendrá {a} banderines de papel.",
+      "Calcula todos los banderines y celebremos."
+    ],
+    "pregunta": "¿Cuántos banderines necesitas preparar?",
+    "unidad": "banderines",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "Mariposas en las ventanas",
+    "categoria": "Fantasía",
+    "icono": "🦋",
+    "cargos": [
+      "Decoradora",
+      "Ayudante"
+    ],
+    "dialogo": [
+      "Quiero llenar la casa de mariposas de papel.",
+      "Decoraremos {b} ventanas.",
+      "Pegaré {a} mariposas en cada ventana.",
+      "¡Haz la cuenta antes de que la casa empiece a mover sus tejas!"
+    ],
+    "pregunta": "¿Cuántas mariposas de papel necesita la decoradora?",
+    "unidad": "mariposas",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "Las flores de papel",
+    "categoria": "Fantasía",
+    "icono": "🌸",
+    "cargos": [
+      "Florista",
+      "Organizador de la fiesta"
+    ],
+    "dialogo": [
+      "¡Hoy Quiero decorar el pueblo con flores de papel!",
+      "Tenemos {b} macetas de cartón.",
+      "Pondré {a} flores en cada maceta.",
+      "Cuenta todas las flores para que ninguna maceta quede vacía."
+    ],
+    "pregunta": "¿Cuántas flores de papel hacen falta?",
+    "unidad": "flores",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "La feria de comida",
+    "categoria": "Fantasía",
+    "icono": "🍽️",
+    "cargos": [
+      "Cocinera",
+      "Ayudante de cocina"
+    ],
+    "dialogo": [
+      "¡Mi familia tendrá una feria de comida imaginaria!",
+      "Organicé {b} bandejas para los invitados.",
+      "En cada bandeja pondré {a} arepas de papel.",
+      "Anota cuántas arepas necesitamos antes de empezar."
+    ],
+    "pregunta": "¿Cuántas arepas de papel debemos preparar?",
+    "unidad": "arepas",
+    "materiales": "Panes recortados como arepas"
+  },
+  {
+    "titulo": "El horóscopo de juguete",
+    "categoria": "Astrología y estrellas",
+    "icono": "🔮",
+    "cargos": [
+      "Diseñadora de cartas",
+      "Astrólogo de fantasía"
+    ],
+    "dialogo": [
+      "Quiero ilustrar un horóscopo inventado para una obra de teatro.",
+      "Prepararemos {b} carteles de fantasía.",
+      "Dibujaré {a} estrellas en cada cartel.",
+      "Cuenta todas las estrellas para la función."
+    ],
+    "pregunta": "¿Cuántas estrellas debes dibujar?",
+    "unidad": "estrellas",
+    "materiales": "Papel y lápices"
+  },
+  {
+    "titulo": "Constelaciones en el techo",
+    "categoria": "Astrología y estrellas",
+    "icono": "🌌",
+    "cargos": [
+      "Decoradora del cielo",
+      "Guía de planetario"
+    ],
+    "dialogo": [
+      "¡El planetario de cartón está casi listo!",
+      "Tenemos {b} paneles para dibujar constelaciones inventadas.",
+      "En cada panel colocaré {a} estrellas.",
+      "Calcula todas las estrellas para nuestro cielo de juguete."
+    ],
+    "pregunta": "¿Cuántas estrellas habrá en los paneles?",
+    "unidad": "estrellas",
+    "materiales": "Fichas o estrellas de papel"
+  },
+  {
+    "titulo": "El desfile de sombreros",
+    "categoria": "Fantasía",
+    "icono": "🎩",
+    "cargos": [
+      "Diseñadora de vestuario",
+      "Gato sombrerero"
+    ],
+    "dialogo": [
+      "¡Señor Gato! Sus amigos necesitan accesorios para el desfile.",
+      "Traje {b} cajas de sombreros de papel.",
+      "Cada caja contiene {a} sombreros.",
+      "Cuenta todos los sombreros antes de que llegue el público."
+    ],
+    "pregunta": "¿Cuántos sombreros de papel hay?",
+    "unidad": "sombreros",
+    "materiales": "Papelitos"
+  },
+  {
+    "titulo": "El gato y la biblioteca al revés",
+    "categoria": "Fantasía",
+    "icono": "🐱",
+    "cargos": [
+      "Bibliotecaria",
+      "Gato lector"
+    ],
+    "dialogo": [
+      "¡Señor Gato, los libros se están cayendo de las repisas!",
+      "Los puse en {b} cajas para ordenar la biblioteca.",
+      "Cada caja guarda {a} libros.",
+      "Cuenta los libros y prometo no hacer más piruetas aquí."
+    ],
+    "pregunta": "¿Cuántos libros hay en las cajas?",
+    "unidad": "libros",
+    "materiales": "Cuadernos y fichas"
+  },
+  {
+    "titulo": "El aforo de la discoteca",
+    "categoria": "Seguridad",
+    "icono": "🪩",
+    "cargos": [
+      "Guardia de seguridad",
+      "Administradora"
+    ],
+    "dialogo": [
+      "Antes de abrir la discoteca, necesito saber el aforo.",
+      "Hay {b} salas de baile y todavía están vacías.",
+      "En cada sala pueden bailar como máximo {a} personas.",
+      "Cuenta las entradas para que nadie se quede sin espacio."
+    ],
+    "pregunta": "¿Cuántas personas puedes dejar entrar en total?",
+    "unidad": "personas",
+    "materiales": "Salas dibujadas y fichas de visitantes",
+    "destacada": true
+  },
+  {
+    "titulo": "La veterinaria espacial",
+    "categoria": "Clínica de juguete",
+    "icono": "🐾",
+    "cargos": [
+      "Veterinaria",
+      "Ayudante"
+    ],
+    "dialogo": [
+      "¡Llegó un cachorro de peluche de otro planeta!",
+      "Su ficha de juego dice que pesa {b} kilos.",
+      "Su medicina imaginaria lleva {a} chispas mágicas por kilo.",
+      "Voy a contar las chispas de papel que me pidas."
+    ],
+    "pregunta": "¿Cuántas chispas necesita el peluche en este juego?",
+    "unidad": "chispas",
+    "materiales": "Estrellas de papel y un peluche",
+    "destacada": true
+  },
+  {
+    "titulo": "La clínica de muñecos",
+    "categoria": "Clínica de juguete",
+    "icono": "🩺",
+    "cargos": [
+      "Médica",
+      "Asistente"
+    ],
+    "dialogo": [
+      "¡Vamos a curar la risa del muñeco con una poción de fantasía!",
+      "La balanza de juguete marca {b} kilos.",
+      "La receta del juego indica {a} lunas de papel por kilo.",
+      "Prepararé las lunas que necesites."
+    ],
+    "pregunta": "¿Cuántas lunas de papel lleva la poción?",
+    "unidad": "lunas de papel",
+    "materiales": "Fichas con forma de luna y un muñeco",
+    "destacada": true
+  },
+  {
+    "titulo": "¡Pizzas a domicilio!",
+    "categoria": "Reparto",
+    "icono": "🍕",
+    "cargos": [
+      "Repartidor de pizzas",
+      "Clienta"
+    ],
+    "dialogo": [
+      "¡Buenas noches! Traigo el pedido de la pizzería.",
+      "Pedí {b} pizzas para compartir en familia.",
+      "Cada pizza cuesta {a} soles. El reparto es gratis.",
+      "¡Gracias! Voy a sacar el dinero exacto."
+    ],
+    "pregunta": "¿Cuántos soles debes cobrar por todo el pedido?",
+    "unidad": "soles",
+    "materiales": "Pizzas de cartón y monedas de papel",
+    "destacada": true
+  },
+  {
+    "titulo": "Kilómetros solidarios",
+    "categoria": "Deportes",
+    "icono": "🏃",
+    "cargos": [
+      "Maratonista",
+      "Patrocinadora"
+    ],
+    "dialogo": [
+      "Voy a correr para apoyar un comedor infantil.",
+      "Donaremos {a} soles por cada kilómetro que completes.",
+      "¡Acabo de cruzar la meta! Recorrí {b} kilómetros.",
+      "Cada sol irá a las comidas de los niños que lo necesitan."
+    ],
+    "pregunta": "¿Cuántos soles recaudaste en la carrera?",
+    "unidad": "soles",
+    "materiales": "Una pista en papel y monedas de juguete",
+    "destacada": true
+  },
+  {
+    "titulo": "La combi rumbo al mar",
+    "categoria": "Transporte",
+    "icono": "🚌",
+    "cargos": [
+      "Cobradora",
+      "Conductor"
+    ],
+    "dialogo": [
+      "¡Próxima parada, la playa!",
+      "En este viaje subieron {b} pasajeros.",
+      "Cada pasaje cuesta {a} soles.",
+      "Todos pagaron. ¿Cuánto juntamos?"
+    ],
+    "pregunta": "¿Cuántos soles recibiste por los pasajes?",
+    "unidad": "soles",
+    "materiales": "Fichas y billetes de papel"
+  },
+  {
+    "titulo": "Rescate en la playa",
+    "categoria": "Medio ambiente",
+    "icono": "🐢",
+    "cargos": [
+      "Guardaparque",
+      "Voluntario"
+    ],
+    "dialogo": [
+      "Las tortuguitas necesitan una playa limpia.",
+      "Vinimos {b} voluntarios a recoger residuos.",
+      "Cada voluntario llenó {a} bolsas.",
+      "¡Dejamos la arena limpia!"
+    ],
+    "pregunta": "¿Cuántas bolsas se llenaron en total?",
+    "unidad": "bolsas",
+    "materiales": "Bolsitas de papel y fichas"
+  },
+  {
+    "titulo": "El cine del barrio",
+    "categoria": "Cine",
+    "icono": "🎬",
+    "cargos": [
+      "Boletera",
+      "Espectador"
+    ],
+    "dialogo": [
+      "¡La función está por empezar!",
+      "Necesito {b} entradas para la película.",
+      "La entrada cuesta {a} soles por persona.",
+      "Quiero pagar todas juntas."
+    ],
+    "pregunta": "¿Cuántos soles debes cobrar?",
+    "unidad": "soles",
+    "materiales": "Entradas de papel y monedas"
+  },
+  {
+    "titulo": "A sembrar en los Andes",
+    "categoria": "Agricultura",
+    "icono": "🌱",
+    "cargos": [
+      "Agricultora",
+      "Ayudante"
+    ],
+    "dialogo": [
+      "Hoy plantaremos papas en la chacra.",
+      "Preparé {b} surcos de tierra.",
+      "Pondré {a} semillas en cada surco.",
+      "¡Te ayudo a contarlas!"
+    ],
+    "pregunta": "¿Cuántas semillas necesitas para sembrar todos los surcos?",
+    "unidad": "semillas",
+    "materiales": "Tiras de papel y semillas"
+  },
+  {
+    "titulo": "Un robot para la feria",
+    "categoria": "Robótica",
+    "icono": "🤖",
+    "cargos": [
+      "Ingeniera",
+      "Técnico"
+    ],
+    "dialogo": [
+      "¡Nuestros robots ya pueden bailar!",
+      "Quedan {b} robots por armar.",
+      "Cada robot necesita {a} engranajes.",
+      "Revisaré si hay suficientes en el taller."
+    ],
+    "pregunta": "¿Cuántos engranajes se necesitan?",
+    "unidad": "engranajes",
+    "materiales": "Robots dibujados y botones"
+  },
+  {
+    "titulo": "La feria del anticucho",
+    "categoria": "Cocina",
+    "icono": "🍢",
+    "cargos": [
+      "Cocinera",
+      "Mozo"
+    ],
+    "dialogo": [
+      "¡Ya está caliente la parrilla!",
+      "Acaban de pedir {b} platos.",
+      "Cada plato lleva {a} palitos de anticucho.",
+      "¡Voy por las salsas!"
+    ],
+    "pregunta": "¿Cuántos palitos debes preparar?",
+    "unidad": "palitos",
+    "materiales": "Platos y palitos de papel"
+  },
+  {
+    "titulo": "Un mural bajo el mar",
+    "categoria": "Arte",
+    "icono": "🐠",
+    "cargos": [
+      "Artista",
+      "Asistente"
+    ],
+    "dialogo": [
+      "¡El mural del colegio tendrá un arrecife!",
+      "Quedan {b} peces por pintar.",
+      "Pintaré {a} rayas en cada pez.",
+      "Voy a preparar los colores."
+    ],
+    "pregunta": "¿Cuántas rayas pintarás en esos peces?",
+    "unidad": "rayas",
+    "materiales": "Peces dibujados y colores"
+  },
+  {
+    "titulo": "La excursión a la Luna",
+    "categoria": "Exploración",
+    "icono": "🚀",
+    "cargos": [
+      "Astronauta",
+      "Piloto"
+    ],
+    "dialogo": [
+      "¡Encontramos cristales brillantes!",
+      "Llevamos {b} cajas vacías en la nave.",
+      "Cada caja tiene espacio para {a} cristales.",
+      "Las llenaremos todas antes de volver."
+    ],
+    "pregunta": "¿Cuántos cristales traerás a la Tierra?",
+    "unidad": "cristales",
+    "materiales": "Cajitas dibujadas y cuentas"
+  },
+  {
+    "titulo": "Postres para la feria",
+    "categoria": "Pastelería",
+    "icono": "🧁",
+    "cargos": [
+      "Pastelera",
+      "Ayudante"
+    ],
+    "dialogo": [
+      "¡Llegó el pedido de la feria!",
+      "Hay que llenar {b} bandejas.",
+      "Pondré {a} pastelitos en cada bandeja.",
+      "Todos llevarán chocolate."
+    ],
+    "pregunta": "¿Cuántos pastelitos vas a hornear?",
+    "unidad": "pastelitos",
+    "materiales": "Bandejas y círculos de cartón"
+  },
+  {
+    "titulo": "Un tren de alpacas",
+    "categoria": "Turismo",
+    "icono": "🦙",
+    "cargos": [
+      "Guía de turismo",
+      "Maquinista"
+    ],
+    "dialogo": [
+      "¡Hoy las alpacas viajan en tren!",
+      "Enganché {b} vagones para ellas.",
+      "En cada vagón viajan {a} alpacas.",
+      "¡Todas a bordo!"
+    ],
+    "pregunta": "¿Cuántas alpacas viajan en el tren?",
+    "unidad": "alpacas",
+    "materiales": "Vagones dibujados y fichas"
+  }
+]

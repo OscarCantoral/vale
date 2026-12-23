@@ -1,0 +1,101 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const M=require('../src/motor.js');
+const historias=require('../src/historias.json');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+assert(html.includes(JSON.stringify(historias)));
+assert(!html.includes("location.hash")&&!html.includes("navigator.clipboard"));
+assert.equal(new Set(historias.map(h=>h.titulo)).size,historias.length);
+for(const h of historias){
+  assert.equal(h.cargos.length,2);
+  assert.equal(h.dialogo.length,4);
+  assert(!/[0-9]/.test(h.dialogo.join(' ')+h.pregunta));
+  assert.deepEqual(h.dialogo.join(' ').match(/\{[ab]\}/g).sort(),['{a}','{b}']);
+}
+assert.equal(M.letras(16),'dieciséis');
+assert.equal(M.letras(81),'ochenta y uno');
+assert.equal(M.letras(42),'cuarenta y dos');
+assert(M.esPalabra('  DIECISEIS ',16));
+assert(M.esPalabra('veinticuatro',24));
+assert(!M.esPalabra('24',24));
+const cuentas=[[13,14,15,15],[13,14,15,17,17,20],[13,14,15,17,17,19,19,19,23]];
+const casos=new Set();
+for(const [d,n] of M.niveles.entries()){
+  const tiempos=new Set(), formatos=new Set(), vacios=new Set(), cantidades=new Set();
+  function permitido(p){
+    for(const f of [p.a,p.b])assert(f>=2&&f<=n.max&&Number.isInteger(f));
+  }
+  for(let t=0;t<350;t++){
+    const camino=M.camino(d,historias);
+    assert.deepEqual(camino.map(e=>e.retos.length),cuentas[d]);
+    assert.equal(camino.at(-1).tabla,null);
+    const minijuegos=camino.at(-1).retos.filter(q=>q.juego);
+    assert(minijuegos.length>=1&&minijuegos.length<=8);
+    assert.equal(minijuegos.length,new Set(minijuegos.map(q=>q.tipo)).size);
+    cantidades.add(minijuegos.length);
+    for(const [j,etapa] of camino.entries()){
+      if(etapa.tabla){
+        assert.equal(etapa.tabla,j+2);
+        assert.deepEqual(etapa.retos.slice(0,9).map(r=>r.b).sort(),M.rango(9,1));
+      }
+      for(const q of etapa.retos){
+        if(q.juego){
+          assert.equal(etapa.tabla,null);
+          assert(d===0?q.segundos===0:q.segundos>n.reloj[1]);
+          casos.add(d+'-'+q.tipo);
+          if(q.tipo==='memoria'){
+            assert.equal(q.pares.length,n.pares);
+            assert.equal(new Set(q.abajo).size,n.pares);
+            assert(q.abajo.some((n,i)=>n!==M.producto(q.pares[i])));
+            q.pares.forEach(p=>{permitido(p);assert(q.abajo.includes(M.producto(p)))});
+          }else if(q.tipo==='cuadro'){
+            const limit=[56,72,81][d];
+            vacios.add(q.huecos.length);
+            assert(q.huecos.length>0&&q.huecos.length<=limit);
+            assert.equal(q.huecos.length,new Set(q.huecos).size);
+            q.huecos.forEach(i=>{const p=M.celda(i);assert(p.a<=n.max||p.b<=n.max)});
+          }else if(q.tipo==='tres'){
+            assert.equal(q.casillas.length,9);q.casillas.forEach(permitido);
+          }else if(q.tipo==='puente'){
+            assert.equal(q.filas.length,[4,8,16][d]);
+            for(const fila of q.filas){
+              fila.forEach(permitido);
+              assert.equal(fila.filter(p=>M.producto(p)===p.valor).length,1);
+            }
+          }else if(q.tipo==='caja'){
+            assert.equal(q.lista.length,[3,6,9][d]);q.lista.forEach(permitido);
+            assert.equal(new Set(q.lista.map(p=>p.item)).size,n.productos);
+          }else assert.equal(q.rondas,[2,5,8][d]);
+          continue;
+        }
+        tiempos.add(q.segundos);formatos.add(q.tipo);
+        assert(d===0?q.segundos===0:q.segundos>=n.reloj[0]&&q.segundos<=n.reloj[1]);
+        if(etapa.tabla){
+          assert.equal(q.a,etapa.tabla);assert(q.b>=1&&q.b<=9);
+          if(q.b===1)assert.equal(q.tipo,'directa');
+        }else permitido(q);
+        if(q.opciones){
+          assert.equal(new Set(q.opciones).size,4);
+          assert.equal(q.opciones.filter(x=>x===M.producto(q)).length,1);
+        }
+        if(q.tipo==='verificar')assert(q.valor>0&&q.valor<=81);
+        if(q.escena!==undefined)assert(historias[q.escena]);
+        assert(M.esperada(q)>0&&Number.isInteger(M.esperada(q)));
+        assert(M.esPalabra(M.letras(M.producto(q)),M.producto(q)));
+      }
+    }
+  }
+  assert.equal(tiempos.size,[1,31,16][d]);
+  assert.equal(formatos.size,9);
+  assert(vacios.has([56,72,81][d]));
+  assert(cantidades.has(1)&&cantidades.has(8));
+  console.log(n.nombre,'·',cuentas[d].reduce((a,b)=>a+b),'retos · 350 recorridos correctos');
+}
+assert.equal(casos.size,24);
+assert.deepEqual(M.ganadora(['X','','','','X','','','','X']),[0,4,8]);
+assert.equal(M.ganadora(['X','X','O','O','O','X','X','O','X']),undefined);
+for(let i=0;i<100;i++){
+  assert([3,4,6].includes(M.jugada(['X','O','O','','','X','','X','O'],i%3,i%4,1)));
+}
+console.log('Pruebas superadas.',historias.length,'guiones y',casos.size,'combinaciones de nivel y minijuego.');
