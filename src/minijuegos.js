@@ -88,6 +88,8 @@ function resumenJuego(q){
 function agotadoJuego(){
   const q=actual(),m=s.m;
   let par=q.accion?q.retos[m.i]:q.tipo==='sopa'?q.objetivos[m.i]:q.tipo==='boveda'?q.pistas[m.i]:null;
+  if(enPista(q.tipo))par=actualPista(m)?.p;
+  if(q.tipo==='zombis')par=q.retos[m.frente.find(z=>z.estado==='zombi')?.indice];
   if(q.tipo==='tres'&&m.elegida!==null)par=q.casillas[m.elegida];
   if(q.tipo==='cuadro')par=M.celda(m.seleccion);
   if(q.tipo==='puente')par=q.filas[m.i].find(p=>p.valor===M.producto(p));

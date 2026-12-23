@@ -719,16 +719,7 @@ nav [data-accion=efectos][aria-pressed=true]{color:#ffe07a}
 .enemigo canvas{display:block;width:100%;height:100%}
 .enemigo .valor{position:absolute;left:46%;top:5%;transform:translate(-50%,-104%);color:#27204e;background:#fff6c7;border:3px solid #ffce55;border-radius:11px;padding:3px 10px;font-size:clamp(20px,6cqw,31px);box-shadow:0 3px 5px #11092e60}
 .arma{position:absolute;left:37%;bottom:-16%;width:30%;height:49%;object-fit:contain;transform:rotate(-12deg);transform-origin:bottom center}
-.tiro .arma{animation:retroceso .36s}
 .destello{position:absolute;display:none;top:65%;left:51%;width:17%;aspect-ratio:1;clip-path:polygon(50% 0,61% 31%,87% 12%,70% 41%,100% 50%,67% 61%,84% 93%,55% 70%,32% 100%,32% 64%,0 71%,28% 46%,3% 20%,36% 33%);background:#fff385}
-.tiro .destello{display:block;animation:flash .29s ease-out forwards}
-.tiro .valor,.mordida .valor{display:none}
-.tiro .enemigo{animation:retroceder .85s ease-in forwards}
-.mordida .enemigo{top:13%!important;transform-origin:46% 20%;transform:translate(-50%,0) scale(1.52)}
-.mordida{box-shadow:inset 0 0 39px 13px #f6374c}
-@keyframes retroceder{to{transform:translate(-50%,50%) rotate(-19deg);opacity:.36}}
-@keyframes retroceso{40%{transform:rotate(-31deg)}}
-@keyframes flash{100%{transform:scale(1.9);opacity:0}}
 .baile .zona{background:radial-gradient(ellipse at bottom,#7841d3,#272559 64%,#1b173f)}
 .pistaBaile{position:absolute;inset:-18%;background:repeating-linear-gradient(90deg,#89e8ff4a 0 2px,transparent 2px 55px),repeating-linear-gradient(0deg,#89e8ff40 0 2px,transparent 2px 48px);transform:perspective(225px) rotateX(34deg);animation:bailar .85s linear infinite}
 @keyframes bailar{to{background-position:0 -48px}}
@@ -752,7 +743,7 @@ nav [data-accion=efectos][aria-pressed=true]{color:#ffe07a}
 .vuelo.pos0 .valor{background:#ffe265;box-shadow:0 0 0 3px #fff}
 .vuelo:not(.pos0){opacity:.78}
 .sosten{position:absolute;left:11%;width:17%;height:24%;transform:translate(-50%,0);z-index:3}
-.sujeto{width:106%;left:50%;height:113%;top:-48%;color:#ffae39}
+.sujeto{width:106%;left:50%;height:113%;top:-48%}
 .sosten.avanza{left:36%;top:40%!important;transition:left .44s ease-out,top .44s ease-out}
 
 .sosten.avanza .sujeto{display:none}
@@ -761,7 +752,6 @@ nav [data-accion=efectos][aria-pressed=true]{color:#ffe07a}
 .travesia .vuelo.pos0{left:11%!important;top:27%!important;transition:left .41s .45s,top .41s .45s;animation:none;filter:none}
 .travesia .vuelo.pos1{top:23%!important;transition:top .41s .45s}
 .travesia .vuelo.pos2{top:34%!important;transition:top .41s .45s}
-.orilla.izquierda+.sosten .sujeto{color:#be86f9}
 @keyframes cambiarGlobo{to{margin-left:-25%}}
 
 .sosten.caida{transform:translate(-50%,90%) rotate(-10deg);transition:transform .4s}
@@ -941,6 +931,100 @@ body:has(dialog[open]) .zona *{animation-play-state:paused!important}
 @keyframes compas{50%{box-shadow:0 0 22px #6fffe5;border-color:white}100%{translate:0 -15px;opacity:.4}}
 @keyframes fueraRitmo{to{translate:0 -36px;rotate:9deg;opacity:0}}
 .reducido .vapor{display:none}
+/* El espacio de juego se mantiene fijo. Cada pieza se desplaza por separado. */
+.trafico,.horda{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.trafico{z-index:1}
+.trafico .movil{transition:opacity .24s,filter .22s}
+.trafico .lejana{opacity:.64;filter:saturate(.77)}
+.trafico .pasada{opacity:.21;filter:grayscale(.6)}
+.trafico .capturado,.reducido .trafico .capturado{opacity:0;animation:atrapado .24s ease-out forwards}
+@keyframes atrapado{from{opacity:1;scale:1}to{opacity:0;scale:.64}}
+.carrera .zona,.cesta .zona,.avion .zona{touch-action:none;overflow:clip;cursor:grab}
+.carrera .zona:active,.cesta .zona:active,.avion .zona:active{cursor:grabbing}
+.carrera .piloto,.cesta .piloto,.avion .piloto{transition:none}
+.mandos .mando{touch-action:none;-webkit-touch-callout:none}
+.carrera .zona{height:clamp(313px,53svh,555px)}
+.carrera .partidaAccion{max-width:500px}
+.cesta .zona{height:clamp(294px,47svh,475px)}
+.avion .zona{height:clamp(265px,44svh,442px)}
+.carrera .rival,.carrera .jugador{width:min(14.7%,66px);height:16%;max-height:102px}
+.carrera .jugador{bottom:3%}
+.carrera .rival .valor{font-size:clamp(16px,5.3cqw,23px);padding:1px 4px}
+.asfalto i,.asfalto:before,.asfalto:after{animation:none;background-position:0 var(--avance,0px)}
+.asfalto{background:linear-gradient(90deg,#242b42,#42495e 16%,#323b51 48%,#42495e 84%,#242b42)}
+.asfalto i{opacity:.75;width:3px}
+.asfalto i:first-child{left:23%}
+.asfalto i+i{left:76%}
+.asfalto:after,.asfalto:before{width:7px}
+.arcen{position:absolute;inset:0 49.6%;background:repeating-linear-gradient(#ffffffad 0 33px,transparent 33px 66px);background-position:0 var(--avance,0px)}
+.cesta .jugador{width:min(24%,110px);bottom:0;height:18%}
+.cesta .jugador .valor{top:57%;font-size:clamp(14px,4.5cqw,21px);white-space:nowrap}
+.cesta .pelota{width:clamp(38px,13.4cqw,62px)}
+.trafico .pelota .valor,.trafico .esfera .valor{font-size:clamp(17px,5.6cqw,25px)}
+.salto .esfera{width:clamp(40px,14cqw,67px)}
+.salto .corredor{z-index:2}
+.avion .avioneta{width:20%;max-width:114px;left:14%}
+.avion .nubeOpcion{width:clamp(66px,23%,122px);height:11%;min-height:30px}
+.nubeOpcion .valor{font-size:clamp(16px,5cqw,26px);color:#1a3870}
+.brisas{position:absolute;inset:0;opacity:.32;background:radial-gradient(ellipse 36px 2px at 40% 35%,#fff,transparent),radial-gradient(ellipse 49px 2px at 70% 64%,#fff,transparent);background-size:55% 100%;animation:viento 6.3s linear infinite}
+@keyframes viento{to{background-position:-122.22% 0}}
+.aciertoCorto,.errorCorto{border-radius:10px;padding:4px 8px;font-variant-numeric:tabular-nums;line-height:1.14}
+.aciertoCorto{background:#cdf8eb;color:#09674d}
+.errorCorto{background:#ffe3eb;color:#9f1a48}
+.partidaAccion .guiaAccion{padding-block:4px;min-height:25px}
+.avion .objetivo,.carrera .objetivo,.cesta .objetivo,.salto .objetivo{min-height:40px}
+.avion .objetivo span,.carrera .objetivo span,.cesta .objetivo span,.salto .objetivo span{font-size:clamp(13px,3.55vw,16px)}
+/* Todas las etapas de un globo comparten la misma tinta, incluso el que sostiene al ninja. */
+.ninja .zona .vuelo,.ninja .zona .sujeto{--bola:#ffda32;color:#ffda32;opacity:1}
+.ninja .zona .vuelo.pos0{filter:drop-shadow(0 0 7px #fffbd4)}
+.ninja .vuelo.pos0 .valor{background:#34296c;color:#fff;box-shadow:0 0 0 2px white}
+.ninja .vuelo.pos0:after{content:"";position:absolute;left:calc(50% - 7px);top:-6px;border:7px solid transparent;border-top:10px solid #34296c;filter:drop-shadow(0 2px #fff)}
+.ninja .travesia .vuelo.pos0:after,.ninja .aSalvo .vuelo.pos0:after{display:none}
+/* El arma se mantiene en primer plano mientras siguen caminando otros zombis. */
+.zombis .zona{height:clamp(256px,38svh,386px)}
+.horda .enemigo{transform:translate(-46%,-8%)}
+.horda .enemigo .valor{font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:0}
+.horda[data-cantidad="3"] .valor{font-size:clamp(17px,5.4cqw,26px);padding:4px 6px;border-width:2px}
+.horda[data-cantidad="2"] .valor{font-size:clamp(19px,6cqw,28px)}
+.horda .peligro .valor{color:#9a1f45;background:#ffebec;border-color:#ff7189}
+.zombis .arma{z-index:12}
+.zombis .destello{display:block;opacity:0;z-index:13;pointer-events:none}
+.horda .acertado .valor,.horda .muerde .valor{display:none}
+.horda .acertado{animation:bajaZ .66s ease-in forwards}
+.horda .muerde{transform-origin:46% 21%;animation:ataqueZ .81s ease-out forwards}
+.horda .enemigo.acertado canvas,.horda .enemigo.muerde canvas{animation:none}
+@keyframes bajaZ{to{transform:translate(-47%,50%) rotate(-17deg);opacity:0}}
+@keyframes ataqueZ{0%{transform:translate(-46%,-7%)}35%,70%{transform:translate(-46%,-7%) scale(1.29)}100%{transform:translate(-46%,12%) scale(1.44);opacity:0}}
+.zombis .ritmo{z-index:15}
+.baile .pulsos i{animation-duration:var(--pulso,.7s)}
+.baile .pistaBaile{animation-duration:calc(1.4 * var(--pulso,.7s))}
+.baile .notaActual{transition:opacity .12s}
+.baile .proxima{top:150%}
+.baile .notaJuego.aTiempo,.baile .notaJuego.fuera{z-index:1}
+@media(max-width:600px){
+ .carrera .zona{height:clamp(318px,calc(100svh - 391px),510px)}
+ .cesta .zona{height:clamp(272px,calc(100svh - 390px),435px)}
+ .avion .zona{height:clamp(265px,calc(100svh - 388px),415px)}
+ .zombis .zona{height:clamp(215px,calc(100svh - 428px),328px)}
+ .mixta .partidaAccion .objetivo{min-height:37px}
+ .zombis .partidaAccion .guiaAccion{margin:4px auto 7px}
+}
+@media(max-height:715px){
+ body:has(.partidaAccion) #barra{height:53px}
+ .panel:has(.partidaAccion){padding:10px 11px 12px}
+ .partidaAccion .objetivo{margin:4px 0 6px;min-height:32px}
+ .partidaAccion .mandos{margin-top:9px}
+ .partidaAccion .datosAccion{margin:4px 1px}
+}
+
+/* Entrada y salida de figuras en el mismo escenario. */
+.turnoVisual{display:contents}
+.canon .globoTiro{top:-9%}
+.retirar .globoTiro,.retirar .animal{opacity:0;transition:opacity .28s ease-in}
+.retirar .animal{scale:1 .18;transition:scale .29s ease-in,opacity .28s ease-in}
+.ninja .sosten{top:39%}
+.baile .notaActual{top:89%}
+.baile .notaJuego.fuera{opacity:.6}
 </style>
 </head>
 <body>
@@ -968,9 +1052,9 @@ const Motor = (() => {
   const cantidades = [0,0,13,14,15,17,17,19,19,19];
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const nuevos={
-    avion:['Vuelo entre nubes','✈️',[5,8,12],'Usa ↑ y ↓ para llevar el avión a la nube correcta. A veces buscas el producto y otras veces la operación. Puedes cambiar de altura hasta llegar a las nubes.'],
-    cesta:['Canasta de números','🏀',[5,8,12],'Mueve la canasta con ← y →. Atrapa la pelota que resuelve la operación de la canasta. Cada pelota equivocada te cuesta una vida.'],
-    carrera:['Pista relámpago','🏎️',[5,8,12],'Cambia de carril con ← y →. Alcanza el auto del resultado correcto y evita los demás. Un choque equivocado cuesta una vida.'],
+    avion:['Vuelo entre nubes','✈️',[5,8,12],'Mantén ↑ o ↓ para volar hacia la nube correcta del grupo más cercano. A veces buscas el producto y otras veces la operación. También puedes deslizar el dedo sobre el cielo.'],
+    cesta:['Canasta de números','🏀',[5,8,12],'Mantén ← o → o desliza el dedo para atrapar la pelota correcta del grupo más cercano. Una pelota equivocada o dejar pasar la correcta cuesta una vida.'],
+    carrera:['Pista relámpago','🏎️',[5,8,12],'Mantén ← o → o desliza el dedo para alcanzar el auto correcto del grupo más cercano. Si te equivocas o lo dejas pasar, pierdes una vida.'],
     salto:['Dino salto','🦖',[4,7,10],'Salta con Espacio o con el botón. Recoge los resultados correctos y esquiva los demás. Para alcanzar un número alto, salta cuando se acerque a la marca en el suelo.'],
     canon:['Cañón de globos','🎯',[5,8,12],'Apunta con ← y → y dispara con Espacio. Revienta el globo correcto antes de que la fila toque el suelo. Un disparo errado o una fila perdida cuestan una vida.'],
     tren:['Tren de mercancías','🚂',[4,6,9],'Toca el globo con la operación que da el número del vagón. Suéltalo justo cuando el vagón vaya a pasar por debajo. Perder la carga o elegir mal cuesta una vida.'],
@@ -979,7 +1063,7 @@ const Motor = (() => {
     candado:['Candados secretos','🔐',[1,2,3],'Cada pista esconde un dígito de la clave. Sube o baja las ruedas con las flechas y prueba el código para abrir cada candado.'],
     boveda:['La bóveda','🗝️',[3,6,10],'Resuelve la pista marcada y gira tantos pasos como indique el resultado. La flecha indica el sentido. Mantén pulsado para girar rápido. Confirma cada giro por separado.'],
     topos:['Topos a la vista','🌱',[4,8,12],'Toca el topo que tiene el producto correcto antes de que se esconda. Cada golpe equivocado cuesta una vida.'],
-    zombis:['Invasión zombi','🧟',[5,10,15],'Resuelve la operación antes de la mordida. Al escribir el número correcto, tu pistola dispara sola. Si te muerden, pierdes una vida y llega el siguiente zombi.'],
+    zombis:['Invasión zombi','🧟',[7,14,20],'Resuelve las operaciones antes de que te muerdan. Puedes responderlas en cualquier orden. La pistola dispara sola al zombi del resultado que escribas. Cada mordida cuesta una vida.'],
     baile:['Ritmo de números','🎵',[18,25,30],'Resuelve cada operación antes de que cruce la línea. La respuesta se envía al completar las cifras. Un error o dejar pasar la tarjeta cuenta como un fallo.'],
     ninja:['Ninja en las alturas','🥷',[5,8,12],'Calcula el producto del globo marcado. El ninja se cuelga en cuanto escribes la respuesta correcta. Avanza antes de caer al agua y llega a la otra orilla.']
   };
@@ -1033,6 +1117,41 @@ const Motor = (() => {
       if(bien)return {lado,objetivos,celdas:celdas.map(c=>c||elegir(abecedario))};
     }
   }
+  // La última oleada solo incluye los zombis que faltan para completar el total.
+  function oleadas(d,n){
+    if(!d)return Array(n).fill(1);
+    if(d===2)return rango(Math.ceil(n/3)).map(i=>Math.min(3,n-i*3));
+    const tandas=[];
+    // En Intermedio ambas formaciones aparecen, en un orden diferente en cada partida.
+    if(n>=3){tandas.push(1,2);n-=3}
+    while(n>0){const k=Math.min(n,azar(1,2));tandas.push(k);n-=k}
+    return barajar(tandas);
+  }
+  function poblarZombis(g,d,desde=0){
+    // Evita resultados idénticos y prefijos como 6 y 63. Así se puede disparar
+    // de inmediato, sin elegir un objetivo ni pulsar Intro.
+    g.oleadas=oleadas(d,g.meta-desde);
+    g.retos=g.retos.slice(0,desde);
+    for(const tam of g.oleadas){
+      const usados=[];
+      for(const p of ruedaDePares(niveles[d].max)){
+        const n=String(producto(p));
+        if(usados.some(v=>n.startsWith(v)||v.startsWith(n)))continue;
+        usados.push(n);g.retos.push(p);
+        if(usados.length===tam)break;
+      }
+    }
+  }
+  function tiempoPaso(d,i,meta){
+    const avance=Math.min(1,i/(meta-1));
+    return demoras.baile[d]-[0,1.7,1.6][d]*avance;
+  }
+  function rapidez(tipo,d,avance){
+    // Porcentaje de pista por segundo. La aceleración de Avanzado es mayor al inicio.
+    const x=Math.max(0,Math.min(1,avance));
+    const base=tipo==='cesta'?[11.6,12,16]:[10.5,11.2,15];
+    return base[d]+(d===1?6*x:d===2?11*(1-(1-x)**1.6):0);
+  }
   function ampliar(g,d){
     const tipo=g.tipo,max=niveles[d].max,n=nuevos[tipo][2][d];
     g.meta=n;
@@ -1041,6 +1160,7 @@ const Motor = (() => {
       g.vidas=tipo==='baile'?[13,9,5][d]:['zombis','ninja'].includes(tipo)?[9,6,3][d]:[7,5,3][d];
       g.lapso=demoras[tipo][d];
       g.retos=grupo(max,n);
+      if(tipo==='zombis')poblarZombis(g,d);
       g.inverso=azar(0,1);
       const margen=['tren','salto','topos'].includes(tipo)?2.8:1.2;
       return Math.max(65,Math.ceil((n+g.vidas)*g.lapso*margen+12));
@@ -1270,7 +1390,7 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,modos,SUPER,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,SUPER,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;
@@ -1494,6 +1614,7 @@ function ayuda(){
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
+  soltarDireccion();
   if(!s||modal.open)return;
   if(s.pantalla==='fin'){inicio();return}
   descontar();completarAccion();
@@ -1510,7 +1631,7 @@ function partida(d,nueva=false,repaso=null){
     s=existente;
     if(!s.version){
       // Mantiene el marcador y la posición. Cambian las actividades pendientes de la edición anterior.
-      s.version=5;s.ruta=M.camino(d,historias);
+      s.version=6;s.ruta=M.camino(d,historias);
       s.errores=s.errores.filter(({q})=>q.tipo!=='cuadro'&&q.a!==1&&q.b!==1);
       if(s.pantalla==='lectura')siguiente();
       else if(s.pantalla==='entre'){guardar();render()}
@@ -1518,9 +1639,10 @@ function partida(d,nueva=false,repaso=null){
       aviso('Conservamos tu avance y renovamos los retos pendientes.');
       return;
     }
+    if(s.version<6)actualizarPartida();
     render();return;
   }
-  s={d,version:5,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
+  s={d,version:6,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
      puntos:0,racha:0,mejor:0,errores:[],repaso:!!repaso};
   comenzar();
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
@@ -1579,6 +1701,9 @@ function render(){
   const conEstado=!['entre','fin'].includes(s.pantalla);
   if(conEstado&&actual().tipo==='zombis')cargarSprites();
   app.innerHTML=`<div class="escenario">${conEstado?progreso():''}<section class="panel">${html}</section></div>`;
+  if(s.pantalla==='reto'&&actual().tipo==='zombis'){
+    mostrarHorda(actual(),s.m);pintarSprite($('.arma'),'pistola');
+  }
   subir();activarTiempo();
   if(!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
 }
@@ -1865,6 +1990,8 @@ function resumenJuego(q){
 function agotadoJuego(){
   const q=actual(),m=s.m;
   let par=q.accion?q.retos[m.i]:q.tipo==='sopa'?q.objetivos[m.i]:q.tipo==='boveda'?q.pistas[m.i]:null;
+  if(enPista(q.tipo))par=actualPista(m)?.p;
+  if(q.tipo==='zombis')par=q.retos[m.frente.find(z=>z.estado==='zombi')?.indice];
   if(q.tipo==='tres'&&m.elegida!==null)par=q.casillas[m.elegida];
   if(q.tipo==='cuadro')par=M.celda(m.seleccion);
   if(q.tipo==='puente')par=q.filas[m.i].find(p=>p.valor===M.producto(p));
@@ -2545,7 +2672,14 @@ const carril=i=>[17,50,83][i];
 const esTeclado=t=>['ninja','baile','zombis'].includes(t);
 const duracion=(q)=>q.lapso*(s.repaso?1.6:1);
 function prepararAccion(q,m){
-  Object.assign(m,{vidas:q.vidas,t:0,rutaTren:0,turno:0,entrada:'',pos:1,rachaDino:0,anterior:null});
+  Object.assign(m,{vidas:q.vidas,t:0,rutaTren:0,turno:0,entrada:'',pos:1});
+  if(enPista(q.tipo))return iniciarPista(q,m);
+  if(q.tipo==='zombis'){
+    // Al repasar una partida migrada se vuelve a jugar la invasión completa.
+    if(!q.oleadas||q.oleadas.reduce((n,x)=>n+x,0)!==q.meta)M.poblarZombis(q,dificultad(q));
+    return iniciarOleada(q,m);
+  }
+  if(q.tipo==='baile'){m.ultimoPaso=0;return}
   prepararTurno(q,m);
 }
 function prepararTurno(q,m){
@@ -2553,15 +2687,7 @@ function prepararTurno(q,m){
   m.turno++;m.t=0;m.entrada='';m.disparo=null;m.brinca=null;m.acierto=null;
   const posibles=M.cartas(max,64).filter(o=>M.producto(o)!==valor);
   const orden=n=>M.barajar([p,...posibles.slice(0,n-1)]);
-  m.objetivos=orden(q.tipo==='avion'?2:3);
-  if(q.tipo==='avion'){
-    m.pos=-1;m.inverso=!!((q.inverso+m.i)%2);
-  }
-  if(q.tipo==='salto'){
-    m.correcto=m.rachaDino>=1||Math.random()>.48;
-    m.altura=M.elegir([0,0,1,2]);m.numero=m.correcto?valor:M.producto(posibles[0]);
-    m.tocado=false;
-  }
+  m.objetivos=orden(3);
   if(q.tipo==='topos'){
     const n=[3,4,5][dificultad(q)],indices=M.barajar(M.rango(dificultad(q)?9:6));
     m.objetivos=orden(n);m.agujeros=indices.map((_,i)=>indices.indexOf(i)<n?indices.indexOf(i):-1);
@@ -2582,48 +2708,15 @@ function controles(q,m){
     b('mover',av?'↑':'←',-1,av?'Arriba':'Izquierda')+extra+b('mover',av?'↓':'→',1,av?'Abajo':'Derecha');
   return `<div class="mandos">${controles}</div>`;
 }
-function pantallaAccion(q,m){
-  const t=q.tipo, p=q.retos[m.i],f=formulaCorta(p),valor=M.producto(p);
-  const numeral=v=>`<b class="valor">${v}</b>`;
-  const opciones=(clase,fn)=>m.objetivos.map((obj,i)=>`<div class="${clase} movil pos${i}" style="left:${carril(i)}%">${fn(obj,i)}</div>`).join('');
-  const objetivo=t==='tren'?'Vagón · '+valor:t==='avion'&&m.inverso?valor:f+' = ?';
-  const pide=['avion','carrera','salto','topos','canon','cesta','tren'].includes(t);
-  const info=({
-    avion:'Elige tu altura',carrera:'Alcanza el auto correcto',cesta:'Atrapa la pelota correcta',
-    canon:'Apunta y dispara',salto:'Atrapa el resultado y esquiva los demás',
-    tren:'Suelta la carga al pasar',topos:'¡Toca el topo correcto!',
-    zombis:'Resuelve antes de la mordida',ninja:'Resuelve el globo marcado',baile:'Responde antes de la línea'
-  })[t];
+const numeral=v=>`<b class="valor">${v}</b>`;
+function objetosDeTurno(q,m){
+  const t=q.tipo;
   let elementos='';
-  if(t==='avion'){
-    elementos=m.objetivos.map((o,i)=>`<div class="nubeOpcion movil" style="top:${i?75:28}%">${m.inverso?formulaCorta(o):M.producto(o)}</div>`).join('')+
-      `<div class="avioneta piloto" style="top:${m.pos===-1?51:m.pos?75:28}%">${piezas.avion}</div>`;
-  }
-  if(['cesta','carrera','canon'].includes(t)){
-    elementos=opciones(t==='cesta'?'pelota':t==='canon'?'globoTiro':'rival',(o,i)=>
-      (t==='carrera'?auto(['#ffd952','#ff874a','#49dbca'][i]):'')+numeral(M.producto(o)));
-    if(t==='canon')elementos+='<span class="bala"></span>';
-    elementos+=`<div class="piloto jugador" style="left:${carril(m.pos)}%">${t==='carrera'?auto('#9367fa'):piezas[t]}${t==='carrera'?'':numeral(f)}</div>`;
-  }
-  if(t==='salto'){
-    elementos=`<div class="sendero"></div><div class="saltaAqui"></div><div class="corredor">${piezas.dino}</div><div class="esfera movil">${m.numero}</div>`;
-  }
-  if(t==='tren'){
-    elementos=`<div class="rieles"></div>
-     ${m.objetivos.map((o,i)=>boton('soltar',piezas.globo+numeral(formulaCorta(o)),'aerostato pos'+i,i,`style="left:${carril(i)}%" aria-label="Soltar ${formulaCorta(o)}"`)).join('')}
-     <div class="locomotora"><span class="vapor" aria-hidden="true"><i></i><i></i><i></i></span>${piezas.tren}${numeral(valor)}</div>
-     <div class="carga" hidden></div>`;
+  if(t==='canon'){
+    elementos=m.objetivos.map((o,i)=>`<div class="globoTiro movil pos${i}" style="left:${carril(i)}%">${numeral(M.producto(o))}</div>`).join('')+'<span class="bala"></span>';
   }
   if(t==='topos'){
     elementos=`<div class="madrigueras">${m.agujeros.map((j,i)=>`<div class="hoyo">${j<0?'':boton('golpe',piezas.topo+numeral(M.producto(m.objetivos[j])),'animal',j,`aria-label="Topo ${M.producto(m.objetivos[j])}"`)}</div>`).join('')}</div>`;
-  }
-  if(t==='zombis'){
-    elementos=`<div class="enemigo"><canvas width="560" height="560" data-dibujo="zombi" aria-label="Zombi"></canvas>${numeral(f)}</div>
-      <canvas class="arma" data-dibujo="pistola" width="300" height="357" aria-hidden="true"></canvas><i class="destello"></i>`;
-  }
-  if(t==='baile'){
-    const otra=q.retos[m.i+1];
-    elementos=`<div class="corte"></div><div class="notaJuego">${f}</div>${otra?`<div class="notaJuego proxima">${formulaCorta(otra)}</div>`:''}<div class="pulsos">${'<i></i>'.repeat(18)}</div>`;
   }
   if(t==='ninja'){
     const siguientes=q.retos.slice(m.i,m.i+3);
@@ -2631,13 +2724,63 @@ function pantallaAccion(q,m){
        <div class="sosten"><div class="sujeto">${piezas.globo}</div>${piezas.ninja}</div>
        ${siguientes.map((obj,i)=>`<div class="vuelo pos${i}" style="left:${[36,60,84][i]}%;top:${[23,34,19][i]}%">${piezas.globo}${numeral(formulaCorta(obj))}</div>`).join('')}`;
   }
-  const avance=q.tipo==='baile'?'Paso':q.tipo==='zombis'?'Zombi':'Meta';
-  const fijas=t==='zombis'||t==='baile';
+  return elementos;
+}
+// Solo se renuevan las figuras del turno. Conserva el paisaje y los controles.
+function cambiarFiguras(q,m){
+  prepararTurno(q,m);
+  const zona=$('.zona');
+  zona.classList.remove('travesia','retirar');
+  $('.turnoVisual').innerHTML=objetosDeTurno(q,m);
+  $('.datosAccion>b').textContent='Meta '+m.i+'/'+q.meta;
+  if(q.tipo==='ninja'){
+    limpiarCifras(m);$('.sosten').style.top='39%';
+  }else{
+    const f=formulaCorta(q.retos[m.i]);
+    $('.objetivo strong').textContent=f+' = ?';
+    if(q.tipo==='canon')$('.jugador .valor').textContent=f;
+  }
+  if(m.finAviso)m.finAviso=.48;
+  if($('.ritmo'))$('.ritmo').style.transform='scaleX(1)';
+  guardar();
+}
+function pantallaAccion(q,m){
+  const t=q.tipo, p=q.retos[m.i],f=formulaCorta(p),valor=M.producto(p);
+  const objetivo=t==='tren'?'Vagón · '+valor:enPista(t)?metaPista(q,m):f+' = ?';
+  const pide=['avion','carrera','salto','topos','canon','cesta','tren'].includes(t);
+  const info=({
+    avion:'Busca la nube correcta',carrera:'Alcanza el auto correcto',cesta:'Atrapa la pelota correcta',
+    canon:'Apunta y dispara',salto:'Esquiva los demás números',
+    tren:'Suelta la carga al pasar',topos:'¡Toca el topo correcto!',
+    zombis:'Resuelve en cualquier orden',ninja:'Resuelve el globo marcado',baile:'Responde antes de la línea'
+  })[t];
+  let elementos='';
+  if(enPista(t))elementos=ilustrarPista(t,m);
+  if(['canon','topos','ninja'].includes(t)){
+    elementos='<div class="turnoVisual">'+objetosDeTurno(q,m)+'</div>';
+    if(t==='canon')elementos+=`<div class="piloto jugador" style="left:${carril(m.pos)}%">${piezas.canon}${numeral(f)}</div>`;
+  }
+  if(t==='tren'){
+    elementos=`<div class="rieles"></div>
+     ${m.objetivos.map((o,i)=>boton('soltar',piezas.globo+numeral(formulaCorta(o)),'aerostato pos'+i,i,`style="left:${carril(i)}%" aria-label="Soltar ${formulaCorta(o)}"`)).join('')}
+     <div class="locomotora"><span class="vapor" aria-hidden="true"><i></i><i></i><i></i></span>${piezas.tren}${numeral(valor)}</div>
+     <div class="carga" hidden></div>`;
+  }
+  if(t==='zombis'){
+    elementos=`<div class="horda"></div>
+      <canvas class="arma" data-dibujo="pistola" width="300" height="357" aria-hidden="true"></canvas><i class="destello"></i>`;
+  }
+  if(t==='baile'){
+    const otra=q.retos[m.i+1];
+    elementos=`<div class="corte"></div><div class="notaJuego notaActual">${f}</div>${otra?`<div class="notaJuego proxima">${formulaCorta(otra)}</div>`:''}<div class="pulsos">${'<i></i>'.repeat(18)}</div>`;
+  }
+  const avance=q.tipo==='baile'?'Paso':q.tipo==='zombis'?'Zombis':'Meta';
+  const fijas=t==='baile';
   return `<div class="partidaAccion">
     <div class="datosAccion"><b>${avance} ${m.i+(fijas?1:0)}/${q.meta}</b>
       <span class="vidas">${t==='baile'?'Fallos restantes':'♥ Vidas'} <b>${m.vidas}</b></span>
     </div>
-    ${pide?`<div class="objetivo"><strong>${objetivo}</strong><span>${info}</span></div>`:`<div class="guiaAccion">${info}</div>`}
+    ${pide?`<div class="objetivo"><strong>${objetivo}</strong><span role="status">${info}</span></div>`:`<div class="guiaAccion" role="status">${info}</div>`}
     <div class="zona" aria-label="${info}">${paisaje(t)}${elementos}
       <div class="saldo" role="status" hidden></div>
     </div>
@@ -2651,31 +2794,32 @@ function destacar(ok,texto){
 function terminarTurno(ok,motivo='',demora=670){
   if(pendiente||!s||s.pantalla!=='reto')return;
   const q=actual(),m=s.m,t=q.tipo,p=q.retos[m.i];
-  const fijo=t==='baile'||t==='zombis';
-  if(ok){m.bien++;tocar()}else{m.vidas--;anotarError(p)}
-  const finalNinja=t==='ninja'&&ok&&m.i===q.meta-1;
-  const texto=ok?'¡Bien! '+M.formula(p):(motivo||'Inténtalo otra vez')+' · '+M.formula(p);
-  if(t==='zombis'){
-    pintarSprite($('.enemigo canvas'),ok?'impacto':'mordida');
-    $('.zona').classList.add(ok?'tiro':'mordida');
+  if(t==='tren'){
+    if(ok){m.bien++;tocar()}else{m.vidas--;anotarError(p)}
+    $('.vidas b').textContent=m.vidas;
+    destacar(ok,ok?'¡Bien! '+M.formula(p):(motivo||'Inténtalo otra vez')+' · '+M.formula(p));
+  }else{
+    alDarle(q,m,ok,motivo,p);
+    if(t==='canon'||t==='topos'){
+      $('.zona').classList.add('retirar');demora=ok?390:530;
+    }
   }
+  const finalNinja=t==='ninja'&&ok&&m.i===q.meta-1;
   if(t==='ninja'){
     $('.sosten').classList.add(ok?'avanza':'caida');
     if(ok&&!finalNinja){$('.zona').classList.add('travesia');demora=935}
   }
-  if(t==='baile')$('.notaJuego').classList.add(ok?'aTiempo':'fuera');
-  $('.vidas b').textContent=m.vidas;
-  destacar(ok,texto);
   impacto(t,ok,m);
   if(finalNinja)$('.zona').classList.add('aSalvo');
-  despues(finalNinja?1280:ok?demora:Math.max(1080,demora),()=>{
-    if(ok||fijo)m.i++;
-    if(m.vidas<=0)return calificar(false,t==='baile'?'Se agotaron los intentos':'Se acabaron las vidas',false,'Conseguiste '+m.bien+' de '+q.meta+' aciertos. Puedes volver a practicar en el repaso.');
+  despues(finalNinja?1280:!ok&&t==='tren'?1080:demora,()=>{
+    if(ok)m.i++;
+    if(m.vidas<=0)return calificar(false,'Se acabaron las vidas',false,'Conseguiste '+m.bien+' de '+q.meta+' aciertos. Puedes volver a practicar en el repaso.');
     if(m.i>=q.meta){
       if(!m.bien)return calificar(false,'Vuelve a intentarlo',false,'Puedes resolver las operaciones con más tiempo en el repaso.');
-      const titulo=({ninja:'¡Llegaste a la otra orilla!',zombis:'¡Zona despejada!',baile:'¡Terminaste el baile!',tren:'¡Carga entregada!'})[t]||'¡Misión superada!';
-      return calificar(true,titulo,false,'Lograste '+m.bien+' de '+q.meta+' aciertos. '+(t==='baile'?'Fallos':'Vidas restantes')+' · '+(t==='baile'?m.errores:m.vidas)+'.');
+      const titulo=({ninja:'¡Llegaste a la otra orilla!',tren:'¡Carga entregada!'})[t]||'¡Misión superada!';
+      return calificar(true,titulo,false,'Lograste '+m.bien+' de '+q.meta+' aciertos. '+'Vidas restantes · '+m.vidas+'.');
     }
+    if(t!=='tren')return cambiarFiguras(q,m);
     m.ultima='';prepararTurno(q,m);actualizarJuego();
   });
 }
@@ -2684,32 +2828,28 @@ function impacto(t,ok,m){
   if(sinMovimiento())return;
   const zona=$('.zona');
   if(!ok){
+    if(t!=='tren')return;
     animar(zona,[{translate:'0'},{translate:'-4px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],230);
     animar($('.vidas'),[{scale:'1'},{scale:'1.16'},{scale:'1'}],310);
     return;
   }
-  const objetivos={avion:'.avioneta',carrera:'.jugador',cesta:'.jugador',salto:'.corredor',
-    canon:'.globoTiro.roto',topos:'.animal.tocado',baile:'.notaJuego',ninja:'.vuelo.pos0',tren:'.locomotora .valor'};
+  const objetivos={canon:'.globoTiro.roto',topos:'.animal.tocado',ninja:'.vuelo.pos0',tren:'.locomotora .valor'};
   const objeto=objetivos[t]&&$(objetivos[t]);
   if(!objeto)return;
   if(t==='ninja')efectoEn(objeto,370,el=>premio(el,12));
   else premio(objeto,12);
-  if(['cesta','carrera','avion','salto'].includes(t)){
-    animar(objeto,[{translate:'0 0'},{translate:'0 -10px'},{translate:'0 0'}],390,0,'ease-out');
-    const otros=zona.querySelectorAll('.movil');
-    otros.forEach((el,i)=>animar(el,[{opacity:1},{opacity:0,filter:'brightness(1.75)'}],i===m.pos?240:410));
-  }
 }
 function procesarCifra(q,m,n){
   const campo=$('#tecladoAccion');
   if(!campo)return;
+  if(q.tipo==='zombis')return apuntarZombi(q,m,n);
   const esperado=String(productoDe(q));
   if(n<0)m.entrada=m.entrada.slice(0,-1);
   else if(n!==10)m.entrada+=String(n);
   campo.value=m.entrada;
-  if(m.entrada===esperado){terminarTurno(true,'',q.tipo==='zombis'?950:710);return}
+  if(m.entrada===esperado){if(q.tipo==='baile')siguienteNota(q,m,true);else terminarTurno(true,'',710);return}
   if((n===10&&m.entrada.length)||m.entrada.length>=esperado.length){
-    if(q.tipo==='baile'){terminarTurno(false,'Paso fallado');return}
+    if(q.tipo==='baile'){siguienteNota(q,m,false);return}
     campo.classList.add('intenta');tocar(false);m.entrada='';
     setTimeout(()=>{if(campo.isConnected){campo.classList.remove('intenta');campo.value=m.entrada}},230);
   }
@@ -2718,12 +2858,15 @@ function controlAccion(q,m,a,v){
   if(m.disparo)return;
   switch(a){
     case 'mover':{
-      m.pos=q.tipo==='avion'?(v<0?0:1):Math.max(0,Math.min(2,m.pos+v));
-      if(q.tipo==='avion')$('.piloto').style.top=(m.pos?75:28)+'%';
-      else $('.piloto').style.left=carril(m.pos)+'%';
+      if(guiado(q.tipo)){m.destino=limitar(m.destino+v,0,14);break}
+      m.pos=limitar(m.pos+v,0,2);
+      $('.piloto').style.left=carril(m.pos)+'%';
       break;
     }
-    case 'saltar':if(m.brinca===null)m.brinca=m.t;break;
+    case 'saltar':
+      if(m.brinca===null)m.brinca=m.t;
+      else if(m.t-m.brinca>duracionSalto(q)-.25)m.otroSalto=true;
+      break;
     case 'fuego':{
       const bala=$('.bala');bala.hidden=false;bala.style.left=carril(m.pos)+'%';
       m.disparo={t:m.t,lane:m.pos};break;
@@ -2751,7 +2894,9 @@ function teclaAccion(e){
   }
   if(a){
     e.preventDefault();
-    if(!e.repeat)accionJuego(a,v);
+    if(e.repeat)return;
+    if(a==='mover'&&guiado(t))iniciarDireccion(v,k);
+    else accionJuego(a,v);
   }
 }
 function mostrarCarga(m){
@@ -2763,28 +2908,6 @@ function mostrarCarga(m){
 function posicionTren(q,m){
   const r=(m.rutaTren/duracion(q))%1;
   return -25+153*(r+Math.sin(r*4*Math.PI)*.042);
-}
-function saltoDino(q,m){
-  const dur=([1.78,1.56,1.44][dificultad(q)])*(s.repaso?1.35:1);
-  let alto=0;
-  if(m.brinca!==null){
-    const u=(m.t-m.brinca)/dur;
-    if(u>=1)m.brinca=null;
-    else alto=4*u*(1-u)*53;
-  }
-  const x=108-114*m.t/duracion(q),objetivo=[0,24,51][m.altura];
-  $('.corredor').style.bottom=(12+alto)+'%';
-  $('.esfera').style.bottom=(21+objetivo)+'%';$('.esfera').style.left=x+'%';
-  $('.saltaAqui').style.left=(19+57*dur/duracion(q))+'%';
-  if(Math.abs(x-19)<9&&Math.abs(alto-objetivo)<13){
-    m.rachaDino=0;terminarTurno(m.correcto,'Número equivocado');return;
-  }
-  if(x<8){
-    if(!m.correcto){
-      m.rachaDino++;prepararTurno(q,m);actualizarJuego();return;
-    }
-    m.rachaDino=0;terminarTurno(false,'Se escapó el resultado');
-  }
 }
 function animarTren(q,m,dt){
   m.rutaTren+=dt;
@@ -2801,15 +2924,15 @@ function animarTren(q,m,dt){
   }
 }
 function instante(q,m,dt){
-  m.t+=dt;
+  m.t+=dt;dejarAviso(m);
+  if(enPista(q.tipo))return moverPista(q,m,dt);
+  if(q.tipo==='zombis')return avanzarHorda(q,m);
+  if(q.tipo==='baile')return avanzarNotas(q,m);
   const t=q.tipo,u=m.t/duracion(q);
   const bueno=i=>i>=0&&M.producto(m.objetivos[i])===productoDe(q);
   const mover=(prop,valor)=>document.querySelectorAll('.zona .movil').forEach(el=>el.style[prop]=valor+'%');
-  if(t==='avion'){
-    mover('left',89-u*72);
-    if(u>=1)terminarTurno(bueno(m.pos),'Nube incorrecta');
-  }else if(t==='cesta'||t==='carrera'||t==='canon'){
-    const y=9+u*71;
+  if(t==='canon'){
+    const y=-9+u*89;
     mover('top',y);
     if(m.disparo){
       const altura=77-(m.t-m.disparo.t)*143;
@@ -2819,21 +2942,10 @@ function instante(q,m,dt){
         terminarTurno(bueno(m.pos),'Globo equivocado');return;
       }
     }
-    if(u>=1)terminarTurno(t!=='canon'&&bueno(m.pos),t==='canon'?'Llegó al suelo':t==='carrera'?'Auto equivocado':'Pelota equivocada');
-  }else if(t==='salto')saltoDino(q,m);
-  else if(t==='tren')animarTren(q,m,dt);
+    if(u>=1)terminarTurno(false,'Llegó al suelo');
+  }else if(t==='tren')animarTren(q,m,dt);
   else if(t==='topos'){
-    if(u>=1){prepararTurno(q,m);actualizarJuego()}
-  }else if(t==='zombis'){
-    const enemigo=$('.enemigo');
-    enemigo.style.width='min('+(31+u*89)+'%, '+(117+u*262)+'px)';
-    enemigo.style.left=(50+Math.sin(m.t*3)*1.7)+'%';
-    enemigo.style.top=(48-u*21)+'%';
-    if(u>=1)terminarTurno(false,'¡Mordida!',1200);
-  }else if(t==='baile'){
-    $('.notaJuego').style.top=(89-72*u)+'%';
-    const siguiente=$('.proxima');if(siguiente)siguiente.style.top=(161-72*u)+'%';
-    if(u>=1)terminarTurno(false,'Pasó la línea');
+    if(u>=1)return cambiarFiguras(q,m);
   }else if(t==='ninja'){
     const y=39+u*53;
     $('.sosten').style.top=y+'%';
@@ -2843,6 +2955,7 @@ function instante(q,m,dt){
   if(resto)resto.style.transform='scaleX('+Math.max(0,1-u)+')';
 }
 function iniciarEscenas(){
+  instalarDesliz();
   let ultimo=0,tablero=null;
   function ciclo(ahora){
     requestAnimationFrame(ciclo);
@@ -2853,12 +2966,9 @@ function iniciarEscenas(){
     if(!tablero?.isConnected){
       tablero=$('.zona');ultimo=0;
       if(!tablero)return;
-      if(q.tipo==='zombis'){
-        pintarSprite($('.enemigo canvas'),'zombi');pintarSprite($('.arma'),'pistola');
-      }
       if(q.tipo==='tren'&&m.disparo)mostrarCarga(m);
       if(q.tipo==='canon'&&m.disparo)$('.bala').style.left=carril(m.disparo.lane)+'%';
-      if(q.tipo!=='tren')tablero.insertAdjacentHTML('beforeend','<div class="ritmo"></div>');
+      if(q.tipo!=='tren'&&!enPista(q.tipo))tablero.insertAdjacentHTML('beforeend','<div class="ritmo"></div>');
     }
     const dt=ultimo?Math.max(0,Math.min(.1,(ahora-ultimo)/1000)):0;
     ultimo=ahora;
@@ -2872,6 +2982,406 @@ function iniciarEscenas(){
     if(!valor)e.target.value='';
   });
   requestAnimationFrame(ciclo);
+}
+/* Pistas continuas. Solo se guardan números, operaciones y posiciones.
+   Cada tanda mantiene su propio enunciado hasta el momento de la colisión.
+   El fondo, los controles y los objetos que vienen detrás permanecen en la escena. */
+const enPista=t=>['avion','carrera','cesta','salto'].includes(t);
+const guiado=t=>['avion','carrera','cesta'].includes(t);
+const limitar=(n,a,b)=>Math.max(a,Math.min(n,b));
+const actualPista=m=>m.tandas.find(g=>!g.resuelta);
+const ejePiloto=(t,v)=>t==='avion'?15+v*5:13+v*(74/14);
+const crucePista=t=>({avion:79,carrera:77,cesta:79,salto:81})[t];
+const distanciaDino=d=>[19,22,25][d];
+function velocidadActual(q,m){
+  const d=dificultad(q),t=q.tipo;
+  const avance=(m.distancia-27)/(52*(q.meta-1));
+  const v=t==='avion'?91/q.lapso:t==='salto'?distanciaDino(d):M.rapidez(t,d,avance);
+  return v/(s.repaso?1.6:1);
+}
+function iniciarPista(q,m){
+  Object.assign(m,{distancia:27,tandas:[],proximo:0,serie:m.i,variantes:[],pos:7,destino:7,t:0,brinca:null});
+  extender(q,m);
+}
+function extender(q,m){
+  const t=q.tipo;
+  while(m.proximo<m.distancia+72){
+    const num=m.serie++,p=q.retos[num%q.meta];
+    const g={num,p,origen:m.proximo,inverso:t==='avion'&&!!((q.inverso+num)%2),objetos:[],resuelta:false};
+    const falsos=M.cartas(niveles[dificultad(q)].max,64).filter(x=>M.producto(x)!==M.producto(p));
+    if(t==='salto'){
+      // Como máximo un señuelo entre dos números correctos. Hay espacio para aterrizar.
+      if(Math.random()<.56)g.objetos.push({p:falsos[0],alto:M.elegir([0,0,24,51]),paso:m.proximo});
+      m.proximo+=g.objetos.length?M.azar(41,46):0;
+      const alto=M.elegir([0,0,24,51]);
+      g.objetos.push({p,alto,paso:m.proximo});
+      // Las alturas medias permiten un salto más tardío. Reserva espacio para caer.
+      m.proximo+=alto===24?M.azar(54,57):M.azar(41,46);
+    }else{
+      if(!m.variantes.length)m.variantes=M.barajar(t==='avion'?[1,2,2,3,3]:[2,3,3]);
+      const n=m.variantes.pop(),pares=M.barajar([p,...falsos.slice(0,n-1)]);
+      const lugares=M.barajar(t==='avion'?[19,50,81]:[20,50,80]);
+      let paso=m.proximo;
+      g.objetos=pares.map((par,i)=>{
+        if(i)paso+=M.azar(8,11);
+        return {p:par,paso,base:lugares[i]+M.azar(-3,3),fase:Math.random()*Math.PI*2,color:(i+num)%3};
+      });
+      m.proximo+=52;
+    }
+    m.tandas.push(g);
+  }
+}
+function metaPista(q,m){
+  const g=actualPista(m);
+  return g.inverso?String(M.producto(g.p)):formulaCorta(g.p)+' = ?';
+}
+function ilustrarPista(t,m){
+  const eje=ejePiloto(t,m.pos);
+  const decoracion=t==='carrera'?'<div class="arcen" aria-hidden="true"></div>':t==='avion'?'<div class="brisas" aria-hidden="true"></div>':'';
+  let piloto;
+  if(t==='avion')piloto=`<div class="avioneta piloto" style="top:${eje}%">${piezas.avion}</div>`;
+  else if(t==='salto')piloto=`<div class="sendero"></div><div class="saltaAqui"></div><div class="corredor">${piezas.dino}</div>`;
+  else piloto=`<div class="piloto jugador" style="left:${eje}%">${t==='carrera'?auto('#9762ff'):piezas.cesta+'<b class="valor">'+formulaCorta(actualPista(m).p)+'</b>'}</div>`;
+  return decoracion+'<div class="trafico"></div>'+piloto;
+}
+function agregarObjeto(t,g,o,id){
+  const el=document.createElement('div');
+  el.dataset.pieza=id;
+  const clase={avion:'nubeOpcion',cesta:'pelota',carrera:'rival',salto:'esfera'}[t];
+  el.className=clase+' movil pos'+(o.color??0);
+  const etiqueta=g.inverso?formulaCorta(o.p):M.producto(o.p);
+  el.innerHTML=(t==='carrera'?auto(['#ffd342','#ff714a','#29e1c3'][o.color]):'')+'<b class="valor">'+etiqueta+'</b>';
+  $('.trafico').append(el);
+  return el;
+}
+function alDarle(q,m,ok,motivo,p){
+  if(ok){m.bien++;tocar()}else{m.vidas--;anotarError(p)}
+  const vidas=$('.vidas b');
+  vidas.textContent=m.vidas;
+  const caja=$('.objetivo span')||$('.guiaAccion');
+  if(!m.consejo)m.consejo=caja.textContent;
+  caja.textContent=(ok?'✓ ':'−1 ♥  ')+M.formula(p);
+  caja.classList.remove('aciertoCorto','errorCorto');
+  caja.classList.add(ok?'aciertoCorto':'errorCorto');
+  caja.setAttribute('aria-label',(ok?'Correcto':motivo)+'. '+M.formula(p));
+  m.finAviso=m.t+.93;
+  if(!ok)animar($('.vidas'),[{scale:1},{scale:1.17},{scale:1}],300);
+}
+function dejarAviso(m){
+  if(m.finAviso&&m.t>=m.finAviso){
+    const el=$('.objetivo span')||$('.guiaAccion');
+    el.classList.remove('aciertoCorto','errorCorto');el.removeAttribute('aria-label');
+    el.textContent=m.consejo;m.finAviso=0;
+  }
+}
+function cerrarContinuo(q,m){
+  if(m.vidas>0&&m.i<q.meta)return false;
+  const bien=m.vidas>0&&m.bien>0;
+  const nombre=({zombis:'¡Zona despejada!',baile:'¡Terminaste el baile!',carrera:'¡Llegaste a la meta!',avion:'¡Vuelo completado!',salto:'¡Llegaste a la meta!',cesta:'¡Canasta completa!'})[q.tipo];
+  const mal=m.vidas<=0?(q.tipo==='baile'?'Se agotaron los intentos':'Se acabaron las vidas'):'Vuelve a intentarlo';
+  const resumen=`Lograste ${m.bien} de ${q.meta} aciertos. `+(bien?(q.tipo==='baile'?'Fallos · '+m.errores:'Vidas restantes · '+m.vidas):'Puedes practicar otra vez en el repaso.');
+  despues(q.tipo==='zombis'?840:540,()=>calificar(bien,bien?nombre:mal,false,resumen));
+  return true;
+}
+function contacto(q,m,g,o,el,atrapo){
+  o.pasoHecho=true;
+  const correcto=M.producto(o.p)===M.producto(g.p);
+  if(!atrapo&&!correcto)return;
+  const ok=atrapo&&correcto;
+  if(atrapo){
+    o.capturado=true;el.classList.add('capturado');
+    premio(el,ok?12:7,ok);
+  }
+  alDarle(q,m,ok,atrapo?'Resultado incorrecto':'Se escapó el resultado',g.p);
+  m.i=m.bien;
+  $('.datosAccion>b').textContent='Meta '+m.i+'/'+q.meta;
+  if(cerrarContinuo(q,m))return;
+  if(q.tipo!=='salto'||correcto)g.resuelta=true;
+  const siguiente=actualPista(m);
+  $('.objetivo strong').textContent=metaPista(q,m);
+  if(q.tipo==='cesta')$('.jugador .valor').textContent=formulaCorta(siguiente.p);
+  guardar();
+}
+const duracionSalto=q=>[1.78,1.56,1.44][dificultad(q)]*(s.repaso?1.35:1);
+function alturaDino(q,m,v){
+  const dur=duracionSalto(q);
+  if(m.brinca!=null&&m.t-m.brinca>=dur){
+    m.brinca=m.otroSalto?m.t:null;m.otroSalto=false;
+  }
+  const fraccion=m.brinca==null?1:(m.t-m.brinca)/dur;
+  const alto=m.brinca==null?0:4*fraccion*(1-fraccion)*53;
+  $('.corredor').style.bottom=(12+alto)+'%';
+  $('.saltaAqui').style.left=(19+v*dur/2)+'%';
+  return alto;
+}
+function moverPista(q,m,dt){
+  const t=q.tipo,v=velocidadActual(q,m),dino=t==='salto',avion=t==='avion';
+  m.distancia+=v*dt;extender(q,m);
+  const altura=dino?alturaDino(q,m,v):deslizar(t,m,dt);
+  const actual=actualPista(m),cruce=crucePista(t);
+  if(t==='carrera'){
+    // Los bordes y las marcas continúan incluso durante un acierto.
+    $('.zona').style.setProperty('--avance',(m.distancia*7%66)+'px');
+  }
+  const zona=$('.trafico');
+  for(const g of m.tandas){
+    for(const [i,o] of g.objetos.entries()){
+      const x=m.distancia-o.paso;
+      if(x< -16||o.fuera)continue;
+      const id=g.num+'-'+i;
+      let el=zona.querySelector('[data-pieza="'+id+'"]');
+      if(x>118){el?.remove();o.fuera=true;continue}
+      if(o.capturado){if(el&&x>cruce+14)el.remove();continue}
+      if(!el)el=agregarObjeto(t,g,o,id);
+      const transversal=dino?o.alto:o.base+Math.sin(o.fase+x*.073)*(sinMovimiento()?0:4.1);
+      el.classList.toggle('lejana',!dino&&g.num>actual.num);
+      el.classList.toggle('pasada',g.resuelta||!!o.pasoHecho);
+      if(dino||avion){
+        el.style.left=(100-x)+'%';
+        if(dino)el.style.bottom=(21+transversal)+'%';
+        else el.style.top=transversal+'%';
+      }else{
+        el.style.top=x+'%';el.style.left=transversal+'%';
+      }
+      if(g!==actual||g.resuelta||o.pasoHecho)continue;
+      const margen=dino?8:5;
+      if(x<cruce-margen)continue;
+      const toca=x<=cruce+margen&&Math.abs(altura-transversal)<(dino?13:avion?10.5:t==='cesta'?13.6:11.2);
+      if(toca||x>cruce+margen){
+        contacto(q,m,g,o,el,toca);
+        if(pendiente)return;
+      }
+    }
+  }
+  m.tandas=m.tandas.filter(g=>!g.objetos.every(o=>o.fuera));
+}
+
+
+/* Un toque avanza una de las 15 posiciones. Mientras se mantiene pulsado se
+   interpola la trayectoria con el reloj de la escena, sin depender del teclado. */
+let mandoActivo=null;
+function soltarDireccion(){
+  if(mandoActivo)mandoActivo.m.destino=Math.round(mandoActivo.m.destino);
+  mandoActivo=null;
+}
+function iniciarDireccion(dir,tecla){
+  if(!s||s.pantalla!=='reto'||modal.open||pendiente||!guiado(actual().tipo))return;
+  const m=s.m;
+  soltarDireccion();
+  mandoActivo={dir,tecla,m,desde:m.t};
+  m.destino=limitar(m.destino+dir,0,14);
+}
+function deslizar(t,m,dt){
+  if(mandoActivo?.m===m&&m.t-mandoActivo.desde>.115){
+    m.destino=limitar(m.destino+mandoActivo.dir*dt*13.8,0,14);
+  }
+  m.pos+=(m.destino-m.pos)*(1-Math.exp(-dt*22));
+  if(Math.abs(m.pos-m.destino)<.002)m.pos=m.destino;
+  const piloto=$('.piloto'),v=ejePiloto(t,m.pos);
+  piloto.style[t==='avion'?'top':'left']=v+'%';
+  piloto.style.rotate=sinMovimiento()?'0deg':limitar((m.destino-m.pos)*7,-12,12)+'deg';
+  return v;
+}
+function instalarDesliz(){
+  const enJuego=()=>s?.pantalla==='reto'&&!modal.open&&!pendiente&&guiado(actual().tipo);
+  function apuntar(e,zona){
+    const b=zona.getBoundingClientRect(),av=actual().tipo==='avion';
+    const coord=av?(e.clientY-b.top)/b.height:(e.clientX-b.left)/b.width;
+    s.m.destino=limitar(Math.round((coord*100-ejePiloto(actual().tipo,0))/(av?5:74/14)),0,14);
+  }
+  app.addEventListener('pointerdown',e=>{
+    if(!enJuego()||!e.isPrimary||e.button!==0)return;
+    const b=e.target.closest('[data-accion=mover]'),zona=e.target.closest('.zona');
+    if(!b&&!zona)return;
+    e.preventDefault();(b||zona).setPointerCapture(e.pointerId);
+    if(b)iniciarDireccion(+b.dataset.valor,e.pointerId);
+    else{soltarDireccion();apuntar(e,zona)}
+  });
+  app.addEventListener('pointermove',e=>{
+    if(!enJuego())return;
+    const zona=e.target.closest('.zona');
+    if(zona?.hasPointerCapture(e.pointerId))apuntar(e,zona);
+  });
+  // El mismo toque también genera click. Los clicks de teclado conservan un paso.
+  app.addEventListener('click',e=>{
+    if(e.detail&&enJuego()&&e.target.closest('[data-accion=mover]'))e.stopPropagation();
+  });
+  for(const tipo of ['pointerup','pointercancel','lostpointercapture']){
+    window.addEventListener(tipo,e=>{if(mandoActivo?.tecla===e.pointerId)soltarDireccion()});
+  }
+  window.addEventListener('keyup',e=>{if(mandoActivo?.tecla===e.key)soltarDireccion()});
+  window.addEventListener('blur',soltarDireccion);
+  modal.addEventListener('close',soltarDireccion);
+}
+
+
+function actualizarPartida(){
+  // La versión anterior ya guardaba estrellas, vidas y el orden del recorrido.
+  // Convierte únicamente las actividades cuyo formato cambió.
+  for(const e of s.ruta)for(const q of e.retos){
+    if(q.tipo!=='zombis'||q.oleadas)continue;
+    const d=dificultad(q),antiguo=q.segundos;
+    const nuevo=M.minijuego('zombis',d);
+    const vivo=q===actual()&&s.pantalla==='reto';
+    if(vivo){
+      nuevo.retos=q.retos;
+      M.poblarZombis(nuevo,d,s.m.i);
+      if(s.ms>0)s.ms+=Math.max(0,nuevo.segundos-antiguo)*1000;
+    }else if(q===actual()&&s.pantalla==='presentacion')s.ms=nuevo.segundos*1000;
+    Object.assign(q,nuevo);
+  }
+  for(const {q} of s.errores){
+    if(q.tipo==='zombis'&&!q.oleadas)Object.assign(q,M.minijuego(q.tipo,dificultad(q)));
+  }
+  const q=actual(),m=s.m;
+  if(s.pantalla==='reto'&&m){
+    if(enPista(q.tipo)&&!m.tandas)iniciarPista(q,m);
+    if(q.tipo==='zombis'&&!m.frente)iniciarOleada(q,m);
+    if(q.tipo==='baile')m.ultimoPaso=0;
+  }
+  s.version=6;guardar();
+}
+/* El número escrito apunta a uno de los enemigos activos. Los aciertos
+   y las mordidas tienen animaciones independientes del resto de la oleada. */
+function iniciarOleada(q,m){
+  m.rondaZ=(m.rondaZ??-1)+1;
+  const n=q.oleadas[m.rondaZ],orden=M.barajar(M.rango(n));
+  m.frente=orden.map((lugar,j)=>({
+    indice:m.i+j,lugar,
+    inicio:m.t,
+    plazo:(q.lapso+j*(dificultad(q)===1?3:2.2))*(s.repaso?1.6:1),
+    estado:'zombi'
+  }));
+  m.entrada='';
+}
+function mostrarHorda(q,m){
+  const grupo=$('.horda');
+  grupo.dataset.cantidad=m.frente.length;
+  grupo.innerHTML=m.frente.map(z=>`<div class="enemigo" data-z="${z.indice}">
+    <canvas width="450" height="450" data-dibujo="${z.estado}" aria-label="Zombi"></canvas>
+    <b class="valor">${formulaCorta(q.retos[z.indice])}</b></div>`).join('');
+  m.frente.forEach(z=>{
+    const el=grupo.querySelector('[data-z="'+z.indice+'"]');
+    pintarSprite(el.querySelector('canvas'),z.estado);
+    if(z.estado!=='zombi')el.hidden=true;
+    else situarEnemigo(el,z,m.frente.length,limitar((m.t-z.inicio)/z.plazo,0,1),m.t);
+  });
+  $('.datosAccion>b').textContent='Zombis '+m.i+'/'+q.meta;
+}
+function caerZombi(q,m,z,acierto){
+  if(pendiente||z.estado!=='zombi')return;
+  z.estado=acierto?'impacto':'mordida';
+  z.desaparece=m.t+(sinMovimiento()?.23:acierto?.69:.83);
+  const el=$('.enemigo[data-z="'+z.indice+'"]');
+  pintarSprite(el.querySelector('canvas'),z.estado);
+  el.classList.add(acierto?'acertado':'muerde');
+  if(acierto){
+    const arma=$('.arma'),destello=$('.destello');
+    const area=$('.zona').getBoundingClientRect(),b=el.getBoundingClientRect();
+    const dx=b.left+b.width*.46-area.left-area.width/2;
+    const giro=limitar(Math.atan2(dx,area.height*.59)*180/Math.PI,-44,44);
+    const ang=giro-12;
+    animar(arma,[{transform:'rotate('+ang+'deg)'},{transform:'rotate('+ang+'deg) translateY(9%)',offset:.24},
+      {transform:'rotate(-12deg)'}],360);
+    destello.style.left=(42+dx/area.width*38)+'%';
+    animar(destello,[{opacity:1,scale:.24},{opacity:1,scale:1.25,offset:.33},{opacity:0,scale:1.7}],245);
+    golpeSonoro(136,.11);
+  }else{
+    animar($('.zona'),[{boxShadow:'inset 0 0 36px 12px #ec3359'},{boxShadow:'inset 0 0 0 0 transparent'}],590);
+  }
+  m.i++;
+  alDarle(q,m,acierto,'Mordida',q.retos[z.indice]);
+  $('.datosAccion>b').textContent='Zombis '+m.i+'/'+q.meta;
+  // Si muerde uno, conserva las cifras que aún pueden acertar a otro.
+  if(acierto||!vivos(q,m).length)limpiarCifras(m);
+  if(!cerrarContinuo(q,m))guardar();
+}
+function limpiarCifras(m){
+  m.entrada='';
+  const campo=$('#tecladoAccion');
+  if(campo){campo.value='';campo.classList.remove('intenta')}
+}
+function vivos(q,m){
+  return m.frente.filter(z=>z.estado==='zombi'&&String(M.producto(q.retos[z.indice])).startsWith(m.entrada));
+}
+function apuntarZombi(q,m,n){
+  if(!m.frente.some(z=>z.estado==='zombi'))return;
+  const campo=$('#tecladoAccion');
+  if(n===-1)m.entrada=m.entrada.slice(0,-1);
+  else if(n!==10)m.entrada+=String(n);
+  campo.value=m.entrada;
+  const posibles=vivos(q,m);
+  const z=posibles.find(e=>String(M.producto(q.retos[e.indice]))===m.entrada);
+  if(z){caerZombi(q,m,z,true);return}
+  if(!posibles.length||(n===10&&m.entrada)){
+    tocar(false);limpiarCifras(m);
+    animar(campo,[{background:'#ffbaca'},{background:'#f7f6ff'}],280);
+  }
+}
+function situarEnemigo(el,z,n,u,t){
+  const centro=n===1?50:n===2?[26,74][z.lugar]:[17,50,83][z.lugar];
+  const ancho=n===1?31+89*u:n===2?34+42*u:27+24*u;
+  const max=n===1?117+262*u:n===2?135+199*u:120+158*u;
+  const vaiven=sinMovimiento()?0:Math.sin(t*3+z.indice*2.7)*(n===1?1.7:.85);
+  el.style.width='min('+ancho+'%,'+max+'px)';
+  el.style.left=(centro+vaiven)+'%';
+  el.style.top=(n===1?48-u*21:51-u*25)+'%';
+  el.style.zIndex=String(Math.floor(10*u));
+  el.classList.toggle('peligro',u>.76);
+}
+function avanzarHorda(q,m){
+  const n=m.frente.length;
+  let cercano=0,quedan=false;
+  for(const z of m.frente){
+    const el=$('.enemigo[data-z="'+z.indice+'"]');
+    if(z.estado!=='zombi'){
+      if(m.t>=z.desaparece)el.hidden=true;
+      else quedan=true;
+      continue;
+    }
+    quedan=true;
+    const u=limitar((m.t-z.inicio)/z.plazo,0,1);
+    cercano=Math.max(cercano,u);
+    situarEnemigo(el,z,n,u,m.t);
+    if(u>=1){caerZombi(q,m,z,false);if(pendiente)return}
+  }
+  $('.ritmo').style.transform='scaleX('+(1-cercano)+')';
+  if(!quedan&&m.i<q.meta){
+    iniciarOleada(q,m);mostrarHorda(q,m);guardar();
+  }
+}
+/* La pista y la línea de baile son permanentes. Cada tarjeta tiene su momento
+   de llegada y, si se responde antes, la siguiente entra sin una pausa. */
+function ritmoPaso(q,m){
+  return M.tiempoPaso(dificultad(q),m.i,q.meta)*(s.repaso?1.6:1);
+}
+function siguienteNota(q,m,ok){
+  if(pendiente||m.i>=q.meta)return;
+  const nota=$('.notaActual');
+  nota.classList.remove('notaActual');
+  nota.classList.add(ok?'aTiempo':'fuera');
+  nota.setAttribute('aria-hidden','true');
+  if(ok)premio(nota,7);
+  const p=q.retos[m.i++];
+  alDarle(q,m,ok,'Paso fallado',p);limpiarCifras(m);
+  if(cerrarContinuo(q,m))return;
+  const siguiente=$('.proxima');
+  siguiente.classList.replace('proxima','notaActual');
+  siguiente.style.top='89%';
+  if(q.retos[m.i+1])siguiente.insertAdjacentHTML('afterend',`<div class="notaJuego proxima">${formulaCorta(q.retos[m.i+1])}</div>`);
+  $('.datosAccion>b').textContent='Paso '+(m.i+1)+'/'+q.meta;
+  m.ultimoPaso=m.t;
+  setTimeout(()=>nota.remove(),sinMovimiento()?90:480);
+  guardar();
+}
+function avanzarNotas(q,m){
+  const dur=ritmoPaso(q,m),u=(m.t-m.ultimoPaso)/dur;
+  $('.notaActual').style.top=(89-72*u)+'%';
+  const sig=$('.proxima');
+  if(sig)sig.style.top=(161-72*u)+'%';
+  $('.ritmo').style.transform='scaleX('+Math.max(0,1-u)+')';
+  $('.zona').style.setProperty('--pulso',(dur/10).toFixed(3)+'s');
+  if(u>=1)siguienteNota(q,m,false);
 }
 iniciar();
 })();

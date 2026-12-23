@@ -42,7 +42,7 @@ Hay una ligera mayoría de minijuegos. La cantidad es la mitad del total redonde
 
 ## Los 22 minijuegos
 
-Las cantidades de las tres últimas columnas indican los objetivos de cada partida. En los juegos de acción, la barra amarilla muestra cuánto falta para que llegue el siguiente objeto o venza la oportunidad de responder. El tren pasa una y otra vez.
+Las cantidades de las tres últimas columnas indican los objetivos de cada partida. La barra amarilla indica cuánto tiempo queda para responder en los juegos por turnos. En la invasión señala la siguiente mordida. Las pistas de movimiento son continuas y el tren pasa una y otra vez.
 
 | Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
 | --- | --- | ---: | ---: | ---: |
@@ -54,7 +54,7 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 | Tragamonedas | Toca la palanca o el botón. Espera a que cada rodillo se detenga y calcula el producto. | 2 | 5 | 8 |
 | Tres en raya | Resuelve una casilla para marcar X. La computadora juega con O y adapta su estrategia a tus aciertos y errores. | 3 × 3 | 3 × 3 | 3 × 3 |
 | Puente de cristal | Elige la única igualdad correcta de cada fila. | 4 filas | 8 filas | 16 filas |
-| Vuelo entre nubes | Con ↑ y ↓ elige el producto o la operación que corresponda. | 5 | 8 | 12 |
+| Vuelo entre nubes | Con ↑ y ↓ busca el producto o la operación que corresponda. Aparecen de una a tres nubes por grupo. | 5 | 8 | 12 |
 | Canasta de números | Mueve la canasta con ← y → para recoger la pelota correcta. | 5 | 8 | 12 |
 | Pista relámpago | Usa ← y → para alcanzar el auto correcto y esquivar los demás. | 5 | 8 | 12 |
 | Dino salto | Recoge los resultados correctos y esquiva los demás. Pulsa **Saltar**, Espacio o ↑. La marca del suelo ayuda a calcular los saltos altos. | 4 | 7 | 10 |
@@ -65,9 +65,17 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 | Candados secretos | Calcula los factores que faltan. Sube o baja cada rueda y prueba la clave. | 1 de 3 dígitos | 2 de 3 dígitos | 3 de 4 dígitos |
 | La bóveda | Gira tantos pasos como indique la pista. Alterna derecha e izquierda. Mantén pulsado para ir rápido. Confirma cada giro. El botón 0 reinicia el giro actual. | 3 giros | 6 giros | 10 giros |
 | Topos a la vista | Toca el topo que muestra el producto. Si se esconde, vuelve a buscarlo. | 4 | 8 | 12 |
-| Invasión zombi | La respuesta correcta dispara automáticamente. Si el zombi llega y muerde, pierdes una vida y aparece el siguiente. | 5 | 10 | 15 |
+| Invasión zombi | Responde en cualquier orden. Cada acierto dispara al zombi correspondiente y cada mordida cuesta una vida. | 7 de uno en uno | 14 en grupos de 1 o 2 | 20 en seis tríos y una pareja |
 | Ritmo de números | Resuelve la operación que sube antes de que alcance la línea. Un error o un paso sin responder consume un intento. | 18 | 25 | 30 |
-| Ninja en las alturas | Escribe la respuesta del globo resaltado antes de caer. El salto es automático. | 5 globos | 8 globos | 12 globos |
+| Ninja en las alturas | Todos los globos son amarillos. Responde el que señala la flecha antes de caer. El salto es automático. | 5 globos | 8 globos | 12 globos |
+
+### Controles y ritmo
+
+En la carrera, la canasta y el avión puedes tocar una flecha para moverte una de las 15 posiciones, mantenerla pulsada para deslizarte o arrastrar el dedo en el escenario. También puedes usar las flechas del teclado. Los autos y las pelotas aparecen en grupos de dos o tres, con distintas alturas y algo de movimiento lateral.
+
+Busca la respuesta entre las figuras de color intenso. El grupo que viene detrás se ve más tenue hasta que le toca avanzar. Si tocas una opción incorrecta o dejas pasar la correcta, pierdes una vida. En estas pistas y en el dinosaurio, los aciertos y los fallos aparecen junto a la consigna sin detener el recorrido.
+
+En Fácil, la velocidad de la carrera, la canasta y el baile es constante. En Intermedio sube gradualmente y en Avanzado empieza más alta y aumenta más rápido. Cada paso del baile dura 7 segundos en Fácil. En Intermedio pasa de 5,3 a 3,6 segundos y en Avanzado de 3,8 a 2,2 segundos.
 
 En celular, usa los botones en pantalla. Para los zombis, el baile y el ninja puedes usar el teclado físico o el teclado de números integrado. La respuesta se procesa al completar las cifras.
 
@@ -89,14 +97,16 @@ En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según s
 | `src/minijuegos.js` | Inicio y cierre de minijuegos, memoria, cuadro, caja, tres en raya y puente. |
 | `src/sorteos.js`, `src/sorteos.css` | Animaciones de los rodillos, dados 3D, ruleta y efectos de los demás juegos. |
 | `src/retos.js` | Boleta, sopa de letras, fichas, candados y bóveda. |
-| `src/accion.js` | Movimiento, colisiones, controles y vidas de los diez juegos de acción. |
+| `src/accion.js` | Escenas, controles y tiempo de los diez juegos de acción. |
+| `src/continuo.js`, `src/continuo.css` | Deslizamiento, grupos, colisiones y presentación de las pistas continuas. |
+| `src/oleadas.js` | Movimiento individual de los zombis, disparos, mordidas y pasos del baile. |
 | `src/arte.js`, `src/escenas.js` | Ilustraciones vectoriales, iconos y dibujo de personajes. |
 | `src/recursos/` | Cuatro PNG de la escena de zombis. El juego vuelve transparente el fondo exterior al dibujarlos. |
 | `src/base.html` y archivos CSS | Estructura y presentación para celular y computadora. |
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-Para cambiar la frecuencia de los minijuegos de los primeros tres niveles modifica `limites` en `src/motor.js`. La función `superAleatorio` controla la mezcla del cuarto nivel. El intervalo de 60 a 140 se define en `camino`. Las cantidades de los nuevos juegos se encuentran en `nuevos`, los segundos por movimiento en `demoras` y las vidas en `ampliar`. Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado.
+Para cambiar la frecuencia de los minijuegos de los primeros tres niveles modifica `limites` en `src/motor.js`. La función `superAleatorio` controla la mezcla del cuarto nivel. El intervalo de 60 a 140 se define en `camino`. Las cantidades de los nuevos juegos se encuentran en `nuevos`, los segundos por movimiento en `demoras` y las vidas en `ampliar`. Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Ajusta las curvas de la carrera y la canasta en `rapidez`, las del baile en `tiempoPaso` y el tamaño de cada grupo de zombis en `oleadas`.
 
 Para añadir una historia, copia un objeto de `src/historias.json`. Usa una vez `{a}` para la cantidad por grupo y una vez `{b}` para el número de grupos. Por ejemplo, «Preparé {b} cajas» y «En cada caja van {a} manzanas». En la variante visual, el juego sustituye `{b}` por círculos.
 

@@ -1,0 +1,94 @@
+/* El espacio de juego se mantiene fijo. Cada pieza se desplaza por separado. */
+.trafico,.horda{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.trafico{z-index:1}
+.trafico .movil{transition:opacity .24s,filter .22s}
+.trafico .lejana{opacity:.64;filter:saturate(.77)}
+.trafico .pasada{opacity:.21;filter:grayscale(.6)}
+.trafico .capturado,.reducido .trafico .capturado{opacity:0;animation:atrapado .24s ease-out forwards}
+@keyframes atrapado{from{opacity:1;scale:1}to{opacity:0;scale:.64}}
+.carrera .zona,.cesta .zona,.avion .zona{touch-action:none;overflow:clip;cursor:grab}
+.carrera .zona:active,.cesta .zona:active,.avion .zona:active{cursor:grabbing}
+.carrera .piloto,.cesta .piloto,.avion .piloto{transition:none}
+.mandos .mando{touch-action:none;-webkit-touch-callout:none}
+.carrera .zona{height:clamp(313px,53svh,555px)}
+.carrera .partidaAccion{max-width:500px}
+.cesta .zona{height:clamp(294px,47svh,475px)}
+.avion .zona{height:clamp(265px,44svh,442px)}
+.carrera .rival,.carrera .jugador{width:min(14.7%,66px);height:16%;max-height:102px}
+.carrera .jugador{bottom:3%}
+.carrera .rival .valor{font-size:clamp(16px,5.3cqw,23px);padding:1px 4px}
+.asfalto i,.asfalto:before,.asfalto:after{animation:none;background-position:0 var(--avance,0px)}
+.asfalto{background:linear-gradient(90deg,#242b42,#42495e 16%,#323b51 48%,#42495e 84%,#242b42)}
+.asfalto i{opacity:.75;width:3px}
+.asfalto i:first-child{left:23%}
+.asfalto i+i{left:76%}
+.asfalto:after,.asfalto:before{width:7px}
+.arcen{position:absolute;inset:0 49.6%;background:repeating-linear-gradient(#ffffffad 0 33px,transparent 33px 66px);background-position:0 var(--avance,0px)}
+.cesta .jugador{width:min(24%,110px);bottom:0;height:18%}
+.cesta .jugador .valor{top:57%;font-size:clamp(14px,4.5cqw,21px);white-space:nowrap}
+.cesta .pelota{width:clamp(38px,13.4cqw,62px)}
+.trafico .pelota .valor,.trafico .esfera .valor{font-size:clamp(17px,5.6cqw,25px)}
+.salto .esfera{width:clamp(40px,14cqw,67px)}
+.salto .corredor{z-index:2}
+.avion .avioneta{width:20%;max-width:114px;left:14%}
+.avion .nubeOpcion{width:clamp(66px,23%,122px);height:11%;min-height:30px}
+.nubeOpcion .valor{font-size:clamp(16px,5cqw,26px);color:#1a3870}
+.brisas{position:absolute;inset:0;opacity:.32;background:radial-gradient(ellipse 36px 2px at 40% 35%,#fff,transparent),radial-gradient(ellipse 49px 2px at 70% 64%,#fff,transparent);background-size:55% 100%;animation:viento 6.3s linear infinite}
+@keyframes viento{to{background-position:-122.22% 0}}
+.aciertoCorto,.errorCorto{border-radius:10px;padding:4px 8px;font-variant-numeric:tabular-nums;line-height:1.14}
+.aciertoCorto{background:#cdf8eb;color:#09674d}
+.errorCorto{background:#ffe3eb;color:#9f1a48}
+.partidaAccion .guiaAccion{padding-block:4px;min-height:25px}
+.avion .objetivo,.carrera .objetivo,.cesta .objetivo,.salto .objetivo{min-height:40px}
+.avion .objetivo span,.carrera .objetivo span,.cesta .objetivo span,.salto .objetivo span{font-size:clamp(13px,3.55vw,16px)}
+/* Todas las etapas de un globo comparten la misma tinta, incluso el que sostiene al ninja. */
+.ninja .zona .vuelo,.ninja .zona .sujeto{--bola:#ffda32;color:#ffda32;opacity:1}
+.ninja .zona .vuelo.pos0{filter:drop-shadow(0 0 7px #fffbd4)}
+.ninja .vuelo.pos0 .valor{background:#34296c;color:#fff;box-shadow:0 0 0 2px white}
+.ninja .vuelo.pos0:after{content:"";position:absolute;left:calc(50% - 7px);top:-6px;border:7px solid transparent;border-top:10px solid #34296c;filter:drop-shadow(0 2px #fff)}
+.ninja .travesia .vuelo.pos0:after,.ninja .aSalvo .vuelo.pos0:after{display:none}
+/* El arma se mantiene en primer plano mientras siguen caminando otros zombis. */
+.zombis .zona{height:clamp(256px,38svh,386px)}
+.horda .enemigo{transform:translate(-46%,-8%)}
+.horda .enemigo .valor{font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:0}
+.horda[data-cantidad="3"] .valor{font-size:clamp(17px,5.4cqw,26px);padding:4px 6px;border-width:2px}
+.horda[data-cantidad="2"] .valor{font-size:clamp(19px,6cqw,28px)}
+.horda .peligro .valor{color:#9a1f45;background:#ffebec;border-color:#ff7189}
+.zombis .arma{z-index:12}
+.zombis .destello{display:block;opacity:0;z-index:13;pointer-events:none}
+.horda .acertado .valor,.horda .muerde .valor{display:none}
+.horda .acertado{animation:bajaZ .66s ease-in forwards}
+.horda .muerde{transform-origin:46% 21%;animation:ataqueZ .81s ease-out forwards}
+.horda .enemigo.acertado canvas,.horda .enemigo.muerde canvas{animation:none}
+@keyframes bajaZ{to{transform:translate(-47%,50%) rotate(-17deg);opacity:0}}
+@keyframes ataqueZ{0%{transform:translate(-46%,-7%)}35%,70%{transform:translate(-46%,-7%) scale(1.29)}100%{transform:translate(-46%,12%) scale(1.44);opacity:0}}
+.zombis .ritmo{z-index:15}
+.baile .pulsos i{animation-duration:var(--pulso,.7s)}
+.baile .pistaBaile{animation-duration:calc(1.4 * var(--pulso,.7s))}
+.baile .notaActual{transition:opacity .12s}
+.baile .proxima{top:150%}
+.baile .notaJuego.aTiempo,.baile .notaJuego.fuera{z-index:1}
+@media(max-width:600px){
+ .carrera .zona{height:clamp(318px,calc(100svh - 391px),510px)}
+ .cesta .zona{height:clamp(272px,calc(100svh - 390px),435px)}
+ .avion .zona{height:clamp(265px,calc(100svh - 388px),415px)}
+ .zombis .zona{height:clamp(215px,calc(100svh - 428px),328px)}
+ .mixta .partidaAccion .objetivo{min-height:37px}
+ .zombis .partidaAccion .guiaAccion{margin:4px auto 7px}
+}
+@media(max-height:715px){
+ body:has(.partidaAccion) #barra{height:53px}
+ .panel:has(.partidaAccion){padding:10px 11px 12px}
+ .partidaAccion .objetivo{margin:4px 0 6px;min-height:32px}
+ .partidaAccion .mandos{margin-top:9px}
+ .partidaAccion .datosAccion{margin:4px 1px}
+}
+
+/* Entrada y salida de figuras en el mismo escenario. */
+.turnoVisual{display:contents}
+.canon .globoTiro{top:-9%}
+.retirar .globoTiro,.retirar .animal{opacity:0;transition:opacity .28s ease-in}
+.retirar .animal{scale:1 .18;transition:scale .29s ease-in,opacity .28s ease-in}
+.ninja .sosten{top:39%}
+.baile .notaActual{top:89%}
+.baile .notaJuego.fuera{opacity:.6}

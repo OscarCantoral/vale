@@ -71,7 +71,7 @@ for(const [d,n] of M.niveles.entries()){
           }else if(M.nuevos[q.tipo]){
             const metas={avion:[5,8,12],cesta:[5,8,12],carrera:[5,8,12],canon:[5,8,12],
               salto:[4,7,10],tren:[4,6,9],sopa:[3,5,7],fichas:[4,6,8],candado:[1,2,3],
-              boveda:[3,6,10],topos:[4,8,12],zombis:[5,10,15],baile:[18,25,30],ninja:[5,8,12]};
+              boveda:[3,6,10],topos:[4,8,12],zombis:[7,14,20],baile:[18,25,30],ninja:[5,8,12]};
             assert.equal(q.meta,metas[q.tipo][d]);
             if(q.accion){
               assert.equal(q.vidas,(q.tipo==='baile'?[13,9,5]:['zombis','ninja'].includes(q.tipo)?[9,6,3]:[7,5,3])[d]);
@@ -172,3 +172,43 @@ for(let total=60;total<=140;total++){
 }
 console.log('Súper aleatorio · 405 recorridos y todas las longitudes de 60 a 140 verificadas.');
 
+
+// Ensaya oleadas completas, disparos inequívocos y perfiles de velocidad.
+for(let d=0;d<3;d++){
+  for(let k=0;k<200;k++){
+    const q=M.minijuego('zombis',d);
+    assert.equal(q.meta,[7,14,20][d]);
+    assert.equal(q.oleadas.reduce((n,t)=>n+t,0),q.meta);
+    if(d===0)assert.deepEqual(q.oleadas,[1,1,1,1,1,1,1]);
+    if(d===1)assert.deepEqual([...new Set(q.oleadas)].sort(),[1,2]);
+    if(d===2)assert.deepEqual(q.oleadas,[3,3,3,3,3,3,2]);
+    let i=0;
+    for(const n of q.oleadas){
+      const resultados=q.retos.slice(i,i+n).map(p=>String(M.producto(p)));
+      assert.equal(resultados.length,n);
+      for(const [a,valor] of resultados.entries()){
+        assert(!resultados.some((v,b)=>a!==b&&valor.startsWith(v)));
+      }
+      i+=n;
+    }
+    const desde=k%[5,10,15][d],antes=q.retos.slice(0,desde);
+    M.poblarZombis(q,d,desde);
+    assert.equal(q.retos.length,q.meta);
+    assert.deepEqual(q.retos.slice(0,desde),antes);
+    assert.equal(q.oleadas.reduce((n,t)=>n+t,desde),q.meta);
+  }
+  const baile=M.minijuego('baile',d);
+  for(let i=1;i<baile.meta;i++){
+    const t=M.tiempoPaso(d,i,baile.meta),prev=M.tiempoPaso(d,i-1,baile.meta);
+    assert(t>0&&(d===0?t===prev:t<prev));
+  }
+  for(const tipo of ['carrera','cesta']){
+    for(let k=1;k<=100;k++){
+      const v=M.rapidez(tipo,d,k/100),prev=M.rapidez(tipo,d,(k-1)/100);
+      assert(d===0?v===prev:v>prev);
+      if(d)assert(v>M.rapidez(tipo,d-1,k/100));
+    }
+    assert(M.rapidez(tipo,2,.5)-M.rapidez(tipo,2,0)>M.rapidez(tipo,1,.5)-M.rapidez(tipo,1,0));
+  }
+}
+console.log('600 invasiones y las curvas de velocidad de la pista, la canasta y el baile verificadas.');

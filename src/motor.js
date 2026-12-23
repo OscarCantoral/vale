@@ -11,9 +11,9 @@ const Motor = (() => {
   const cantidades = [0,0,13,14,15,17,17,19,19,19];
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const nuevos={
-    avion:['Vuelo entre nubes','✈️',[5,8,12],'Usa ↑ y ↓ para llevar el avión a la nube correcta. A veces buscas el producto y otras veces la operación. Puedes cambiar de altura hasta llegar a las nubes.'],
-    cesta:['Canasta de números','🏀',[5,8,12],'Mueve la canasta con ← y →. Atrapa la pelota que resuelve la operación de la canasta. Cada pelota equivocada te cuesta una vida.'],
-    carrera:['Pista relámpago','🏎️',[5,8,12],'Cambia de carril con ← y →. Alcanza el auto del resultado correcto y evita los demás. Un choque equivocado cuesta una vida.'],
+    avion:['Vuelo entre nubes','✈️',[5,8,12],'Mantén ↑ o ↓ para volar hacia la nube correcta del grupo más cercano. A veces buscas el producto y otras veces la operación. También puedes deslizar el dedo sobre el cielo.'],
+    cesta:['Canasta de números','🏀',[5,8,12],'Mantén ← o → o desliza el dedo para atrapar la pelota correcta del grupo más cercano. Una pelota equivocada o dejar pasar la correcta cuesta una vida.'],
+    carrera:['Pista relámpago','🏎️',[5,8,12],'Mantén ← o → o desliza el dedo para alcanzar el auto correcto del grupo más cercano. Si te equivocas o lo dejas pasar, pierdes una vida.'],
     salto:['Dino salto','🦖',[4,7,10],'Salta con Espacio o con el botón. Recoge los resultados correctos y esquiva los demás. Para alcanzar un número alto, salta cuando se acerque a la marca en el suelo.'],
     canon:['Cañón de globos','🎯',[5,8,12],'Apunta con ← y → y dispara con Espacio. Revienta el globo correcto antes de que la fila toque el suelo. Un disparo errado o una fila perdida cuestan una vida.'],
     tren:['Tren de mercancías','🚂',[4,6,9],'Toca el globo con la operación que da el número del vagón. Suéltalo justo cuando el vagón vaya a pasar por debajo. Perder la carga o elegir mal cuesta una vida.'],
@@ -22,7 +22,7 @@ const Motor = (() => {
     candado:['Candados secretos','🔐',[1,2,3],'Cada pista esconde un dígito de la clave. Sube o baja las ruedas con las flechas y prueba el código para abrir cada candado.'],
     boveda:['La bóveda','🗝️',[3,6,10],'Resuelve la pista marcada y gira tantos pasos como indique el resultado. La flecha indica el sentido. Mantén pulsado para girar rápido. Confirma cada giro por separado.'],
     topos:['Topos a la vista','🌱',[4,8,12],'Toca el topo que tiene el producto correcto antes de que se esconda. Cada golpe equivocado cuesta una vida.'],
-    zombis:['Invasión zombi','🧟',[5,10,15],'Resuelve la operación antes de la mordida. Al escribir el número correcto, tu pistola dispara sola. Si te muerden, pierdes una vida y llega el siguiente zombi.'],
+    zombis:['Invasión zombi','🧟',[7,14,20],'Resuelve las operaciones antes de que te muerdan. Puedes responderlas en cualquier orden. La pistola dispara sola al zombi del resultado que escribas. Cada mordida cuesta una vida.'],
     baile:['Ritmo de números','🎵',[18,25,30],'Resuelve cada operación antes de que cruce la línea. La respuesta se envía al completar las cifras. Un error o dejar pasar la tarjeta cuenta como un fallo.'],
     ninja:['Ninja en las alturas','🥷',[5,8,12],'Calcula el producto del globo marcado. El ninja se cuelga en cuanto escribes la respuesta correcta. Avanza antes de caer al agua y llega a la otra orilla.']
   };
@@ -76,6 +76,41 @@ const Motor = (() => {
       if(bien)return {lado,objetivos,celdas:celdas.map(c=>c||elegir(abecedario))};
     }
   }
+  // La última oleada solo incluye los zombis que faltan para completar el total.
+  function oleadas(d,n){
+    if(!d)return Array(n).fill(1);
+    if(d===2)return rango(Math.ceil(n/3)).map(i=>Math.min(3,n-i*3));
+    const tandas=[];
+    // En Intermedio ambas formaciones aparecen, en un orden diferente en cada partida.
+    if(n>=3){tandas.push(1,2);n-=3}
+    while(n>0){const k=Math.min(n,azar(1,2));tandas.push(k);n-=k}
+    return barajar(tandas);
+  }
+  function poblarZombis(g,d,desde=0){
+    // Evita resultados idénticos y prefijos como 6 y 63. Así se puede disparar
+    // de inmediato, sin elegir un objetivo ni pulsar Intro.
+    g.oleadas=oleadas(d,g.meta-desde);
+    g.retos=g.retos.slice(0,desde);
+    for(const tam of g.oleadas){
+      const usados=[];
+      for(const p of ruedaDePares(niveles[d].max)){
+        const n=String(producto(p));
+        if(usados.some(v=>n.startsWith(v)||v.startsWith(n)))continue;
+        usados.push(n);g.retos.push(p);
+        if(usados.length===tam)break;
+      }
+    }
+  }
+  function tiempoPaso(d,i,meta){
+    const avance=Math.min(1,i/(meta-1));
+    return demoras.baile[d]-[0,1.7,1.6][d]*avance;
+  }
+  function rapidez(tipo,d,avance){
+    // Porcentaje de pista por segundo. La aceleración de Avanzado es mayor al inicio.
+    const x=Math.max(0,Math.min(1,avance));
+    const base=tipo==='cesta'?[11.6,12,16]:[10.5,11.2,15];
+    return base[d]+(d===1?6*x:d===2?11*(1-(1-x)**1.6):0);
+  }
   function ampliar(g,d){
     const tipo=g.tipo,max=niveles[d].max,n=nuevos[tipo][2][d];
     g.meta=n;
@@ -84,6 +119,7 @@ const Motor = (() => {
       g.vidas=tipo==='baile'?[13,9,5][d]:['zombis','ninja'].includes(tipo)?[9,6,3][d]:[7,5,3][d];
       g.lapso=demoras[tipo][d];
       g.retos=grupo(max,n);
+      if(tipo==='zombis')poblarZombis(g,d);
       g.inverso=azar(0,1);
       const margen=['tren','salto','topos'].includes(tipo)?2.8:1.2;
       return Math.max(65,Math.ceil((n+g.vidas)*g.lapso*margen+12));
@@ -313,7 +349,7 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,modos,SUPER,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,SUPER,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

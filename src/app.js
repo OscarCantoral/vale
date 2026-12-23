@@ -102,6 +102,7 @@ function ayuda(){
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
+  soltarDireccion();
   if(!s||modal.open)return;
   if(s.pantalla==='fin'){inicio();return}
   descontar();completarAccion();
@@ -118,7 +119,7 @@ function partida(d,nueva=false,repaso=null){
     s=existente;
     if(!s.version){
       // Mantiene el marcador y la posición. Cambian las actividades pendientes de la edición anterior.
-      s.version=5;s.ruta=M.camino(d,historias);
+      s.version=6;s.ruta=M.camino(d,historias);
       s.errores=s.errores.filter(({q})=>q.tipo!=='cuadro'&&q.a!==1&&q.b!==1);
       if(s.pantalla==='lectura')siguiente();
       else if(s.pantalla==='entre'){guardar();render()}
@@ -126,9 +127,10 @@ function partida(d,nueva=false,repaso=null){
       aviso('Conservamos tu avance y renovamos los retos pendientes.');
       return;
     }
+    if(s.version<6)actualizarPartida();
     render();return;
   }
-  s={d,version:5,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
+  s={d,version:6,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
      puntos:0,racha:0,mejor:0,errores:[],repaso:!!repaso};
   comenzar();
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
@@ -187,6 +189,9 @@ function render(){
   const conEstado=!['entre','fin'].includes(s.pantalla);
   if(conEstado&&actual().tipo==='zombis')cargarSprites();
   app.innerHTML=`<div class="escenario">${conEstado?progreso():''}<section class="panel">${html}</section></div>`;
+  if(s.pantalla==='reto'&&actual().tipo==='zombis'){
+    mostrarHorda(actual(),s.m);pintarSprite($('.arma'),'pistola');
+  }
   subir();activarTiempo();
   if(!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
 }
