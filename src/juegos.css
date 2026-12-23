@@ -23,7 +23,7 @@
 .cartas .carta.distinta{background:#fff0ed;border-color:#ff927e;color:#a3353a;box-shadow:0 3px #e1686c}
 @keyframes revelar{from{transform:rotateY(85deg)}}
 .cuadroZona{display:grid;align-items:center;grid-template-columns:minmax(270px,400px) minmax(170px,225px);gap:22px;justify-content:center}
-.matriz{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.matriz{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
 .matriz>*{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(14px,2vw,18px);line-height:1;background:#f1f0fa;border:1px solid #dbdbef;border-radius:7px;color:#393860;font-variant-numeric:tabular-nums}
 .matriz b{background:#383675;color:white;border:0}
 .matriz b.pista{background:#7051eb}

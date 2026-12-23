@@ -1,79 +1,97 @@
 # MultiQuest · Tablas de multiplicar
 
-Abre **index.html** en el navegador. El juego incluye sus historias, ilustraciones, estilos y tipografía en ese archivo. Funciona sin conexión y sin instalar nada.
+Abre **index.html** con el navegador del celular o de la computadora. El archivo incluye el juego, los dibujos, la tipografía y las 120 historias. Funciona sin conexión.
 
 ## Jugar en familia
 
-1. Elige Fácil, Intermedio o Avanzado. Todos arrancan en la tabla del 2.
-2. En las historias, repartan los cargos que aparecen junto a las frases. Una sola persona también puede leer ambos papeles. Los círculos representan unidades que hay que contar.
-3. En un ejercicio con números escritos en letras, responde en letras. Se aceptan mayúsculas y respuestas sin tildes. Si la igualdad es falsa, escribe el producto correcto en el formato indicado.
-4. Al terminar el ejercicio, lee la igualdad en voz alta y pulsa **Ya lo leí**. El reloj se detiene mientras lees, incluso si el tiempo se agotó o hubo un error. La suma y los grupos de puntos ayudan a comprobar el producto.
-5. En el resumen final puedes volver a practicar los retos fallados sin límite de tiempo.
+1. Elige un nivel y empieza por la tabla del 2. En las historias pueden repartirse los dos cargos o leer ambos papeles en voz alta. Cada círculo representa una unidad.
+2. Si los números están escritos con letras, responde con letras. Se aceptan mayúsculas y palabras sin tildes. Si una igualdad es falsa, corrige el producto en el formato indicado.
+3. Al terminar cada ejercicio se muestra la multiplicación completa, incluso si hubo un error o se agotó el tiempo. Lee la igualdad en voz alta y pulsa **Ya lo leí**. El reloj se detiene durante la lectura.
+4. Al final de cada nivel, los minijuegos se mezclan con las preguntas. Lee las instrucciones y pulsa **Empezar** cuando estés listo.
+5. Al terminar el nivel puedes repasar los retos fallados sin el reloj general. Los juegos de movimiento dan más tiempo por acción en el repaso.
 
-El botón de pausa permite continuar, volver al inicio o reiniciar el nivel. Cada nivel conserva una partida en el mismo navegador y dispositivo cuando el almacenamiento local está disponible. Mover o renombrar el archivo, cambiar de navegador o borrar los datos del sitio puede dejar ese avance inaccesible. En modo privado, el avance puede desaparecer al cerrar la sesión.
+**Pausa** permite seguir jugando, volver al inicio o reiniciar el nivel. También puedes usar Esc. Al cambiar de pestaña, el juego se pausa. Se conserva una partida por nivel en el mismo navegador cuando el almacenamiento local está disponible. Si cambias de navegador, mueves o renombras el archivo, borras los datos o usas una ventana privada, podrías perder acceso a esa partida.
 
-**Imprimir ejercicios** prepara 30 historias del nivel elegido y coloca las soluciones al final, en una página aparte. Los precios y las situaciones son de juego. Las dos clínicas usan muñecos, peluches y unidades imaginarias de papel.
+Al abrir una partida en curso de la edición anterior, se conservan la etapa, la posición y los puntos. Se renuevan los retos pendientes, incluido el minijuego que estuviera a medias. Para obtener una mezcla completamente nueva, reinicia el nivel.
+
+**Imprimir ejercicios** genera 30 historias con las soluciones al final. Los precios son de juego. Las historias de las clínicas usan peluches, muñecos y unidades imaginarias.
 
 ## Recorrido
 
-| Nivel | Etapas en orden, con sus cantidades | Ronda aleatoria | Total | Reloj por ejercicio |
-| --- | --- | --- | ---: | --- |
-| Fácil | 2 (13), 3 (14), 4 (15) | 15 retos del 2 al 4 | 57 | Sin límite |
-| Intermedio | Las anteriores y 5 (17), 6 (17) | 20 retos del 2 al 6 | 96 | 30 a 60 s |
-| Avanzado | Las anteriores y 7 (19), 8 (19), 9 (19) | 23 retos del 2 al 9 | 156 | 5 a 20 s |
+| Nivel | Tablas y cantidad de ejercicios | Ronda final | Minijuegos en esa ronda | Total de retos | Reloj por ejercicio |
+| --- | --- | ---: | ---: | ---: | --- |
+| Fácil | 2 (13), 3 (14), 4 (15) | 15 | 3 a 6 | 57 | Sin límite |
+| Intermedio | Las anteriores y 5 (17), 6 (17) | 20 | 5 a 9 | 96 | 30 a 60 s |
+| Avanzado | Las anteriores y 7 (19), 8 (19), 9 (19) | 23 | 6 a 11 | 156 | 5 a 20 s |
 
-Cada etapa de tabla recorre los multiplicadores del 1 al 9 en orden aleatorio y después añade refuerzos. El 1 aparece en la operación directa de cada tabla y en el cuadro de referencia. La primera tabla practicable es la del 2.
+Cada tabla recorre los multiplicadores del 2 al 9 en orden aleatorio antes de repetirlos. En la ronda final, ambos factores son del 2 al 4, del 2 al 6 o del 2 al 9, según el nivel. El cuadro mantiene la forma de las láminas y cubre ambos sentidos de cada tabla en ejes del 2 al 9.
 
-En la ronda final, los dos factores están dentro del intervalo del nivel, salvo el cuadro, que conserva la forma de las láminas. Al crear la ronda se eligen entre uno y ocho minijuegos distintos y se intercalan con las preguntas. Un minijuego cuenta como un solo reto. Reiniciar el nivel crea otra combinación.
+El juego sortea la cantidad de minijuegos, cuáles aparecen y en qué lugares van. Cada uno ocupa un reto y aparece como máximo una vez en esa ronda. El resto son ejercicios. Por ejemplo, si salen 6 minijuegos en Fácil, quedan 9 preguntas.
 
-## Minijuegos
+## Los 22 minijuegos
 
-| Juego | Fácil | Intermedio | Avanzado |
+Las cantidades de las tres últimas columnas indican los objetivos de cada partida. En los juegos de acción, la barra amarilla muestra cuánto falta para que llegue el siguiente objeto o venza la oportunidad de responder. El tren pasa una y otra vez.
+
+| Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
+| --- | --- | ---: | ---: | ---: |
+| Memoria espacial | Voltea una operación arriba y su resultado abajo. | 3 pares | 5 pares | 8 pares |
+| Completa el cuadro | Elige una casilla y confirma el producto con ✓ o Intro. Pueden faltar desde una casilla hasta todas las disponibles. | Hasta el 4 | Hasta el 6 | Completo |
+| La ruleta | Gira dos veces y multiplica los factores. | 2 | 5 | 8 |
+| Dados mágicos | Lanza los dos dados y multiplica los números que ves al frente. | 2 | 5 | 8 |
+| Caja del súper | Cobra cantidad por precio. Cada cobro queda arriba junto al subtotal. Al terminar verás la boleta completa en soles. | 3 productos | 6 productos | 9 productos |
+| Tragamonedas | Gira los rodillos y calcula el producto. | 2 | 5 | 8 |
+| Tres en raya | Resuelve una casilla para marcar X. La computadora juega con O y adapta su estrategia a tus aciertos y errores. | 3 × 3 | 3 × 3 | 3 × 3 |
+| Puente de cristal | Elige la única igualdad correcta de cada fila. | 4 filas | 8 filas | 16 filas |
+| Vuelo entre nubes | Con ↑ y ↓ elige el producto o la operación que corresponda. | 5 | 8 | 12 |
+| Canasta de números | Mueve la canasta con ← y → para recoger la pelota correcta. | 5 | 8 | 12 |
+| Pista relámpago | Usa ← y → para alcanzar el auto correcto y esquivar los demás. | 5 | 8 | 12 |
+| Dino salto | Recoge los resultados correctos y esquiva los demás. Pulsa **Saltar**, Espacio o ↑. La marca del suelo ayuda a calcular los saltos altos. | 4 | 7 | 10 |
+| Cañón de globos | Apunta con ← y →. Pulsa **Disparar** o Espacio. Pierdes una vida si fallas o si la fila alcanza el suelo. | 5 | 8 | 12 |
+| Tren de mercancías | Toca la operación del globo correcto un poco antes de que el vagón pase por debajo. Pierdes una vida si la carga no cae dentro o si eliges otro globo. | 4 cargas | 6 cargas | 9 cargas |
+| Sopa de productos | Escribe el resultado en cifras y marca el principio y el final de la palabra, sin espacios ni tildes, en una fila o columna. | 3 | 5 | 7 |
+| Cada ficha en su sitio | Elige una ficha y toca el hueco. También puedes arrastrarla. Se aceptan fichas repetidas para cualquier hueco compatible. | 4 | 6 | 8 |
+| Candados secretos | Calcula los factores que faltan. Sube o baja cada rueda y prueba la clave. | 1 de 3 dígitos | 2 de 3 dígitos | 3 de 4 dígitos |
+| La bóveda | Gira tantos pasos como indique la pista. Alterna derecha e izquierda. Mantén pulsado para ir rápido. Confirma cada giro. El botón 0 reinicia el giro actual. | 3 giros | 6 giros | 10 giros |
+| Topos a la vista | Toca el topo que muestra el producto. Si se esconde, vuelve a buscarlo. | 4 | 8 | 12 |
+| Invasión zombi | La respuesta correcta dispara automáticamente. Si el zombi llega y muerde, pierdes una vida y aparece el siguiente. | 5 | 10 | 15 |
+| Ritmo de números | Resuelve la operación que sube antes de que alcance la línea. Un error o un paso sin responder consume un intento. | 18 | 25 | 30 |
+| Ninja en las alturas | Escribe la respuesta del globo resaltado antes de caer. El salto es automático. | 5 globos | 8 globos | 12 globos |
+
+En celular, usa los botones en pantalla. Para los zombis, el baile y el ninja puedes usar el teclado físico o el teclado de números integrado. La respuesta se procesa al completar las cifras.
+
+| Vidas o fallos disponibles | Fácil | Intermedio | Avanzado |
 | --- | ---: | ---: | ---: |
-| Memoria | 3 pares | 5 pares | 8 pares |
-| Cuadro | Hasta el 4 | Hasta el 6 | Completo |
-| Ruleta | 2 rondas | 5 rondas | 8 rondas |
-| Dados mágicos | 2 rondas | 5 rondas | 8 rondas |
-| Caja del súper | 3 productos | 6 productos | 9 productos |
-| Tragamonedas | 2 rondas | 5 rondas | 8 rondas |
-| Tres en raya | 3 × 3 | 3 × 3 | 3 × 3 |
-| Puente de cristal | 4 filas | 8 filas | 16 filas |
+| Avión, canasta, carrera, dinosaurio, cañón, tren y topos | 7 | 5 | 3 |
+| Zombis y ninja | 9 | 6 | 3 |
+| Baile | 13 | 9 | 5 |
 
-- En memoria se escoge primero la operación y luego el resultado. Los productos son únicos en cada partida.
-- En el cuadro toca la casilla, escribe el producto con el teclado de pantalla o el físico y confirma con el visto bueno o con Intro. La selección avanza al próximo hueco. Cada cuadro puede tener desde una casilla pendiente hasta todas vacías.
-- En la ruleta se hacen dos giros por operación. En dados y rodillos salen ambos factores a la vez.
-- En la caja, multiplica la cantidad por el precio unitario. El juego lleva la suma del recibo.
-- En tres en raya tienes que resolver el producto antes de poner la X. La computadora usa O y ajusta su estrategia según los aciertos e intentos. Aunque gane la computadora, puedes ganar una estrella resolviendo todos tus productos sin errores.
-- En el puente, cada fila tiene una sola igualdad correcta. La ficha avanza al tocarla.
+En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
 
-En los niveles con reloj, cada minijuego dispone de un presupuesto de tiempo para toda su duración. Se calcula según las rondas, productos, parejas, filas o casillas que falten. El contador comienza al pulsar **Empezar** y se detiene durante las animaciones que bloquean los controles.
-
-## Editar y volver a generar
-
-El proyecto incluye el archivo listo para jugar y los fuentes para modificarlo.
+## Editar el proyecto
 
 | Archivo | Contenido |
 | --- | --- |
-| `src/historias.json` | 120 guiones. Cada uno tiene dos cargos, cuatro intervenciones alternadas, la pregunta, la unidad y los materiales. |
-| `src/motor.js` | Reglas de niveles, cantidades, formatos, números en letras, selección de preguntas, tableros y tiempos. |
+| `src/historias.json` | Guiones con dos cargos, cuatro intervenciones, pregunta, unidad y materiales. |
+| `src/motor.js` | Niveles, límites de minijuegos, vidas, rondas, velocidades, tableros, números en letras y cálculo de tiempos. |
 | `src/app.js` | Pantallas, lectura, reloj, sonido, repaso, impresión y guardado local. |
-| `src/minijuegos.js` | Reglas de interacción y presentación de los ocho juegos. |
-| `src/arte.js` | Ilustraciones e iconos vectoriales. |
-| `src/base.html`, `src/estilos.css` y `src/juegos.css` | Estructura de la aplicación, estilos y adaptación a pantallas pequeñas. |
-| `src/nunito.woff` y `src/OFL.txt` | Subconjunto de Nunito Bold y su licencia SIL Open Font License. |
+| `src/minijuegos.js` | Inicio y cierre de minijuegos, los ocho originales y sus controles. |
+| `src/retos.js` | Boleta, sopa de letras, fichas, candados y bóveda. |
+| `src/accion.js` | Movimiento, colisiones, controles y vidas de los diez juegos de acción. |
+| `src/arte.js`, `src/escenas.js` | Ilustraciones vectoriales, iconos y dibujo de personajes. |
+| `src/recursos/` | Cuatro PNG de la escena de zombis. El juego vuelve transparente el fondo exterior al dibujarlos. |
+| `src/base.html` y archivos CSS | Estructura y presentación para celular y computadora. |
+| `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
+| `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-Para añadir una historia, copia un objeto de `src/historias.json`. Dentro del diálogo usa una vez `{a}` para la cantidad por grupo y una vez `{b}` para el número de grupos. Por ejemplo, «Preparé {b} cajas» y «En cada caja van {a} manzanas». En la variante visual, el juego sustituye `{b}` por círculos. Evita repetir las cifras en la pregunta. La propiedad opcional `destacada` permite dar prioridad a un ejemplo nuevo.
+Para cambiar la frecuencia de los minijuegos modifica `limites` en `src/motor.js`. Las cantidades de los nuevos juegos se encuentran en `nuevos`, los segundos por movimiento en `demoras` y las vidas en `ampliar`. Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado.
 
-Tras modificar los fuentes, ejecuta en esta carpeta el siguiente comando con Python 3.9 o posterior.
+Para añadir una historia, copia un objeto de `src/historias.json`. Usa una vez `{a}` para la cantidad por grupo y una vez `{b}` para el número de grupos. Por ejemplo, «Preparé {b} cajas» y «En cada caja van {a} manzanas». En la variante visual, el juego sustituye `{b}` por círculos.
+
+Después de editar, genera el archivo del juego con Python 3.9 o posterior. Puedes comprobar el generador con Node.js 18 o posterior. Ambos comandos se ejecutan desde la carpeta del proyecto.
 
 ```sh
 python armar.py
-```
-
-Para comprobar el generador con Node.js, ejecuta lo siguiente.
-
-```sh
 node test/motor.test.js
 ```
 
-El juego se puede distribuir solo con `index.html`. Para actualizar un repositorio que ya tiene una página estática, reemplaza el archivo de entrada por el de esta versión. Los archivos antiguos `ejercicios.json` y `sincronizar_json.py` ya no participan. Guarda los fuentes nuevos si vas a editar el juego.
+Para compartir el juego basta con enviar `index.html`. Conserva el resto del proyecto si vas a hacer más cambios.

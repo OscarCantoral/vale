@@ -93,7 +93,7 @@ function ayuda(){
   <p>${icono('lista')}<span><b>Elige un nivel.</b> Empiezas por la tabla del 2 y avanzas una tabla a la vez. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene mientras lees.</span></p>
-  <p>${icono('juego')}<span><b>Llega a la ronda aleatoria.</b> Al final del nivel se mezclan preguntas y minijuegos. Si hay reloj, los juegos tienen tiempo extra.</span></p>
+  <p>${icono('juego')}<span><b>Llega a la ronda aleatoria.</b> Hay 22 minijuegos posibles. Al final del nivel se mezclan preguntas y minijuegos. Si hay reloj, los juegos tienen tiempo extra.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
@@ -110,9 +110,20 @@ function partida(d,nueva=false,repaso=null){
   cerrar(false);cancelarAnimacion();
   const existente=nueva||repaso?null:leer(clave(d));
   if(existente&&existente.pantalla!=='fin'){
-    s=existente;render();return;
+    s=existente;
+    if(!s.version){
+      // Mantiene el marcador y la posición. Cambian las actividades pendientes de la edición anterior.
+      s.version=5;s.ruta=M.camino(d,historias);
+      s.errores=s.errores.filter(({q})=>q.tipo!=='cuadro'&&q.a!==1&&q.b!==1);
+      if(s.pantalla==='lectura')siguiente();
+      else if(s.pantalla==='entre'){guardar();render()}
+      else comenzar();
+      aviso('Conservamos tu avance y renovamos los retos pendientes.');
+      return;
+    }
+    render();return;
   }
-  s={d,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
+  s={d,version:5,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
      puntos:0,racha:0,mejor:0,errores:[],repaso:!!repaso};
   comenzar();
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
@@ -168,6 +179,7 @@ function render(){
     default:html=actual().juego?jugar():preguntar(actual());
   }
   const conEstado=!['entre','fin'].includes(s.pantalla);
+  if(conEstado&&actual().tipo==='zombis')cargarSprites();
   app.innerHTML=`<div class="escenario">${conEstado?progreso():''}<section class="panel">${html}</section></div>`;
   subir();activarTiempo();
   if(!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
@@ -332,6 +344,7 @@ function pulsar(el){
   }
 }
 function iniciar(){
+  configurarRetos();
   $('#cielo').innerHTML=cielo();
   document.addEventListener('click',e=>{
     const el=e.target.closest('button[data-accion]');

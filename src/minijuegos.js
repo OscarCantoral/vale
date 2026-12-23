@@ -1,5 +1,6 @@
 /* Minijuegos de la ronda final. El reloj empieza después de leer las reglas. */
 function ficha(q){
+  if(M.nuevos[q.tipo])return fichaNueva(q);
   const n=niveles[s.d];
   const datos={
     memoria:['Memoria espacial','memoria','Voltea una carta de arriba y otra de abajo. Une cada multiplicación con su resultado. Los pares que aciertes se quedan descubiertos.',n.pares+' pares'],
@@ -24,6 +25,7 @@ function presentacion(){
     ${boton('empezarJuego',icono('jugar',18)+'Empezar','primario amplio')}</div>`;
 }
 function miniIcono(tipo){
+  if(M.nuevos[tipo])return '<span class="sello" aria-hidden="true">'+M.nuevos[tipo][1]+'</span>';
   const dibujos={
     memoria:'<rect x="2" y="16" width="33" height="47" rx="6" fill="#52c4ff" transform="rotate(-13 20 42)"/><rect x="29" y="8" width="35" height="48" rx="6" fill="#8951ed" transform="rotate(12 43 28)"/><text x="48" y="44" fill="white" font-size="29">?</text>',
     cuadro:'<rect x="7" y="7" width="58" height="58" rx="6" fill="#7765ed"/><path d="M26 7v58m20-58v58M7 26h58M7 46h58" stroke="white" stroke-width="3"/><rect x="28" y="28" width="16" height="16" fill="#ffdb62"/>',
@@ -39,7 +41,7 @@ function miniIcono(tipo){
 function empezarJuego(){
   s.m={i:0,errores:0,revisar:[],arriba:null,pares:[],completas:{},seleccion:0,valor:'',
     tablero:Array(9).fill(''),elegida:null,camino:[],a:null,b:null,ultima:'',bien:0};
-  s.pantalla='reto';guardar();render();
+  prepararNuevo(actual(),s.m);s.pantalla='reto';guardar();render();
 }
 // El reloj solo corre cuando se puede interactuar. Al salir se guarda el movimiento resuelto.
 function cancelarAnimacion(){
@@ -69,7 +71,7 @@ function actualizarJuego(){
 }
 function jugar(){
   const q=actual(), f=ficha(q), m=s.m;
-  const modo={memoria:memoria,cuadro:tableroCuadro,tres:tres,puente:puente,caja:caja}[q.tipo]||sorteo;
+  const modo=M.nuevos[q.tipo]?juegoNuevo:{memoria:memoria,cuadro:tableroCuadro,tres:tres,puente:puente,caja:caja}[q.tipo]||sorteo;
   return `<div class="juego ${q.tipo}"><div class="cabJuego">${miniIcono(q.tipo)}<h1>${f.nombre}</h1></div>
     ${modo(q,m)}<div class="ultimo" role="status">${esc(m.ultima)}</div></div>`;
 }
@@ -80,11 +82,12 @@ function anotarError(par){
 }
 function resumenJuego(q){
   const m=s.m;
+  if(q.tipo==='caja')return comprobante(q,m,m.i===q.lista.length);
   return m.revisar.length?`<div class="recordar"><b>Recuerda</b>${m.revisar.map(f=>'<span>'+esc(f)+'</span>').join('')}</div>`:'';
 }
 function agotadoJuego(){
   const q=actual(),m=s.m;
-  let par;
+  let par=q.accion?q.retos[m.i]:q.tipo==='sopa'?q.objetivos[m.i]:q.tipo==='boveda'?q.pistas[m.i]:null;
   if(q.tipo==='tres'&&m.elegida!==null)par=q.casillas[m.elegida];
   if(q.tipo==='cuadro')par=M.celda(m.seleccion);
   if(q.tipo==='puente')par=q.filas[m.i].find(p=>p.valor===M.producto(p));
@@ -127,13 +130,13 @@ function tableroCuadro(q,m){
   const faltan=q.huecos.filter(i=>!m.completas[i]);
   if(!faltan.includes(m.seleccion))m.seleccion=faltan[0];
   const par=M.celda(m.seleccion),max=niveles[s.d].max;
-  const fila=M.rango(9,1);
+  const fila=M.rango(8,2);
   return `<p class="consigna">${faltan.length===1?'Falta una casilla':'Faltan '+faltan.length+' casillas'}. Toca una para resolverla.</p>
   <div class="cuadroZona"><div class="matriz" aria-label="Cuadro de multiplicar">
     <b>×</b>${fila.map(n=>`<b class="${n===par.b?'pista':''}">${n}</b>`).join('')}
     ${fila.map(a=>`<b class="${a===par.a?'pista':''}">${a}</b>`+fila.map(b=>{
       if(a>max&&b>max)return '<span class="hueco"></span>';
-      const i=(a-1)*9+b-1;
+      const i=(a-2)*8+b-2;
       if(faltan.includes(i))return boton('celda',m.seleccion===i?m.valor||'?':'','casilla '+(m.seleccion===i?'activa':''),i,`aria-label="Fila ${a}, columna ${b}"`);
       return `<span class="${m.completas[i]?'solucion':a===b?'diagonal':''}">${a*b}</span>`;
     }).join('')).join('')}
@@ -210,7 +213,7 @@ function lanzar(q,m){
 }
 function caja(q,m){
   const p=q.lista[m.i], [nombre,emoji,u]=M.alimentos[p.item];
-  return `<p class="consigna">Producto ${m.i+1} de ${q.lista.length} · Calcula cuánto cobrar.</p>
+  return `${comprobante(q,m)}<p class="consigna">Producto ${m.i+1} de ${q.lista.length} · Calcula cuánto cobrar.</p>
     <div class="ticket"><span class="producto" aria-hidden="true">${emoji}</span><h2>${nombre}</h2>
     <div><span>Cantidad</span><b>${p.a} ${u==='unidad'?'unidades':u+'s'}</b></div>
     <div><span>Precio por ${u}</span><b>S/ ${p.b}</b></div>
@@ -280,6 +283,7 @@ function avanzarPuente(q,m,lado){
 }
 function resolverJuego(n){
   const q=actual(),m=s.m;
+  if(q.tipo==='sopa')return responderSopa(q,m,n);
   const p=q.tipo==='caja'?q.lista[m.i]:q.tipo==='tres'?q.casillas[m.elegida]:m;
   if(!p||!p.a||!p.b)return;
   if(n!==M.producto(p)){
@@ -289,8 +293,7 @@ function resolverJuego(n){
   if(q.tipo==='tres'){tocar();ponerX(q,m);return}
   m.i++;
   if(q.tipo==='caja'&&m.i===q.lista.length){
-    const total=q.lista.reduce((sum,p)=>sum+M.producto(p),0);
-    return calificar(true,'¡Compra terminada!',false,'Cobraste S/ '+total+' por los '+m.i+' productos de la clienta.');
+    return calificar(true,'¡Compra terminada!',false,'Atendiste los '+m.i+' productos de la clienta.');
   }
   if(q.rondas&&m.i===q.rondas)return calificar(true,'¡Rondas completas!',false,'Resolviste las '+m.i+' multiplicaciones. '+m.ultima);
   m.a=m.b=null;tocar();actualizarJuego();
@@ -298,6 +301,7 @@ function resolverJuego(n){
 function accionJuego(accion,v){
   if(pendiente||descontar())return;
   const q=actual(),m=s.m;
+  if(M.nuevos[q.tipo])return controlNuevo(q,m,accion,v);
   switch(accion){
     case 'arriba':m.arriba=v;actualizarJuego();break;
     case 'abajo':voltear(v);break;

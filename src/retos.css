@@ -1,0 +1,92 @@
+/* Recibo y juegos de lógica */
+.sello{font-size:30px;line-height:1.15}
+.insignia .sello{font-size:58px}
+.boleta{margin:12px auto 17px;width:min(100%,422px);padding:12px 17px;border:1.5px solid #dedcea;border-radius:10px;background:#fafafe;box-shadow:0 3px 0 #eae9f5;color:#34354e;font-size:15px;font-variant-numeric:tabular-nums}
+.boleta ol{list-style:none;margin:7px 0;padding:0 3px}
+.boleta li,.boleta footer,.tienda{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.boleta li{text-align:left;padding:2px 0;line-height:1.28}
+.boleta b{white-space:nowrap;letter-spacing:.005em}
+.boleta footer,.tienda{font-weight:900;color:#373271;border-top:1.5px dashed #c6c1d5;padding:7px 3px 0}
+.tienda{justify-content:center;border-top:0;border-bottom:1.5px dashed #c6c1d5;padding:0 0 7px;font-size:14px}
+.boleta.impresa{padding:20px 21px 15px;background:#fffef9;border-color:#e2dfcf;box-shadow:0 7px 0 #e9e5d8,0 8px 21px #49457315}
+.caja .boleta li{padding:1px 0}
+.caja .boleta li:last-child{color:#0e6a59;background:#e2fbef;border-radius:4px}
+.caja .ticket:has(h2) .producto{font-size:22px;display:inline-block;margin-right:6px}
+.caja .ticket h2{display:inline-block}
+.caja .consigna{margin-bottom:9px}
+.impresa li{padding:5px 0}
+.impresa footer{font-size:21px}
+.barras{height:29px;width:152px;margin:16px auto 6px;background:repeating-linear-gradient(90deg,#24213a 0 1px,transparent 1px 3px,#24213a 3px 6px,transparent 6px 8px,#24213a 8px 10px,transparent 10px 11px,#24213a 11px 12px,transparent 12px 16px)}
+.caja .ticket{padding:9px 18px}
+.caja .producto{font-size:31px}
+.caja .ticket h2{margin:1px 0 6px;font-size:21px}
+.caja .ticket div{padding:3px 0}
+.avancePuzzle,.piePuzzle{font-size:16px;color:#5c5882;margin:8px auto 12px;line-height:1.28}
+.piePuzzle{font-size:15px;margin:6px auto 14px}
+.sopa #resolver{max-width:325px;margin-top:7px}
+.sopa #resolver label{font-size:22px;color:#453489;text-align:center}
+.sopaGrid{display:grid;grid-template-columns:repeat(var(--lado),1fr);gap:3px;width:min(100%,420px);margin:15px auto 0}
+.letra{background:#f0efff;color:#373070;aspect-ratio:1;border-radius:9px;line-height:1;font-size:clamp(15px,4vw,21px);font-weight:900}
+.letra:disabled:not(.hallada){color:#757198}
+.letra.hallada{background:#a1f4d8;color:#175941}
+.letra.marcada{background:#ffd55f;color:#5d2907;box-shadow:inset 0 0 0 2px #ffa414}
+.buscar{font-size:21px;color:#483783}
+.buscar strong{display:inline-block;background:#f0eaff;letter-spacing:.055em;padding:5px 10px;border-radius:9px;color:#6026af;margin-left:6px}
+.igualdades{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px auto;max-width:500px}
+.sitio{padding:12px 6px;line-height:1;min-height:60px;background:#f8f7ff;border:2px solid #e6e4fc;color:#393161;font-size:clamp(18px,4vw,23px);gap:4px;white-space:pre}
+.sitio em{display:inline-grid;place-items:center;border:2px dashed #917ada;background:#e9e0ff;border-radius:8px;height:1.58em;min-width:1.58em;color:#7652bc}
+.sitio.colocada{background:#cdfbea;color:#0a6050;border-color:#8de6c8}
+.fichero{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;padding:15px 9px;background:#211e4c;border-radius:18px;max-width:500px;margin:20px auto 0}
+.pieza{border-radius:12px;min-width:47px;height:49px;font-size:22px;cursor:grab;background:linear-gradient(#ffe994,#ffc644);color:#682f14;box-shadow:0 3px #c87f25}
+.pieza:disabled{background:#3d3865;box-shadow:none;color:#9cf0cc}
+.pieza.seleccionada,.sitio.seleccionada{background:#815bdf;box-shadow:0 0 0 3px #c4affa;color:white}
+.romper{display:flex;align-items:center;gap:30px;justify-content:center;margin:18px auto 8px}
+.papel{background:repeating-linear-gradient(#fff6cf 0px 30px,#e3d7b6 30px 31px);color:#543441;padding:0 14px 8px;box-shadow:0 4px #e8c57f,0 8px 13px #6e430e1c;text-align:left;border-radius:5px;min-width:180px;transform:rotate(1.6deg);font-size:18px}
+.papel h3{font-size:17px;color:#a74f06;text-align:center}
+.papel h3,.papel>div{height:31px;line-height:31px;white-space:nowrap}
+.papel>div>b{display:inline-block;width:42px;color:#974903;font-size:16px}
+.papel em{color:#962061;font-style:normal}
+.papel .ahora{background:#ffdf70;border-radius:7px;padding:0 5px;margin:0 -5px}
+.papel .hecho,.papel .hecho b{color:#257557}
+.arco{margin:auto;width:56%;height:78px;border:18px solid #c5cbe9;border-bottom:0;box-shadow:0 0 0 4px #545d84,inset 0 0 0 4px #8188b1;border-radius:90px 90px 0 0;transition:transform .4s}
+.abierto .arco{transform:translate(-11px,-15px) rotate(-18deg)}
+.pestillos{position:relative;display:flex;gap:6px;padding:15px 18px;background:linear-gradient(#ffeb9a,#ffb626);border:3px solid #df8b17;box-shadow:0 5px 0 #a96112,0 8px 16px #8959173a;border-radius:19px}
+.pestillos>div{border-radius:12px;overflow:hidden;background:#2f3158;box-shadow:0 2px 3px #54301c42}
+.giro,.pestillos output{width:46px;height:41px;color:white;font-size:17px;display:grid;place-items:center;line-height:1}
+.giro:hover{background:#5f5e97;border-radius:0}
+.pestillos output{background:linear-gradient(#c3cae4,#fff 35%,#fff 64%,#b7c1e1);font-size:30px;color:#262344;font-weight:900}
+.frente{display:grid;justify-items:center}
+.cajaFuerte{background:linear-gradient(135deg,#465180,#1b1943);border-radius:31px;padding:17px;position:relative;border:4px solid #616c9b;box-shadow:0 5px #292947,inset 0 0 0 3px #252854}
+.cajaFuerte:before{content:"";position:absolute;left:calc(50% - 10px);top:6px;border:10px solid transparent;border-top:16px solid #ffcb37;z-index:2}
+.dial{border-radius:50%;background:repeating-conic-gradient(white 0 1.5deg,transparent 1.5deg 12deg),#232749;border:6px solid #afbcde;width:166px;height:166px;padding:14px;box-shadow:0 5px 5px #08052294;transition:transform .085s linear}
+.dial i{display:block;background:linear-gradient(150deg,#787faa,#3f4674);width:100%;height:100%;border-radius:50%}
+.dial i:after{content:"";position:absolute;width:5px;height:16px;background:#ffd34d;left:calc(50% - 2px);top:15px;border-radius:8px}
+.cajaFuerte output{position:absolute;inset:29%;color:#ffec9a;display:grid;place-items:center;background:#1e1c40;border-radius:50%;font-size:23px}
+.controlesGiro{display:flex;justify-content:center;gap:7px;margin:18px auto 5px}
+.controlesGiro button{padding:9px 12px;min-height:43px;user-select:none;touch-action:none;-webkit-touch-callout:none}
+@media(max-width:580px){
+  .boleta{padding:9px 11px;font-size:14px}
+  .boleta.impresa{padding:14px}
+  .caja .consigna{font-size:14px}
+  .caja .ticket{padding:8px 12px}
+  .caja .ticket div{font-size:16px}
+  .romper{flex-direction:column;gap:14px;margin-top:10px}
+  .arco{height:51px;border-width:13px}
+  .papel{min-width:166px;font-size:16px}
+  .pestillos{padding:10px 13px}
+  .pestillos output,.giro{height:39px}
+  .boveda .papel{width:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;column-gap:5px;padding:0 7px 5px;font-size:clamp(13px,3.9vw,16px)}
+  .boveda .papel h3{grid-column:1/-1}
+  .boveda .papel>div>b{width:31px;font-size:13px}
+  .boveda .papel .ahora{margin:0 -2px;padding:0 2px}
+  .boveda .piePuzzle{margin-bottom:0;font-size:13px}
+  .boveda .dial{width:126px;height:126px;padding:10px}
+  .cajaFuerte{padding:13px}
+  .cajaFuerte output{font-size:17px}
+  .igualdades{gap:5px}
+  .sitio{font-size:clamp(14px,4.3vw,20px);padding:9px 2px;gap:2px;min-height:52px}
+  .fichero{display:grid;grid-template-columns:repeat(4,1fr)}
+  .letra{border-radius:5px;font-size:clamp(14px,4.1vw,21px)}
+  .sopaGrid{gap:2px}
+  .buscar{font-size:17px}
+}
