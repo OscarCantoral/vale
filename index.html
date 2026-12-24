@@ -1411,6 +1411,250 @@ dialog[data-tipo=catalogo] h3{margin:3px 0 10px;font-size:18px}
  .pie{gap:5px}
  .pie .enlace{padding:9px 8px;font-size:clamp(12px,3.6vw,15px);gap:5px}
 }
+/* Mesa de fieltro. Cada naipe se mueve y se voltea por separado. */
+.salonCartas{max-width:536px;margin:auto}
+.mesaCartas{position:relative;container-type:inline-size;isolation:isolate;overflow:hidden;perspective:920px;
+  background:radial-gradient(ellipse at 50% 38%,#218477,#096052 59%,#06473f);color:#ffdd8b;
+  aspect-ratio:1.82;border-radius:22px;border:5px solid #283553;box-shadow:inset 0 0 0 2px #e5bf76,inset 0 0 24px 6px #03283075,0 4px #9692b4;margin:2px auto 16px}
+.mesaCartas:before,.mesaCartas:after{content:"";position:absolute;inset:5%;border:1px dashed #ffe1a34f;border-radius:18px;pointer-events:none}
+.mesaCartas:after{border:1px solid #9dffca19;border-radius:50%;inset:10% 12%;box-shadow:0 0 0 5px #9dffca0b;z-index:-1}
+.mesaCartas strong{position:absolute;font:900 8cqw/1 Nunito,sans-serif;left:50%;top:53%;transform:translate(-50%,-50%);color:#ffe6a1;text-shadow:0 3px 2px #113f3d}
+.marcaMesa{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-size:2cqw;white-space:nowrap;color:#efd699}
+.mazo,.cartaVuelo,.huecoNaipe{position:absolute;width:24%;aspect-ratio:5/7;top:21%;transform-style:preserve-3d}
+.mazo{width:11%;left:44.5%;top:5%;transform:rotate(-9deg);box-shadow:0 .45cqw #8d7e71,0 .75cqw #fffbef,0 1.1cqw #897369,0 1.4cqw #fffbef,0 2cqw 1.4cqw #03232380;border-radius:10%/7%}
+.cartaVuelo{opacity:0;filter:drop-shadow(0 1.1cqw .9cqw #00342a99)}
+.cartaVuelo,.huecoNaipe{border-radius:9%/6.4%}
+.huecoNaipe{border:2px dashed #8cceba83;background:#00353544}
+.servidas .huecoNaipe{display:none}
+.servidas .cartaVuelo{opacity:1}
+.vuelo0{left:14%}.vuelo1{right:14%}
+.huecoNaipe.vuelo0,.servidas .vuelo0{transform:rotate(-6deg)}
+.huecoNaipe.vuelo1,.servidas .vuelo1{transform:rotate(6deg)}
+.giroNaipe,.caraNaipe,.reversoNaipe{position:absolute;inset:0;border-radius:9%/6.4%;transform-style:preserve-3d}
+.giroNaipe.mostrada{transform:rotateY(180deg)}
+.caraNaipe,.reversoNaipe{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.reversoNaipe{border:.65cqw solid #fff7e3;background:repeating-linear-gradient(45deg,#f2c97b45 0 1px,transparent 1px 2.3cqw),repeating-linear-gradient(-45deg,#f2c97b45 0 1px,transparent 1px 2.3cqw),#32287b;box-shadow:inset 0 0 0 .5cqw #352879,inset 0 0 0 .8cqw #f7cc7e;display:grid;place-items:center}
+.reversoNaipe b{width:52%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:#ffe69b;background:#33247a;border:.3cqw solid #ffdc86;font:normal 7cqw/1 sans-serif}
+.mazo .reversoNaipe{border-width:.38cqw;box-shadow:inset 0 0 0 .25cqw #352879,inset 0 0 0 .4cqw #f7cc7e}
+.mazo b{font-size:3.5cqw}
+.caraNaipe{background:linear-gradient(125deg,#fff,#fffefa 60%,#fff4e1);box-shadow:inset 0 0 0 .22cqw #e5d3b6;transform:rotateY(180deg);color:#1d2747}
+.caraNaipe.roja{color:#d23250}
+.caraNaipe small{position:absolute;font:900 4.8cqw/.87 Nunito,sans-serif;left:5%;top:6%;text-align:center}
+.caraNaipe small+small{left:auto;top:auto;right:5%;bottom:6%;rotate:180deg}
+.caraNaipe small span{display:block;font:normal 3cqw/1.15 serif}
+.caraNaipe i{position:absolute;translate:-50% -50%;font:normal 5.1cqw/.95 serif}
+.salonCartas .factores{margin:10px auto;font-size:28px}
+.salonCartas #resolver{margin-top:10px}
+@media(max-width:570px){.mesaCartas{aspect-ratio:1.62}.cartaVuelo,.huecoNaipe{top:23%;width:26%}.marcaMesa{bottom:8%;font-size:2.3cqw}}
+@media(min-width:530px){.listaLibre.ultimos{grid-template-columns:repeat(3,1fr)}.ultimos .juegoLibre{flex-direction:column;justify-content:center;text-align:center;gap:5px;font-size:15px;min-height:88px}}
+@media(max-width:529px){.ultimos .juegoLibre:last-child{grid-column:1/-1;min-height:48px;flex-direction:row;gap:8px}}
+dialog[data-tipo=catalogo] h3.tambien{margin-top:21px}
+
+/* Luna Moda */
+.mostrador{max-width:480px;margin:auto}
+.aparador{display:grid;grid-template-columns:36% 1fr;border:2px solid #f4cbd8;border-radius:19px;background:#fff9f1;overflow:hidden}
+.escaparate{display:grid;align-content:center;justify-items:center;position:relative;background:linear-gradient(110deg,#f7d9d2,#ffefcd 55%,#ffdadc);padding:21px 6px 12px;border-right:2px dashed #e7c6be}
+.escaparate:before{content:"";position:absolute;inset:0 0 auto;height:13px;background:repeating-linear-gradient(90deg,#dc5374 0 16px,#fff5ed 16px 32px);border-bottom:2px solid #ef999d}
+.escaparate svg{width:87%;max-width:128px;filter:drop-shadow(0 4px 1px #9e676130)}
+.escaparate span{font-size:clamp(10px,3vw,13px);letter-spacing:.11em;color:#954057}
+.precioModa{align-self:center;text-align:left;padding:12px 16px;color:#643151}
+.precioModa h2{color:#b22a60;margin-bottom:6px;font-size:22px}
+.precioModa div{display:flex;justify-content:space-between;align-items:center;font-size:16px;gap:6px;padding:4px 0}
+.precioModa b{color:#512743;white-space:nowrap}
+.precioModa div:last-child{border-top:1px dashed #e7a9b6;font-size:19px;margin-top:4px}
+.mostrador .boleta{margin:20px auto 0;border-color:#efd2d6;background:#fff8f9;color:#783753}
+.mostrador .boleta li:last-child{color:#086f57;background:#e1fff3}
+.mostrador .boleta ol{max-height:106px;overflow:auto}
+@media(max-width:460px){.precioModa{padding:8px}.precioModa h2{font-size:19px}.precioModa div{font-size:clamp(13px,3.65vw,16px)}.precioModa div:last-child{font-size:17px}.escaparate span{letter-spacing:.06em}}
+/* Hojas de revisión. Los colores, los encabezados y los retratos cambian según el trabajo. */
+.panel:has(.portapapeles,.finalInforme){padding:20px 24px 24px}
+.insignia .sello{font-size:55px}
+.saludoNoel{width:123px;height:123px;border-radius:50%;margin:0 auto 13px;background:radial-gradient(#fff,#ccf7eb);overflow:hidden;border:4px solid #a8ebdc}
+.saludoNoel svg{width:95%;animation:navidadHola 2.3s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes navidadHola{from{rotate:-4deg}to{rotate:5deg}}
+.instruyeDoc{margin:14px auto 0;padding:12px 14px;max-width:465px;color:#454478;background:#f4f4ff;font-size:15px;line-height:1.4;border-radius:13px}
+.instruyeDoc div{margin-bottom:4px}
+.instruyeDoc b,.leyendaDoc b{color:#007454}
+.instruyeDoc b+b,.leyendaDoc b+b{color:#bd2447}
+.instruyeDoc span{font-size:14px;color:#61607f}
+.tipo-logistica{--doc:#304e9d;--oscuro:#263665;--claro:#e4ecff}
+.tipo-equipos{--doc:#6350b2;--oscuro:#302459;--claro:#eeebff}
+.tipo-obras{--doc:#89401b;--oscuro:#552c26;--claro:#fff0d8}
+.tipo-planilla{--doc:#117477;--oscuro:#10425b;--claro:#daf4ef}
+.tipo-luna{--doc:#295481;--oscuro:#161c41;--claro:#dbf1ff}
+.tipo-cena{--doc:#136750;--oscuro:#104638;--claro:#dbf5e7}
+.tipo-regalos{--doc:#b9233c;--oscuro:#771a36;--claro:#ffebee}
+.portapapeles{width:min(100%,550px);margin:10px auto 0;color:var(--oscuro);font-variant-numeric:tabular-nums}
+.rutaDoc,.membrete,.leyendaDoc,.rutaDoc span{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.rutaDoc{font-size:15px;margin-bottom:9px;color:var(--doc)}
+.rutaDoc strong{border-radius:10px;padding:3px 11px;background:var(--claro)}
+.rutaDoc span{flex:1;max-width:190px;gap:5px;margin:0 1%}
+.rutaDoc i{flex:1;height:7px;background:var(--claro);border-radius:6px}
+.rutaDoc i.hecho{background:var(--doc)}
+.rutaDoc i.presente{background:#f6ac34}
+.docEmpresa{border:1.5px solid #d9dfef;border-radius:17px;background:white;box-shadow:0 4px #f1f1f8,0 6px #d8deed,0 11px 13px #192b5811;overflow:hidden;animation:hoja .26s ease-out}
+.membrete{color:#fff;text-align:left;justify-content:start;padding:11px 19px;position:relative;background:linear-gradient(115deg,var(--doc),var(--oscuro));isolation:isolate;overflow:hidden;gap:13px}
+.membrete:after{content:"";position:absolute;inset:-94px -21px auto auto;z-index:-1;width:175px;aspect-ratio:1;border:24px solid #fff1;border-radius:50%;box-shadow:0 0 0 27px #ffffff0d,0 0 0 46px #ffffff0a}
+.membrete small{font-size:14px;color:#ffffffda;line-height:1.1}
+.membrete h2{font-size:clamp(18px,4.8vw,22px);line-height:1.2;margin:3px auto 0;color:white;letter-spacing:-.02em}
+.membrete .idDoc{margin-left:auto;white-space:nowrap;font-size:14px;border:1px solid #ffffff69;padding:5px 9px;border-radius:9px}
+.retratoDoc{width:58px;aspect-ratio:1;flex-shrink:0}
+.membrete .retratoDoc,.canalDoc .retratoDoc,.remitente .retratoDoc{border-radius:50%;background:var(--claro);overflow:hidden}
+.tipo-obras .membrete{background:repeating-linear-gradient(-45deg,#493f380b 0 9px,#ffdf9514 9px 18px),linear-gradient(99deg,#933f16,#512419);border-bottom:4px solid #ffb52d}
+.tipo-equipos .membrete{background:radial-gradient(#ddd4fa36 1px,transparent 1px) right top/12px 12px,linear-gradient(105deg,#48357e,#262253)}
+.tipo-luna .membrete{background:radial-gradient(#e1e9fe80 1px,transparent 1px) 5px 8px/54px 47px,radial-gradient(#e1e9fe66 1px,transparent 1px) 2px 6px/33px 21px,linear-gradient(116deg,#1d416c,#14153b)}
+.tipo-luna .membrete:after{inset:-30px -40px auto auto;background:radial-gradient(ellipse at 30% 25%,#b3e1ff,#637aca 40%,#1a1c4a 72%);border:0;opacity:.45;width:128px}
+:is(.tipo-cena,.tipo-regalos) .docEmpresa{background:#fffdfa;border-color:#ebdecd;box-shadow:0 4px #fff7e6,0 6px #f0d9bd}
+:is(.tipo-cena,.tipo-regalos) .membrete{border-top:6px solid transparent;border-image:repeating-linear-gradient(120deg,#fff5df 0 10px,#e8484b 10px 20px,#fff5df 20px 30px,#43b898 30px 40px) 6}
+:is(.tipo-cena,.tipo-regalos) .membrete:after{content:"✦ ❄ ✧";text-align:end;font-size:30px;inset:19% 3% auto auto;border:0;opacity:.19;box-shadow:none}
+.leyendaDoc{background:var(--claro);padding:7px 16px;gap:4px;color:var(--oscuro);font-size:14px;line-height:1.2}
+.cuerpoDoc{padding:0 15px 5px}
+.lineaDoc{display:grid;grid-template-columns:minmax(0,1fr) 186px 47px 47px;align-items:center;gap:10px;text-align:left;padding:8px 0}
+.lineaDoc+.lineaDoc{border-top:1px solid #7b8fb434}
+.itemDoc{line-height:1.14;overflow-wrap:anywhere;font-size:16px}
+.itemDoc small{display:block;color:#716076;margin-top:2px;font-size:14px}
+.operDoc{font-size:19px;color:#302b58;white-space:nowrap;text-align:center;letter-spacing:-.02em}
+.checkDoc{border:1.5px solid currentColor;border-radius:12px;box-shadow:0 3px #dbe1ec;height:41px;background:white;font-size:22px}
+.checkDoc.valida{color:#087e66}
+.checkDoc.tacha{color:#c72750}
+.checkDoc.valida[aria-pressed=true]{background:#03795e;border-color:#04674f;color:#fff;box-shadow:0 3px #045b47}
+.checkDoc.tacha[aria-pressed=true]{background:#c52b4f;border-color:#b32146;color:#fff;box-shadow:0 3px #861832}
+.firmarDoc{margin-top:20px}
+.firmarDoc:disabled{background:#a39dc5;box-shadow:0 4px #807ca1}
+.tipo-regalos .lineaDoc{grid-template-columns:1fr minmax(78px,29%) 65px;padding:6px 0}
+.totalNoel{border:2px solid #c5dadd;color:#26515c;background:#effaf6;height:39px;border-radius:12px;font-size:21px}
+.totalNoel[aria-pressed=true]{color:#582f04;background:#ffe59a;box-shadow:0 2px #efa02c;border-color:#efa02c}
+.lineaDoc:has(.totalNoel[aria-pressed=true]) .itemDoc{color:#b51f3f}
+.padNoel{margin-top:18px;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(83px,1.6fr)}
+.padNoel .aceptarCalc{font-size:14px}
+.tipo-regalos .firmarDoc{margin-top:14px}
+@media(max-width:600px){
+ .panel:has(.portapapeles,.finalInforme){padding:14px 11px 18px}
+ .portapapeles{margin-top:7px}
+ .membrete{padding:9px 10px;gap:9px}
+ .membrete small{font-size:13px}.membrete h2{font-size:clamp(16px,4.4vw,20px)}
+ .membrete .idDoc{display:none}
+ .membrete .retratoDoc{width:46px}
+ .leyendaDoc{padding:7px 10px;font-size:clamp(11px,3.25vw,14px)}
+ .cuerpoDoc{padding:0 10px 4px}
+ .lineaDoc{grid-template-columns:minmax(0,1fr) 43px 43px;grid-template-rows:auto auto;gap:3px 9px;padding:7px 0}
+ .operDoc{grid-area:2/1/3/2;text-align:left;font-size:clamp(16px,4.55vw,19px);line-height:1.12}
+ .itemDoc{grid-area:1/1/2/2;font-size:clamp(13px,3.8vw,16px);color:var(--doc)}
+ .checkDoc{grid-row:1/-1}
+ .rutaDoc{margin-bottom:6px;font-size:14px}
+ .tipo-regalos .lineaDoc{grid-template-columns:1fr 69px 55px;gap:5px;grid-template-rows:auto;padding:5px 0}
+ .tipo-regalos .operDoc{grid-area:auto;text-align:center}
+ .tipo-regalos .itemDoc{grid-area:auto}
+ .itemDoc small{font-size:12px}
+ .padNoel{margin-top:15px;gap:8px 5px;grid-template-columns:repeat(5,minmax(0,1fr)) 74px}
+ .padNoel .aceptarCalc{font-size:13px}
+ .padNoel button{height:39px}
+ .panel:has(.portapapeles) .cabJuego h1{font-size:clamp(18px,5.3vw,23px)}
+ .firmarDoc{margin-top:16px}
+}
+@media(max-width:354px){
+ .lineaDoc{grid-template-columns:minmax(0,1fr) 39px 39px;gap:3px 6px}
+ .instruyeDoc{padding:10px 7px;font-size:13px}
+ .leyendaDoc{padding:7px}
+ .cuerpoDoc{padding:0 7px 4px}
+ .padNoel{grid-template-columns:repeat(5,minmax(0,1fr)) 68px;gap:7px 4px}
+ .padNoel .aceptarCalc{font-size:12px}
+}
+@media(max-height:735px){
+ .panel:has(.portapapeles){padding-top:10px}
+ .rutaDoc{margin-bottom:5px}.membrete{padding:6px 9px}.membrete .retratoDoc{width:40px}
+ .lineaDoc,.tipo-regalos .lineaDoc{padding:5px 0}
+ .tipo-regalos .lineaDoc{padding:3px 0}
+ .firmarDoc,.tipo-regalos .firmarDoc{padding:9px;margin-top:13px;min-height:42px}
+ .leyendaDoc{padding-block:5px}
+ .totalNoel{height:34px}
+ .padNoel button{height:35px}
+}
+/* Respuestas, mensajes y archivo de cada encargo. */
+.desenlaceDoc{max-width:555px;margin:auto}
+.recibidoDoc h1{font-size:28px;color:#302650}
+.cuentaDoc{display:inline-block;color:#a52042;background:#ffedf3;margin:8px auto 14px;padding:5px 14px;border-radius:10px}
+.cuentaDoc.buena{color:#046b57;background:#d6f8ed}
+.hablaDoc{display:flex;align-items:center;gap:18px;padding:17px;border-radius:19px;background:var(--claro);text-align:left}
+.hablaDoc .retratoDoc{width:22%;align-self:flex-end}
+.hablaDoc>div{position:relative;border-radius:17px 17px 17px 4px;background:white;padding:14px 18px;color:#25254d;font-size:16px;line-height:1.43;box-shadow:0 4px #26345a10}
+.hablaDoc>div:before{content:"";position:absolute;bottom:9px;left:-12px;border-color:transparent white transparent transparent;border-style:solid;border-width:7px 13px 7px 0}
+.hablaDoc strong{display:block;font-size:15px;margin-bottom:4px;color:#13715a}
+.alarmaDoc strong{color:#b72142}.alarmaDoc{background:#ffebde}
+.alarmaDoc>div{animation:enfadoDoc .31s ease 2}
+.retratoDoc.reclama{animation:furioso .46s ease-in-out 3;transform-origin:50% 90%}
+@keyframes furioso{20%{rotate:-6deg;scale:1.03}70%{rotate:7deg;translate:0 -5px}}
+@keyframes enfadoDoc{25%{translate:-3px 0}75%{translate:3px 0}}
+.chatDoc,.correoDoc{border-radius:19px;overflow:hidden;border:1px solid #cecfe0;text-align:left;font-size:16px}
+.chatDoc{background:repeating-linear-gradient(30deg,#ede8df 0px 2px,transparent 2px 24px),#f3f0e8}
+.canalDoc,.remitente{display:flex;gap:10px;align-items:center;background:var(--doc);color:white;padding:9px 14px;font-size:17px}
+.canalDoc svg,.remitente svg{width:46px}
+.canalDoc small,.remitente small{display:block;font-size:13px;opacity:.85}
+.chat-equipos .canalDoc{background:#09645d}
+.burbujasDoc{padding:12px 17px 14px;display:grid;gap:7px}
+.textoChat{max-width:94%;justify-self:start;background:white;border-radius:3px 12px 12px 12px;box-shadow:0 2px #2c22331a;padding:7px 13px 9px;color:#262535;line-height:1.32;position:relative;animation:burbujaDoc .27s ease-out both;animation-delay:calc(.13s * var(--turno))}
+.textoChat:before{content:'';position:absolute;top:0;left:-7px;border:4px solid transparent;border-right-color:white;border-top-color:white}
+.textoChat b{display:block;color:#107165;font-size:14px;margin-bottom:2px}
+.chat-cena .textoChat:nth-child(even) b,.chat-planilla .textoChat:last-child b{color:#ad3052}
+@keyframes burbujaDoc{from{opacity:0;translate:0 5px;scale:.94}}
+.correoDoc{background:#f9faff;box-shadow:0 4px #e5e9f2;color:#2c3052;padding:15px 19px;line-height:1.4}
+.remitente{background:transparent;color:#273775;border-bottom:1px solid #c9d4ee;padding:0 0 10px;margin-bottom:14px;line-height:1.2}
+.remitente b{margin-left:auto;border-radius:50%;background:#b42541;width:27px;height:27px;text-align:center;color:#fff;line-height:27px}
+.correoDoc p{margin:9px 0}
+.correoDoc em{display:block;font-style:normal;color:#b42541;font-size:21px;animation:enfadoDoc .35s ease 2}
+.archivoDoc{display:grid;gap:6px;margin-top:18px}
+.archivoDoc h3{font-size:16px;text-align:left;margin:3px 0 4px;color:#4f4a75}
+.balanceDoc{margin:0;padding:0;background:#f0faf7;border-radius:10px;color:#15604a;text-align:left}
+.balanceDoc summary{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:15px;padding:10px 12px}
+.balanceDoc summary:before{content:'▸';font-size:13px}
+.balanceDoc[open] summary:before{content:'▾'}
+.balanceDoc summary>span{flex:1}
+.balanceDoc summary b{white-space:nowrap}
+.balanceDoc summary b span{margin-left:6px}
+.balanceDoc.enFalta{background:#ffedf2;color:#a01b41}
+.balanceDoc ul{list-style:none;margin:0 4px 5px;padding:4px 10px 7px;background:#fff;border-radius:8px}
+.balanceDoc li{display:flex;align-items:center;gap:4px;justify-content:space-between;padding:6px 1px;color:#393553;font-size:15px}
+.balanceDoc li+li{border-top:1px solid #e5e2ec}
+.balanceDoc li b{white-space:nowrap;color:#076552}
+.balanceDoc li.errorDoc{color:#b62648}
+.balanceDoc small{display:block;color:#784752;font-size:13px}
+.finalInforme>.primario{max-width:465px}
+.vueloMQ{border-radius:19px;position:relative;overflow:hidden;background:#080d2d;margin:0 auto 13px}
+.espacioMQ{width:100%;display:block}
+.telemetria,.verVuelo{position:absolute;font-size:13px;letter-spacing:.01em;line-height:1;background:#222654ed;color:white;border:1px solid #989fb57a;border-radius:20px;padding:7px 12px}
+.telemetria{left:10px;top:10px;font-size:12px;letter-spacing:.06em;color:#c9ffe8;animation:recibirMQ .35s var(--vuelo) both}
+.verVuelo{right:10px;bottom:9px;gap:5px}
+.conVuelo .marcoInforme{display:grid;align-items:center}
+.conVuelo .marcoInforme>*{grid-area:1/1}
+.esperaMQ{display:flex;align-items:center;gap:5%;border-radius:20px;background:#edf6ff;color:#332b60;text-align:left;padding:6%;visibility:hidden;animation:despegueMQ var(--espera) step-end both}
+.esperaMQ .retratoDoc{width:22%;max-width:104px}
+.esperaMQ>div{flex:1}
+.esperaMQ strong{display:block;font-size:18px}
+.esperaMQ span{font-size:14px;color:#4b4874}
+.esperaMQ i{display:block;background:#d1dcf5;border-radius:12px;height:9px;margin-top:14px;overflow:hidden}
+.esperaMQ i:before{content:'';height:100%;background:linear-gradient(90deg,#6958e9,#1976db,#03b89b);display:block;transform-origin:left;animation:trayectoMQ var(--espera) linear both}
+@keyframes despegueMQ{0%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}
+@keyframes trayectoMQ{from{transform:scaleX(0)}}
+.conVuelo .recibidoDoc,.conVuelo .archivoDoc{animation:recibirMQ .32s var(--espera) both}
+.conVuelo .archivoDoc{animation-name:abrirArchivoMQ}
+.conVuelo .reclama,.conVuelo .alarmaDoc>div{animation-delay:calc(var(--espera) + .2s)}
+@keyframes recibirMQ{from{opacity:0;translate:0 6px;visibility:hidden}to{visibility:visible}}
+@keyframes abrirArchivoMQ{0%{opacity:0;max-height:0;overflow:hidden;visibility:hidden}99%{max-height:420px;overflow:hidden}100%{opacity:1;visibility:visible}}
+@media(max-width:580px){
+ .recibidoDoc h1{font-size:23px}
+ .cuentaDoc{font-size:14px}
+ .hablaDoc{gap:11px;padding:9px}.hablaDoc>div{font-size:14px;padding:10px 12px}.hablaDoc .retratoDoc{width:22%}
+ .hablaDoc strong{font-size:14px}
+ .chatDoc,.correoDoc{font-size:14px}
+ .correoDoc{padding:13px}
+ .canalDoc,.remitente{font-size:15px}
+ .burbujasDoc{padding:10px 13px 13px}
+ .textoChat{padding:7px 9px;max-width:100%}
+ .balanceDoc summary,.balanceDoc li{font-size:14px}.balanceDoc summary{padding:9px 8px}
+ .balanceDoc summary b span{margin-left:2px}
+ .telemetria,.verVuelo{font-size:10px;padding:5px 8px}.verVuelo{right:6px;bottom:5px}.verVuelo svg{width:13px;height:13px}
+ .telemetria{left:6px;top:6px}
+}
 </style>
 </head>
 <body>
@@ -1466,7 +1710,16 @@ const Motor = (() => {
     meteoritos:['Lluvia de meteoritos','☄️',[7,14,20],'Mira por la ventana de la nave. Escribe el resultado de cualquier meteorito para destruirlo con los láseres. Cada choque te quita una vida.'],
     veterinaria:['Clínica de patitas','🐾',[3,3,3],'Eres la veterinaria. Multiplica las estrellas por kilo de cada medicina por el peso de tu paciente. Pulsa Aplicar. Si aciertas todas sus dosis, se salva. Un error le cuesta la vida. Las medicinas son imaginarias.'],
     figuras:['Productos por lados','△',[2,2,4],'Toca un círculo vacío. Multiplica los dos números del lado iluminado, escribe el resultado y pulsa ✓. Completa todos los lados de cada figura.'],
-    tarjetas:['Casillas en juego','🧩',[2,4,6],'Completa las multiplicaciones con las fichas. Algunas tienen dos huecos. Toca una ficha y después su casilla o arrástrala. Toca una ficha colocada para devolverla. Usa todas y pulsa Comprobar.']
+    tarjetas:['Casillas en juego','🧩',[2,4,6],'Completa las multiplicaciones con las fichas. Algunas tienen dos huecos. Toca una ficha y después su casilla o arrástrala. Toca una ficha colocada para devolverla. Usa todas y pulsa Comprobar.'],
+    baraja:['Cartas a la mesa','🃏',[2,5,8],'Pulsa Repartir cartas. Cuando se den la vuelta, multiplica sus dos números. El palo y el color solo decoran las cartas.'],
+    logistica:['Mi primer presupuesto','📎',[2,4,6],'Es el primer trabajo de Leo en Logística. Tú supervisas sus compras de útiles. Revisa un presupuesto por sede antes de enviárselo a tu jefe.'],
+    equipos:['Renovación tecnológica','💻',[2,4,6],'El contrato de equipos está por vencer. Cambiaremos de proveedor. Revisa las nuevas cotizaciones y da el visto bueno a cada sede.'],
+    obras:['Inspector de obra','🏗️',[2,4,6],'El nuevo ayudante preparó el pedido de materiales de cada edificio. El ingeniero cuenta contigo para revisar cada importe antes de comprar.'],
+    planilla:['Horas extra','🕒',[2,4,6],'Trabajas en Recursos Humanos. El sistema calculó mal algunos pagos. Comprueba las horas extra del mes por la tarifa de cada persona. Solo revisas el pago adicional.'],
+    luna:['Misión lunar','🚀',[2,4,6],'Estás en el control de misión de la NASA. Revisa los cálculos de la computadora para que el cohete llegue a la Luna. Tu última hoja autoriza el lanzamiento.'],
+    cena:['Cena de Navidad','🎄',[2,4,6],'Cada familia te envió su presupuesto para Nochebuena. Comprueba las compras antes de que salgan al mercado. Si algo falla, te escribirán al grupo familiar.'],
+    regalos:['El taller de Papá Noel','🎅',[2,4,6],'¡Jo, jo, jo! ¡Qué alegría verte, duendecito! Ayúdame con la lista de los niños buenos. Multiplica los paquetes por los juguetes que trae cada uno y escribe los totales antes de que salga el trineo.'],
+    moda:['Caja de la boutique','👗',[3,6,9],'Atiende a una clienta en la tienda de ropa. Multiplica la cantidad de cada prenda por su precio y cobra cada artículo. Al final entrégale su boleta.']
   };
   const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos'];
   const juegosFinales=[4,6,9];
@@ -1654,9 +1907,80 @@ const Motor = (() => {
       return p.campos.map((h,i)=>h===null?originales[i]:orden[h]===null?null:q.fichas[orden[h]]);
     });
   }
+  // Datos ficticios. Todos los importes conservan las tablas del nivel.
+  const sedes=['Lima','Arequipa','Trujillo','Huancayo','Piura','Cusco'];
+  const familias=['tía Angélica','tía Enma','tía Soco','tía Peri','Sra. Lucy','tía Flor'];
+  const nombresPersonal=['Alma Torres','Bruno Ríos','Carlos Solís','Diana Ruiz','Elsa Gómez','Felipe Peña','Gloria Valle','Hugo Soto','Iris Vargas','Joel Cruz',
+    'Karla Paz','Luis Mora','María León','Nilton Vega','Olga Neira','Pedro Solano','Rosa Suárez','Sergio Gil','Teresa Díaz','Víctor Silva',
+    'Andrea Meza','Beto Rojas','Camila Peña','Diego Salas','Emma Rivas','Franco Luna','Gaby Pérez','Inés Ponce','Mario Rey','Luz Flores'];
+  const pedidos=['Pelotas','Carritos','Muñecas','Peluches','Rompecabezas','Libros','Trompos','Títeres','Cometas','Trenes','Robots','Dinosaurios','Bloques','Ositos','Aviones','Burbujas'];
+  const suministros={
+    logistica:['Lapiceros','Resmas A4','Fólderes','Fásteners','Engrapadoras','Tóner','Notas adhesivas','Teclados','Mouse','Cuadernillos','Cables USB','Perforadoras','Correctores','Clips','Cintas','Sobres','Sellos','Plumones','Archivadores','Tijeras'],
+    equipos:['Computadoras','Teclados','Monitores','Mouse','Impresoras','Terminales POS','Celulares','Proyectores','Teléfonos fijos','Laptops','Escáneres','Tabletas','Cámaras web','Routers','Discos SSD','Audífonos','Micrófonos','Servidores','Reguladores','Parlantes'],
+    obras:['Bolsas de cemento','Ladrillos','Tubos de PVC','Vigas','Varillas de acero','Baldosas','Tablones','Sacos de arena','Mallas de acero','Cajas de clavos','Planchas de yeso','Tejas','Perfiles de acero','Rollos de cable','Galones de pintura','Cajas de tornillos','Sacos de cal','Losetas','Barras de cobre','Vidrios'],
+    cena:['Pollo al horno','Anticuchos','Pavo','Panetones','Chocolate','Bocaditos','Ensaladas','Puré de manzana','Arroz árabe','Leche','Galletas','Turrones','Duraznos','Flan','Empanadas','Tamales','Puré de papa','Refrescos','Tazas de café','Sándwiches']
+  };
+  const prendas=['Polo','Casaca','Pantalón','Vestido','Falda','Polera','Camisa','Chompa','Short','Blusa','Abrigo','Bufanda','Medias','Gorra','Chaleco'];
+  const informes=['logistica','equipos','obras','planilla','luna','cena','regalos'];
+  const fasesLuna=[
+    ['Torre de salida','Válvulas','Sensores','Anclajes','Baterías','Cables'],
+    ['Propulsión','Inyectores','Turbinas','Bobinas','Filtros','Bombas'],
+    ['Órbita terrestre','Señales','Enlaces','Lecturas','Fotografías','Pulsos'],
+    ['Ruta lunar','Tramos','Maniobras','Coordenadas','Mensajes','Mapas'],
+    ['Módulo de descenso','Motores','Antenas','Paneles','Cámaras','Faros'],
+    ['Alunizaje','Muestras','Herramientas','Sondas','Balizas','Rocas']
+  ];
+  function documentos(g,d,max){
+    const {tipo,meta,prioridad}=g;
+    const regalos=tipo==='regalos';
+    const titulos=tipo==='luna'?fasesLuna.map(x=>x[0]):
+      tipo==='cena'?barajar(familias):tipo==='obras'?barajar(['Torre del Sol','Edificio Mirador','Torre del Mar','Edificio Alameda','Residencial Sur','Torre del Valle']):
+      regalos?barajar(['Estrellas','Campanas','Renos','Copos de nieve','Muérdagos','Cascabeles']):barajar(sedes);
+    const equipo=barajar(nombresPersonal);
+    const seleccion=suministros[tipo]?barajar(suministros[tipo]):[];
+    const pares=grupo(max,meta*5,prioridad);
+    if(tipo==='luna')g.incidente=elegir(['explosion','desvio']);
+    g.informes=titulos.slice(0,meta).map((titulo,i)=>{
+      const correctas=azar(1,4),orden=barajar(rango(5));
+      const juguetes=regalos?barajar(pedidos).slice(0,4):[];
+      if(regalos)juguetes.splice(azar(2,4),0,juguetes[0]);
+      const filas=rango(5).map(j=>{
+        const k=i*5+j,{a,b}=pares[k];
+        const nombre=tipo==='luna'?fasesLuna[i][j+1]:tipo==='planilla'?equipo[k]:
+          regalos?equipo[k].split(' ')[0]:seleccion[k%seleccion.length];
+        if(regalos)return {nombre,a,b,juguete:juguetes[j]};
+        return {nombre,a,b,valor:orden[j]<correctas?a*b:distinto(a,b)};
+      });
+      return {titulo,filas};
+    });
+    return 15+meta*(regalos?(d===1?112:76):(d===1?70:46));
+  }
+  // La evaluación es por fila. Un error de más y otro de menos no se compensan.
+  function revisarHoja(hoja,marcas){
+    const fallos=[];
+    let total=0;
+    hoja.filas.forEach((p,j)=>{
+      const exacto=producto(p);
+      total+=exacto;
+      const bien=p.juguete?String(marcas[j])===String(exacto):marcas[j]===Number(exacto===p.valor);
+      if(!bien)fallos.push(j);
+    });
+    return {marcas:marcas.slice(),fallos,total};
+  }
   function ampliar(g,d){
     const tipo=g.tipo,max=niveles[d].max,n=nuevos[tipo][2][d];
     g.meta=n;
+    if(informes.includes(tipo))return documentos(g,d,max);
+    if(tipo==='baraja'){
+      g.rondas=n;
+      g.manos=grupo(max,n,g.prioridad).map(p=>({...p,palos:barajar(rango(4)).slice(0,2)}));
+      return 15+n*(d===1?25:16);
+    }
+    if(tipo==='moda'){
+      const items=barajar(rango(prendas.length));
+      g.lista=grupo(max,n,g.prioridad).map((p,i)=>({...p,item:items[i]}));
+      return 15+n*(d===1?27:17);
+    }
     if(tipo==='tarjetas')return prepararTarjetas(g,d,max);
     if(tipo==='veterinaria')return prepararClinica(g,d,max);
     if(tipo==='figuras')return prepararFiguras(g,d,max);
@@ -1844,11 +2168,20 @@ const Motor = (() => {
     }
     return orden.map(esJuego=>esJuego?crearJuego():crearEjercicio());
   }
-  function dinamico(escena,formato,total){
+  // El segundo tramo conserva sus límites originales en el reparto por tercios.
+  // Cada plaza que sale del primero pasa al último, incluida la impar.
+  function tramosDinamicos(cantidad){
+    const primero=Math.round(cantidad/3);
+    const intermedio=Math.round(cantidad*2/3)-primero;
+    const facil=Math.floor(primero/2);
+    return [facil,intermedio,cantidad-intermedio-facil];
+  }
+  function dinamico(escena,formato,pares){
     const sacarJuego=bolsa(juegos);
+    // Se suman diez preguntas y dos juegos al sorteo original por partida.
+    const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
     return niveles.map(({max},d)=>{
-      const inicio=Math.round(total*d/3),fin=Math.round(total*(d+1)/3);
-      const n=fin-inicio,cuantos=Math.round(fin/2)-Math.round(inicio/2);
+      const n=largos[d],cuantos=juegosEnRuta[d];
       const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
       const repasar=barajar(rango(foco-2,2));
       const tablas=barajar([...repasar,...rango(n-cuantos-repasar.length).map(nuevas)]);
@@ -1893,8 +2226,7 @@ const Motor = (() => {
     };
     const formato=bolsa(['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos']);
     if(d===DINAMICO){
-      const total=sortearTotal(45,60)*2;
-      return dinamico(escena,formato,total);
+      return dinamico(escena,formato,sortearTotal(45,60));
     }
     for(let a=2;a<=nivel.max;a++){
       const factores=factoresPara(d,cantidades[d][a-2]);
@@ -1918,7 +2250,7 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,modos,DINAMICO,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;
@@ -2112,7 +2444,7 @@ function inicio(){
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 50 % juegos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 102–132 retos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -2135,7 +2467,7 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> avanzas de Fácil a Intermedio y luego a Avanzado. Hay de 90 a 120 retos y la mitad son minijuegos. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> empiezas con 17 a 22 retos fáciles, pasas a Intermedio y juegas cerca de la mitad de la partida en Avanzado. En total hay de 55 a 70 ejercicios y de 47 a 62 minijuegos por partida nueva. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene mientras lees.</span></p>
   <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones.</span></p>
@@ -2327,14 +2659,16 @@ function calificar(ok,respuesta='',tiempoAgotado=false,detalle=''){
   }
   s.resultado={ok,respuesta,tiempoAgotado,detalle};
   s.pantalla='lectura';guardar();render();tocar(ok);
-  if(ok&&(q.juego||s.racha%5===0))celebrar();
+  if(ok&&q.tipo!=='luna'&&(q.juego||s.racha%5===0))celebrar();
 }
 function resultado(){
   const q=actual(), {ok,respuesta,tiempoAgotado,detalle}=s.resultado;
   const h=historias[q.escena];
   const titulo=tiempoAgotado?'Se acabó el tiempo':q.juego?respuesta:ok?'¡Muy bien!':'Vamos a repasarlo';
   let html=`<div class="centro resultado"><div class="medallon ${ok?'':'repasar'}">${icono(ok?'bien':tiempoAgotado?'reloj':'libro',34)}</div><h1>${esc(titulo)}</h1>`;
-  if(q.juego)html+=`<p>${esc(detalle)}</p>${resumenJuego(q)}`;
+  if(q.informes){
+    html=`<div class="centro resultado finalInforme">${resumenJuego(q)}`;
+  }else if(q.juego)html+=`<p>${esc(detalle)}</p>${resumenJuego(q)}`;
   else{
     const grupos=q.tipo==='puntos'?q.a:q.b,unidades=q.tipo==='puntos'?q.b:q.a;
     let info='';
@@ -2404,7 +2738,9 @@ function pulsar(el){
   if(el.disabled||(!modal.contains(el)&&modal.open))return;
   if(a==='efectos'){
     preferenciaEfectos=sinMovimiento();escribir('multiquest.efectos',preferenciaEfectos);
-    ajustarEfectos();barra();aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
+    ajustarEfectos();barra();
+    if($('.conVuelo'))repetirVuelo();
+    aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
   }
   if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);barra();tocar();return}
   if(a==='ayuda')return ayuda();
@@ -2422,9 +2758,10 @@ function pulsar(el){
   if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 90 y 120 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 102 y 132 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
+  if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
   if(a==='siguiente')return siguiente();
   if(a==='etapa'&&s.pantalla==='entre'){s.etapa++;s.paso=0;comenzar();return}
   if(a==='empezarJuego'&&s.pantalla==='presentacion')return empezarJuego();
@@ -2487,9 +2824,10 @@ function ficha(q){
 function presentacion(){
   const q=actual(),f=ficha(q);
   return `<div class="centro presentacion">
-    <div class="insignia">${miniIcono(q.tipo)}</div>
+    ${q.tipo==='regalos'?'<div class="saludoNoel">'+retratoOficio('regalos',false)+'</div>':'<div class="insignia">'+miniIcono(q.tipo)+'</div>'}
     ${cabecera('Minijuego',f.nombre)}
     <p>${f.reglas}</p>
+    ${q.informes?leyendaInforme(q):''}
     ${ejemploOpcional(q.tipo)}
     <div class="ficha"><b>${f.cuenta}</b><b>${icono(s.ms?'reloj':'infinito',18)}${s.ms?tiempo(s.ms/1000):'Sin cronómetro'}</b></div>
     ${boton('empezarJuego',icono('jugar',18)+'Empezar','primario amplio')}</div>`;
@@ -2552,10 +2890,11 @@ function anotarError(par){
 }
 function resumenJuego(q){
   const m=s.m;
+  if(q.informes)return cierreInformes(q,m);
   if(q.tipo==='veterinaria')return informeClinica(q,m);
   if(q.tipo==='tarjetas')return informeTarjetas(q,m);
   if(q.tipo==='profe')return informeAula(q,m);
-  if(q.tipo==='caja')return comprobante(q,m,m.i===q.lista.length);
+  if(q.lista)return comprobante(q,m,m.i===q.lista.length);
   return m.revisar.length?`<div class="recordar"><b>Recuerda</b>${m.revisar.map(f=>'<span>'+esc(f)+'</span>').join('')}</div>`:'';
 }
 function agotadoJuego(){
@@ -2568,7 +2907,7 @@ function agotadoJuego(){
   if(q.tipo==='tres'&&m.elegida!==null)par=q.casillas[m.elegida];
   if(q.tipo==='cuadro')par=M.celda(m.seleccion);
   if(q.tipo==='puente')par=q.filas[m.i].find(p=>p.valor===M.producto(p));
-  if(q.tipo==='caja')par=q.lista[m.i];
+  if(q.lista)par=q.lista[m.i];
   if(q.tipo==='memoria'&&m.arriba!=null)par=q.pares[m.arriba];
   if(q.tipo==='memoria'&&m.abajo!=null)par=q.pares.find(p=>M.producto(p)===q.abajo[m.abajo]);
   if(m.a&&m.b)par=m;
@@ -2684,7 +3023,7 @@ function avanzarPuente(q,m,lado){
 function resolverJuego(n){
   const q=actual(),m=s.m;
   if(q.tipo==='sopa')return responderSopa(q,m,n);
-  const p=q.tipo==='caja'?q.lista[m.i]:q.tipo==='tres'?q.casillas[m.elegida]:m;
+  const p=q.lista?q.lista[m.i]:q.tipo==='tres'?q.casillas[m.elegida]:m;
   if(!p||!p.a||!p.b)return;
   if(n!==M.producto(p)){
     anotarError(p);mensaje('Prueba otra vez. Piensa en '+p.b+' grupos de '+p.a+'.');guardar();return;
@@ -2692,11 +3031,12 @@ function resolverJuego(n){
   m.ultima='¡Bien! '+M.formula(p);
   if(q.tipo==='tres'){tocar();ponerX(q,m);return}
   m.i++;
-  if(q.tipo==='caja'&&m.i===q.lista.length){
-    return calificar(true,'¡Compra terminada!',false,'Atendiste los '+m.i+' productos de la clienta.');
+  if(q.lista&&m.i===q.lista.length){
+    return calificar(true,'¡Compra terminada!',false,q.tipo==='moda'?'Cobraste los '+m.i+' artículos de la boutique.':'Atendiste los '+m.i+' productos de la clienta.');
   }
   if(q.rondas&&m.i===q.rondas)return calificar(true,'¡Rondas completas!',false,'Resolviste las '+m.i+' multiplicaciones. '+m.ultima);
   m.a=m.b=null;tocar();actualizarJuego();
+  if(q.tipo==='moda'){const rollo=$('.mostrador ol');if(rollo)rollo.scrollTop=rollo.scrollHeight}
 }
 function accionJuego(accion,v){
   if(pendiente||descontar())return;
@@ -2913,8 +3253,9 @@ function premio(elemento,cantidad=9,ok=true){
 /* Retos de lógica y comprobante de la tienda */
 function fichaNueva(q){
   const [nombre,,,reglas]=M.nuevos[q.tipo];
-  const unidad=({tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
+  const unidad=({baraja:'rondas',moda:'prendas',planilla:'planillas',logistica:'sedes',equipos:'sedes',obras:'obras',luna:'controles',cena:'familias',regalos:'listas',tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
   let cuenta=q.meta+' '+unidad;
+  if(q.informes)cuenta+=' · '+(q.meta*5)+' operaciones';
   if(q.tipo==='tarjetas')cuenta+=' · '+q.fichas.length+' casillas';
   if(q.tipo==='veterinaria')cuenta+=' · '+q.medicinas+' medicinas por paciente';
   if(q.tipo==='figuras')cuenta+=' · '+(q.figuras.length===4?'△ → □ → △ → □':q.figuras[0].length===3?'Triángulos':'Cuadrados');
@@ -2927,15 +3268,16 @@ function fichaNueva(q){
 const soles=n=>'S/ '+n.toFixed(2);
 function comprobante(q,m,final=false){
   if(!m.i&&!final)return '';
+  const tienda=q.tipo==='moda';
   const compras=q.lista.slice(0,m.i);
   const total=compras.reduce((t,p)=>t+M.producto(p),0);
   const lineas=compras.map(p=>{
-    const [nombre,,u]=M.alimentos[p.item];
+    const [nombre,,u]=tienda?[M.prendas[p.item],null,'unidad']:M.alimentos[p.item];
     const unidad=u==='kilo'?'kg':u==='unidad'?'unidades':u+'s';
     return `<li><span>${p.a} ${unidad} de ${nombre.toLowerCase()}</span><b>${soles(M.producto(p))}</b></li>`;
   }).join('');
   return `<div class="boleta ${final?'impresa':''}">
-   <div class="tienda">${icono('lista',19)} ${final?'MultiMarket · Boleta de venta':'Compra en curso'}</div>
+   <div class="tienda">${icono('lista',19)} ${final?(tienda?'Luna Moda':'MultiMarket')+' · Boleta de venta':'Compra en curso'}</div>
    <ol>${lineas}</ol><footer><span>${final?'Total':'Subtotal'}</span><b>${soles(total)}</b></footer>
    ${final?'<div class="barras"></div><small>¡Gracias por tu compra!</small>':''}</div>`;
 }
@@ -2943,6 +3285,7 @@ function prepararNuevo(q,m){
   if(!M.nuevos[q.tipo])return;
   Object.assign(m,{usadas:[],origen:null,destino:null,digitos:Array(q.digitos||0).fill(0),
     pasos:0,rotacion:0,letras:[],inicio:null,buscando:false});
+  if(q.informes)return prepararInformes(q,m);
   if(q.tipo==='tarjetas'){m.orden=Array(q.fichas.length).fill(null);m.fallos=[];return}
   if(q.tipo==='veterinaria')return prepararClinica(m);
   if(q.tipo==='figuras')return prepararFigura(q,m);
@@ -2951,6 +3294,9 @@ function prepararNuevo(q,m){
   if(q.accion)prepararAccion(q,m);
 }
 function juegoNuevo(q,m){
+  if(q.informes)return panelInforme(q,m);
+  if(q.tipo==='baraja')return panelBaraja(q,m);
+  if(q.tipo==='moda')return boutique(q,m);
   if(q.tipo==='tarjetas')return panelTarjetas(q,m);
   if(q.tipo==='veterinaria')return panelClinica(q,m);
   if(q.tipo==='figuras')return panelFigura(q,m);
@@ -3066,6 +3412,8 @@ function validarGiro(q,m){
   actualizarJuego();
 }
 function controlNuevo(q,m,a,v){
+  if(q.informes)return controlInforme(q,m,a,v);
+  if(q.tipo==='baraja'&&a==='azar')return repartir(q,m);
   if(q.tipo==='tarjetas')return controlTarjetas(q,m,a,v);
   if(q.tipo==='figuras'||q.tipo==='veterinaria')return controlCalculo(q,m,a,v);
   if(q.tipo==='profe')return controlAula(q,m,a,v);
@@ -3121,6 +3469,7 @@ function configurarRetos(){
   for(const evento of ['pointerup','pointercancel','blur'])window.addEventListener(evento,soltar);
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||s?.pantalla!=='reto'||modal.open||pendiente)return;
+    if(activo('regalos'))return teclaTaller(e);
     if(activo('veterinaria')||activo('figuras'))return teclaCalculo(e);
     if(activo('boveda')&&['ArrowRight','ArrowLeft'].includes(e.key)){
       e.preventDefault();accionJuego('girar',e.key==='ArrowRight'?1:-1);
@@ -4683,7 +5032,8 @@ function comprobarLado(q,m){
 }
 /* Sesiones de un solo juego. Nunca escriben en la partida de un nivel. */
 let nivelLibre=0;
-const destacados=['lobo','momia','mezcla','meteoritos','veterinaria','figuras','tarjetas','memoria'];
+const destacados=['baraja','logistica','equipos','obras','planilla','luna','cena','regalos','moda'];
+const recientes=['lobo','momia','mezcla','meteoritos','veterinaria','figuras','tarjetas','memoria'];
 function catalogo(){
   cerrar(false);
   if(s)inicio();
@@ -4691,11 +5041,13 @@ function catalogo(){
     const nombre=M.nuevos[tipo]?.[0]||ficha({tipo,dificultad:nivelLibre}).nombre;
     return boton('juegoLibre',miniIcono(tipo)+`<span>${nombre}</span>`,'juegoLibre',M.juegos.indexOf(tipo));
   };
-  const anteriores=M.juegos.filter(t=>!destacados.includes(t));
+  const anteriores=M.juegos.filter(t=>!destacados.includes(t)&&!recientes.includes(t));
   abrir('Minijuegos',`<p>Elige uno para practicar. Conservas tu avance en los niveles.</p>
     <div class="nivelLibre" role="group" aria-label="Dificultad">${niveles.map((n,i)=>boton('nivelLibre',n.nombre,'modoLibre',i,`aria-pressed="${i===nivelLibre}"`)).join('')}</div>
-    <h3>Nuevos y actualizados</h3>
-    <div class="listaLibre">${destacados.map(fichaLibre).join('')}</div>
+    <h3>Los 9 nuevos</h3>
+    <div class="listaLibre ultimos">${destacados.map(fichaLibre).join('')}</div>
+    <h3 class="tambien">Más para practicar</h3>
+    <div class="listaLibre">${recientes.map(fichaLibre).join('')}</div>
     <details class="demasJuegos"><summary>Ver los otros ${anteriores.length} juegos</summary>
       <div class="listaLibre">${anteriores.map(fichaLibre).join('')}</div>
     </details>`,'catalogo');
@@ -4840,6 +5192,435 @@ function ejemploOpcional(tipo){
     <div>4 × 3 = <b>12</b> estrellas</div>`;
   }else return '';
   return `<details class="ejemploJuego"><summary>Ver ejemplo</summary>${texto}</details>`;
+}
+/* Cartas de la mesa. Posiciones de los palos en un naipe convencional. */
+const puntosNaipe={
+  2:[[50,27],[50,73]],3:[[50,23],[50,50],[50,77]],
+  4:[[32,26],[68,26],[32,74],[68,74]]
+};
+puntosNaipe[5]=puntosNaipe[4].concat([[50,50]]);
+puntosNaipe[6]=puntosNaipe[4].concat([[32,50],[68,50]]);
+puntosNaipe[7]=puntosNaipe[6].concat([[50,38]]);
+puntosNaipe[8]=puntosNaipe[7].concat([[50,62]]);
+puntosNaipe[9]=[21,40,60,79].flatMap(y=>[[32,y],[68,y]]).concat([[50,50]]);
+function naipe(n,palo,i,listo){
+  const simbolo=['♥','♠','♦','♣'][palo];
+  const indice=`<small>${n}<span>${simbolo}</span></small>`;
+  const palos=puntosNaipe[n].map(([x,y])=>`<i style="left:${x}%;top:${y}%;rotate:${y>50?180:0}deg">${simbolo}</i>`).join('');
+  return `<div class="cartaVuelo vuelo${i}">
+    <div class="giroNaipe ${listo?'mostrada':''}">
+      <div class="reversoNaipe"><b>✦</b></div>
+      <div class="caraNaipe ${palo%2?'oscura':'roja'}">${indice}${indice}${palos}</div>
+    </div>
+  </div>`;
+}
+function panelBaraja(q,m){
+  const mano=q.manos[m.i],lista=!!m.b;
+  return `<div class="salonCartas">
+    <p class="consigna">Ronda ${m.i+1} de ${q.rondas}</p>
+    <div class="mesaCartas ${lista?'servidas':''}" aria-hidden="true">
+      <div class="mazo"><div class="reversoNaipe"><b>✦</b></div></div>
+      <span class="huecoNaipe vuelo0"></span><span class="huecoNaipe vuelo1"></span>
+      <strong>×</strong>
+      ${naipe(mano.a,mano.palos[0],0,lista)}${naipe(mano.b,mano.palos[1],1,lista)}
+      <div class="marcaMesa">✦ &nbsp; M U L T I Q U E S T &nbsp; ✦</div>
+    </div>
+    <div class="factores" aria-live="polite"><b>${m.a||'?'}</b> × <b>${m.b||'?'}</b> = <strong>?</strong></div>
+    ${lista?entrada(false,'Escribe el producto',s.borrador):boton('azar','Repartir cartas '+icono('seguir',18),'primario amplio accionar')}
+    </div>`;
+}
+function repartir(q,m){
+  if(m.b||pendiente)return;
+  const mano=q.manos[m.i];
+  const btn=$('.salonCartas .accionar');btn.disabled=true;btn.textContent='Repartiendo…';
+  const pila=$('.mazo'),centro=pila.getBoundingClientRect();
+  const cartas=document.querySelectorAll('.cartaVuelo');
+  animar(pila,[{rotate:'0deg'},{rotate:'-7deg',scale:1.07},{rotate:'0deg'}],300);
+  for(const [i,el] of cartas.entries()){
+    const fin=el.getBoundingClientRect(),ang=i?6:-6;
+    const dx=centro.left+centro.width/2-fin.left-fin.width/2,dy=centro.top+centro.height/2-fin.top-fin.height/2;
+    const t=i*265+120;
+    animar(el,[
+      {opacity:1,transform:`translate(${dx}px,${dy}px) rotate(-9deg) scale(${centro.width/fin.width})`},
+      {opacity:1,transform:`translate(${dx*.25}px,${dy*.62}px) rotate(${ang*3}deg) scale(1.04)`,offset:.62},
+      {opacity:1,transform:`translate(0,0) rotate(${ang}deg) scale(1)`}
+    ],590,t,'cubic-bezier(.18,.72,.35,1)');
+    animar(el.firstElementChild,[{transform:'rotateY(0deg)'},{transform:'rotateY(94deg) scale(1.09)',offset:.48},
+      {transform:'rotateY(185deg) scale(1.04)',offset:.84},{transform:'rotateY(180deg)'}],510,t+460,'ease-in-out');
+  }
+  despues(sinMovimiento()?100:1510,()=>{
+    m.a=mano.a;m.b=mano.b;
+    actualizarJuego();tocar();
+    document.querySelectorAll('.caraNaipe').forEach(el=>premio(el,6));
+  });
+}
+/* Maniquí del mostrador. El mismo inventario alimenta la boleta. */
+function prenda(item){
+  const color=['#20aeaa','#7350c8','#4477b1','#ee5e84','#6c4da9','#ee8446','#3a87c3','#e05274','#249776','#d6659a','#9a6556','#ea4059','#645fbd','#348a94','#cc8226'][item];
+  const basica='M34 24 17 34 7 54 24 64 31 52 29 94H81L79 52 86 64 103 54 93 34 76 24 66 21Q56 39 44 21Z';
+  const manga='M34 24 18 34 6 83 21 88 32 56 29 95H81L78 56 89 88 104 83 92 34 76 24 66 21Q56 39 44 21Z';
+  const siluetas=[
+    basica,manga,'M32 18H78L87 99H62L55 50 48 99H23Z',
+    'M39 16H47Q55 33 63 16H71L80 39 69 50 92 91Q55 107 18 91L41 50 30 39Z',
+    'M35 30H75L93 83Q55 93 17 83Z',manga,manga,manga,'M28 26H82L92 81 61 86 55 56 49 86 18 81Z',basica,manga,
+    'M33 18H53L77 90 55 95ZM71 16Q80 18 76 37L39 92 20 80 56 28Z',
+    'M29 23H51V68Q33 97 14 89Q1 80 29 61ZM66 23H88V68Q70 97 51 89Q38 80 66 61Z',
+    'M18 63Q15 22 53 22Q86 22 86 62L106 74Q90 87 58 71L18 68Z',
+    'M34 22 43 20 55 38 67 20 76 22Q67 44 84 51V95H26V51Q43 44 34 22Z'
+  ];
+  const trazo=[
+    'M32 67H78M32 75H78','M55 29V93M34 72H49M61 72H76','M34 28H77M40 32 32 42M70 32 78 42',
+    'M41 49H69M29 83Q55 91 81 83','M34 39H76M49 40 43 82M61 40 67 82',
+    'M48 32V49M62 32V49M44 65H66L72 80H38Z','M44 23 39 42 55 32 71 42 66 23M55 32V94',
+    'M34 54H76M32 64H78M32 74H78','M29 37H81M36 39 30 53M74 39 80 53',
+    'M44 25 55 53 66 25','M44 23 39 42 55 54 71 42 66 23M55 54V94',
+    'M30 71 45 81M61 71 70 69','M32 35H49M69 35H86M32 43H49M69 43H86','M55 24Q68 35 64 62L20 63M64 62H85','M55 38V94M31 74H47M63 74H79'
+  ];
+  return dibujo('110 110',`<g fill="none" stroke="#653c50" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
+    <path d="M49 10Q49 3 55 4T56 17V24M55 22 25 37H85Z" stroke="#be9250"/>
+    <path fill="${color}" d="${siluetas[item]}"/><path d="${trazo[item]}" stroke="#fff5df" opacity=".83" stroke-width="3.2"/></g>`);
+}
+function boutique(q,m){
+  const p=q.lista[m.i],nombre=M.prendas[p.item];
+  return `<div class="mostrador">
+    <p class="consigna">Artículo ${m.i+1} de ${q.meta} · Precios de juego</p>
+    <div class="aparador"><div class="escaparate">${prenda(p.item)}<span>LUNA MODA</span></div>
+    <div class="precioModa"><h2>${nombre}</h2>
+      <div>Cantidad <b>${p.a}</b></div><div>Precio unitario <b>S/ ${p.b}</b></div>
+      <div>Importe <b>S/ ?</b></div>
+    </div></div>
+    ${entrada(false,'¿Cuánto cobras por este artículo?',s.borrador,'Cobrar')}
+    ${comprobante(q,m)}
+  </div>`;
+}
+/* Las marcas se pueden editar hasta firmar cada documento. */
+const formatosHoja={
+  logistica:['Logística · Leo, practicante','Útiles de oficina','Enviar al jefe'],
+  equipos:['Tecnología · Proveedor nuevo','Equipos','Dar visto bueno'],
+  obras:['Obras · Pedido de materiales','Materiales','Enviar al ingeniero'],
+  planilla:['RR. HH. · Planilla de diciembre','Personal','Confirmar pagos'],
+  luna:['NASA · Control de misión','Sistemas','Lanzar cohete'],
+  cena:['Nochebuena · 24 de diciembre','Lista de compras','Enviar presupuestos'],
+  regalos:['Polo Norte · Niños buenos','Nombre y regalo','Cargar el trineo']
+};
+function nombreHoja(tipo,hoja){
+  if(['logistica','equipos','planilla'].includes(tipo))return 'Sede '+hoja.titulo;
+  if(tipo==='cena')return 'Familia de la '+hoja.titulo;
+  if(tipo==='regalos')return 'Lista · '+hoja.titulo;
+  return hoja.titulo;
+}
+function leyendaInforme(q){
+  const regalo=q.tipo==='regalos';
+  const nota=({planilla:'Pago adicional = horas extra × pago por hora. Las tarifas son de juego.',luna:'Cada control verifica grupos × unidades por grupo.',regalos:'Puedes cambiar los totales antes de entregar cada lista.'})[q.tipo]||'Importe = cantidad × precio unitario. Precios ficticios en soles.';
+  return `<div class="instruyeDoc">${regalo?'':'<div><b>✓</b> Cálculo correcto &nbsp; <b>✕</b> Hay que corregirlo</div>'}
+    <span>${nota}${regalo?'':' Si marcas ✕, el sistema recalcula esa fila al entregar.'}</span></div>`;
+}
+function prepararInformes(q,m){
+  m.hojas=[];nuevaHoja(q,m);
+}
+function nuevaHoja(q,m){
+  m.marcas=Array(q.informes[m.i].filas.length).fill(null);
+  m.seleccion=0;
+}
+function textoCalculo(t,p){
+  if(t==='regalos')return `${p.a} × ${p.b}`;
+  if(t==='luna')return `${p.a} × ${p.b} = ${p.valor}`;
+  return `${p.a}${t==='planilla'?' h':''} × S/ ${p.b} = S/ ${p.valor}`;
+}
+function panelInforme(q,m){
+  const t=q.tipo,h=q.informes[m.i],ultimo=m.i+1===q.meta,reg=t==='regalos',luna=t==='luna';
+  const [area,col,cierre]=formatosHoja[t];
+  const cont=m.marcas.filter(v=>v!==null).length;
+  const fila=(p,j)=>{
+    const v=m.marcas[j],calc=textoCalculo(t,p);
+    const marcas=[1,0].map(x=>boton('dictamen',x?'✓':'✕','checkDoc '+(x?'valida':'tacha'),2*j+x,
+      `aria-label="${p.nombre}, ${calc}, ${x?'correcto':'incorrecto'}" aria-pressed="${v===x}"`)).join('');
+    const campo=boton('elegirTotal',v??'?','totalNoel',j,`aria-label="Total de ${p.nombre}" aria-pressed="${j===m.seleccion}"`);
+    return `<div class="lineaDoc" data-fila="${j}">
+      <span class="itemDoc">${p.nombre}${reg?`<small>${p.juguete}</small>`:''}</span>
+      <span class="operDoc">${calc}${reg?' =':''}</span>
+      ${reg?campo:marcas}
+    </div>`;
+  };
+  const indice=q.informes.map((_,j)=>`<i class="${j<m.i?'hecho':j===m.i?'presente':''}"></i>`).join('');
+  const subtitulo=reg?'Paquetes × juguetes por paquete':luna?'Grupos × unidades por grupo':t==='planilla'?'Horas extra × tarifa por hora':'Cantidad × precio · S/ de juego';
+  return `<div class="portapapeles tipo-${t}">
+    <div class="rutaDoc"><b>${reg?'Lista':'Hoja'} ${m.i+1} de ${q.meta}</b><span>${indice}</span><strong aria-live="polite">${cont}/5</strong></div>
+    <section class="docEmpresa">
+      <div class="membrete">
+        ${retratoOficio(t,false,m.i)}
+        <div><small>${area}</small><h2>${nombreHoja(t,h)}</h2></div>
+        <span class="idDoc">N.º 0${m.i+1}</span>
+      </div>
+      <div class="leyendaDoc"><span>${subtitulo}</span>${reg?'<b>Total</b>':'<span><b>✓</b> Bien &nbsp; <b>✕</b> Mal</span>'}</div>
+      <div class="cuerpoDoc" aria-label="${col}">${h.filas.map(fila).join('')}</div>
+    </section>
+    ${reg?tecladoNoel(m):''}
+    ${boton('firmar',(ultimo?cierre:reg?'Entregar lista':'Entregar hoja')+' '+icono('seguir',17),'primario amplio firmarDoc','',cont===5?'':'disabled')}
+  </div>`;
+}
+function tecladoNoel(m){
+  const digito=v=>boton('cifraNoel',v,'numCalculo',v);
+  return `<div class="padCalculo padNoel" aria-label="Escribe el total de la fila seleccionada">
+    ${[1,2,3,4,5].map(digito).join('')}${boton('cifraNoel',icono('borrar',20),'numCalculo',-1,'aria-label="Borrar cifra"')}
+    ${[6,7,8,9,0].map(digito).join('')}${boton('cifraNoel','Siguiente','numCalculo aceptarCalc',10,'aria-label="Pasar a otro regalo"')}
+  </div>`;
+}
+function teclaTaller(e){
+  if(!/^\d$/.test(e.key)&&!['Backspace','Delete','Enter','ArrowUp','ArrowDown'].includes(e.key))return;
+  if(e.key==='Enter'&&e.target.matches('button:focus-visible'))return;
+  e.preventDefault();
+  if(e.repeat)return;
+  if(e.key.startsWith('Arrow'))return accionJuego('elegirTotal',(s.m.seleccion+(e.key==='ArrowUp'?4:1))%5);
+  accionJuego('cifraNoel',e.key==='Enter'?10:e.key.length===1?Number(e.key):-1);
+}
+function controlInforme(q,m,a,v){
+  const reg=q.tipo==='regalos',h=q.informes[m.i];
+  if(!h)return;
+  if(a==='firmar'){
+    if(m.marcas.includes(null))return;
+    const entrega=M.revisarHoja(h,m.marcas);
+    m.hojas.push(entrega);
+    m.errores+=entrega.fallos.length;m.bien+=h.filas.length-entrega.fallos.length;
+    m.i++;
+    if(m.i===q.meta){
+      const ok=m.errores===0;
+      return calificar(ok,ok?'¡Todo correcto!':m.errores===1?'1 cálculo por repasar':m.errores+' cálculos por repasar');
+    }
+    nuevaHoja(q,m);actualizarJuego();subir();tocar();return;
+  }
+  if(a==='dictamen'&&!reg){
+    const j=Math.floor(v/2);
+    m.marcas[j]=v%2;
+    const linea=document.querySelectorAll('.lineaDoc')[j];
+    for(const b of linea.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.valor===v));
+    animar(linea.querySelector('[aria-pressed=true]'),[{scale:.82},{scale:1.07},{scale:1}],165);
+  }else if(reg&&(a==='elegirTotal'||a==='cifraNoel')){
+    const j=m.seleccion;
+    if(a==='elegirTotal')m.seleccion=v;
+    else if(v===10){
+      m.seleccion=M.rango(5,1).map(k=>(j+k)%5).find(k=>m.marcas[k]===null)??((j+1)%5);
+    }else{
+      const previo=m.marcas[j]??'';
+      if(v===-1)m.marcas[j]=previo.slice(0,-1)||null;
+      else m.marcas[j]=(previo==='0'||previo.length===2?'':previo)+String(v);
+    }
+    document.querySelectorAll('.totalNoel').forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(m.seleccion===i));
+      b.textContent=m.marcas[i]??'?';
+    });
+  }else return;
+  const n=m.marcas.filter(x=>x!==null).length;
+  $('.rutaDoc strong').textContent=n+'/5';
+  $('.firmarDoc').disabled=n!==5;guardar();
+}
+/* Retratos de los responsables a partir de formas vectoriales propias. */
+function retratoOficio(tipo,furia=false,i=0){
+  const noel=tipo==='regalos',casco=tipo==='obras',nasa=tipo==='luna',familia=tipo==='cena';
+  const jefa=tipo==='planilla'||familia||nasa&&!furia;
+  const gafas=(tipo==='equipos'||tipo==='logistica'&&!furia||familia&&i%3===1);
+  const piel=noel?'#ffd7ad':['#ffd3a1','#dea173','#f6b68d','#ae694d','#fac69e','#df9061'][i%6];
+  const pelo=noel?'#fff7e9':furia&&!familia&&!jefa?'#53516c':['#38273e','#65372a','#272437','#432438','#60393b','#322649'][i%6];
+  const traje=({luna:'#d7edff',logistica:'#49649a',equipos:'#58489d',obras:'#ff912a',planilla:'#409ca6',cena:['#e15451','#719159','#765dae'][i%3],regalos:'#e52e45'})[tipo];
+  const boca=furia?'<path d="M36 60Q49 48 64 60L66 70Q50 64 34 70Z" fill="#781636"/><path d="M37 60Q50 51 63 60L62 63Q50 59 38 63Z" fill="white"/><path d="M42 66Q49 61 57 66" fill="#ed7180"/>':
+    '<path d="M38 57Q50 63 62 57Q59 70 50 69Q41 69 38 57Z" fill="#8c3c3a"/><path d="M39 58Q50 62 61 58L59 61Q50 64 41 61Z" fill="#fff"/>';
+  const cejas=furia?'M26 35 42 41M58 41 74 35':'M27 37Q33 32 40 36M60 36Q67 32 73 37';
+  const base=`<path d="M8 100Q10 75 50 75Q90 75 92 100Z" fill="${traje}"/>
+    <path d="M40 69V80L50 89 60 80V69" fill="${piel}"/>
+    <path d="M27 79L40 76 50 89 60 76 73 79 64 98 50 89 36 98Z" fill="#fffcf5"/>
+    ${casco?'<path d="M23 82 31 100M77 82 69 100" stroke="#fff388" stroke-width="7"/>':''}
+    ${jefa||noel?'':'<path d="M46 88H54L57 100H43Z" fill="#b63155"/>'}
+    <circle cx="18" cy="51" r="7" fill="${piel}"/><circle cx="82" cy="51" r="7" fill="${piel}"/>
+    <rect x="20" y="14" width="60" height="63" rx="26" fill="${piel}"/>
+    ${furia?'<path d="M21 34H79V48Q50 37 21 48Z" fill="#e66045" opacity=".45"/>':''}
+    <g fill="#ef805f" opacity=".57"><ellipse cx="30" cy="55" rx="7" ry="3.6"/><ellipse cx="70" cy="55" rx="7" ry="3.6"/></g>
+    ${[35,65].map(x=>`<ellipse cx="${x}" cy="46" rx="${furia?7:4.3}" ry="5.3" fill="#fff6eb"/><ellipse cx="${x}" cy="46" rx="3.5" ry="4.7" fill="#2e2135"/><circle cx="${x+1}" cy="44" r="1.2" fill="white"/>`).join('')}
+    ${gafas?'<g stroke="#343152" stroke-width="2.5" fill="none"><rect x="23" y="39" width="22" height="14" rx="6"/><rect x="55" y="39" width="22" height="14" rx="6"/><path d="M45 43H55M16 42H23M77 42H84"/></g>':''}
+    <path d="${cejas}" stroke="${noel?'#fff':pelo}" stroke-width="${noel?5:3.6}" stroke-linecap="round" fill="none"/>
+    <ellipse cx="50" cy="52" rx="${noel?6:3.5}" ry="${noel?4.7:2.5}" fill="#de7858"/>`;
+  const gorro=`<path d="M16 32Q20 -10 64 6Q84 10 92 32L75 22 74 34Z" fill="#d72740"/>
+    <path d="M30 18Q41 4 57 10" fill="none" stroke="#ff6264" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="90" cy="32" r="8" fill="#fff"/>
+    <path d="M15 33Q45 24 78 33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+    <path d="M18 45Q24 63 40 56H60Q76 63 82 45Q89 64 81 73Q79 86 66 87Q55 100 46 93Q34 97 28 83Q10 81 17 62Z" fill="#fff7e9"/>
+    <path d="M22 67Q28 79 41 80Q50 92 68 79Q56 98 39 88Q21 83 22 67" fill="#e2e0df"/>`;
+  const gorraObra='<path d="M17 29Q20 4 50 4T83 29" fill="#ffc331"/><path d="M45 5V24M55 5V24" stroke="#ff9b18" stroke-width="5"/><path d="M12 31Q50 27 88 31" stroke="#ffe273" stroke-width="8" stroke-linecap="round"/>';
+  const peloFrente=`<path d="M18 48Q10 19 25 16Q50 -2 70 12Q90 16 81 48L75 33 68 22Q59 32 32 29L25 34Z" fill="${pelo}"/>
+      <path d="M29 20Q43 12 58 14" stroke="white" stroke-width="3.5" opacity=".17" stroke-linecap="round" fill="none"/>`;
+  const micro=nasa?'<path d="M15 44C10 -4 90 -4 85 44M88 49Q88 72 64 69" stroke="#2c3958" stroke-width="5" fill="none"/><rect x="9" y="36" width="12" height="23" rx="6" fill="#51609a"/><rect x="79" y="36" width="12" height="23" rx="6" fill="#51609a"/><rect x="57" y="66" width="12" height="7" rx="3.5" fill="#303250"/>':'';
+  const enfado=furia?'<g stroke="#ed4254" stroke-width="4" stroke-linecap="round" fill="none"><path d="M3 19 12 24M14 8 20 16M86 4Q88 13 81 13M96 14Q89 14 89 6M82 18Q88 18 87 25M92 25Q92 18 98 18"/></g>':'';
+  return dibujo('100 100',`${jefa?`<rect x="13" y="11" width="74" height="76" rx="26" fill="${pelo}"/><circle cx="62" cy="15" r="13" fill="${pelo}"/>`:''}
+    ${base}${noel?gorro:peloFrente}${casco?gorraObra:''}${boca}${micro}${enfado}`,'retratoDoc'+(furia?' reclama':''));
+}
+/* Los correos y los chats son parte del juego y se dibujan solo en pantalla. */
+function detalleDocumento(q,m,i){
+  const h=q.informes[i],r=m.hojas[i],t=q.tipo;
+  const titulo=nombreHoja(t,h),cuenta=r.fallos.length;
+  const suma=t==='luna'?'':t==='regalos'?r.total+' regalos':soles(r.total);
+  const lineas=h.filas.map((p,j)=>{
+    const error=r.fallos.includes(j),entrega=r.marcas[j];
+    const que=t==='regalos'?p.nombre+' · '+p.juguete:p.nombre;
+    const elegiste=t==='regalos'?'Anotaste '+entrega:'Decía '+p.valor+' y marcaste '+(entrega?'✓':'✕');
+    return `<li class="${error?'errorDoc':''}">
+      <span>${que}${error?`<small>${elegiste}</small>`:''}</span>
+      <b>${M.formula(p)}</b>
+    </li>`;
+  }).join('');
+  return `<details class="balanceDoc ${cuenta?'enFalta':''}">
+    <summary><span>${titulo}</span><b>${cuenta?'✕ '+cuenta:'✓'} <span>${suma?'· '+suma:''}</span></b></summary>
+    <ul>${lineas}</ul></details>`;
+}
+function bocadillo(tipo,autor,frase,furia=true,i=0){
+  return `<div class="hablaDoc ${furia?'alarmaDoc':'buenDoc'}">${retratoOficio(tipo,furia,i)}
+    <div><strong>${autor}</strong><span>${frase}</span></div></div>`;
+}
+function chatDoc(tipo,titulo,mensajes){
+  return `<section class="chatDoc chat-${tipo}"><div class="canalDoc">
+     ${retratoOficio(tipo,true)}<div>${titulo}<small>${tipo==='equipos'?'WhatsApp · en línea':'Chat del grupo'}</small></div></div>
+     <div class="burbujasDoc">${mensajes.map(([autor,mensaje],i)=>`<div class="textoChat" style="--turno:${Math.min(i,5)}"><b>${autor}</b>${mensaje}</div>`).join('')}</div>
+    </section>`;
+}
+const celebracionesDoc={
+  logistica:['¡Presupuestos aprobados!','Leo · Practicante','¡Gracias por revisar mis primeros pedidos! Ya puedo comprar los útiles para todas las sedes.'],
+  equipos:['¡Contrato aprobado!','Gerencia de Tecnología','¡Llegaron los equipos nuevos! No hay un solo error en las cotizaciones.'],
+  obras:['¡Obras en marcha!','Ingeniero residente','Todo cuadra. Los camiones ya están camino a cada edificio.'],
+  planilla:['¡Pagos confirmados!','Equipo de la empresa','Nos llegó el pago adicional exacto por cada hora extra. ¡Gracias!'],
+  luna:['¡Llegamos a la Luna!','Control de misión','¡Alunizaje confirmado! La tripulación está a salvo. Tus cálculos nos trajeron hasta aquí.'],
+  cena:['¡Todos a la mesa!','Grupo familiar','¡El presupuesto alcanzó para toda la cena! Separamos una tajada de panetón para ti.'],
+  regalos:['¡Trineo listo!','Papá Noel','¡Jo, jo, jo! Has contado cada juguete, duendecito. ¡Que empiece el reparto!']
+};
+function quejasDoc(q,m){
+  const t=q.tipo;
+  const malas=m.hojas.flatMap((r,i)=>r.fallos.length?[{i,r,h:q.informes[i]}]:[]);
+  const {h,r}=malas[0],p=h.filas[r.fallos[0]];
+  if(t==='logistica'){
+    return ['Correo de Gerencia',`<div class="correoDoc">
+      <div class="remitente">${retratoOficio(t,true)}<div>Jefe de Logística<small>Para ti · Prioridad alta</small></div><b>!</b></div>
+      <strong>Asunto · Errores en los pedidos</strong>
+      <p>¡Acabo de revisar los informes de Leo! Mira el pedido de ${h.titulo}. La fila «${p.nombre}» está mal revisada.</p>
+      <p>Es su primer trabajo. ¡Supervisarlo era TU responsabilidad! La empresa no puede tolerar estas irresponsabilidades.</p>
+      <em>¡Estás despedido!</em></div>`];
+  }
+  if(t==='equipos')return ['Mensaje de tu jefe',chatDoc(t,'Jefe de Tecnología',[
+    ['Gerencia',`¡¿Cómo diste el visto bueno a ${h.titulo}?! Revisa la fila de ${p.nombre.toLowerCase()}.`],
+    ['Gerencia','¡EL PROVEEDOR YA RECIBIÓ EL PRESUPUESTO!'],
+    ['Gerencia','¡Era tu obligación comprobar cada cifra! ¡Estás despedido!']])];
+  if(t==='obras')return ['¡El ingeniero te llama!',bocadillo(t,'Ingeniero a cargo de las obras',
+    `¡Detengan el pedido de ${h.titulo}! ¡Hay un error en la revisión de ${p.nombre.toLowerCase()}! El ayudante acaba de empezar. ¡TÚ debías revisar el presupuesto! ¡Estás despedido!`)];
+  if(t==='planilla'){
+    const notas=malas.map(({h,r})=>{
+      const f=h.filas[r.fallos[0]];
+      return [f.nombre+' · '+h.titulo,`¡Revisa mi planilla! Son ${f.a} horas extra a S/ ${f.b}. ¡Me corresponden S/ ${M.producto(f)} adicionales!`];
+    });
+    notas.push(['Delegados de las sedes','¡Exigimos que corrijan los pagos de este mes! ¡Vamos a la huelga!']);
+    return ['¡Anuncian una huelga!',chatDoc(t,'Trabajadores · Horas extra',notas)];
+  }
+  if(t==='cena'){
+    const notas=[];
+    const protestas=['¡Revisamos la compra y hay un error!','¡Nos hiciste sacar la cuenta otra vez!','¡En plena Nochebuena y las cuentas no cuadran!','¡Tenemos a todos esperando en la cola!','¡Antes de pagar tuvimos que revisar todo!','¡Mira bien las cantidades de nuestra cena!'];
+    for(const {h,r} of malas){
+      const f=h.filas[r.fallos[0]];
+      notas.push([nombreHoja(t,h),protestas[M.familias.indexOf(h.titulo)]+' '+f.nombre+' · '+M.formula(f)+'.']);
+      if(h.titulo==='tía Peri')notas.push(['Prima Nayely','¡Oye! Mi mamá te pidió que revisaras las cuentas. ¡Ahora nos toca rehacer el presupuesto!']);
+      if(h.titulo==='tía Soco')notas.push(['Prima Dayan','¡También voy a reclamar! ¡Mi mamá y yo seguimos aquí contando hasta el último sol!']);
+    }
+    return ['¡Se activó el grupo familiar!',chatDoc(t,'Navidad en familia',notas)];
+  }
+  if(t==='regalos')return ['¡Alto, duendecito!',bocadillo(t,'Papá Noel',
+    `¡¿QUÉ PASÓ CON MI LISTA?! ¡Son ${M.producto(p)} para ${p.nombre} y anotaste ${r.marcas[r.fallos[0]]}! ¡Detengan el trineo! ¡A contar de nuevo, AHORA!`)];
+  const desvio=q.incidente==='desvio';
+  return [desvio?'¡Fuera de rumbo!':'¡El cohete explotó!',bocadillo(t,'Dirección de la NASA',
+    (desvio?'¡El cohete se desvió y jamás llegó a la Luna! Los astronautas se perdieron para siempre en el espacio.':'¡El cohete explotó al salir de la atmósfera! Perdimos a la tripulación.')+
+    ' ¡Había que comprobar cada cálculo! Perdimos millones de dólares y las familias de los astronautas quieren demandar a la NASA.')];
+}
+function cierreInformes(q,m){
+  const t=q.tipo,{ok,tiempoAgotado}=s.resultado;
+  let [titulo,autor,texto]=celebracionesDoc[t];
+  let escena='';
+  if(tiempoAgotado){
+    titulo=t==='luna'?'Lanzamiento suspendido':'Se acabó el tiempo';
+    escena=bocadillo(t,'Entrega pendiente',`Entregaste ${m.hojas.length} de ${q.meta} hojas. Quedó pendiente «${nombreHoja(t,q.informes[m.i])}».`);
+  }else if(ok)escena=bocadillo(t,autor,texto,false);
+  else [titulo,escena]=quejasDoc(q,m);
+  const vuelo=t==='luna'&&!tiempoAgotado;
+  return `<div class="desenlaceDoc tipo-${t} ${vuelo?'conVuelo':''}" ${vuelo?`style="--espera:${duracionVuelo(q,ok)+(ok||q.incidente==='desvio'?0:250)}ms"`:''}>
+    ${vuelo?escenaLunar(q,ok):''}
+    <div class="marcoInforme">
+    ${vuelo&&!sinMovimiento()?`<div class="esperaMQ">
+       ${retratoOficio(t,false)}
+       <div><strong>Control de misión</strong><span>Siguiendo la trayectoria…</span><i></i></div>
+    </div>`:''}
+    <div class="recibidoDoc">
+      <h1>${titulo}</h1>
+      <div class="cuentaDoc ${ok?'buena':''}">${m.bien} de ${q.meta*5} operaciones correctas</div>
+      ${escena}
+    </div></div>
+    ${m.hojas.length?`<div class="archivoDoc"><h3>${ok?'Tus resultados':'Revisa los cálculos correctos'}</h3>
+        ${m.hojas.map((r,i)=>detalleDocumento(q,m,i)).join('')}</div>`:''}
+    </div>`;
+}
+/* El resultado se decide antes del despegue. Repetir el vuelo conserva
+   los cálculos, la trayectoria y el marcador de la partida. */
+function duracionVuelo(q,ok){return ok?4350:q.incidente==='explosion'?1650:3980}
+function escenaLunar(q,ok){
+  const fin=ok?'llegada':q.incidente;
+  const quieto=sinMovimiento(),explota=fin==='explosion';
+  const ruta=ok?'M86 191 C86 70 199 50 275 68 S386 112 416 99':
+    explota?'M86 191 Q86 130 128 101':'M86 191 C86 50 270 24 320 118 S381 272 540 320';
+  const ms=duracionVuelo(q,ok);
+  const giro=ok?'0;12;77;102;104;-80;-96':explota?'0;0;5;14;22;36;45':'0;15;86;147;182;113;97';
+  const rotar=quieto?'':`<animateTransform attributeName="transform" type="rotate" values="${giro}" dur="${ms}ms" fill="freeze"/>`;
+  const traslado=quieto?'':`<animateMotion path="${ruta}" dur="${ms}ms" keyTimes="0;0.21;0.7;1" keyPoints="0;0.09;0.79;1" calcMode="spline" keySplines=".32 0 .66 .43;.31 .13 .63 .88;.35 .6 .58 1" fill="freeze"/>`;
+  const finAnim=(atr,x,y,dur=180,desde=ms)=>quieto?'':`<animate attributeName="${atr}" from="${x}" to="${y}" begin="${desde}ms" dur="${dur}ms" fill="freeze"/>`;
+  const estallido=explota?`<g transform="translate(128 101)">
+    ${M.rango(18).map(i=>`<g transform="rotate(${i*20})">
+      <path d="M0 -8 L-2 -21 2 -38 Z" fill="${i%3?'#ffe067':'#ff7252'}" opacity="${quieto?.8:0}">
+        ${finAnim('opacity',1,.7,660)}${quieto?'':`<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -${14+(i*23)%41}" begin="${ms}ms" dur="510ms" fill="freeze"/>`}
+      </path></g>`).join('')}
+    <circle fill="none" stroke="#fff4a1" stroke-width="4" r="${quieto?43:0}">${finAnim('r',0,93,680)}${finAnim('opacity',1,0,685)}</circle>
+    <circle r="${quieto?36:0}" fill="url(#explotaMQ)">${finAnim('r',0,58,145)}${finAnim('r',58,32,480,ms+148)}</circle>
+  </g>`:'';
+  const estrellas=M.rango(105).map(i=>`<circle cx="${(i*83+17)%590}" cy="${(i*i*23+i*19+27)%253}" r="${i%7?.78:1.7}" opacity="${.32+i%4*.18}"/>`).join('');
+  const capsula=`<g class="vehiculoLunar" ${quieto?'transform="translate(416 99)"':''} opacity="${quieto&&!ok?0:1}">${traslado}
+    ${explota?finAnim('opacity',1,0,70):''}
+    <g ${quieto?'transform="rotate(-96)"':''}>${rotar}
+    <g opacity="${quieto?0:1}">${finAnim('opacity',1,0,220,ms-160)}
+      <path d="M-6 18 Q-10 28 0 43 Q10 28 6 18" fill="#fe6747"/><path d="M-4 18Q-6 24 0 36Q6 24 4 18" fill="#fff470"/>
+    </g>
+    <path d="M-7 11H7L9 21H-9Z" fill="#67809e"/>
+    <path d="M-8 -4 Q-19 3 -18 19L-6 14H6L18 19Q19 3 8 -4" fill="#fe525c"/>
+    <path d="M-9 14Q-15 -8 0 -26Q15 -8 9 14Z" fill="#f3f9ff"/>
+    <path d="M0 -25 Q12 -3 3 14H9Q15 -8 0 -25" fill="#b6c4f1"/>
+    <path d="M-7 -15Q-3 -24 0 -26Q5 -21 7 -15" fill="#ff5260"/>
+    <circle r="5.5" cy="-3" fill="#264576"/><circle r="3.6" cy="-3" fill="#50dcff"/>
+    <path d="M-10 8H10" stroke="#f3495f" stroke-width="3"/>
+    </g></g>`;
+  const SVG=dibujo('590 258',`<defs>
+    <linearGradient id="vaciodoc" x2=".84" y2="1"><stop stop-color="#060c28"/><stop offset="1" stop-color="#343069"/></linearGradient>
+    <radialGradient id="tierradoc" cx=".34" cy=".08" r=".84"><stop stop-color="#25a9dc"/><stop offset="1" stop-color="#07518a"/></radialGradient>
+    <radialGradient id="lunadoc" cx=".36" cy=".38"><stop stop-color="#fffbe7"/><stop offset=".9" stop-color="#d7dbf2"/><stop offset="1" stop-color="#a0abd1"/></radialGradient>
+    <radialGradient id="explotaMQ"><stop stop-color="white"/><stop offset=".33" stop-color="#fff073"/><stop offset=".76" stop-color="#ff743a"/><stop offset="1" stop-color="#ff3820" stop-opacity="0"/></radialGradient>
+    <clipPath id="relieveMQ"><circle cx="56" cy="472" r="260"/></clipPath></defs>
+    <path fill="url(#vaciodoc)" d="M0 0H590V258H0Z"/><g fill="#fff">${estrellas}</g>
+    <path d="M-10 171Q155 138 274 278H-10Z" fill="#227fc4" opacity=".19"/>
+    <circle cx="56" cy="472" r="268" fill="#0878b1" stroke="#57c9eb" stroke-width="10" opacity=".4"/>
+    <circle cx="56" cy="472" r="260" fill="url(#tierradoc)" stroke="#b0f9ff" stroke-width="5"/>
+    <g clip-path="url(#relieveMQ)"><path fill="#5aceac" d="M-5 201 132 207 79 229 45 232 37 255 -10 242ZM127 230 190 220 257 272 142 266 134 248 106 239Z"/>
+     <path d="M-10 234Q20 225 54 227 M62 244Q92 238 119 251M151 240Q193 243 227 261" fill="none" stroke="#d3f7f5" stroke-width="6" stroke-linecap="round" opacity=".69"/></g>
+    <g transform="translate(499 93)"><circle r="67" fill="#bbdcff" opacity=".14"/><circle r="62" fill="url(#lunadoc)"/>
+      <g fill="#8899bb" opacity=".48"><ellipse cx="-25" cy="-21" rx="15" ry="12"/><circle cx="0" cy="27" r="17"/><circle cx="27" cy="-21" r="10"/><circle cx="-35" cy="9" r="6"/><circle cx="41" cy="13" r="7"/><ellipse cy="-47" rx="9" ry="4"/></g>
+    </g><path d="M86 191 C86 70 199 50 275 68 S386 112 416 99" stroke="#a8e4f9" stroke-opacity=".48" stroke-width="2" stroke-dasharray="3 8" fill="none"/>
+    <path d="${ruta}" stroke="${ok?'#74ffd8':'#ff9595'}" stroke-width="3" stroke-dasharray="5 6" fill="none" opacity="${quieto?1:0}">${finAnim('opacity',0,.82,400)}</path>
+    <g font-family="Nunito,sans-serif" fill="#fff" font-size="18"><text x="14" y="195">Tierra</text><text x="477" y="180">Luna</text></g>
+    ${capsula}${estallido}`,'espacioMQ '+(explota?'estallidoMQ':ok?'llegadaMQ':'sinRumbo'));
+  return `<div class="vueloMQ" style="--vuelo:${ms}ms">
+    ${SVG}<span class="telemetria">${ok?'ALUNIZAJE':explota?'EXPLOSIÓN':'SEÑAL PERDIDA'}</span>
+    ${quieto?'':boton('repetirVuelo',icono('repetir',17)+' Repetir vuelo','verVuelo')}
+    </div>`;
+}
+function repetirVuelo(){
+  const zona=$('.conVuelo');
+  if(zona)zona.outerHTML=cierreInformes(actual(),s.m);
 }
 iniciar();
 })();

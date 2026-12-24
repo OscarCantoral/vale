@@ -39,7 +39,16 @@ const Motor = (() => {
     meteoritos:['Lluvia de meteoritos','☄️',[7,14,20],'Mira por la ventana de la nave. Escribe el resultado de cualquier meteorito para destruirlo con los láseres. Cada choque te quita una vida.'],
     veterinaria:['Clínica de patitas','🐾',[3,3,3],'Eres la veterinaria. Multiplica las estrellas por kilo de cada medicina por el peso de tu paciente. Pulsa Aplicar. Si aciertas todas sus dosis, se salva. Un error le cuesta la vida. Las medicinas son imaginarias.'],
     figuras:['Productos por lados','△',[2,2,4],'Toca un círculo vacío. Multiplica los dos números del lado iluminado, escribe el resultado y pulsa ✓. Completa todos los lados de cada figura.'],
-    tarjetas:['Casillas en juego','🧩',[2,4,6],'Completa las multiplicaciones con las fichas. Algunas tienen dos huecos. Toca una ficha y después su casilla o arrástrala. Toca una ficha colocada para devolverla. Usa todas y pulsa Comprobar.']
+    tarjetas:['Casillas en juego','🧩',[2,4,6],'Completa las multiplicaciones con las fichas. Algunas tienen dos huecos. Toca una ficha y después su casilla o arrástrala. Toca una ficha colocada para devolverla. Usa todas y pulsa Comprobar.'],
+    baraja:['Cartas a la mesa','🃏',[2,5,8],'Pulsa Repartir cartas. Cuando se den la vuelta, multiplica sus dos números. El palo y el color solo decoran las cartas.'],
+    logistica:['Mi primer presupuesto','📎',[2,4,6],'Es el primer trabajo de Leo en Logística. Tú supervisas sus compras de útiles. Revisa un presupuesto por sede antes de enviárselo a tu jefe.'],
+    equipos:['Renovación tecnológica','💻',[2,4,6],'El contrato de equipos está por vencer. Cambiaremos de proveedor. Revisa las nuevas cotizaciones y da el visto bueno a cada sede.'],
+    obras:['Inspector de obra','🏗️',[2,4,6],'El nuevo ayudante preparó el pedido de materiales de cada edificio. El ingeniero cuenta contigo para revisar cada importe antes de comprar.'],
+    planilla:['Horas extra','🕒',[2,4,6],'Trabajas en Recursos Humanos. El sistema calculó mal algunos pagos. Comprueba las horas extra del mes por la tarifa de cada persona. Solo revisas el pago adicional.'],
+    luna:['Misión lunar','🚀',[2,4,6],'Estás en el control de misión de la NASA. Revisa los cálculos de la computadora para que el cohete llegue a la Luna. Tu última hoja autoriza el lanzamiento.'],
+    cena:['Cena de Navidad','🎄',[2,4,6],'Cada familia te envió su presupuesto para Nochebuena. Comprueba las compras antes de que salgan al mercado. Si algo falla, te escribirán al grupo familiar.'],
+    regalos:['El taller de Papá Noel','🎅',[2,4,6],'¡Jo, jo, jo! ¡Qué alegría verte, duendecito! Ayúdame con la lista de los niños buenos. Multiplica los paquetes por los juguetes que trae cada uno y escribe los totales antes de que salga el trineo.'],
+    moda:['Caja de la boutique','👗',[3,6,9],'Atiende a una clienta en la tienda de ropa. Multiplica la cantidad de cada prenda por su precio y cobra cada artículo. Al final entrégale su boleta.']
   };
   const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos'];
   const juegosFinales=[4,6,9];
@@ -227,9 +236,80 @@ const Motor = (() => {
       return p.campos.map((h,i)=>h===null?originales[i]:orden[h]===null?null:q.fichas[orden[h]]);
     });
   }
+  // Datos ficticios. Todos los importes conservan las tablas del nivel.
+  const sedes=['Lima','Arequipa','Trujillo','Huancayo','Piura','Cusco'];
+  const familias=['tía Angélica','tía Enma','tía Soco','tía Peri','Sra. Lucy','tía Flor'];
+  const nombresPersonal=['Alma Torres','Bruno Ríos','Carlos Solís','Diana Ruiz','Elsa Gómez','Felipe Peña','Gloria Valle','Hugo Soto','Iris Vargas','Joel Cruz',
+    'Karla Paz','Luis Mora','María León','Nilton Vega','Olga Neira','Pedro Solano','Rosa Suárez','Sergio Gil','Teresa Díaz','Víctor Silva',
+    'Andrea Meza','Beto Rojas','Camila Peña','Diego Salas','Emma Rivas','Franco Luna','Gaby Pérez','Inés Ponce','Mario Rey','Luz Flores'];
+  const pedidos=['Pelotas','Carritos','Muñecas','Peluches','Rompecabezas','Libros','Trompos','Títeres','Cometas','Trenes','Robots','Dinosaurios','Bloques','Ositos','Aviones','Burbujas'];
+  const suministros={
+    logistica:['Lapiceros','Resmas A4','Fólderes','Fásteners','Engrapadoras','Tóner','Notas adhesivas','Teclados','Mouse','Cuadernillos','Cables USB','Perforadoras','Correctores','Clips','Cintas','Sobres','Sellos','Plumones','Archivadores','Tijeras'],
+    equipos:['Computadoras','Teclados','Monitores','Mouse','Impresoras','Terminales POS','Celulares','Proyectores','Teléfonos fijos','Laptops','Escáneres','Tabletas','Cámaras web','Routers','Discos SSD','Audífonos','Micrófonos','Servidores','Reguladores','Parlantes'],
+    obras:['Bolsas de cemento','Ladrillos','Tubos de PVC','Vigas','Varillas de acero','Baldosas','Tablones','Sacos de arena','Mallas de acero','Cajas de clavos','Planchas de yeso','Tejas','Perfiles de acero','Rollos de cable','Galones de pintura','Cajas de tornillos','Sacos de cal','Losetas','Barras de cobre','Vidrios'],
+    cena:['Pollo al horno','Anticuchos','Pavo','Panetones','Chocolate','Bocaditos','Ensaladas','Puré de manzana','Arroz árabe','Leche','Galletas','Turrones','Duraznos','Flan','Empanadas','Tamales','Puré de papa','Refrescos','Tazas de café','Sándwiches']
+  };
+  const prendas=['Polo','Casaca','Pantalón','Vestido','Falda','Polera','Camisa','Chompa','Short','Blusa','Abrigo','Bufanda','Medias','Gorra','Chaleco'];
+  const informes=['logistica','equipos','obras','planilla','luna','cena','regalos'];
+  const fasesLuna=[
+    ['Torre de salida','Válvulas','Sensores','Anclajes','Baterías','Cables'],
+    ['Propulsión','Inyectores','Turbinas','Bobinas','Filtros','Bombas'],
+    ['Órbita terrestre','Señales','Enlaces','Lecturas','Fotografías','Pulsos'],
+    ['Ruta lunar','Tramos','Maniobras','Coordenadas','Mensajes','Mapas'],
+    ['Módulo de descenso','Motores','Antenas','Paneles','Cámaras','Faros'],
+    ['Alunizaje','Muestras','Herramientas','Sondas','Balizas','Rocas']
+  ];
+  function documentos(g,d,max){
+    const {tipo,meta,prioridad}=g;
+    const regalos=tipo==='regalos';
+    const titulos=tipo==='luna'?fasesLuna.map(x=>x[0]):
+      tipo==='cena'?barajar(familias):tipo==='obras'?barajar(['Torre del Sol','Edificio Mirador','Torre del Mar','Edificio Alameda','Residencial Sur','Torre del Valle']):
+      regalos?barajar(['Estrellas','Campanas','Renos','Copos de nieve','Muérdagos','Cascabeles']):barajar(sedes);
+    const equipo=barajar(nombresPersonal);
+    const seleccion=suministros[tipo]?barajar(suministros[tipo]):[];
+    const pares=grupo(max,meta*5,prioridad);
+    if(tipo==='luna')g.incidente=elegir(['explosion','desvio']);
+    g.informes=titulos.slice(0,meta).map((titulo,i)=>{
+      const correctas=azar(1,4),orden=barajar(rango(5));
+      const juguetes=regalos?barajar(pedidos).slice(0,4):[];
+      if(regalos)juguetes.splice(azar(2,4),0,juguetes[0]);
+      const filas=rango(5).map(j=>{
+        const k=i*5+j,{a,b}=pares[k];
+        const nombre=tipo==='luna'?fasesLuna[i][j+1]:tipo==='planilla'?equipo[k]:
+          regalos?equipo[k].split(' ')[0]:seleccion[k%seleccion.length];
+        if(regalos)return {nombre,a,b,juguete:juguetes[j]};
+        return {nombre,a,b,valor:orden[j]<correctas?a*b:distinto(a,b)};
+      });
+      return {titulo,filas};
+    });
+    return 15+meta*(regalos?(d===1?112:76):(d===1?70:46));
+  }
+  // La evaluación es por fila. Un error de más y otro de menos no se compensan.
+  function revisarHoja(hoja,marcas){
+    const fallos=[];
+    let total=0;
+    hoja.filas.forEach((p,j)=>{
+      const exacto=producto(p);
+      total+=exacto;
+      const bien=p.juguete?String(marcas[j])===String(exacto):marcas[j]===Number(exacto===p.valor);
+      if(!bien)fallos.push(j);
+    });
+    return {marcas:marcas.slice(),fallos,total};
+  }
   function ampliar(g,d){
     const tipo=g.tipo,max=niveles[d].max,n=nuevos[tipo][2][d];
     g.meta=n;
+    if(informes.includes(tipo))return documentos(g,d,max);
+    if(tipo==='baraja'){
+      g.rondas=n;
+      g.manos=grupo(max,n,g.prioridad).map(p=>({...p,palos:barajar(rango(4)).slice(0,2)}));
+      return 15+n*(d===1?25:16);
+    }
+    if(tipo==='moda'){
+      const items=barajar(rango(prendas.length));
+      g.lista=grupo(max,n,g.prioridad).map((p,i)=>({...p,item:items[i]}));
+      return 15+n*(d===1?27:17);
+    }
     if(tipo==='tarjetas')return prepararTarjetas(g,d,max);
     if(tipo==='veterinaria')return prepararClinica(g,d,max);
     if(tipo==='figuras')return prepararFiguras(g,d,max);
@@ -417,11 +497,20 @@ const Motor = (() => {
     }
     return orden.map(esJuego=>esJuego?crearJuego():crearEjercicio());
   }
-  function dinamico(escena,formato,total){
+  // El segundo tramo conserva sus límites originales en el reparto por tercios.
+  // Cada plaza que sale del primero pasa al último, incluida la impar.
+  function tramosDinamicos(cantidad){
+    const primero=Math.round(cantidad/3);
+    const intermedio=Math.round(cantidad*2/3)-primero;
+    const facil=Math.floor(primero/2);
+    return [facil,intermedio,cantidad-intermedio-facil];
+  }
+  function dinamico(escena,formato,pares){
     const sacarJuego=bolsa(juegos);
+    // Se suman diez preguntas y dos juegos al sorteo original por partida.
+    const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
     return niveles.map(({max},d)=>{
-      const inicio=Math.round(total*d/3),fin=Math.round(total*(d+1)/3);
-      const n=fin-inicio,cuantos=Math.round(fin/2)-Math.round(inicio/2);
+      const n=largos[d],cuantos=juegosEnRuta[d];
       const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
       const repasar=barajar(rango(foco-2,2));
       const tablas=barajar([...repasar,...rango(n-cuantos-repasar.length).map(nuevas)]);
@@ -466,8 +555,7 @@ const Motor = (() => {
     };
     const formato=bolsa(['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos']);
     if(d===DINAMICO){
-      const total=sortearTotal(45,60)*2;
-      return dinamico(escena,formato,total);
+      return dinamico(escena,formato,sortearTotal(45,60));
     }
     for(let a=2;a<=nivel.max;a++){
       const factores=factoresPara(d,cantidades[d][a-2]);
@@ -491,7 +579,7 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,modos,DINAMICO,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

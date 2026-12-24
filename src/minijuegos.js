@@ -18,9 +18,10 @@ function ficha(q){
 function presentacion(){
   const q=actual(),f=ficha(q);
   return `<div class="centro presentacion">
-    <div class="insignia">${miniIcono(q.tipo)}</div>
+    ${q.tipo==='regalos'?'<div class="saludoNoel">'+retratoOficio('regalos',false)+'</div>':'<div class="insignia">'+miniIcono(q.tipo)+'</div>'}
     ${cabecera('Minijuego',f.nombre)}
     <p>${f.reglas}</p>
+    ${q.informes?leyendaInforme(q):''}
     ${ejemploOpcional(q.tipo)}
     <div class="ficha"><b>${f.cuenta}</b><b>${icono(s.ms?'reloj':'infinito',18)}${s.ms?tiempo(s.ms/1000):'Sin cronómetro'}</b></div>
     ${boton('empezarJuego',icono('jugar',18)+'Empezar','primario amplio')}</div>`;
@@ -83,10 +84,11 @@ function anotarError(par){
 }
 function resumenJuego(q){
   const m=s.m;
+  if(q.informes)return cierreInformes(q,m);
   if(q.tipo==='veterinaria')return informeClinica(q,m);
   if(q.tipo==='tarjetas')return informeTarjetas(q,m);
   if(q.tipo==='profe')return informeAula(q,m);
-  if(q.tipo==='caja')return comprobante(q,m,m.i===q.lista.length);
+  if(q.lista)return comprobante(q,m,m.i===q.lista.length);
   return m.revisar.length?`<div class="recordar"><b>Recuerda</b>${m.revisar.map(f=>'<span>'+esc(f)+'</span>').join('')}</div>`:'';
 }
 function agotadoJuego(){
@@ -99,7 +101,7 @@ function agotadoJuego(){
   if(q.tipo==='tres'&&m.elegida!==null)par=q.casillas[m.elegida];
   if(q.tipo==='cuadro')par=M.celda(m.seleccion);
   if(q.tipo==='puente')par=q.filas[m.i].find(p=>p.valor===M.producto(p));
-  if(q.tipo==='caja')par=q.lista[m.i];
+  if(q.lista)par=q.lista[m.i];
   if(q.tipo==='memoria'&&m.arriba!=null)par=q.pares[m.arriba];
   if(q.tipo==='memoria'&&m.abajo!=null)par=q.pares.find(p=>M.producto(p)===q.abajo[m.abajo]);
   if(m.a&&m.b)par=m;
@@ -215,7 +217,7 @@ function avanzarPuente(q,m,lado){
 function resolverJuego(n){
   const q=actual(),m=s.m;
   if(q.tipo==='sopa')return responderSopa(q,m,n);
-  const p=q.tipo==='caja'?q.lista[m.i]:q.tipo==='tres'?q.casillas[m.elegida]:m;
+  const p=q.lista?q.lista[m.i]:q.tipo==='tres'?q.casillas[m.elegida]:m;
   if(!p||!p.a||!p.b)return;
   if(n!==M.producto(p)){
     anotarError(p);mensaje('Prueba otra vez. Piensa en '+p.b+' grupos de '+p.a+'.');guardar();return;
@@ -223,11 +225,12 @@ function resolverJuego(n){
   m.ultima='¡Bien! '+M.formula(p);
   if(q.tipo==='tres'){tocar();ponerX(q,m);return}
   m.i++;
-  if(q.tipo==='caja'&&m.i===q.lista.length){
-    return calificar(true,'¡Compra terminada!',false,'Atendiste los '+m.i+' productos de la clienta.');
+  if(q.lista&&m.i===q.lista.length){
+    return calificar(true,'¡Compra terminada!',false,q.tipo==='moda'?'Cobraste los '+m.i+' artículos de la boutique.':'Atendiste los '+m.i+' productos de la clienta.');
   }
   if(q.rondas&&m.i===q.rondas)return calificar(true,'¡Rondas completas!',false,'Resolviste las '+m.i+' multiplicaciones. '+m.ultima);
   m.a=m.b=null;tocar();actualizarJuego();
+  if(q.tipo==='moda'){const rollo=$('.mostrador ol');if(rollo)rollo.scrollTop=rollo.scrollHeight}
 }
 function accionJuego(accion,v){
   if(pendiente||descontar())return;

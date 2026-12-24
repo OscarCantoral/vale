@@ -1,6 +1,7 @@
 /* Sesiones de un solo juego. Nunca escriben en la partida de un nivel. */
 let nivelLibre=0;
-const destacados=['lobo','momia','mezcla','meteoritos','veterinaria','figuras','tarjetas','memoria'];
+const destacados=['baraja','logistica','equipos','obras','planilla','luna','cena','regalos','moda'];
+const recientes=['lobo','momia','mezcla','meteoritos','veterinaria','figuras','tarjetas','memoria'];
 function catalogo(){
   cerrar(false);
   if(s)inicio();
@@ -8,11 +9,13 @@ function catalogo(){
     const nombre=M.nuevos[tipo]?.[0]||ficha({tipo,dificultad:nivelLibre}).nombre;
     return boton('juegoLibre',miniIcono(tipo)+`<span>${nombre}</span>`,'juegoLibre',M.juegos.indexOf(tipo));
   };
-  const anteriores=M.juegos.filter(t=>!destacados.includes(t));
+  const anteriores=M.juegos.filter(t=>!destacados.includes(t)&&!recientes.includes(t));
   abrir('Minijuegos',`<p>Elige uno para practicar. Conservas tu avance en los niveles.</p>
     <div class="nivelLibre" role="group" aria-label="Dificultad">${niveles.map((n,i)=>boton('nivelLibre',n.nombre,'modoLibre',i,`aria-pressed="${i===nivelLibre}"`)).join('')}</div>
-    <h3>Nuevos y actualizados</h3>
-    <div class="listaLibre">${destacados.map(fichaLibre).join('')}</div>
+    <h3>Los 9 nuevos</h3>
+    <div class="listaLibre ultimos">${destacados.map(fichaLibre).join('')}</div>
+    <h3 class="tambien">Más para practicar</h3>
+    <div class="listaLibre">${recientes.map(fichaLibre).join('')}</div>
     <details class="demasJuegos"><summary>Ver los otros ${anteriores.length} juegos</summary>
       <div class="listaLibre">${anteriores.map(fichaLibre).join('')}</div>
     </details>`,'catalogo');

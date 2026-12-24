@@ -72,7 +72,7 @@ function inicio(){
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 50 % juegos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 102–132 retos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -95,7 +95,7 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> avanzas de Fácil a Intermedio y luego a Avanzado. Hay de 90 a 120 retos y la mitad son minijuegos. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> empiezas con 17 a 22 retos fáciles, pasas a Intermedio y juegas cerca de la mitad de la partida en Avanzado. En total hay de 55 a 70 ejercicios y de 47 a 62 minijuegos por partida nueva. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene mientras lees.</span></p>
   <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones.</span></p>
@@ -287,14 +287,16 @@ function calificar(ok,respuesta='',tiempoAgotado=false,detalle=''){
   }
   s.resultado={ok,respuesta,tiempoAgotado,detalle};
   s.pantalla='lectura';guardar();render();tocar(ok);
-  if(ok&&(q.juego||s.racha%5===0))celebrar();
+  if(ok&&q.tipo!=='luna'&&(q.juego||s.racha%5===0))celebrar();
 }
 function resultado(){
   const q=actual(), {ok,respuesta,tiempoAgotado,detalle}=s.resultado;
   const h=historias[q.escena];
   const titulo=tiempoAgotado?'Se acabó el tiempo':q.juego?respuesta:ok?'¡Muy bien!':'Vamos a repasarlo';
   let html=`<div class="centro resultado"><div class="medallon ${ok?'':'repasar'}">${icono(ok?'bien':tiempoAgotado?'reloj':'libro',34)}</div><h1>${esc(titulo)}</h1>`;
-  if(q.juego)html+=`<p>${esc(detalle)}</p>${resumenJuego(q)}`;
+  if(q.informes){
+    html=`<div class="centro resultado finalInforme">${resumenJuego(q)}`;
+  }else if(q.juego)html+=`<p>${esc(detalle)}</p>${resumenJuego(q)}`;
   else{
     const grupos=q.tipo==='puntos'?q.a:q.b,unidades=q.tipo==='puntos'?q.b:q.a;
     let info='';
@@ -364,7 +366,9 @@ function pulsar(el){
   if(el.disabled||(!modal.contains(el)&&modal.open))return;
   if(a==='efectos'){
     preferenciaEfectos=sinMovimiento();escribir('multiquest.efectos',preferenciaEfectos);
-    ajustarEfectos();barra();aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
+    ajustarEfectos();barra();
+    if($('.conVuelo'))repetirVuelo();
+    aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
   }
   if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);barra();tocar();return}
   if(a==='ayuda')return ayuda();
@@ -382,9 +386,10 @@ function pulsar(el){
   if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 90 y 120 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 102 y 132 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
+  if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
   if(a==='siguiente')return siguiente();
   if(a==='etapa'&&s.pantalla==='entre'){s.etapa++;s.paso=0;comenzar();return}
   if(a==='empezarJuego'&&s.pantalla==='presentacion')return empezarJuego();

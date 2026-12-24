@@ -1,8 +1,9 @@
 /* Retos de lógica y comprobante de la tienda */
 function fichaNueva(q){
   const [nombre,,,reglas]=M.nuevos[q.tipo];
-  const unidad=({tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
+  const unidad=({baraja:'rondas',moda:'prendas',planilla:'planillas',logistica:'sedes',equipos:'sedes',obras:'obras',luna:'controles',cena:'familias',regalos:'listas',tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
   let cuenta=q.meta+' '+unidad;
+  if(q.informes)cuenta+=' · '+(q.meta*5)+' operaciones';
   if(q.tipo==='tarjetas')cuenta+=' · '+q.fichas.length+' casillas';
   if(q.tipo==='veterinaria')cuenta+=' · '+q.medicinas+' medicinas por paciente';
   if(q.tipo==='figuras')cuenta+=' · '+(q.figuras.length===4?'△ → □ → △ → □':q.figuras[0].length===3?'Triángulos':'Cuadrados');
@@ -15,15 +16,16 @@ function fichaNueva(q){
 const soles=n=>'S/ '+n.toFixed(2);
 function comprobante(q,m,final=false){
   if(!m.i&&!final)return '';
+  const tienda=q.tipo==='moda';
   const compras=q.lista.slice(0,m.i);
   const total=compras.reduce((t,p)=>t+M.producto(p),0);
   const lineas=compras.map(p=>{
-    const [nombre,,u]=M.alimentos[p.item];
+    const [nombre,,u]=tienda?[M.prendas[p.item],null,'unidad']:M.alimentos[p.item];
     const unidad=u==='kilo'?'kg':u==='unidad'?'unidades':u+'s';
     return `<li><span>${p.a} ${unidad} de ${nombre.toLowerCase()}</span><b>${soles(M.producto(p))}</b></li>`;
   }).join('');
   return `<div class="boleta ${final?'impresa':''}">
-   <div class="tienda">${icono('lista',19)} ${final?'MultiMarket · Boleta de venta':'Compra en curso'}</div>
+   <div class="tienda">${icono('lista',19)} ${final?(tienda?'Luna Moda':'MultiMarket')+' · Boleta de venta':'Compra en curso'}</div>
    <ol>${lineas}</ol><footer><span>${final?'Total':'Subtotal'}</span><b>${soles(total)}</b></footer>
    ${final?'<div class="barras"></div><small>¡Gracias por tu compra!</small>':''}</div>`;
 }
@@ -31,6 +33,7 @@ function prepararNuevo(q,m){
   if(!M.nuevos[q.tipo])return;
   Object.assign(m,{usadas:[],origen:null,destino:null,digitos:Array(q.digitos||0).fill(0),
     pasos:0,rotacion:0,letras:[],inicio:null,buscando:false});
+  if(q.informes)return prepararInformes(q,m);
   if(q.tipo==='tarjetas'){m.orden=Array(q.fichas.length).fill(null);m.fallos=[];return}
   if(q.tipo==='veterinaria')return prepararClinica(m);
   if(q.tipo==='figuras')return prepararFigura(q,m);
@@ -39,6 +42,9 @@ function prepararNuevo(q,m){
   if(q.accion)prepararAccion(q,m);
 }
 function juegoNuevo(q,m){
+  if(q.informes)return panelInforme(q,m);
+  if(q.tipo==='baraja')return panelBaraja(q,m);
+  if(q.tipo==='moda')return boutique(q,m);
   if(q.tipo==='tarjetas')return panelTarjetas(q,m);
   if(q.tipo==='veterinaria')return panelClinica(q,m);
   if(q.tipo==='figuras')return panelFigura(q,m);
@@ -154,6 +160,8 @@ function validarGiro(q,m){
   actualizarJuego();
 }
 function controlNuevo(q,m,a,v){
+  if(q.informes)return controlInforme(q,m,a,v);
+  if(q.tipo==='baraja'&&a==='azar')return repartir(q,m);
   if(q.tipo==='tarjetas')return controlTarjetas(q,m,a,v);
   if(q.tipo==='figuras'||q.tipo==='veterinaria')return controlCalculo(q,m,a,v);
   if(q.tipo==='profe')return controlAula(q,m,a,v);
@@ -209,6 +217,7 @@ function configurarRetos(){
   for(const evento of ['pointerup','pointercancel','blur'])window.addEventListener(evento,soltar);
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||s?.pantalla!=='reto'||modal.open||pendiente)return;
+    if(activo('regalos'))return teclaTaller(e);
     if(activo('veterinaria')||activo('figuras'))return teclaCalculo(e);
     if(activo('boveda')&&['ArrowRight','ArrowLeft'].includes(e.key)){
       e.preventDefault();accionJuego('girar',e.key==='ArrowRight'?1:-1);

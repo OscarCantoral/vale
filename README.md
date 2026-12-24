@@ -4,9 +4,9 @@ Abre **index.html** con el navegador del celular o de la computadora. El archivo
 
 ## Probar un juego
 
-En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Los siete juegos nuevos y **Memoria espacial** aparecen primero. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
+En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Encontrarás **Los 9 nuevos** en el primer grupo. Debajo aparecen ocho juegos más. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
 
-La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que una partida larga incluya los siete títulos nuevos, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
+La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que una partida larga incluya los nueve títulos nuevos, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
 
 ## Jugar en familia
 
@@ -38,17 +38,19 @@ En la ronda final se mezclan los ejercicios y los minijuegos al azar. Cada minij
 
 ## Dinámico
 
-El planeta rosa con audífonos abre una partida independiente. Cada nueva partida sortea un **número par entre 90 y 120 retos**. Exactamente la mitad son minijuegos y la otra mitad son ejercicios. Por ejemplo, una partida de 102 retos tiene 51 de cada tipo. El orden, la duración y el avance se conservan al continuar.
+El planeta rosa con audífonos abre una partida independiente. Cada partida nueva tiene **entre 102 y 132 retos**. Al sorteo original se le suman 10 ejercicios y 2 minijuegos. El resultado son de 55 a 70 ejercicios y de 47 a 62 minijuegos. El orden y el avance se conservan al continuar.
 
-| Tramo | Dificultad | Tablas | Reloj por ejercicio |
-| --- | --- | --- | --- |
-| 1 de 3 | Fácil | Del 2 al 4 | Sin límite |
-| 2 de 3 | Intermedio | Del 2 al 6, con prioridad para el 5 y el 6 | 30 a 60 s |
-| 3 de 3 | Avanzado | Del 2 al 9, con prioridad para el 7, el 8 y el 9 | 5 a 20 s |
+Fácil dura la mitad de lo que duraría si los tres tramos fueran iguales. Los lugares liberados pasan a Avanzado y se mantienen las cantidades del tramo intermedio. Si el primer tramo tenía un número impar de retos, se redondea hacia abajo. Por ejemplo, en una partida de **120 retos** se juegan 20 en Fácil, 40 en Intermedio y 60 en Avanzado.
 
-Cada tramo intercala los dos tipos de retos desde el inicio, con las tablas en desorden. Si el total no es divisible entre tres, los tramos difieren en un solo reto. Antes del segundo y del tercer tramo verás un aviso con los nuevos tiempos. Puedes empezar el tramo o seguir después. El reloj espera a que empieces.
+| Tramo | Dificultad | Retos | Tablas | Reloj por ejercicio |
+| --- | --- | ---: | --- | --- |
+| 1 de 3 | Fácil | 17 a 22 | Del 2 al 4 | Sin límite |
+| 2 de 3 | Intermedio | 34 a 44 | Del 2 al 6, con prioridad para el 5 y el 6 | 30 a 60 s |
+| 3 de 3 | Avanzado | 51 a 66 | Del 2 al 9, con prioridad para el 7, el 8 y el 9 | 5 a 20 s |
 
-Cada partida de Dinámico incluye los 35 minijuegos. Se sortean sin repetir hasta recorrer todo el catálogo. Después vuelven a mezclarse.
+Cada tramo intercala los dos tipos de retos desde el inicio, con las tablas en desorden. Antes del segundo y del tercer tramo verás un aviso con los nuevos tiempos. Puedes empezar el tramo o seguir después. El reloj espera a que empieces.
+
+Cada partida nueva de Dinámico incluye los 44 minijuegos. Se sortean sin repetir hasta recorrer todo el catálogo. Después vuelven a mezclarse.
 
 ## Dos formas de descubrir la multiplicación
 
@@ -57,7 +59,7 @@ Cada partida de Dinámico incluye los 35 minijuegos. Se sortean sin repetir hast
 
 En ambas actividades la multiplicación aparece después de responder. El juego muestra también el resultado, los grupos y la suma para comprobarlo.
 
-## Los 35 minijuegos
+## Los 44 minijuegos
 
 Las cantidades de las tres últimas columnas indican los objetivos de cada partida. La barra amarilla indica cuánto tiempo queda para responder en los juegos por turnos. En las invasiones y en la nave señala cuánto falta para el próximo ataque o choque. Las pistas de movimiento son continuas y el tren pasa una y otra vez.
 
@@ -103,7 +105,7 @@ En **¡A batear!**, la pelota espera tres segundos antes de salir. Toca un núme
 
 En **los penales**, el rol se mantiene durante toda la tanda. Hay una sola respuesta válida. Si se pide la incorrecta, dos igualdades son verdaderas y una es falsa. Si se pide la correcta, ocurre lo contrario. Usa los botones en el arco, las teclas 1, 2 y 3, o las flechas ←, ↑ y →. Al elegir comienza la cuenta 3, 2, 1 y se lanza el balón. Con tres fallos termina la tanda.
 
-### Siete juegos nuevos
+### Monstruos, meteoritos, veterinaria y rompecabezas
 
 | Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
 | --- | --- | ---: | ---: | ---: |
@@ -122,6 +124,28 @@ En **los penales**, el rol se mantiene durante toda la tanda. Hay una sola respu
 **Productos por lados.** Elige un círculo con «?». Se resaltan los dos números que debes multiplicar. Con 5, 3 y 4, los tres productos son 5 × 3 = 15, 3 × 4 = 12 y 4 × 5 = 20. El cuadrado tiene cuatro respuestas, una por lado, sin diagonales. En Avanzado el orden es triángulo, cuadrado, triángulo y cuadrado. Puedes elegir otro lado en cualquier momento. Confirma cada respuesta con ✓ o Intro.
 
 **Casillas en juego.** Toca una ficha y su casilla en cualquier orden. En computadora también puedes arrastrar la ficha. Si la quieres recuperar, toca la casilla ocupada. Por ejemplo, para resolver **? × 3 = ?** y **4 × ? = 20**, coloca 3, 9 y 5, respectivamente. Pulsa **Comprobar** cuando hayas colocado todas las fichas. Las filas con errores quedan marcadas para corregirlas. Se acepta cualquier distribución que use cada ficha una sola vez y haga verdaderas todas las igualdades.
+
+### Los nueve juegos nuevos
+
+| Juego | Encargo | Fácil | Intermedio | Avanzado |
+| --- | --- | ---: | ---: | ---: |
+| Cartas a la mesa | Reparte dos cartas y multiplica sus números. | 2 manos | 5 manos | 8 manos |
+| Mi primer presupuesto | Supervisa los útiles que cotizó Leo para cada sede. | 2 sedes | 4 sedes | 6 sedes |
+| Renovación tecnológica | Revisa los precios del nuevo proveedor de equipos. | 2 sedes | 4 sedes | 6 sedes |
+| Inspector de obra | Comprueba los materiales que pidió el ayudante para cada edificio. | 2 obras | 4 obras | 6 obras |
+| Horas extra | Verifica cuánto le corresponde a cada trabajador por las horas extra del mes. | 2 sedes | 4 sedes | 6 sedes |
+| Misión lunar | Revisa las operaciones de la computadora antes del lanzamiento. | 2 controles | 4 controles | 6 controles |
+| Cena de Navidad | Comprueba el presupuesto de cada familia para Nochebuena. | 2 familias | 4 familias | 6 familias |
+| El taller de Papá Noel | Calcula la cantidad de juguetes que pidió cada niño. | 2 listas | 4 listas | 6 listas |
+| Caja de la boutique | Cobra las prendas y entrega la boleta. | 3 prendas | 6 prendas | 9 prendas |
+
+**Revisar documentos.** Cada hoja incluye cinco operaciones. Marca ✓ para aprobar una cuenta correcta o ✕ para que se recalcule una incorrecta. Puedes cambiar cualquier marca antes de entregar la hoja. Si fallas en una sola revisión, descubrirás la consecuencia al entregar la última hoja. Abre las hojas del resumen para ver qué marcaste y consultar el cálculo correcto. Los precios y las tarifas son ficticios. Los correos, los chats y los gritos aparecen dentro del juego como mensajes ilustrados.
+
+**La cena.** En Avanzado aparecen la tía Angélica, la tía Enma, la tía Soco, la tía Peri, la Sra. Lucy y la tía Flor. Las familias que reciban una revisión equivocada escribirán al grupo. Dos primas también pueden intervenir.
+
+**El trineo.** Escribe los cinco resultados de cada lista. Algunos niños piden los mismos juguetes en cantidades distintas. Usa las teclas de la pantalla o el teclado físico. Puedes cambiar de casilla con las flechas y borrar antes de entregar.
+
+**El vuelo.** Si todo cuadra, el cohete llega a la Luna. Con un error puede perder el rumbo o explotar al salir de la atmósfera. Volver a ver la animación conserva el desenlace y los puntos. Con las animaciones reducidas verás el resultado directamente.
 
 ### Controles y ritmo
 
@@ -163,13 +187,17 @@ En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según s
 | `src/invasiones.js` y `src/invasiones.css` | Bosque, pirámides, portal, nave y animación de meteoritos. |
 | `src/consultorio.js` y `src/figuras.js` | Estados de los pacientes, teclado compartido y operaciones de los lados. |
 | `src/tarjetas.js` y `src/taller.css` | Memoria, fichas con casillas y estilos de los tableros y la clínica. |
+| `src/reparto.js`, `src/reparto.css` y `src/boutique.js` | Baraja animada, dibujos de las prendas y presentación de la tienda. |
+| `src/revisiones.js` y `src/informes.css` | Documentos, marcas de revisión y teclado de Papá Noel. |
+| `src/personajes.js`, `src/mensajes.js` y `src/mensajes.css` | Retratos, reacciones, diálogos y resultados por hoja. |
+| `src/mision.js` | Vuelo a la Luna y sus tres desenlaces. |
 | `src/practica.js` y `src/practica.css` | Selector de juego y dificultad, repetición y salida de práctica libre. |
 | `src/recursos/` | 42 PNG. A los 24 anteriores se suman tres poses de hombre lobo, tres de momia, dos del meteorito, la cabina y nueve dibujos de pacientes. El juego aplica la transparencia al dibujar y recorta la ventanilla de la cabina. |
 | `src/base.html` y archivos CSS | Estructura y presentación para celular y computadora. |
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortea el total par del cuarto nivel. La función `dinamico` reparte los juegos y las tablas entre los tres tramos.
+En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortean de 45 a 60 pares de ejercicio y minijuego. La función `dinamico` añade los 12 retos y usa `tramosDinamicos` para distribuir el total y los minijuegos. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
 
 Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Consulta `nuevos` para las metas, `prepararEspecial` para los exámenes y los deportes, `demoras` para los tiempos de reacción y `ampliar` para las vidas de los juegos de acción. Ajusta la velocidad de la carrera y la canasta en `rapidez`, la del baile en `tiempoPaso` y el tamaño de las oleadas en `oleadas`.
 

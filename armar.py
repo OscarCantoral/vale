@@ -12,9 +12,9 @@ for historia in historias:
     assert dialogo.count('{a}') == dialogo.count('{b}') == 1, historia['titulo']
     assert not re.search(r'\d', dialogo + historia['pregunta']), historia['titulo']
 html = leer('base.html')
-for nombre in ['motor', 'arte', 'app', 'minijuegos', 'sorteos', 'retos', 'escenas', 'accion', 'continuo', 'oleadas', 'aula', 'estadio', 'escenarios', 'invasiones', 'consultorio', 'figuras', 'practica', 'tarjetas']:
+for nombre in ['motor', 'arte', 'app', 'minijuegos', 'sorteos', 'retos', 'escenas', 'accion', 'continuo', 'oleadas', 'aula', 'estadio', 'escenarios', 'invasiones', 'consultorio', 'figuras', 'practica', 'tarjetas', 'reparto', 'boutique', 'revisiones', 'personajes', 'mensajes', 'mision']:
     html = html.replace('/* @' + nombre + ' */', leer(nombre + '.js'))
-html = html.replace('/* @estilos */', leer('estilos.css') + '\n' + leer('juegos.css') + '\n' + leer('retos.css') + '\n' + leer('accion.css') + '\n' + leer('sorteos.css') + '\n' + leer('continuo.css') + '\n' + leer('nuevos.css') + '\n' + leer('estadio.css') + '\n' + leer('invasiones.css') + '\n' + leer('taller.css') + '\n' + leer('practica.css'))
+html = html.replace('/* @estilos */', leer('estilos.css') + '\n' + leer('juegos.css') + '\n' + leer('retos.css') + '\n' + leer('accion.css') + '\n' + leer('sorteos.css') + '\n' + leer('continuo.css') + '\n' + leer('nuevos.css') + '\n' + leer('estadio.css') + '\n' + leer('invasiones.css') + '\n' + leer('taller.css') + '\n' + leer('practica.css') + '\n' + leer('reparto.css') + '\n' + leer('informes.css') + '\n' + leer('mensajes.css'))
 # Archivos autónomos. El navegador solo decodifica las poses del juego actual.
 imagenes = {f.stem: 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode('ascii')
             for f in sorted((SRC / 'recursos').glob('*.png'))}
