@@ -464,7 +464,22 @@ const Motor = (() => {
     }
     return elegir(vacias);
   }
-  function ejercicio(tipo,a,b,d,escena) {
+  // El margen queda en el reto para que una pausa o una recarga no lo dupliquen.
+  // En verdadero/falso se concede al abrir la corrección, sin revelar la respuesta.
+  function ampliarTiempo(q,d,guiones,correccion=false){
+    if(d!==2||q.juego||!q.segundos||q.extraTiempo)return 0;
+    const h=guiones?.[q.escena];
+    const palabras=h?[...h.dialogo,h.pregunta].join(' ').trim().split(/\s+/).length:0;
+    const lectura=palabras>=35?6:palabras>=25?4:0;
+    const escritura=q.tipo==='palabras'||(correccion&&q.tipo==='verificar'&&q.enLetras);
+    const extra=lectura+(escritura?4:0);
+    if(extra){
+      q.extraTiempo=extra;
+      q.segundos+=extra;
+    }
+    return extra;
+  }
+  function ejercicio(tipo,a,b,d,escena,guiones) {
     const rangoTiempo=niveles[d].reloj;
     const q={tipo,a,b,segundos:rangoTiempo?azar(...rangoTiempo):0};
     if(['historia','palabras','circulos','compra'].includes(tipo)) q.escena=escena();
@@ -474,6 +489,7 @@ const Motor = (() => {
       q.tipo='verificar';
       q.enLetras=Math.random()<.5;
     }
+    ampliarTiempo(q,d,guiones);
     return q;
   }
   const esperada=q=>q.tipo==='primero'?q.a:q.tipo==='segundo'?q.b:producto(q);
@@ -505,10 +521,14 @@ const Motor = (() => {
     const facil=Math.floor(primero/2);
     return [facil,intermedio,cantidad-intermedio-facil];
   }
-  function dinamico(escena,formato,pares){
+  function dinamico(crearPregunta,pares){
     const sacarJuego=bolsa(juegos);
     // Se suman diez preguntas y dos juegos al sorteo original por partida.
     const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
+    // Ampliación exclusiva de Avanzado, después de distribuir la ruta anterior.
+    const preguntasExtra=10, juegosExtra=4;
+    largos[2]+=preguntasExtra+juegosExtra;
+    juegosEnRuta[2]+=juegosExtra;
     return niveles.map(({max},d)=>{
       const n=largos[d],cuantos=juegosEnRuta[d];
       const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
@@ -517,7 +537,7 @@ const Motor = (() => {
       const multiplicadores=rango(max+1).map(()=>bolsa(rango(max-1,2)));
       const retos=mezclarRetos(n,cuantos,()=>sacarMinijuego(),()=>{
         const a=tablas.pop();
-        return ejercicio(formato(),a,multiplicadores[a](),d,escena);
+        return crearPregunta(a,multiplicadores[a](),d);
       });
       function sacarMinijuego(){return minijuego(sacarJuego(),d,true)}
       for(const q of retos)q.dificultad=d;
@@ -554,8 +574,9 @@ const Motor = (() => {
       return tanda.pop();
     };
     const formato=bolsa(['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos']);
+    const crearPregunta=(a,b,dificultad=d,tipo=formato())=>ejercicio(tipo,a,b,dificultad,escena,guiones);
     if(d===DINAMICO){
-      return dinamico(escena,formato,sortearTotal(45,60));
+      return dinamico(crearPregunta,sortearTotal(45,60));
     }
     for(let a=2;a<=nivel.max;a++){
       const factores=factoresPara(d,cantidades[d][a-2]);
@@ -566,7 +587,7 @@ const Motor = (() => {
         // Si se repite la cuenta, cambia la forma de resolverla.
         if(vistos.get(b)===familia(tipo))tipo=tipo==='directa'?'puntos':'directa';
         vistos.set(b,familia(tipo));
-        return ejercicio(tipo,a,b,d,escena);
+        return crearPregunta(a,b,d,tipo);
       });
       etapas.push({tabla:a,retos});
     }
@@ -574,12 +595,12 @@ const Motor = (() => {
     const retos=mezclarRetos(nivel.final,juegosFinales[d],()=>minijuego(sacarJuego(),d),()=>{
       if(!base.length)base=ruedaDePares(nivel.max);
       const {a,b}=base.pop();
-      return ejercicio(formato(),a,b,d,escena);
+      return crearPregunta(a,b);
     });
     etapas.push({tabla:null,retos});
     return etapas;
   }
   return {niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
-    formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
+    formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

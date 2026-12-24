@@ -19,6 +19,37 @@ assert.equal(M.letras(42),'cuarenta y dos');
 assert(M.esPalabra('  DIECISEIS ',16));
 assert(M.esPalabra('veinticuatro',24));
 assert(!M.esPalabra('24',24));
+// El reloj cuenta el diálogo y la pregunta. La corrección no da pistas antes de abrirse.
+function comprobarTiempo(q,d){
+  const h=historias[q.escena];
+  const cuenta=h?[h.pregunta,...h.dialogo].join(' ').split(/\s+/).length:0;
+  const extra=d===2?Number(cuenta>=25)*4+Number(cuenta>=35)*2+Number(q.tipo==='palabras')*4:0;
+  assert.equal(q.extraTiempo??0,extra);
+  const base=q.segundos-extra,intervalo=M.niveles[d].reloj;
+  if(intervalo)assert(base>=intervalo[0]&&base<=intervalo[1]);
+  else assert.equal(base,0);
+  assert.equal(M.ampliarTiempo(q,d,historias),0);
+  assert.equal(q.segundos,base+extra);
+  return base;
+}
+for(const [cantidad,lectura] of [[24,0],[25,4],[34,4],[35,6],[45,6]]){
+  const textos=[{dialogo:['a '.repeat(cantidad-1).trim()],pregunta:'¿Cuánto?'}];
+  for(const tipo of ['historia','palabras','circulos','compra']){
+    const q={tipo,escena:0,segundos:5},esperado=lectura+(tipo==='palabras'?4:0);
+    assert.equal(M.ampliarTiempo(q,2,textos),esperado);
+    assert.equal(q.segundos,5+esperado);
+    assert.equal(M.ampliarTiempo(q,2,textos),0);
+    assert.equal(q.segundos,5+esperado);
+  }
+}
+for(const d of [0,1,2])for(const enLetras of [false,true]){
+  const q={tipo:'verificar',enLetras,a:4,b:6,valor:20,segundos:[0,30,5][d]};
+  const previo=q.segundos;
+  assert.equal(M.ampliarTiempo(q,d,historias),0);
+  assert.equal(M.ampliarTiempo(q,d,historias,true),enLetras&&d===2?4:0);
+  assert.equal(M.ampliarTiempo(q,d,historias,true),0);
+  assert.equal(q.segundos,previo+(enLetras&&d===2?4:0));
+}
 const cuentas=[[6,6,8,10],[8,8,8,11,11,15],[11,11,11,14,14,17,17,17,22]];
 const casos=new Set();
 assert.equal(M.juegos.length,44);
@@ -215,8 +246,7 @@ for(const [d,n] of M.niveles.entries()){
           }else assert.equal(q.rondas,[2,5,8][d]);
           continue;
         }
-        tiempos.add(q.segundos);formatos.add(q.tipo);
-        assert(d===0?q.segundos===0:q.segundos>=n.reloj[0]&&q.segundos<=n.reloj[1]);
+        tiempos.add(comprobarTiempo(q,d));formatos.add(q.tipo);
         if(etapa.tabla){
           assert.equal(q.a,etapa.tabla);assert(q.b>=2&&q.b<=9);
         }else permitido(q);
@@ -245,17 +275,17 @@ for(let i=0;i<100;i++){
 }
 console.log('Pruebas superadas.',historias.length,'guiones y',casos.size,'combinaciones de nivel y minijuego.');
 
-// La cantidad de pares se sortea entre 45 y 60 antes de sumar 10 ejercicios y 2 juegos.
+// Partimos de las mismas rutas de 45 a 60 pares, con los 14 retos nuevos solo al final.
 assert.equal(M.modos[M.DINAMICO].nombre,'Dinámico');
 for(let pares=45;pares<=60;pares++){
   for(let intento=0;intento<25;intento++){
     const ruta=M.camino(M.DINAMICO,historias,(a,b)=>{assert.equal(a,45);assert.equal(b,60);return pares});
     assert.equal(ruta.length,3);
     const mezcla=ruta.flatMap(e=>e.retos);
-    assert.equal(mezcla.length,pares*2+12);
+    assert.equal(mezcla.length,pares*2+26);
     const juegos=mezcla.filter(q=>q.juego);
-    assert.equal(juegos.length,pares+2);
-    assert.equal(mezcla.filter(q=>!q.juego).length,pares+10);
+    assert.equal(juegos.length,pares+6);
+    assert.equal(mezcla.filter(q=>!q.juego).length,pares+20);
     assert.equal(new Set(juegos.map(q=>q.tipo)).size,44);
     for(let i=0;i<juegos.length;i+=M.juegos.length){
       const lote=juegos.slice(i,i+M.juegos.length);
@@ -266,15 +296,18 @@ for(let pares=45;pares<=60;pares++){
       const n=M.niveles[d],max=n.max;
       assert.equal(e.tramo,d+1);
       const preguntas=e.retos.filter(q=>!q.juego);
-      for(const [cantidad,actual] of [[mezcla.length,e.retos.length],[juegos.length,e.retos.length-preguntas.length]]){
-        const inicial=Math.round(cantidad/3),resto=inicial%2;
-        const movidos=(inicial+resto)/2;
-        const anterior=Math.round(cantidad*(d+1)/3)-Math.round(cantidad*d/3);
-        assert.equal(actual,anterior+[-movidos,0,movidos][d]);
+      function anterior(cantidad){
+        const tercio=Math.round(cantidad/3),corto=Math.floor(tercio/2);
+        const medio=Math.round(2*cantidad/3)-tercio;
+        return [corto,medio,cantidad-corto-medio][d];
       }
+      const juegosPrevios=anterior(pares+2),preguntasPrevias=anterior(pares*2+12)-juegosPrevios;
+      assert.equal(preguntas.length,preguntasPrevias+(d===2?10:0));
+      assert.equal(e.retos.length-preguntas.length,juegosPrevios+(d===2?4:0));
       assert(preguntas.length>=9);
       if(d===0)assert(e.retos.length>=17&&e.retos.length<=22);
-      if(d===2)assert(Math.abs(e.retos.length-mezcla.length/2)<=1);
+      if(d===1)assert(e.retos.length>=34&&e.retos.length<=44);
+      if(d===2)assert(e.retos.length>=65&&e.retos.length<=80);
       assert.deepEqual([...new Set(preguntas.map(q=>q.a))].sort(),M.rango(max-1,2));
       if(d){
         const foco=d===1?5:7;
@@ -299,13 +332,13 @@ for(let pares=45;pares<=60;pares++){
           }
         }else{
           assert(Math.min(q.a,q.b)>=2&&Math.max(q.a,q.b)<=max);
-          if(n.reloj)assert(q.segundos>=n.reloj[0]&&q.segundos<=n.reloj[1]);
+          comprobarTiempo(q,d);
         }
       }
     }
   }
 }
-console.log('Dinámico · 400 recorridos con la mitad de Fácil trasladada a Avanzado y todas las longitudes pares de 102 a 132 verificadas.');
+console.log('Dinámico · 400 recorridos de 116 a 146 retos. Solo Avanzado aumenta en 10 preguntas y 4 minijuegos.');
 
 // Ensaya oleadas completas, disparos inequívocos y perfiles de velocidad.
 for(let d=0;d<3;d++){

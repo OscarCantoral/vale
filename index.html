@@ -212,6 +212,8 @@ dialog p{line-height:1.5;margin-top:9px;color:var(--tenue)}
 .centro{text-align:center}
 .etiqueta{color:var(--morado);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.075em;margin-bottom:4px}
 .centro .etiqueta{justify-content:center}
+.etiqueta:has(.margenTiempo){flex-wrap:wrap;gap:3px 8px}
+.margenTiempo{font-size:12px;line-height:1.3;letter-spacing:0;text-transform:none;background:#d7f8ee;color:#036652;border-radius:12px;white-space:nowrap;padding:2px 7px}
 .tituloHistoria{display:flex;align-items:center;gap:14px}
 .tituloHistoria>span{font-size:34px;display:grid;place-items:center;background:#f1eeff;flex:none;width:62px;height:62px;border-radius:20px}
 .guion{margin:20px 0 18px;display:grid;gap:8px}
@@ -318,6 +320,7 @@ summary{cursor:pointer;list-style-position:inside}
   .tituloHistoria{gap:10px}
   .tituloHistoria>span{width:45px;height:45px;border-radius:14px;font-size:27px}
   .etiqueta{font-size:11px}
+  .etiqueta:has(.margenTiempo){letter-spacing:.025em;column-gap:6px}
   .panel h1{font-size:25px}
   .guion{gap:6px;margin:14px auto}
   .dialogo{font-size:16px;padding:9px 11px;line-height:1.28;gap:3px;display:flex;flex-direction:column;align-items:flex-start;border-radius:12px}
@@ -2135,7 +2138,22 @@ const Motor = (() => {
     }
     return elegir(vacias);
   }
-  function ejercicio(tipo,a,b,d,escena) {
+  // El margen queda en el reto para que una pausa o una recarga no lo dupliquen.
+  // En verdadero/falso se concede al abrir la corrección, sin revelar la respuesta.
+  function ampliarTiempo(q,d,guiones,correccion=false){
+    if(d!==2||q.juego||!q.segundos||q.extraTiempo)return 0;
+    const h=guiones?.[q.escena];
+    const palabras=h?[...h.dialogo,h.pregunta].join(' ').trim().split(/\s+/).length:0;
+    const lectura=palabras>=35?6:palabras>=25?4:0;
+    const escritura=q.tipo==='palabras'||(correccion&&q.tipo==='verificar'&&q.enLetras);
+    const extra=lectura+(escritura?4:0);
+    if(extra){
+      q.extraTiempo=extra;
+      q.segundos+=extra;
+    }
+    return extra;
+  }
+  function ejercicio(tipo,a,b,d,escena,guiones) {
     const rangoTiempo=niveles[d].reloj;
     const q={tipo,a,b,segundos:rangoTiempo?azar(...rangoTiempo):0};
     if(['historia','palabras','circulos','compra'].includes(tipo)) q.escena=escena();
@@ -2145,6 +2163,7 @@ const Motor = (() => {
       q.tipo='verificar';
       q.enLetras=Math.random()<.5;
     }
+    ampliarTiempo(q,d,guiones);
     return q;
   }
   const esperada=q=>q.tipo==='primero'?q.a:q.tipo==='segundo'?q.b:producto(q);
@@ -2176,10 +2195,14 @@ const Motor = (() => {
     const facil=Math.floor(primero/2);
     return [facil,intermedio,cantidad-intermedio-facil];
   }
-  function dinamico(escena,formato,pares){
+  function dinamico(crearPregunta,pares){
     const sacarJuego=bolsa(juegos);
     // Se suman diez preguntas y dos juegos al sorteo original por partida.
     const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
+    // Ampliación exclusiva de Avanzado, después de distribuir la ruta anterior.
+    const preguntasExtra=10, juegosExtra=4;
+    largos[2]+=preguntasExtra+juegosExtra;
+    juegosEnRuta[2]+=juegosExtra;
     return niveles.map(({max},d)=>{
       const n=largos[d],cuantos=juegosEnRuta[d];
       const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
@@ -2188,7 +2211,7 @@ const Motor = (() => {
       const multiplicadores=rango(max+1).map(()=>bolsa(rango(max-1,2)));
       const retos=mezclarRetos(n,cuantos,()=>sacarMinijuego(),()=>{
         const a=tablas.pop();
-        return ejercicio(formato(),a,multiplicadores[a](),d,escena);
+        return crearPregunta(a,multiplicadores[a](),d);
       });
       function sacarMinijuego(){return minijuego(sacarJuego(),d,true)}
       for(const q of retos)q.dificultad=d;
@@ -2225,8 +2248,9 @@ const Motor = (() => {
       return tanda.pop();
     };
     const formato=bolsa(['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos']);
+    const crearPregunta=(a,b,dificultad=d,tipo=formato())=>ejercicio(tipo,a,b,dificultad,escena,guiones);
     if(d===DINAMICO){
-      return dinamico(escena,formato,sortearTotal(45,60));
+      return dinamico(crearPregunta,sortearTotal(45,60));
     }
     for(let a=2;a<=nivel.max;a++){
       const factores=factoresPara(d,cantidades[d][a-2]);
@@ -2237,7 +2261,7 @@ const Motor = (() => {
         // Si se repite la cuenta, cambia la forma de resolverla.
         if(vistos.get(b)===familia(tipo))tipo=tipo==='directa'?'puntos':'directa';
         vistos.set(b,familia(tipo));
-        return ejercicio(tipo,a,b,d,escena);
+        return crearPregunta(a,b,d,tipo);
       });
       etapas.push({tabla:a,retos});
     }
@@ -2245,13 +2269,13 @@ const Motor = (() => {
     const retos=mezclarRetos(nivel.final,juegosFinales[d],()=>minijuego(sacarJuego(),d),()=>{
       if(!base.length)base=ruedaDePares(nivel.max);
       const {a,b}=base.pop();
-      return ejercicio(formato(),a,b,d,escena);
+      return crearPregunta(a,b);
     });
     etapas.push({tabla:null,retos});
     return etapas;
   }
   return {niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
-    formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
+    formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;
 /* Ilustraciones vectoriales de la galaxia y controles. */
@@ -2444,7 +2468,7 @@ function inicio(){
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 102–132 retos':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 116–146 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -2467,9 +2491,10 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> empiezas con 17 a 22 retos fáciles, pasas a Intermedio y juegas cerca de la mitad de la partida en Avanzado. En total hay de 55 a 70 ejercicios y de 47 a 62 minijuegos por partida nueva. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> pasas de Fácil a Intermedio y terminas en Avanzado. Cada partida nueva tiene de 65 a 80 ejercicios y de 51 a 66 minijuegos. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('reloj')}<span><b>Tiempo extra en Avanzado.</b> Las historias reciben 4 o 6 segundos más según su extensión. Escribir en letras añade otros 4 segundos. El reloj ya incluye el tiempo extra.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
-  <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene mientras lees.</span></p>
+  <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene al mostrar la solución.</span></p>
   <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
@@ -2507,6 +2532,7 @@ function partida(d,nueva=false,repaso=null,continuarAnterior=false){
       return;
     }
     if(s.version<6)actualizarPartida();
+    if(s.pantalla==='reto')return guardarYMostrarReto();
     render();return;
   }
   s={d,version:7,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
@@ -2523,6 +2549,13 @@ function comenzar(){
   s.m=null;s.correccion=false;s.confusion=false;s.borrador='';s.resultado=null;
   s.pantalla=actual().juego?'presentacion':'reto';
   s.ms=s.repaso?0:actual().segundos*1000;
+  guardarYMostrarReto();
+}
+function guardarYMostrarReto(){
+  // Conserva los milisegundos restantes incluso al retomar una partida anterior.
+  if(s.pantalla==='reto'&&!s.repaso&&s.ms>0){
+    s.ms+=1000*M.ampliarTiempo(actual(),dificultad(),historias,s.correccion);
+  }
   guardar();render();
 }
 function activarTiempo(){
@@ -2616,17 +2649,18 @@ function preguntar(q){
     return '<div class="cuentaVisual">'+visual+'</div>'+entrada(false,q.tipo==='puntos'?'¿Cuántos puntos hay?':'¿Cuál es el resultado?',s.borrador);
   }
   const h=historias[q.escena], palabras=M.enLetras(q), falta=['primero','segundo'].includes(q.tipo);
+  const extra=q.extraTiempo&&!s.repaso?`<span class="margenTiempo" title="Tiempo extra incluido en el reloj">+${q.extraTiempo} s</span>`:'';
   const marca=({palabras:'Responde en letras',circulos:'Cuenta los círculos',compra:'Elige una respuesta'})[q.tipo]||'Historia para dos voces';
   const opciones=q.opciones?`<div class="alternativas">${q.opciones.map(n=>boton('alternativa',n,'opcion',n)).join('')}</div>`:'';
   if(q.tipo==='verificar'){
     const valor=palabras?M.letras(q.a)+' por '+M.letras(q.b)+' es igual a '+M.letras(q.valor):q.a+' × '+q.b+' = '+q.valor;
-    return `<div class="centro">${cabecera('Verdadero o falso',s.correccion?(s.confusion?'Es falsa. ¿La corriges?':'Corrige el resultado'):'¿Es correcta la igualdad?')}
+    return `<div class="centro">${cabecera('Verdadero o falso'+extra,s.correccion?(s.confusion?'Es falsa. ¿La corriges?':'Corrige el resultado'):'¿Es correcta la igualdad?')}
     <div class="formula ${palabras?'verbal':''}">${valor}</div>
     ${s.correccion?entrada(palabras,palabras?'Escribe el resultado correcto en letras':'Escribe el resultado correcto en números',s.borrador):
       `<div class="binarias">${boton('validez',icono('bien')+'Verdadero','opcion si',1)}${boton('validez',icono('cerrar')+'Falso','opcion no',0)}</div>`}</div>`;
   }
   let contenido;
-  if(h)contenido=`<div class="tituloHistoria"><span aria-hidden="true">${esc(h.icono)}</span>${cabecera(marca,esc(h.titulo))}</div>${historia(q)}`;
+  if(h)contenido=`<div class="tituloHistoria"><span aria-hidden="true">${esc(h.icono)}</span>${cabecera(marca+extra,esc(h.titulo))}</div>${historia(q)}`;
   else contenido=`<div class="centro">${cabecera(falta?'Factor que falta':q.opciones?'Elige una respuesta':'Cálculo mental',falta?'¿Qué número falta?':'¿Cuánto es?')}<div class="formula">${operacion(q)}</div></div>`;
   return contenido+(opciones||entrada(palabras,palabras?'Escribe el resultado en letras':h?'Respuesta en '+esc(h.unidad):falta?'Número que falta':'Escribe el resultado',s.borrador))+
     (h?`<details><summary>Material para jugar en la mesa</summary>${esc(h.materiales)}.</details>`:'');
@@ -2700,8 +2734,8 @@ function entre(){
     return `<div class="centro resumen ascenso">${planeta(proxima.tramo-1,'etapa')}
       ${cabecera('Dinámico · Tramo '+proxima.tramo+' de 3',medio?'¡Subes a Intermedio!':'¡Llegaste a Avanzado!')}
       <div class="tiempoTramo">${icono('reloj',24)} ${medio?'Se activa el cronómetro':'Ahora tienes menos tiempo'}</div>
-      <p>${medio?'De 30 a 60 segundos por ejercicio. Practicarás del 2 al 6, sobre todo el 5 y el 6.':'De 5 a 20 segundos por ejercicio. Practicarás del 2 al 9, sobre todo el 7, el 8 y el 9.'}</p>
-      <p>Los minijuegos tienen su propio tiempo. El reloj se detiene mientras lees.</p>
+      <p>${medio?'De 30 a 60 segundos por ejercicio. Practicarás del 2 al 6, sobre todo el 5 y el 6.':'De 5 a 20 segundos de base. Sumas 4 o 6 segundos por historia y 4 más al escribir en letras. Practicarás sobre todo las tablas del 7, 8 y 9.'}</p>
+      <p>Los minijuegos tienen su propio tiempo. El reloj se detiene al mostrar la solución.</p>
       ${boton('etapa','Empezar el tramo '+proxima.tramo+' '+icono('seguir'),'primario amplio')}
       ${boton('inicio','Seguir después','texto')}</div>`;
   }
@@ -2758,7 +2792,7 @@ function pulsar(el){
   if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 102 y 132 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 116 y 146 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
   if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
@@ -2770,7 +2804,8 @@ function pulsar(el){
   if(q.juego)return accionJuego(a,v);
   if(a==='alternativa')return calificar(v===M.producto(q),String(v));
   if(a==='validez'){
-    if(q.valor!==M.producto(q)){s.correccion=true;s.confusion=!!v;guardar();render()}
+    if(s.correccion)return;
+    if(q.valor!==M.producto(q)){s.correccion=true;s.confusion=!!v;guardarYMostrarReto()}
     else calificar(!!v===(q.valor===M.producto(q)),v?'Verdadero':'Falso');
   }
 }

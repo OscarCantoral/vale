@@ -30,7 +30,11 @@ El **botón de destellos** junto al sonido activa o reduce las animaciones. Al a
 | --- | --- | --- | ---: | --- |
 | Fácil | 6 en la del 2, 6 en la del 3 y 8 en la del 4 | 6 ejercicios y 4 minijuegos | 30 | Sin límite |
 | Intermedio | 8 en cada tabla del 2 al 4 y 11 en cada una del 5 y el 6 | 9 ejercicios y 6 minijuegos | 61 | 30 a 60 s |
-| Avanzado | 11 en cada tabla del 2 al 4, 14 en las del 5 y el 6 y 17 en cada una del 7 al 9 | 13 ejercicios y 9 minijuegos | 134 | 5 a 20 s |
+| Avanzado | 11 en cada tabla del 2 al 4, 14 en las del 5 y el 6 y 17 en cada una del 7 al 9 | 13 ejercicios y 9 minijuegos | 134 | 5 a 20 s de base |
+
+**Tiempo extra en Avanzado.** Tanto en el nivel por tablas como en el último tramo de Dinámico, el juego cuenta las palabras del diálogo y de la pregunta. Las historias de 25 a 34 palabras suman 4 segundos y las de 35 o más suman 6. Si tienes que escribir el resultado en letras, recibes otros 4 segundos. Por ejemplo, una historia de 40 palabras que pide una respuesta en letras pasa de 5 a 15 segundos cuando el sorteo da el mínimo.
+
+La etiqueta verde muestra los segundos que el reloj ya incluye. En verdadero o falso, los 4 segundos de escritura se suman al pedir una corrección en letras. El tiempo extra se concede una sola vez, incluso al pausar o reabrir la partida. Los minijuegos conservan sus tiempos y los repasos siguen sin reloj general.
 
 En Fácil puede repetirse una multiplicación con otro formato. En Intermedio y Avanzado, cada tabla recorre los multiplicadores del 2 al 9 una vez en orden aleatorio antes de repetirlos. Así, en las tablas del 2, 3 y 4 de Intermedio se resuelven ocho multiplicaciones distintas.
 
@@ -38,15 +42,15 @@ En la ronda final se mezclan los ejercicios y los minijuegos al azar. Cada minij
 
 ## Dinámico
 
-El planeta rosa con audífonos abre una partida independiente. Cada partida nueva tiene **entre 102 y 132 retos**. Al sorteo original se le suman 10 ejercicios y 2 minijuegos. El resultado son de 55 a 70 ejercicios y de 47 a 62 minijuegos. El orden y el avance se conservan al continuar.
+El planeta rosa con audífonos abre una partida independiente. Cada partida nueva tiene **entre 116 y 146 retos**, con 65 a 80 ejercicios y 51 a 66 minijuegos. Si continúas una partida guardada, conservas el recorrido y tu avance. Las preguntas pendientes de Avanzado ya reciben el tiempo extra.
 
-Fácil dura la mitad de lo que duraría si los tres tramos fueran iguales. Los lugares liberados pasan a Avanzado y se mantienen las cantidades del tramo intermedio. Si el primer tramo tenía un número impar de retos, se redondea hacia abajo. Por ejemplo, en una partida de **120 retos** se juegan 20 en Fácil, 40 en Intermedio y 60 en Avanzado.
+La ampliación de **10 ejercicios y 4 minijuegos** se concentra en Avanzado. Fácil e Intermedio conservan sus cantidades anteriores. Por ejemplo, una partida que tenía 20 retos fáciles, 40 intermedios y 60 avanzados ahora tiene 20, 40 y 74, respectivamente.
 
 | Tramo | Dificultad | Retos | Tablas | Reloj por ejercicio |
 | --- | --- | ---: | --- | --- |
 | 1 de 3 | Fácil | 17 a 22 | Del 2 al 4 | Sin límite |
 | 2 de 3 | Intermedio | 34 a 44 | Del 2 al 6, con prioridad para el 5 y el 6 | 30 a 60 s |
-| 3 de 3 | Avanzado | 51 a 66 | Del 2 al 9, con prioridad para el 7, el 8 y el 9 | 5 a 20 s |
+| 3 de 3 | Avanzado | 65 a 80 | Del 2 al 9, con prioridad para el 7, el 8 y el 9 | 5 a 20 s de base y tiempo extra |
 
 Cada tramo intercala los dos tipos de retos desde el inicio, con las tablas en desorden. Antes del segundo y del tercer tramo verás un aviso con los nuevos tiempos. Puedes empezar el tramo o seguir después. El reloj espera a que empieces.
 
@@ -197,7 +201,7 @@ En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según s
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortean de 45 a 60 pares de ejercicio y minijuego. La función `dinamico` añade los 12 retos y usa `tramosDinamicos` para distribuir el total y los minijuegos. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
+En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortean de 45 a 60 pares de ejercicio y minijuego. La función `dinamico` incluye 10 ejercicios y 2 minijuegos adicionales en el reparto de `tramosDinamicos`, que traslada la mitad del primer tramo al último. Después añade 10 preguntas y 4 minijuegos solo al último tramo. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
 
 Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Consulta `nuevos` para las metas, `prepararEspecial` para los exámenes y los deportes, `demoras` para los tiempos de reacción y `ampliar` para las vidas de los juegos de acción. Ajusta la velocidad de la carrera y la canasta en `rapidez`, la del baile en `tiempoPaso` y el tamaño de las oleadas en `oleadas`.
 

@@ -108,6 +108,8 @@ dialog p{line-height:1.5;margin-top:9px;color:var(--tenue)}
 .centro{text-align:center}
 .etiqueta{color:var(--morado);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.075em;margin-bottom:4px}
 .centro .etiqueta{justify-content:center}
+.etiqueta:has(.margenTiempo){flex-wrap:wrap;gap:3px 8px}
+.margenTiempo{font-size:12px;line-height:1.3;letter-spacing:0;text-transform:none;background:#d7f8ee;color:#036652;border-radius:12px;white-space:nowrap;padding:2px 7px}
 .tituloHistoria{display:flex;align-items:center;gap:14px}
 .tituloHistoria>span{font-size:34px;display:grid;place-items:center;background:#f1eeff;flex:none;width:62px;height:62px;border-radius:20px}
 .guion{margin:20px 0 18px;display:grid;gap:8px}
@@ -214,6 +216,7 @@ summary{cursor:pointer;list-style-position:inside}
   .tituloHistoria{gap:10px}
   .tituloHistoria>span{width:45px;height:45px;border-radius:14px;font-size:27px}
   .etiqueta{font-size:11px}
+  .etiqueta:has(.margenTiempo){letter-spacing:.025em;column-gap:6px}
   .panel h1{font-size:25px}
   .guion{gap:6px;margin:14px auto}
   .dialogo{font-size:16px;padding:9px 11px;line-height:1.28;gap:3px;display:flex;flex-direction:column;align-items:flex-start;border-radius:12px}
