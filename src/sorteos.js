@@ -154,7 +154,9 @@ function rodarDados(valores){
 }
 function lanzar(q,m){
   if(m.b||pendiente)return;
-  const max=niveles[dificultad(q)].max,n=M.azar(2,max),rueda=q.tipo==='ruleta';
+  const max=niveles[dificultad(q)].max,rueda=q.tipo==='ruleta';
+  // Solo el primer factor de Dinámico da prioridad a las nuevas tablas.
+  const n=M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:2,max);
   const segundo=rueda?null:M.azar(2,max);
   document.querySelectorAll('[data-accion="azar"]').forEach(el=>el.disabled=true);
   $('.accionar').textContent=rueda?'Girando…':q.tipo==='dados'?'Lanzando…':'Girando rodillos…';

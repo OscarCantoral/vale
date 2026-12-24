@@ -1,0 +1,30 @@
+.pie{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pie .atajo{background:#33306d;border:1px solid #736bbb;color:#f2f2ff}
+.pie .atajo:hover{background:#4d438b}
+dialog[data-tipo=catalogo]{width:min(620px,94vw);max-height:90svh;overscroll-behavior:contain}
+dialog[data-tipo=catalogo] .botonera{display:none}
+dialog[data-tipo=catalogo] h3{margin:3px 0 10px;font-size:18px}
+.nivelLibre{display:flex;gap:3px;border-radius:15px;background:#eeeefa;padding:4px;margin:15px auto 19px;position:sticky;top:0;z-index:2}
+.modoLibre{flex:1;font-size:16px;padding:10px 5px;border-radius:12px;color:#555381}
+.modoLibre[aria-pressed=true]{background:#6244d7;color:white;box-shadow:0 2px 5px #3116773b}
+.listaLibre{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.juegoLibre{padding:10px 12px;line-height:1.18;background:#f7f6ff;border:1px solid #dfdafa;box-shadow:0 3px #d5d3ee;justify-content:start;text-align:left;min-height:62px;font-size:16px;color:#302759}
+.juegoLibre:hover{background:#eeeaff;border-color:#8d71f9}
+.juegoLibre svg,.juegoLibre .sello{display:grid;place-content:center;width:32px;height:32px;font-size:27px;flex:none}
+.juegoLibre .sello{color:#6435cf}
+.demasJuegos{margin-top:21px}
+.demasJuegos summary{color:#5234b4;font-weight:900;padding:7px 2px;cursor:pointer}
+.demasJuegos .listaLibre{margin:8px auto}
+.salidaLibre{display:grid;gap:12px;margin:22px auto 0;width:min(100%,358px)}
+.salidaLibre .texto{margin:0}
+@media(max-width:590px){
+ dialog[data-tipo=catalogo]{padding:16px}
+ .nivelLibre{margin:12px auto}
+ .modoLibre{font-size:clamp(13px,3.5vw,16px);padding:11px 1px}
+ .listaLibre{gap:10px 7px}
+ .juegoLibre{padding:6px;min-height:73px;flex-direction:column;justify-content:center;text-align:center;font-size:14px;gap:4px}
+ .juegoLibre .sello,.juegoLibre svg{width:26px;height:26px;font-size:23px}
+ .pie{gap:5px}
+ .pie .enlace{padding:9px 8px;font-size:clamp(12px,3.6vw,15px);gap:5px}
+}
+

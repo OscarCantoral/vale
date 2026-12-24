@@ -3,7 +3,7 @@ function ficha(q){
   if(M.nuevos[q.tipo])return fichaNueva(q);
   const n=niveles[dificultad(q)];
   const datos={
-    memoria:['Memoria espacial','memoria','Voltea una carta de arriba y otra de abajo. Une cada multiplicación con su resultado. Los pares que aciertes se quedan descubiertos.',n.pares+' pares'],
+    memoria:['Memoria espacial','memoria','Empieza arriba o abajo. Une una multiplicación con su resultado. Toca otra vez la carta para ocultarla. Los pares que aciertes se quedan descubiertos.',n.pares+' pares'],
     cuadro:['Completa el cuadro','cuadro','Toca un espacio vacío. Multiplica el número de su fila por el de su columna, escribe el resultado y confírmalo. Pasarás a la siguiente casilla vacía.',(q.huecos?.length||0)+' por completar'],
     ruleta:['La ruleta','ruleta','Gira dos veces para sacar los factores. Multiplica los números que señale la flecha.',n.rondas+' rondas'],
     dados:['Dados mágicos','dados','Lanza los dos dados y multiplica los números que queden al frente. Son dados mágicos y pueden mostrar hasta el '+n.max+'.',n.rondas+' rondas'],
@@ -21,6 +21,7 @@ function presentacion(){
     <div class="insignia">${miniIcono(q.tipo)}</div>
     ${cabecera('Minijuego',f.nombre)}
     <p>${f.reglas}</p>
+    ${ejemploOpcional(q.tipo)}
     <div class="ficha"><b>${f.cuenta}</b><b>${icono(s.ms?'reloj':'infinito',18)}${s.ms?tiempo(s.ms/1000):'Sin cronómetro'}</b></div>
     ${boton('empezarJuego',icono('jugar',18)+'Empezar','primario amplio')}</div>`;
 }
@@ -39,7 +40,7 @@ function miniIcono(tipo){
   return `<svg width="74" height="74" viewBox="0 0 72 72" aria-hidden="true" text-anchor="middle">${dibujos[tipo]}</svg>`;
 }
 function empezarJuego(){
-  s.m={i:0,errores:0,revisar:[],arriba:null,pares:[],completas:{},seleccion:0,valor:'',
+  s.m={i:0,errores:0,revisar:[],arriba:null,abajo:null,pares:[],completas:{},seleccion:0,valor:'',
     tablero:Array(9).fill(''),elegida:null,camino:[],a:null,b:null,ultima:'',bien:0};
   prepararNuevo(actual(),s.m);s.pantalla='reto';guardar();render();
 }
@@ -72,7 +73,7 @@ function actualizarJuego(){
 function jugar(){
   const q=actual(), f=ficha(q), m=s.m;
   const modo=M.nuevos[q.tipo]?juegoNuevo:{memoria:memoria,cuadro:tableroCuadro,tres:tres,puente:puente,caja:caja}[q.tipo]||sorteo;
-  return `<div class="juego ${q.tipo}"><div class="cabJuego">${miniIcono(q.tipo)}<h1>${f.nombre}</h1></div>
+  return `<div class="juego ${q.tipo}${M.esHorda(q.tipo)&&q.tipo!=='zombis'?' zombis':''}"><div class="cabJuego">${miniIcono(q.tipo)}<h1>${f.nombre}</h1></div>
     ${modo(q,m)}<div class="ultimo" role="status">${esc(m.ultima)}</div></div>`;
 }
 function anotarError(par){
@@ -82,60 +83,38 @@ function anotarError(par){
 }
 function resumenJuego(q){
   const m=s.m;
+  if(q.tipo==='veterinaria')return informeClinica(q,m);
+  if(q.tipo==='tarjetas')return informeTarjetas(q,m);
+  if(q.tipo==='profe')return informeAula(q,m);
   if(q.tipo==='caja')return comprobante(q,m,m.i===q.lista.length);
   return m.revisar.length?`<div class="recordar"><b>Recuerda</b>${m.revisar.map(f=>'<span>'+esc(f)+'</span>').join('')}</div>`:'';
 }
 function agotadoJuego(){
   const q=actual(),m=s.m;
-  let par=q.accion?q.retos[m.i]:q.tipo==='sopa'?q.objetivos[m.i]:q.tipo==='boveda'?q.pistas[m.i]:null;
+  let par=q.tiros?q.tiros[m.i]?.opciones[q.tiros[m.i].posicion]:q.accion?q.retos[m.i]:q.tipo==='sopa'?q.objetivos[m.i]:q.tipo==='boveda'?q.pistas[m.i]:null;
   if(enPista(q.tipo))par=actualPista(m)?.p;
-  if(q.tipo==='zombis')par=q.retos[m.frente.find(z=>z.estado==='zombi')?.indice];
+  if(q.tipo==='figuras')par=M.lado(q.figuras[m.i],m.seleccion);
+  if(q.tipo==='veterinaria')par=q.pacientes[m.i].dosis[m.medicina];
+  if(M.esHorda(q.tipo))par=q.retos[m.frente.find(z=>z.estado==='zombi')?.indice];
   if(q.tipo==='tres'&&m.elegida!==null)par=q.casillas[m.elegida];
   if(q.tipo==='cuadro')par=M.celda(m.seleccion);
   if(q.tipo==='puente')par=q.filas[m.i].find(p=>p.valor===M.producto(p));
   if(q.tipo==='caja')par=q.lista[m.i];
-  if(q.tipo==='memoria'&&m.arriba!==null)par=q.pares[m.arriba];
+  if(q.tipo==='memoria'&&m.arriba!=null)par=q.pares[m.arriba];
+  if(q.tipo==='memoria'&&m.abajo!=null)par=q.pares.find(p=>M.producto(p)===q.abajo[m.abajo]);
   if(m.a&&m.b)par=m;
   if(par&&!m.revisar.includes(M.formula(par)))m.revisar.push(M.formula(par));
-  calificar(false,'Tiempo agotado',true,'Puedes practicar este minijuego sin reloj en el repaso final.');
-}
-function memoria(q,m){
-  return `<p class="consigna">${m.arriba===null?'Elige una carta de arriba':'Busca el resultado abajo'} · ${m.pares.length} de ${q.pares.length} pares</p>
-  ${[q.pares,q.abajo].map((cartas,abajo)=>`<h3>${abajo?'Resultados':'Multiplicaciones'}</h3>
-  <div class="cartas ${abajo?'inferior':''}" style="--cols:${cartas.length===3?3:cartas.length===5?5:4}">
-  ${cartas.map((c,i)=>{
-    const n=abajo?c:M.producto(c), abierta=m.pares.includes(n), activa=!abajo&&m.arriba===i;
-    const mostrar=abierta||activa;
-    const valor=abajo?n:c.a+' × '+c.b;
-    const bloqueo=abierta||(abajo?m.arriba===null:m.arriba!==null);
-    return boton(abajo?'abajo':'arriba',mostrar?valor:'?','carta '+(abierta?'par':activa?'visible':''),i,
-      (bloqueo?'disabled ':'')+(!mostrar?`aria-label="${abajo?'Resultado':'Operación'} ocult${abajo?'o':'a'} ${i+1}"`:''));
-  }).join('')}</div>`).join('')}`;
-}
-function voltear(i){
-  const q=actual(),m=s.m;
-  if(m.arriba===null||m.pares.includes(q.abajo[i]))return;
-  const par=q.pares[m.arriba],n=q.abajo[i],ok=M.producto(par)===n;
-  const carta=$('.inferior').children[i];
-  carta.classList.add(ok?'visible':'distinta');
-  carta.removeAttribute('aria-label');carta.textContent=n;
-  tocar(ok);
-  if(ok){premio(carta,7);premio($('.cartas').children[m.arriba],7)}
-  despues(ok?430:980,()=>{
-    if(ok){m.pares.push(n);m.ultima=M.formula(par)}
-    else{m.ultima='Recuerda la posición y busca otra vez.';m.errores++}
-    m.arriba=null;
-    if(m.pares.length===q.pares.length)calificar(true,'¡Todos los pares!',false,'Encontraste '+m.pares.length+' parejas de multiplicaciones y resultados.');
-    else actualizarJuego();
-  });
+  calificar(false,'Tiempo agotado',true,s.practica?'Puedes intentarlo otra vez o elegir Fácil para jugar sin cronómetro.':'Puedes practicar este minijuego sin reloj en el repaso final.');
 }
 function tableroCuadro(q,m){
   const faltan=q.huecos.filter(i=>!m.completas[i]);
   if(!faltan.includes(m.seleccion))m.seleccion=faltan[0];
   const par=M.celda(m.seleccion),max=niveles[dificultad()].max;
-  const fila=M.rango(8,2);
+  const dinamico=q.prioridad!=null;
+  const fila=M.rango(dinamico?max-1:8,2);
+  const ajuste=dinamico&&max<9?` style="grid-template-columns:repeat(${max},minmax(0,1fr));width:min(100%,${max*54}px);margin:auto"`:'';
   return `<p class="consigna">${faltan.length===1?'Falta una casilla':'Faltan '+faltan.length+' casillas'}. Toca una para resolverla.</p>
-  <div class="cuadroZona"><div class="matriz" aria-label="Cuadro de multiplicar">
+  <div class="cuadroZona"><div class="matriz" aria-label="Cuadro de multiplicar"${ajuste}>
     <b>×</b>${fila.map(n=>`<b class="${n===par.b?'pista':''}">${n}</b>`).join('')}
     ${fila.map(a=>`<b class="${a===par.a?'pista':''}">${a}</b>`+fila.map(b=>{
       if(a>max&&b>max)return '<span class="hueco"></span>';
@@ -255,8 +234,7 @@ function accionJuego(accion,v){
   const q=actual(),m=s.m;
   if(M.nuevos[q.tipo])return controlNuevo(q,m,accion,v);
   switch(accion){
-    case 'arriba':m.arriba=v;actualizarJuego();break;
-    case 'abajo':voltear(v);break;
+    case 'arriba':case 'abajo':voltear(accion,v);break;
     case 'celda':m.seleccion=v;m.valor='';actualizarJuego();break;
     case 'tecla':digito(v,q,m);break;
     case 'azar':lanzar(q,m);break;

@@ -1,10 +1,15 @@
 /* Retos de lógica y comprobante de la tienda */
 function fichaNueva(q){
   const [nombre,,,reglas]=M.nuevos[q.tipo];
-  const unidad=({zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
+  const unidad=({tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
   let cuenta=q.meta+' '+unidad;
+  if(q.tipo==='tarjetas')cuenta+=' · '+q.fichas.length+' casillas';
+  if(q.tipo==='veterinaria')cuenta+=' · '+q.medicinas+' medicinas por paciente';
+  if(q.tipo==='figuras')cuenta+=' · '+(q.figuras.length===4?'△ → □ → △ → □':q.figuras[0].length===3?'Triángulos':'Cuadrados');
   if(q.tipo==='candado')cuenta+=' de '+q.digitos+' dígitos';
-  if(q.vidas)cuenta+=' · '+q.vidas+(q.tipo==='baile'?' fallos':' vidas');
+  if(q.minimo)cuenta+=' · '+q.minimo+(q.tipo==='porteria'?' atajadas':' goles');
+  if(q.tipo==='bateo')cuenta+=' · '+q.vidas+' strikes';
+  else if(q.vidas)cuenta+=' · '+q.vidas+(q.tipo==='baile'?' fallos':' vidas');
   return {nombre,tipo:q.tipo,reglas,cuenta};
 }
 const soles=n=>'S/ '+n.toFixed(2);
@@ -26,9 +31,19 @@ function prepararNuevo(q,m){
   if(!M.nuevos[q.tipo])return;
   Object.assign(m,{usadas:[],origen:null,destino:null,digitos:Array(q.digitos||0).fill(0),
     pasos:0,rotacion:0,letras:[],inicio:null,buscando:false});
+  if(q.tipo==='tarjetas'){m.orden=Array(q.fichas.length).fill(null);m.fallos=[];return}
+  if(q.tipo==='veterinaria')return prepararClinica(m);
+  if(q.tipo==='figuras')return prepararFigura(q,m);
+  if(q.tipo==='profe')return prepararAula(q,m);
+  if(q.deporte)return prepararDeporte(q,m);
   if(q.accion)prepararAccion(q,m);
 }
 function juegoNuevo(q,m){
+  if(q.tipo==='tarjetas')return panelTarjetas(q,m);
+  if(q.tipo==='veterinaria')return panelClinica(q,m);
+  if(q.tipo==='figuras')return panelFigura(q,m);
+  if(q.tipo==='profe')return panelAula(q,m);
+  if(q.deporte)return panelDeporte(q,m);
   if(q.accion)return pantallaAccion(q,m);
   return {fichas:panelFichas,candado:panelCandado,boveda:panelBoveda,sopa:panelSopa}[q.tipo](q,m);
 }
@@ -139,6 +154,10 @@ function validarGiro(q,m){
   actualizarJuego();
 }
 function controlNuevo(q,m,a,v){
+  if(q.tipo==='tarjetas')return controlTarjetas(q,m,a,v);
+  if(q.tipo==='figuras'||q.tipo==='veterinaria')return controlCalculo(q,m,a,v);
+  if(q.tipo==='profe')return controlAula(q,m,a,v);
+  if(q.deporte)return controlDeporte(q,m,a,v);
   if(q.accion)return controlAccion(q,m,a,v);
   if(a==='letra')escogerLetra(q,m,v);
   if(a==='sitio'||a==='ficha')colocar(q,m,a,v);
@@ -158,7 +177,7 @@ function configurarRetos(){
   let arrastrando=null,espera,continuo,largo=false;
   app.addEventListener('dragstart',e=>{
     const el=e.target.closest('[data-accion=ficha]');
-    if(!el||el.disabled||!activo('fichas'))return;
+    if(!el||el.disabled||(!activo('fichas')&&!activo('tarjetas')))return;
     arrastrando=+el.dataset.valor;
     e.dataTransfer.setData('text/plain',String(arrastrando));
   });
@@ -166,7 +185,7 @@ function configurarRetos(){
   app.addEventListener('dragend',()=>arrastrando=null);
   app.addEventListener('drop',e=>{
     const b=e.target.closest('.sitio:not(:disabled)');
-    if(!b||arrastrando===null||!activo('fichas'))return;
+    if(!b||arrastrando===null||(!activo('fichas')&&!activo('tarjetas')))return;
     e.preventDefault();s.m.origen=arrastrando;s.m.destino=null;arrastrando=null;pulsar(b);
   });
   function soltar(){
@@ -190,6 +209,7 @@ function configurarRetos(){
   for(const evento of ['pointerup','pointercancel','blur'])window.addEventListener(evento,soltar);
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||s?.pantalla!=='reto'||modal.open||pendiente)return;
+    if(activo('veterinaria')||activo('figuras'))return teclaCalculo(e);
     if(activo('boveda')&&['ArrowRight','ArrowLeft'].includes(e.key)){
       e.preventDefault();accionJuego('girar',e.key==='ArrowRight'?1:-1);
     }else if(actual().accion)teclaAccion(e);

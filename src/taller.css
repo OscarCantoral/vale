@@ -1,0 +1,173 @@
+/* Teclado común para cantidades de dos cifras */
+.panel:has(.clinica,.tallerFigura){padding:18px 24px 23px}
+.clinica,.tallerFigura{max-width:535px;margin:11px auto 0}
+.padCalculo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(63px,1.6fr);gap:10px 7px;margin-top:13px}
+.numCalculo{font-size:22px;height:46px;border-radius:14px;background:#efedff;border:1px solid #dad4ff;color:#492f9e;box-shadow:0 4px #c4bbec}
+.borrarCalc{background:#eeeef9;color:#454274;border-color:#e3e1f8}
+.aceptarCalc{background:linear-gradient(#785dec,#6144d8);box-shadow:0 4px #4027a5;color:white;border-color:transparent}
+.aceptarCalc:disabled{color:#f4f4ff;background:#a29ad0;box-shadow:0 4px #8076bc}
+.clinica .aceptarCalc{font-size:17px}
+.numCalculo:hover:not(:disabled){filter:brightness(1.05)}
+.valorCalculo{display:grid;place-items:center;min-width:66px;height:42px;padding:0 11px;border-radius:12px;color:#4b2fb5;background:#f9f8ff;border:2px solid #8361fc;font-weight:900;font-size:24px;line-height:1}
+.valorCalculo.aplicada{background:#b8f6e4;color:#075b51;border-color:#21b494}
+.consultaCantidad,.cuentaLado{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:13px;font-size:20px;font-weight:900;color:#29265f}
+.ultimoCalculo,.avisoFigura{color:#60578c;font-size:15px;line-height:1.4;margin-top:6px}
+.ultimoCalculo:has(+.padCalculo) {font-weight:800}
+.pacientes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;font-size:15px;color:#636287}
+.pacientes span{background:#f2f2fc;padding:7px 4px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px}
+.pacientes span i{background:#fff;width:23px;height:23px;border-radius:50%;display:grid;place-content:center;font-weight:900;font-style:normal}
+.pacientes .enTurno{background:#5f4acf;color:#fff}.pacientes .enTurno i{color:#6244de}
+.pacientes .aSalvo,.desenlace.bien,.alta.bien{background:#d6faef;color:#126351}
+.pacientes .perdida,.desenlace.mal,.alta.mal{background:#ffe8ec;color:#9c2547}
+.pacientes .perdida i,.pacientes .aSalvo i{color:inherit}
+.consulta{display:grid;grid-template-columns:50% 1fr;background:#e3f8f7;overflow:hidden;border:2px solid #c2e7e5;margin-top:11px;border-radius:21px;min-height:225px}
+.mascota{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#f4fffe 6%,#e3fffa20 68%),linear-gradient(#c1f1f3 71%,#88cfd3 71% 75%,#b9eeeb 75%)}
+.mascota:before,.mascota:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#ffffff5c 2px,transparent 2px),linear-gradient(to right,#ffffff5c 2px,transparent 2px);background-size:36px 36px;height:71%}
+.mascota:after{top:auto;left:11%;bottom:8%;height:7%;width:80%;border-radius:50%;background:#3fa5a960}
+.cruzVet{position:absolute;right:9%;top:9%;width:15%;aspect-ratio:1;background:#fff9;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.mascota canvas{position:absolute;width:93%;height:72%;object-fit:contain;left:3.5%;bottom:22%;filter:drop-shadow(0 4px 2px #19526d20);z-index:1;animation:respirar 2.8s ease-in-out infinite alternate;transform-origin:50% 95%}
+.mascota.curada canvas{animation:saludoMascota .67s ease-out}
+.mascota.sinVida canvas{animation:reposo .58s ease-out}
+@keyframes respirar{to{scale:1.014 1.027}}
+@keyframes saludoMascota{38%{translate:0 -6%;rotate:-3deg}72%{rotate:3deg}}
+@keyframes reposo{from{opacity:.44;translate:0 -4%}}
+.balanza{position:absolute;left:10%;width:80%;bottom:7%;height:16%;border-radius:15px 15px 10px 10px;box-shadow:inset 0 4px #40a6b2,0 5px #195169;background:#247387;display:grid;place-items:center}
+.balanza b{color:#163e53;background:#deffea;border-radius:5px;min-width:54%;padding:0 3px;font-size:clamp(17px,4.7vw,21px);font-weight:900}
+.dosis,.desenlace{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:#f8ffff;padding:11px 6px}
+.etiquetaFrasco{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;color:#40316c;font-weight:900}
+.etiquetaFrasco svg{width:47px;flex:none;animation:entrada .32s ease}
+.pasosDosis{display:flex;height:7px;gap:4px;margin-top:7px}
+.pasosDosis i{flex:1;background:#d9d9f8;border-radius:8px}
+.pasosDosis i.hecha{background:#08b798}
+.pasosDosis i.ahora{background:var(--colorFrasco)}
+.porKilo{font-size:17px;font-weight:800;color:#362f69;line-height:1.3}
+.porKilo b{display:block;font-size:38px;font-weight:900;line-height:1.1;color:#31245f}
+.porKilo i{font-style:normal;color:#ffbf1e;text-shadow:0 2px #ad5a02}
+.unidadClinica{font-size:13px;color:#356e77;background:#e2f5f0;border-radius:12px;padding:4px 9px}
+.desenlace strong{font-size:24px;line-height:1.12}
+.desenlace b{background:#fffd;border-radius:12px;padding:7px 12px;font-size:20px}
+.resumenClinica{width:min(100%,400px);margin:auto}
+.alta{display:flex;text-align:left;align-items:center;gap:14px;padding:7px 10px;margin:8px auto;border-radius:14px;font-size:15px}
+.alta canvas{width:64px;height:68px;object-fit:contain;flex:none}
+.alta strong{font-size:17px}.alta b{font-size:16px}
+/* Los signos conectan cada lado con su resultado. */
+.estadoFigura{display:flex;align-items:center;justify-content:space-between;color:#484180;margin-bottom:8px}
+.estadoFigura b{color:#146556;background:#d7f8ed;padding:5px 10px;border-radius:12px}
+.papelFigura{background-color:#f7f7ff;background-image:linear-gradient(#dedff344 1px,transparent 1px),linear-gradient(to right,#dedff344 1px,transparent 1px);background-size:21px 21px;border:1px solid #e3e1f9;border-radius:20px;padding:7px 0}
+.planoFigura{width:min(100%,clamp(265px,45svh,398px));aspect-ratio:346/302;position:relative;margin:auto;container-type:inline-size}
+.planoFigura .lineasFigura{position:absolute;inset:0;width:100%;height:100%;stroke:#b1b4d8;stroke-width:3;stroke-linecap:round;fill:none}
+.lineasFigura .actual{stroke:#7854ed;stroke-width:5}
+.lineasFigura .resuelto{stroke:#19a787}
+.vertice,.huecoLado,.signoLado{display:grid;place-items:center;border-radius:50%;translate:-50% -50%;position:absolute;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.vertice,.huecoLado{width:15.8%;aspect-ratio:1;font-size:clamp(20px,7.5cqw,31px)}
+.vertice{background:#262452;color:white;box-shadow:0 4px #131137}
+.vertice.iluminado{background:#5636c8;box-shadow:0 4px #342385,0 0 0 4px #dcd4ff}
+.huecoLado{background:white;color:#696593;border:2px solid #a3a5cf;box-shadow:0 3px #d4d3ee}
+.huecoLado.actual{color:#5e3500;background:#ffe087;border:3px solid #f1a622;box-shadow:0 3px #d88310,0 0 0 4px #fff2c0}
+.huecoLado.resuelto{background:#d0f8eb;color:#076959;border-color:#2fbb94;box-shadow:0 3px #9ce2ce}
+.huecoLado.revisar{background:#ffe2e9;border-color:#e03465;color:#a6214f;box-shadow:0 3px #ec7196}
+.signoLado{font-size:clamp(18px,6.5cqw,29px);width:7.5%;aspect-ratio:1;background:#f7f7ff;color:#676388;font-style:normal}
+.signoLado.actual{color:#6039c8}
+.signoLado.resuelto,.avisoFigura.aciertoFigura{color:#038663}
+.cuentaLado{font-size:24px;margin-top:10px}
+.avisoFigura.avisoError{color:#ae1746}
+@media(max-width:580px){
+ .panel:has(.clinica,.tallerFigura){padding:14px 11px 18px}
+ .clinica,.tallerFigura{margin-top:8px}
+ .padCalculo{gap:8px 5px;margin-top:10px}
+ .numCalculo{height:43px;border-radius:11px;font-size:20px}
+ .clinica .aceptarCalc{font-size:15px}
+ .consulta{min-height:clamp(187px,28svh,230px);margin-top:9px}
+ .pacientes{gap:4px;font-size:clamp(12px,3.55vw,15px)}
+ .pacientes span{padding:6px 1px;gap:4px}
+ .pacientes span i{width:19px;height:19px}
+ .etiquetaFrasco{font-size:clamp(13px,3.7vw,15px);flex-direction:column;gap:3px}
+ .etiquetaFrasco svg{width:36px}
+ .dosis,.desenlace{gap:9px}
+ .porKilo{font-size:15px}.porKilo b{font-size:30px}
+ .unidadClinica{font-size:11px;padding:4px 5px}
+ .desenlace strong{font-size:18px}.desenlace span{font-size:14px}.desenlace b{font-size:17px;padding:6px}
+ .consultaCantidad{font-size:clamp(14px,4.3vw,18px);gap:6px}
+ .valorCalculo{height:37px;min-width:52px;font-size:22px}
+ .estadoFigura,.ultimoCalculo,.avisoFigura{font-size:14px}
+ .papelFigura{padding:6px 0}
+}
+@media(max-height:730px){
+ .planoFigura{width:min(100%,clamp(257px,43svh,322px))}
+ .cuentaLado{margin-top:7px;font-size:21px}
+ .cuentaLado .valorCalculo{height:35px}
+ .avisoFigura{margin-top:5px}
+ .padCalculo{margin-top:7px}
+}
+
+
+/* Tarjetas con uno o dos espacios. */
+.tarjetero{max-width:540px;margin:11px auto 0}
+.estadoTarjetas{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;color:#514982;font-size:16px;text-align:left}
+.estadoTarjetas b{background:#ede9ff;color:#5f37c0;padding:4px 11px;border-radius:14px;white-space:nowrap}
+.estadoTarjetas .alertaFicha{color:#a62045}
+.rejillaDoble{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tarjetaDoble{display:grid;grid-template-columns:repeat(2,minmax(0,1fr) 25px) minmax(0,1fr);align-items:center;justify-items:center;position:relative;border-radius:15px;border:2px solid #e0def8;background:#f7f6ff;box-shadow:0 3px #e0def8;padding:23px 12px 14px;font-size:23px;color:#332953;font-weight:900}
+.tarjetaDoble.revisar{background:#fff3f5;border-color:#ee7195;box-shadow:0 3px #f891ab}
+.tarjetaDoble small{position:absolute;top:0;left:0;background:#e3dfff;color:#5b46ac;font-size:12px;border-radius:10px 0 9px 0;padding:1px 9px}
+.tarjetaDoble.revisar small{color:#fff;background:#c62555}
+.tarjetaDoble.revisar small:after{content:"  ×"}
+.tarjetaDoble i{font-style:normal;color:#766ba1;font-weight:900}
+.tarjetaDoble .celdaDoble{color:#7b66d6;padding:0;background:#fff;border:2px dashed #afa0e9;font-size:22px;width:min(100%,55px);min-height:46px;border-radius:11px}
+.tarjetaDoble .celdaDoble.llena{background:#ffe69c;border:2px solid #f5c041;color:#773a10}
+.tarjetaDoble .celdaDoble.seleccionada{background:#7354d7;color:#fff;border:2px solid #6346c6;box-shadow:0 0 0 3px #d7ccff}
+.tarjetero .fichero{margin:18px auto 11px;display:grid;grid-template-columns:repeat(3,minmax(0,70px));justify-content:center;gap:9px;padding:13px 9px}
+.tarjetero [data-fichas="10"]{grid-template-columns:repeat(5,minmax(0,68px))}
+.tarjetero [data-fichas="6"]{grid-template-columns:repeat(6,minmax(0,68px))}
+.tarjetero .pieza{height:43px;min-width:41px;font-size:20px}
+.ayudaFichas{font-size:14px;color:#62648a}
+.tarjetero .primario{margin-top:10px}
+.tarjetero .primario:disabled{background:#a5a2cc;box-shadow:0 4px #8984b6}
+@media(max-width:580px){
+ .panel:has(.tarjetero){padding:15px 11px 19px}
+ .tarjetaDoble{font-size:20px;grid-template-columns:repeat(2,minmax(0,1fr) 17px) minmax(0,1fr);padding:20px 6px 8px}
+ .tarjetaDoble small{font-size:11px}
+ .tarjetaDoble .celdaDoble{min-height:40px;font-size:19px}
+ .estadoTarjetas{font-size:14px}
+ .rejillaDoble{gap:10px 6px}
+ .tarjetero .fichero{gap:10px 7px}
+ .tarjetero .pieza{min-width:0}
+}
+@media(max-width:400px){
+ .tarjetaDoble{padding:19px 3px 7px;font-size:17px;grid-template-columns:repeat(2,minmax(0,1fr) 13px) minmax(0,1fr)}
+ .tarjetaDoble .celdaDoble{font-size:17px;min-height:39px}
+ .tarjetero .fichero{gap:9px 6px}
+}
+
+
+/* Mantener el tablero y el teclado al alcance en pantallas bajas. */
+@media(min-width:581px) and (max-height:860px){
+ .panel:has(.tallerFigura){padding-top:14px;padding-bottom:18px}
+ .tallerFigura{margin-top:7px}
+ .tallerFigura .padCalculo{margin-top:8px}
+ .planoFigura{width:min(100%,clamp(253px,calc(100svh - 485px),350px))}
+}
+@media(max-width:580px) and (max-height:735px){
+ .panel:has(.tallerFigura,.tarjetero){padding:10px 10px 14px}
+ .planoFigura{width:min(100%,clamp(244px,38svh,288px))}
+ .tallerFigura,.tarjetero{margin-top:4px}
+ .estadoFigura,.estadoTarjetas{margin-bottom:5px}
+ .tallerFigura .numCalculo{height:38px}
+ .tarjetero .fichero{margin:12px auto 6px;gap:8px 6px;padding:8px}
+ .tarjetero .pieza{height:37px}
+ .tarjetero .primario{margin-top:6px;min-height:42px;padding:9px}
+ .tarjetaDoble{padding:17px 3px 5px}
+ .tarjetaDoble .celdaDoble{min-height:35px}
+ .tarjetaDoble small{font-size:10px}
+ .ayudaFichas{font-size:13px}
+}
+
+
+.ejemploJuego{max-width:437px;margin:12px auto;background:#f5f4ff;border-radius:16px;color:#373357;font-size:16px}
+.ejemploJuego summary{padding:10px;cursor:pointer;color:#5634c4;font-weight:900}
+.ejemploJuego div{padding:5px 10px;line-height:1.65}
+.ejemploJuego div:last-child{padding-bottom:14px}
+.ejemploJuego b{color:#76400e;background:#ffe6a1;border-radius:6px;padding:1px 6px}
+.ejemploJuego i{font-style:normal;color:#7854ed;margin:0 7px}
+@media(max-width:360px){.ejemploJuego{font-size:15px}}
+

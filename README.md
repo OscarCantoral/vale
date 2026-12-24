@@ -2,9 +2,15 @@
 
 Abre **index.html** con el navegador del celular o de la computadora. El archivo incluye el juego, los dibujos, la tipografía y las 120 historias. Funciona sin conexión.
 
+## Probar un juego
+
+En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Los siete juegos nuevos y **Memoria espacial** aparecen primero. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
+
+La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que una partida larga incluya los siete títulos nuevos, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
+
 ## Jugar en familia
 
-1. Elige uno de los tres niveles por tablas o entra en **Súper aleatorio** para mezclar preguntas y minijuegos desde el comienzo. En las historias pueden repartirse los dos cargos o leer ambos papeles en voz alta. Cada círculo representa una unidad.
+1. Elige uno de los tres niveles por tablas o entra en **Dinámico** para mezclar preguntas y minijuegos desde el comienzo. En las historias pueden repartirse los dos cargos o leer ambos papeles en voz alta. Cada círculo representa una unidad.
 2. Si los números están escritos con letras, responde con letras. Se aceptan mayúsculas y palabras sin tildes. Si una igualdad es falsa, corrige el producto en el formato indicado.
 3. Al terminar cada ejercicio se muestra la multiplicación completa, incluso si hubo un error o se agotó el tiempo. Lee la igualdad en voz alta y pulsa **Ya lo leí**. El reloj se detiene durante la lectura.
 4. En Fácil, Intermedio y Avanzado, los minijuegos aparecen en la ronda final. Lee las instrucciones y pulsa **Empezar** cuando estés listo.
@@ -12,41 +18,52 @@ Abre **index.html** con el navegador del celular o de la computadora. El archivo
 
 **Pausa** permite seguir jugando, volver al inicio o reiniciar el nivel. También puedes usar Esc. Al cambiar de pestaña, el juego se pausa. Se conserva una partida por nivel en el mismo navegador cuando el almacenamiento local está disponible. Si cambias de navegador, mueves o renombras el archivo, borras los datos o usas una ventana privada, podrías perder acceso a esa partida.
 
-Las partidas de la versión que ya tenía 22 minijuegos conservan la ruta, la posición y los puntos. Si vuelves desde la versión de ocho juegos, se conserva tu posición y se renuevan los retos pendientes. Para obtener una mezcla nueva, reinicia el nivel.
+Si el navegador ofrece actualizar una partida antigua, elige **Continuar la anterior** para conservar su recorrido y tus puntos o **Empezar el nuevo recorrido** para sortear un recorrido con el catálogo actual. Esta segunda opción reemplaza el avance de ese nivel. Al abrir una partida ya terminada puedes volver a jugar con una mezcla nueva.
 
 El **botón de destellos** junto al sonido activa o reduce las animaciones. Al abrir el juego por primera vez se usa la preferencia de movimiento del dispositivo. Puedes cambiarla en el juego y se recordará en este navegador. Si activas el sonido también se oyen los giros y las caídas de los dados.
 
 **Imprimir ejercicios** genera 30 historias con las soluciones al final. Los precios son de juego. Las historias de las clínicas usan peluches, muñecos y unidades imaginarias.
 
-## Recorrido
+## Recorridos por tablas
 
-| Nivel | Tablas y cantidad de ejercicios | Ronda final | Minijuegos en esa ronda | Total de retos | Reloj por ejercicio |
-| --- | --- | ---: | ---: | ---: | --- |
-| Fácil | 2 (13), 3 (14), 4 (15) | 15 | 3 a 6 | 57 | Sin límite |
-| Intermedio | Las anteriores y 5 (17), 6 (17) | 20 | 5 a 9 | 96 | 30 a 60 s |
-| Avanzado | Las anteriores y 7 (19), 8 (19), 9 (19) | 23 | 6 a 11 | 156 | 5 a 20 s |
+| Nivel | Ejercicios en cada tabla | Ronda final | Total de retos | Reloj por ejercicio |
+| --- | --- | --- | ---: | --- |
+| Fácil | 6 en la del 2, 6 en la del 3 y 8 en la del 4 | 6 ejercicios y 4 minijuegos | 30 | Sin límite |
+| Intermedio | 8 en cada tabla del 2 al 4 y 11 en cada una del 5 y el 6 | 9 ejercicios y 6 minijuegos | 61 | 30 a 60 s |
+| Avanzado | 11 en cada tabla del 2 al 4, 14 en las del 5 y el 6 y 17 en cada una del 7 al 9 | 13 ejercicios y 9 minijuegos | 134 | 5 a 20 s |
 
-Cada tabla recorre los multiplicadores del 2 al 9 en orden aleatorio antes de repetirlos. En la ronda final, ambos factores son del 2 al 4, del 2 al 6 o del 2 al 9, según el nivel. El cuadro mantiene la forma de las láminas y cubre ambos sentidos de cada tabla en ejes del 2 al 9.
+En Fácil puede repetirse una multiplicación con otro formato. En Intermedio y Avanzado, cada tabla recorre los multiplicadores del 2 al 9 una vez en orden aleatorio antes de repetirlos. Así, en las tablas del 2, 3 y 4 de Intermedio se resuelven ocho multiplicaciones distintas.
 
-El juego sortea la cantidad de minijuegos, cuáles aparecen y en qué lugares van. Cada uno ocupa un reto y aparece como máximo una vez en esa ronda. El resto son ejercicios. Por ejemplo, si salen 6 minijuegos en Fácil, quedan 9 preguntas.
+En la ronda final se mezclan los ejercicios y los minijuegos al azar. Cada minijuego ocupa un lugar, aunque tenga varias rondas. Los juegos de esa ronda se eligen sin repetir. Al terminar el recorrido aparece **¡Lo lograste! ¡Felicidades!** y puedes repasar los errores.
 
-## Súper aleatorio
+## Dinámico
 
-El planeta rosa con audífonos abre una partida independiente de **60 a 140 retos**. La cantidad se sortea al iniciar una partida nueva y se conserva al continuar. Cada minijuego ocupa un solo lugar, aunque incluya varias rondas.
+El planeta rosa con audífonos abre una partida independiente. Cada nueva partida sortea un **número par entre 90 y 120 retos**. Exactamente la mitad son minijuegos y la otra mitad son ejercicios. Por ejemplo, una partida de 102 retos tiene 51 de cada tipo. El orden, la duración y el avance se conservan al continuar.
 
-Hay una ligera mayoría de minijuegos. La cantidad es la mitad del total redondeada hacia abajo más uno. Por ejemplo, con 60 retos hay 31 minijuegos y 29 ejercicios. Con 121, hay 61 minijuegos y 60 ejercicios. Con 140, hay 71 minijuegos y 69 ejercicios.
+| Tramo | Dificultad | Tablas | Reloj por ejercicio |
+| --- | --- | --- | --- |
+| 1 de 3 | Fácil | Del 2 al 4 | Sin límite |
+| 2 de 3 | Intermedio | Del 2 al 6, con prioridad para el 5 y el 6 | 30 a 60 s |
+| 3 de 3 | Avanzado | Del 2 al 9, con prioridad para el 7, el 8 y el 9 | 5 a 20 s |
 
-- El juego intercala ambas clases de retos desde el principio. Cada tanda de 22 minijuegos recorre todo el catálogo en orden aleatorio. Al completar la tanda se vuelve a barajar.
-- El distintivo de color indica si el reto actual es Fácil, Intermedio o Avanzado. Se aplican las tablas, vidas, objetivos y tiempos de ese nivel. A lo largo de la partida se practican todas las tablas del 2 al 9.
-- La pausa, el guardado y el repaso están disponibles igual que en los tres niveles por tablas.
+Cada tramo intercala los dos tipos de retos desde el inicio, con las tablas en desorden. Si el total no es divisible entre tres, los tramos difieren en un solo reto. Antes del segundo y del tercer tramo verás un aviso con los nuevos tiempos. Puedes empezar el tramo o seguir después. El reloj espera a que empieces.
 
-## Los 22 minijuegos
+Cada partida de Dinámico incluye los 35 minijuegos. Se sortean sin repetir hasta recorrer todo el catálogo. Después vuelven a mezclarse.
 
-Las cantidades de las tres últimas columnas indican los objetivos de cada partida. La barra amarilla indica cuánto tiempo queda para responder en los juegos por turnos. En la invasión señala la siguiente mordida. Las pistas de movimiento son continuas y el tren pasa una y otra vez.
+## Dos formas de descubrir la multiplicación
+
+- **¿Cuántos puntos hay?** Cuenta los puntos de una casilla y mira cuántas casillas iguales hay. Por ejemplo, dos casillas con tres puntos cada una suman seis.
+- **¿Cuál es el resultado?** Mira qué número se repite y cuántas veces aparece. Por ejemplo, 3 + 3 + 3 + 3 tiene el mismo resultado que 3 × 4.
+
+En ambas actividades la multiplicación aparece después de responder. El juego muestra también el resultado, los grupos y la suma para comprobarlo.
+
+## Los 35 minijuegos
+
+Las cantidades de las tres últimas columnas indican los objetivos de cada partida. La barra amarilla indica cuánto tiempo queda para responder en los juegos por turnos. En las invasiones y en la nave señala cuánto falta para el próximo ataque o choque. Las pistas de movimiento son continuas y el tren pasa una y otra vez.
 
 | Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
 | --- | --- | ---: | ---: | ---: |
-| Memoria espacial | Voltea una operación arriba y su resultado abajo. | 3 pares | 5 pares | 8 pares |
+| Memoria espacial | Empieza por la fila de operaciones o por la de resultados. Toca de nuevo la carta para ocultarla. Las parejas acertadas quedan visibles. | 3 pares | 5 pares | 8 pares |
 | Completa el cuadro | Elige una casilla y confirma el producto con ✓ o Intro. Pueden faltar desde una casilla hasta todas las disponibles. | Hasta el 4 | Hasta el 6 | Completo |
 | La ruleta | Gira dos veces y multiplica los números que indica la flecha. | 2 | 5 | 8 |
 | Dados mágicos | Lanza los dos dados y multiplica los números que ves al frente. | 2 | 5 | 8 |
@@ -69,6 +86,43 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 | Ritmo de números | Resuelve la operación que sube antes de que alcance la línea. Un error o un paso sin responder consume un intento. | 18 | 25 | 30 |
 | Ninja en las alturas | Todos los globos son amarillos. Responde el que señala la flecha antes de caer. El salto es automático. | 5 globos | 8 globos | 12 globos |
 
+### Exámenes, deportes y criaturas
+
+| Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
+| --- | --- | ---: | ---: | ---: |
+| Hoy soy profe | Revisa cinco multiplicaciones por estudiante y entrega cada examen. | 2 exámenes | 3 exámenes | 4 exámenes |
+| ¡A batear! | Elige el factor que falta para que el producto coincida con el número de la pelota. | 5 bateos | 7 bateos | 10 bateos |
+| Defiende el arco | Eres el arquero. Elige la opción que pide la consigna para atajar. | 3 de 5 | 5 de 7 | 8 de 10 |
+| ¡Patea el penal! | Tú pateas. Elige la opción que pide la consigna para meter un gol. | 3 de 5 | 5 de 7 | 8 de 10 |
+| Alerta extraterrestre | Defiende la estación espacial resolviendo las operaciones antes de que te muerdan. | 7 | 14 | 20 |
+| El castillo de los vampiros | Detén a los vampiros antes de que se acerquen demasiado. | 7 | 14 | 20 |
+
+En **Hoy soy profe**, marca ✓ si la respuesta del estudiante es correcta o × si es incorrecta. Puedes cambiar las marcas antes de calificar. Cada acierto del estudiante vale 4 puntos sobre 20. Al final, las mamás de quienes recibieron una corrección equivocada señalan las filas por revisar, incluso si dos errores dejaron la misma nota. Para ganar debes acertar todas las marcas.
+
+En **¡A batear!**, la pelota espera tres segundos antes de salir. Toca un número o usa el teclado. También puedes responder durante el vuelo. Si eliges mal o dejas pasar la pelota, sumas un strike. Llega a la meta de bateos antes de agotar los strikes.
+
+En **los penales**, el rol se mantiene durante toda la tanda. Hay una sola respuesta válida. Si se pide la incorrecta, dos igualdades son verdaderas y una es falsa. Si se pide la correcta, ocurre lo contrario. Usa los botones en el arco, las teclas 1, 2 y 3, o las flechas ←, ↑ y →. Al elegir comienza la cuenta 3, 2, 1 y se lanza el balón. Con tres fallos termina la tanda.
+
+### Siete juegos nuevos
+
+| Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
+| --- | --- | ---: | ---: | ---: |
+| Luna de lobos | Detén a los hombres lobo antes de que te muerdan en el bosque. | 7 | 14 | 20 |
+| Las momias del desierto | Resuelve las multiplicaciones de las momias que salen de las pirámides. | 7 | 14 | 20 |
+| Noche de monstruos | Enfréntate a zombis, extraterrestres, vampiros, hombres lobo y momias. | 7 | 14 | 20 |
+| Lluvia de meteoritos | Dispara desde la cabina escribiendo el producto de la roca que se acerca. | 7 | 14 | 20 |
+| Clínica de patitas | Atiende a Canela, Manchas y Misha. Cada paciente recibe la cantidad de medicinas indicada. | 2 por paciente | 5 por paciente | 7 por paciente |
+| Productos por lados | Completa un producto por cada lado de la figura. | 2 triángulos, 6 respuestas | 2 cuadrados, 8 respuestas | 4 figuras, 14 respuestas |
+| Casillas en juego | Coloca las fichas en las igualdades incompletas. | 2 operaciones, 3 huecos | 4 operaciones, 6 huecos | 6 operaciones, 10 huecos |
+
+**Las oleadas.** En Fácil los objetivos aparecen de uno en uno. En Intermedio aparecen uno o dos y en Avanzado llegan hasta tres juntos. Puedes responder en cualquier orden. Acertar dispara al instante. Un ataque o un choque cuesta una vida. En Noche de monstruos aparecen las cinco especies antes de volver a sortearlas y cada oleada reúne especies distintas.
+
+**Clínica de patitas.** La balanza indica un peso entero en kilos. Multiplica ese peso por las estrellas por kilo del frasco y pulsa **Aplicar**. Las estrellas y las medicinas son inventadas para practicar las tablas. Cada paciente necesita todas sus dosis correctas para sonreír y sobrevivir. Si fallas en una, su tratamiento termina en ese instante. La ficha muestra el cálculo correcto y el reloj se detiene hasta que elijas **Siguiente paciente** o **Ver resumen**. Para ganar debes salvar a los tres.
+
+**Productos por lados.** Elige un círculo con «?». Se resaltan los dos números que debes multiplicar. Con 5, 3 y 4, los tres productos son 5 × 3 = 15, 3 × 4 = 12 y 4 × 5 = 20. El cuadrado tiene cuatro respuestas, una por lado, sin diagonales. En Avanzado el orden es triángulo, cuadrado, triángulo y cuadrado. Puedes elegir otro lado en cualquier momento. Confirma cada respuesta con ✓ o Intro.
+
+**Casillas en juego.** Toca una ficha y su casilla en cualquier orden. En computadora también puedes arrastrar la ficha. Si la quieres recuperar, toca la casilla ocupada. Por ejemplo, para resolver **? × 3 = ?** y **4 × ? = 20**, coloca 3, 9 y 5, respectivamente. Pulsa **Comprobar** cuando hayas colocado todas las fichas. Las filas con errores quedan marcadas para corregirlas. Se acepta cualquier distribución que use cada ficha una sola vez y haga verdaderas todas las igualdades.
+
 ### Controles y ritmo
 
 En la carrera, la canasta y el avión puedes tocar una flecha para moverte una de las 15 posiciones, mantenerla pulsada para deslizarte o arrastrar el dedo en el escenario. También puedes usar las flechas del teclado. Los autos y las pelotas aparecen en grupos de dos o tres, con distintas alturas y algo de movimiento lateral.
@@ -77,12 +131,14 @@ Busca la respuesta entre las figuras de color intenso. El grupo que viene detrá
 
 En Fácil, la velocidad de la carrera, la canasta y el baile es constante. En Intermedio sube gradualmente y en Avanzado empieza más alta y aumenta más rápido. Cada paso del baile dura 7 segundos en Fácil. En Intermedio pasa de 5,3 a 3,6 segundos y en Avanzado de 3,8 a 2,2 segundos.
 
-En celular, usa los botones en pantalla. Para los zombis, el baile y el ninja puedes usar el teclado físico o el teclado de números integrado. La respuesta se procesa al completar las cifras.
+En celular, usa los botones en pantalla. Para las invasiones, los meteoritos, el baile y el ninja puedes usar el teclado físico o el teclado de números integrado. La respuesta se procesa al completar las cifras.
 
 | Vidas o fallos disponibles | Fácil | Intermedio | Avanzado |
 | --- | ---: | ---: | ---: |
 | Avión, canasta, carrera, dinosaurio, cañón, tren y topos | 7 | 5 | 3 |
-| Zombis y ninja | 9 | 6 | 3 |
+| Invasiones, meteoritos y ninja | 9 | 6 | 3 |
+| Bateo (strikes) | 7 | 5 | 3 |
+| Arquero y penales | 3 | 3 | 3 |
 | Baile | 13 | 9 | 5 |
 
 En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
@@ -92,21 +148,32 @@ En Intermedio y Avanzado, el reloj general de cada minijuego se calcula según s
 | Archivo | Contenido |
 | --- | --- |
 | `src/historias.json` | Guiones con dos cargos, cuatro intervenciones, pregunta, unidad y materiales. |
-| `src/motor.js` | Niveles, límites de minijuegos, vidas, rondas, velocidades, tableros, números en letras y cálculo de tiempos. |
+| `src/motor.js` | Niveles, cantidades de retos, vidas, rondas, velocidades, tableros, números en letras y cálculo de tiempos. |
 | `src/app.js` | Pantallas, lectura, reloj, sonido, repaso, impresión y guardado local. |
-| `src/minijuegos.js` | Inicio y cierre de minijuegos, memoria, cuadro, caja, tres en raya y puente. |
+| `src/minijuegos.js` | Inicio y cierre de minijuegos, cuadro, caja, tres en raya y puente. |
 | `src/sorteos.js`, `src/sorteos.css` | Animaciones de los rodillos, dados 3D, ruleta y efectos de los demás juegos. |
 | `src/retos.js` | Boleta, sopa de letras, fichas, candados y bóveda. |
-| `src/accion.js` | Escenas, controles y tiempo de los diez juegos de acción. |
+| `src/accion.js` | Escenas, controles y tiempo de los juegos de acción. |
 | `src/continuo.js`, `src/continuo.css` | Deslizamiento, grupos, colisiones y presentación de las pistas continuas. |
-| `src/oleadas.js` | Movimiento individual de los zombis, disparos, mordidas y pasos del baile. |
+| `src/oleadas.js` | Movimiento de los enemigos, disparos, ataques y pasos del baile. |
 | `src/arte.js`, `src/escenas.js` | Ilustraciones vectoriales, iconos y dibujo de personajes. |
-| `src/recursos/` | Cuatro PNG de la escena de zombis. El juego vuelve transparente el fondo exterior al dibujarlos. |
+| `src/aula.js` y `src/nuevos.css` | Corrección de exámenes, notas, reclamos y presentación de los ejercicios visuales. |
+| `src/estadio.js` y `src/estadio.css` | Bateo y penales, cuenta regresiva, trayectorias y marcador. |
+| `src/escenarios.js` | Estación espacial, castillo y encuadres de los personajes deportivos. |
+| `src/invasiones.js` y `src/invasiones.css` | Bosque, pirámides, portal, nave y animación de meteoritos. |
+| `src/consultorio.js` y `src/figuras.js` | Estados de los pacientes, teclado compartido y operaciones de los lados. |
+| `src/tarjetas.js` y `src/taller.css` | Memoria, fichas con casillas y estilos de los tableros y la clínica. |
+| `src/practica.js` y `src/practica.css` | Selector de juego y dificultad, repetición y salida de práctica libre. |
+| `src/recursos/` | 42 PNG. A los 24 anteriores se suman tres poses de hombre lobo, tres de momia, dos del meteorito, la cabina y nueve dibujos de pacientes. El juego aplica la transparencia al dibujar y recorta la ventanilla de la cabina. |
 | `src/base.html` y archivos CSS | Estructura y presentación para celular y computadora. |
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-Para cambiar la frecuencia de los minijuegos de los primeros tres niveles modifica `limites` en `src/motor.js`. La función `superAleatorio` controla la mezcla del cuarto nivel. El intervalo de 60 a 140 se define en `camino`. Las cantidades de los nuevos juegos se encuentran en `nuevos`, los segundos por movimiento en `demoras` y las vidas en `ampliar`. Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Ajusta las curvas de la carrera y la canasta en `rapidez`, las del baile en `tiempoPaso` y el tamaño de cada grupo de zombis en `oleadas`.
+En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortea el total par del cuarto nivel. La función `dinamico` reparte los juegos y las tablas entre los tres tramos.
+
+Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Consulta `nuevos` para las metas, `prepararEspecial` para los exámenes y los deportes, `demoras` para los tiempos de reacción y `ampliar` para las vidas de los juegos de acción. Ajusta la velocidad de la carrera y la canasta en `rapidez`, la del baile en `tiempoPaso` y el tamaño de las oleadas en `oleadas`.
+
+En `src/motor.js`, `prepararClinica` fija las medicinas por paciente, `prepararFiguras` define la secuencia de polígonos, `prepararTarjetas` reparte las casillas y `leerTarjetas` lee las operaciones que realmente armó el jugador.
 
 Para añadir una historia, copia un objeto de `src/historias.json`. Usa una vez `{a}` para la cantidad por grupo y una vez `{b}` para el número de grupos. Por ejemplo, «Preparé {b} cajas» y «En cada caja van {a} manzanas». En la variante visual, el juego sustituye `{b}` por círculos.
 

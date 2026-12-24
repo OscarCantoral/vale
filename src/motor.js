@@ -2,14 +2,16 @@
 'use strict';
 const Motor = (() => {
   const niveles = [
-    {nombre:'Fácil', max:4, final:15, reloj:null, rondas:2, pares:3, productos:3, filas:4},
-    {nombre:'Intermedio', max:6, final:20, reloj:[30,60], rondas:5, pares:5, productos:6, filas:8},
-    {nombre:'Avanzado', max:9, final:23, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
+    {nombre:'Fácil', max:4, final:10, reloj:null, rondas:2, pares:3, productos:3, filas:4},
+    {nombre:'Intermedio', max:6, final:15, reloj:[30,60], rondas:5, pares:5, productos:6, filas:8},
+    {nombre:'Avanzado', max:9, final:22, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
   ];
-  const SUPER=niveles.length;
-  const modos=[...niveles,{nombre:'Súper aleatorio',max:9}];
-  const cantidades = [0,0,13,14,15,17,17,19,19,19];
+  const DINAMICO=niveles.length;
+  const modos=[...niveles,{nombre:'Dinámico',max:9}];
+  const cantidades = [[6,6,8],[8,8,8,11,11],[11,11,11,14,14,17,17,17]];
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
+  const monstruos=['zombis','alien','vampiro','lobo','momia'];
+  const esHorda=tipo=>monstruos.includes(tipo)||tipo==='mezcla'||tipo==='meteoritos';
   const nuevos={
     avion:['Vuelo entre nubes','✈️',[5,8,12],'Mantén ↑ o ↓ para volar hacia la nube correcta del grupo más cercano. A veces buscas el producto y otras veces la operación. También puedes deslizar el dedo sobre el cielo.'],
     cesta:['Canasta de números','🏀',[5,8,12],'Mantén ← o → o desliza el dedo para atrapar la pelota correcta del grupo más cercano. Una pelota equivocada o dejar pasar la correcta cuesta una vida.'],
@@ -24,32 +26,46 @@ const Motor = (() => {
     topos:['Topos a la vista','🌱',[4,8,12],'Toca el topo que tiene el producto correcto antes de que se esconda. Cada golpe equivocado cuesta una vida.'],
     zombis:['Invasión zombi','🧟',[7,14,20],'Resuelve las operaciones antes de que te muerdan. Puedes responderlas en cualquier orden. La pistola dispara sola al zombi del resultado que escribas. Cada mordida cuesta una vida.'],
     baile:['Ritmo de números','🎵',[18,25,30],'Resuelve cada operación antes de que cruce la línea. La respuesta se envía al completar las cifras. Un error o dejar pasar la tarjeta cuenta como un fallo.'],
-    ninja:['Ninja en las alturas','🥷',[5,8,12],'Calcula el producto del globo marcado. El ninja se cuelga en cuanto escribes la respuesta correcta. Avanza antes de caer al agua y llega a la otra orilla.']
+    ninja:['Ninja en las alturas','🥷',[5,8,12],'Calcula el producto del globo marcado. El ninja se cuelga en cuanto escribes la respuesta correcta. Avanza antes de caer al agua y llega a la otra orilla.'],
+    profe:['Hoy soy profe','📝',[2,3,4],'Corrige cinco operaciones por examen. Marca ✓ si la igualdad es correcta o × si es falsa. Cada respuesta correcta del estudiante vale cuatro puntos. ¡Revisa bien antes de poner la nota!'],
+    bateo:['¡A batear!','⚾',[5,7,10],'La pelota lleva el resultado. Elige el factor que falta antes de que pase por el bate. Tienes tres segundos de cuenta regresiva y también puedes responder durante el vuelo. Cada fallo suma un strike.'],
+    porteria:['Defiende el arco','🧤',[5,7,10],'Eres el arquero. Lee si debes encontrar la igualdad correcta o la incorrecta. Elige un lado del arco para atajar. Cada gol en contra cuesta una vida.'],
+    penal:['¡Patea el penal!','⚽',[5,7,10],'Tú pateas. Busca la igualdad que pide la consigna y toca ese lado del arco para marcar un gol. Si el arquero ataja, pierdes una vida.'],
+    alien:['Alerta extraterrestre','🛸',[7,14,20],'Protege la estación espacial. Resuelve las operaciones en cualquier orden para disparar al extraterrestre correspondiente. Cada mordida te quita una vida.'],
+    vampiro:['El castillo de los vampiros','🦇',[7,14,20],'Resuelve las multiplicaciones para disparar antes de que los vampiros te alcancen. Puedes elegir el orden. Cada mordida te quita una vida.'],
+    lobo:['Luna de lobos','🐺',[7,14,20],'En el bosque de luna llena, resuelve la operación de un hombre lobo para disparar. Escribe los resultados en cualquier orden. Cada mordida te quita una vida.'],
+    momia:['Las momias del desierto','🏺',[7,14,20],'Las momias salen de las pirámides. Resuelve las operaciones para detenerlas. Puedes empezar por cualquiera. Cada ataque te quita una vida.'],
+    mezcla:['Noche de monstruos','👾',[7,14,20],'¡Se abrió el portal! Llegan zombis, extraterrestres, vampiros, hombres lobo y momias. Escribe el resultado de cualquiera para disparar. Si te alcanza, pierdes una vida.'],
+    meteoritos:['Lluvia de meteoritos','☄️',[7,14,20],'Mira por la ventana de la nave. Escribe el resultado de cualquier meteorito para destruirlo con los láseres. Cada choque te quita una vida.'],
+    veterinaria:['Clínica de patitas','🐾',[3,3,3],'Eres la veterinaria. Multiplica las estrellas por kilo de cada medicina por el peso de tu paciente. Pulsa Aplicar. Si aciertas todas sus dosis, se salva. Un error le cuesta la vida. Las medicinas son imaginarias.'],
+    figuras:['Productos por lados','△',[2,2,4],'Toca un círculo vacío. Multiplica los dos números del lado iluminado, escribe el resultado y pulsa ✓. Completa todos los lados de cada figura.'],
+    tarjetas:['Casillas en juego','🧩',[2,4,6],'Completa las multiplicaciones con las fichas. Algunas tienen dos huecos. Toca una ficha y después su casilla o arrástrala. Toca una ficha colocada para devolverla. Usa todas y pulsa Comprobar.']
   };
-  const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja'];
-  const limites=[[3,6],[5,9],[6,11]];
+  const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos'];
+  const juegosFinales=[4,6,9];
   const demoras={
     avion:[8,6.5,5],cesta:[8,6.5,5],carrera:[7.8,6.2,4.8],salto:[5.8,4.7,3.8],
     canon:[10,8,6],tren:[9.5,8,6.8],topos:[6,5,4],zombis:[12,9,6],
     baile:[7,5.3,3.8],ninja:[11,8,5.5]
   };
-  function grupo(max,n){
+  function grupo(max,n,prioridad=0){
     let cola=[];
     while(cola.length<n){
-      const lote=ruedaDePares(max);
+      const lote=ruedaDePares(max,prioridad);
+      if(prioridad)lote.length=Math.min(lote.length,Math.floor((max-prioridad+1)*(max-1)*4/3));
       if(cola.length&&producto(cola.at(-1))===producto(lote[0]))lote.reverse();
       cola.push(...lote);
     }
     return cola.slice(0,n);
   }
-  function pistas(max,n,soloFactores=false){
+  function pistas(max,n,soloFactores=false,prioridad=0){
     const modos=soloFactores?['segundo','primero']:['directa','segundo','primero'];
-    return grupo(max,n).map((p,i)=>({...p,tipo:modos[i%modos.length]}));
+    return grupo(max,n,prioridad).map((p,i)=>({...p,tipo:modos[i%modos.length]}));
   }
-  function sopa(max,d,n){
+  function sopa(max,d,n,prioridad){
     // Cadenas cortas y diferentes. Siempre queda disponible una solución por filas.
     const lado=[7,9,10][d],objetivos=[],usadas=new Set();
-    for(const p of ruedaDePares(max)){
+    for(const p of ruedaDePares(max,prioridad)){
       const palabra=normalizar(letras(producto(p))).replaceAll(' ','').toUpperCase();
       if(palabra.length>lado||usadas.has(palabra))continue;
       usadas.add(palabra);objetivos.push({...p,palabra});
@@ -86,14 +102,31 @@ const Motor = (() => {
     while(n>0){const k=Math.min(n,azar(1,2));tandas.push(k);n-=k}
     return barajar(tandas);
   }
+  // Recorre las cinco especies antes de volver a sortearlas. Si la bolsa
+  // se agota en mitad de una oleada, evita repetir una especie en pantalla.
+  function repartirEspecies(oleadas){
+    let bolsa=[];
+    const serie=[];
+    for(const n of oleadas){
+      const grupo=[];
+      for(let i=0;i<n;i++){
+        if(!bolsa.length)bolsa=barajar(monstruos);
+        const pos=bolsa.findIndex(t=>!grupo.includes(t)&&t!==serie.at(-1));
+        const [e]=bolsa.splice(pos,1);
+        serie.push(e);grupo.push(e);
+      }
+    }
+    return serie;
+  }
   function poblarZombis(g,d,desde=0){
     // Evita resultados idénticos y prefijos como 6 y 63. Así se puede disparar
     // de inmediato, sin elegir un objetivo ni pulsar Intro.
     g.oleadas=oleadas(d,g.meta-desde);
+    if(g.tipo==='mezcla')g.especies=repartirEspecies(g.oleadas);
     g.retos=g.retos.slice(0,desde);
     for(const tam of g.oleadas){
       const usados=[];
-      for(const p of ruedaDePares(niveles[d].max)){
+      for(const p of ruedaDePares(niveles[d].max,g.prioridad)){
         const n=String(producto(p));
         if(usados.some(v=>n.startsWith(v)||v.startsWith(n)))continue;
         usados.push(n);g.retos.push(p);
@@ -111,30 +144,117 @@ const Motor = (() => {
     const base=tipo==='cesta'?[11.6,12,16]:[10.5,11.2,15];
     return base[d]+(d===1?6*x:d===2?11*(1-(1-x)**1.6):0);
   }
+  function prepararEspecial(g,d,max,n){
+    const {tipo,prioridad}=g;
+    if(tipo==='profe'){
+      g.examenes=rango(n).map(()=>{
+        const correctas=azar(1,4);
+        return barajar(grupo(max,5,prioridad).map((p,i)=>({...p,valor:i<correctas?producto(p):distinto(p.a,p.b)})));
+      });
+      return n*(d===1?68:44)+14;
+    }
+    g.accion=true;g.deporte=true;
+    if(tipo==='bateo'){
+      g.vidas=[7,5,3][d];g.lapso=[2.4,1.95,1.6][d];
+      g.retos=grupo(max,n+g.vidas-1,prioridad).map(p=>({...p,tipo:elegir(['primero','segundo'])}));
+      return Math.ceil((n+g.vidas)*(3+g.lapso)+18);
+    }
+    g.vidas=3;g.minimo=n-2;g.lapso=1;
+    const consignas=barajar(rango(n).map(i=>i%2===0));
+    g.tiros=consignas.map(buscaCorrecta=>{
+      const posicion=azar(0,2);
+      const opciones=grupo(max,3,prioridad).map((p,i)=>{
+        const vale=(i===posicion)===buscaCorrecta;
+        return {...p,valor:vale?producto(p):distinto(p.a,p.b)};
+      });
+      return {buscaCorrecta,opciones,posicion};
+    });
+    return (d===1?25:16)*n+12;
+  }
+  function prepararClinica(g,d,max){
+    g.medicinas=[2,5,7][d];
+    // Los pesos varían entre pacientes. En Dinámico se refuerzan las tablas del tramo.
+    const numeros=rango(max-1,2);
+    const pesos=g.prioridad?barajar([...barajar(numeros.filter(k=>k>=g.prioridad)),...barajar(numeros.filter(k=>k<g.prioridad))].slice(0,3)):barajar(numeros);
+    g.pacientes=['canela','manchas','misha'].map((nombre,j)=>({
+      nombre,peso:pesos[j],dosis:barajar(numeros).slice(0,g.medicinas).map(b=>({a:pesos[j],b}))
+    }));
+    return 15+3*g.medicinas*(d===1?27:16);
+  }
+  const lado=(figura,i)=>({a:figura[i],b:figura[(i+1)%figura.length]});
+  function prepararFiguras(g,d,max){
+    const tipos=[[3,3],[4,4],[3,4,3,4]][d];
+    g.figuras=[];
+    for(const n of tipos){
+      const numeros=barajar(rango(max-1,2));
+      const foco=g.prioridad||2;
+      const valores=numeros.filter(k=>k>=foco).concat(numeros.filter(k=>k<foco)).slice(0,n);
+      const anterior=g.figuras.find(f=>f.length===n);
+      let figura=barajar(valores);
+      // Con tres cifras disponibles cambian de lugar las tres entre rondas.
+      if(!d&&anterior)figura=azar(0,1)?[anterior[1],anterior[2],anterior[0]]:[anterior[2],anterior[0],anterior[1]];
+      if(anterior&&anterior.join()===figura.join())figura.reverse();
+      // Un cuadrado puede tener dos lados opuestos con el mismo producto.
+      // Reordenarlos permite que cada casilla pida una respuesta diferente.
+      if(n===4&&new Set(figura.map((_,i)=>producto(lado(figura,i)))).size<4){
+        figura=figura.slice().sort((a,b)=>a-b);
+        [figura[2],figura[3]]=[figura[3],figura[2]];
+        if(azar(0,1))figura.reverse();
+      }
+      g.figuras.push(figura);
+    }
+    return 16+tipos.reduce((a,b)=>a+b,0)*(d===1?30:17);
+  }
+  function prepararTarjetas(g,d,max){
+    const dobles=[1,2,4][d];
+    let h=0;
+    const fichas=[],patron=barajar(rango(g.meta));
+    g.tarjetas=grupo(max,g.meta,g.prioridad).map((p,i)=>{
+      const doble=patron[i]<dobles;
+      const extra=doble?(d===2&&patron[i]===3?[0,1]:[patron[i]%2,2]):[(patron[i]-dobles+1)%3];
+      const campos=[p.a,p.b,producto(p)].map((k,j)=>{
+        if(!extra.includes(j))return null;
+        fichas.push(k);return h++;
+      });
+      return {...p,campos};
+    });
+    g.fichas=barajar(fichas);
+    return 22+fichas.length*(d===1?27:16);
+  }
+  function leerTarjetas(q,orden){
+    return q.tarjetas.map(p=>{
+      const originales=[p.a,p.b,producto(p)];
+      return p.campos.map((h,i)=>h===null?originales[i]:orden[h]===null?null:q.fichas[orden[h]]);
+    });
+  }
   function ampliar(g,d){
     const tipo=g.tipo,max=niveles[d].max,n=nuevos[tipo][2][d];
     g.meta=n;
+    if(tipo==='tarjetas')return prepararTarjetas(g,d,max);
+    if(tipo==='veterinaria')return prepararClinica(g,d,max);
+    if(tipo==='figuras')return prepararFiguras(g,d,max);
+    if(['profe','bateo','porteria','penal'].includes(tipo))return prepararEspecial(g,d,max,n);
     if(juegosAccion.includes(tipo)){
       g.accion=true;
-      g.vidas=tipo==='baile'?[13,9,5][d]:['zombis','ninja'].includes(tipo)?[9,6,3][d]:[7,5,3][d];
-      g.lapso=demoras[tipo][d];
-      g.retos=grupo(max,n);
-      if(tipo==='zombis')poblarZombis(g,d);
+      g.vidas=tipo==='baile'?[13,9,5][d]:(esHorda(tipo)||tipo==='ninja')?[9,6,3][d]:[7,5,3][d];
+      g.lapso=demoras[esHorda(tipo)?'zombis':tipo][d];
+      g.retos=grupo(max,n,g.prioridad);
+      if(esHorda(tipo))poblarZombis(g,d);
       g.inverso=azar(0,1);
       const margen=['tren','salto','topos'].includes(tipo)?2.8:1.2;
       return Math.max(65,Math.ceil((n+g.vidas)*g.lapso*margen+12));
     }
-    if(tipo==='sopa'){Object.assign(g,sopa(max,d,n));return 25+n*(d===1?58:46)}
+    if(tipo==='sopa'){Object.assign(g,sopa(max,d,n,g.prioridad));return 25+n*(d===1?58:46)}
     if(tipo==='fichas'){
-      g.pistas=barajar(pistas(max,n));g.fichas=barajar(g.pistas.map(esperada));
+      g.pistas=barajar(pistas(max,n,false,g.prioridad));g.fichas=barajar(g.pistas.map(esperada));
       return 24+n*(d===1?22:16);
     }
     if(tipo==='candado'){
       g.digitos=d===2?4:3;
-      g.claves=rango(n).map(()=>pistas(max,g.digitos,true));
+      g.claves=rango(n).map(()=>pistas(max,g.digitos,true,g.prioridad));
       return 22+n*g.digitos*(d===1?23:18);
     }
-    g.pistas=pistas(max,n).map((p,i)=>({...p,sentido:i%2?-1:1}));
+    g.pistas=pistas(max,n,false,g.prioridad).map((p,i)=>({...p,sentido:i%2?-1:1}));
     return 22+g.pistas.reduce((t,p)=>t+(d===1?21:15)+Math.ceil(esperada(p)/6),0);
   }
   const juegos = ['memoria','cuadro','ruleta','dados','caja','rodillos','tres','puente',...Object.keys(nuevos)];
@@ -170,13 +290,24 @@ const Motor = (() => {
       .filter(x=>x>0 && x<=81 && x!==n));
     return barajar([n,...otros.slice(0,3)]);
   }
-  function ruedaDePares(max){
+  // En los dos últimos tramos se prioriza la tabla que se está aprendiendo.
+  // Mantiene todos los pares disponibles para juegos con soluciones únicas.
+  function ruedaDePares(max,prioridad=0){
     const nums=rango(max-1,2);
-    return barajar(nums.flatMap(a=>nums.map(b=>({a,b}))));
+    const pares=barajar(nums.flatMap(a=>nums.map(b=>({a,b}))));
+    if(!prioridad)return pares;
+    const fuertes=pares.filter(p=>p.a>=prioridad),otras=pares.filter(p=>p.a<prioridad);
+    const result=[];
+    while(fuertes.length){
+      const lote=fuertes.splice(0,3);
+      if(otras.length)lote.push(otras.pop());
+      result.push(...barajar(lote));
+    }
+    return result.concat(otras);
   }
-  function cartas(max,cantidad){
+  function cartas(max,cantidad,prioridad=0){
     const lista=[], vistos=new Set();
-    for(const p of ruedaDePares(max)){
+    for(const p of ruedaDePares(max,prioridad)){
       if(vistos.has(producto(p)))continue;
       vistos.add(producto(p));
       lista.push(p);
@@ -198,23 +329,29 @@ const Motor = (() => {
     ['Pan','🥖','bolsa'],['Queso','🧀','pieza'],['Jugo','🧃','caja'],
     ['Galletas','🍪','paquete'],['Yogur','🥣','vaso'],['Maíz','🌽','unidad'],['Atún','🐟','lata']
   ];
-  function minijuego(tipo,d) {
+  function minijuego(tipo,d,dinamico=false) {
     const nivel=niveles[d], {max,pares,rondas,productos,filas}=nivel;
     const g={tipo,juego:true};
-    const paresPosibles=ruedaDePares(max);
+    if(dinamico)g.prioridad=[0,5,7][d];
+    const paresPosibles=ruedaDePares(max,g.prioridad);
     let base=0;
     if(nuevos[tipo])base=ampliar(g,d);
     else if(tipo==='memoria'){
-      g.pares=cartas(max,pares);
+      g.pares=cartas(max,pares,g.prioridad);
       g.abajo=barajar(g.pares.map(producto));
       if(g.abajo.every((valor,i)=>valor===producto(g.pares[i])))g.abajo.push(g.abajo.shift());
       base=20+pares*(d===1?23:16);
     }else if(tipo==='cuadro'){
       g.huecos=cuadro(max);
+      if(dinamico){
+        // Solo se pide completar productos de este tramo.
+        const cantidad=Math.min(g.huecos.length,Math.ceil((max-1)**2*(d?.45:1)));
+        g.huecos=paresPosibles.slice(0,cantidad).map(p=>(p.a-2)*8+p.b-2).sort((a,b)=>a-b);
+      }
       base=(d===1?55:18)+g.huecos.length*(d===1?10:7);
     }else if(tipo==='puente'){
       g.filas=rango(filas).map(()=>{
-        const bien=elegir(paresPosibles);
+        const bien=elegir(g.prioridad?paresPosibles.slice(0,12):paresPosibles);
         const mal=elegir(paresPosibles.filter(p=>producto(p)!==producto(bien)));
         return barajar([{...bien,valor:producto(bien)},{...mal,valor:distinto(mal.a,mal.b)}]);
       });
@@ -261,40 +398,57 @@ const Motor = (() => {
   }
   const esperada=q=>q.tipo==='primero'?q.a:q.tipo==='segundo'?q.b:producto(q);
   const enLetras=q=>q.tipo==='palabras'||!!q.enLetras;
-  // El modo mixto tiene su propio guardado. La dificultad se conserva en cada reto.
-  function superAleatorio(escena,formatos,total){
-    const cuantos=Math.floor(total/2)+1;
-    const orden=rango(total).map(i=>i<cuantos);
-    let mezcla;
-    for(let intento=0;intento<15;intento++){
-      mezcla=barajar(orden);
-      if(!/0{6}|1{6}/.test(mezcla.map(Number).join('')))break;
-    }
-    function bolsa(lista){
-      let cola=[],ultimo;
-      return ()=>{
-        if(!cola.length){
-          cola=barajar(lista);
-          if(cola.at(-1)===ultimo)cola.reverse();
-        }
-        return ultimo=cola.pop();
-      };
-    }
-    const juego=bolsa(juegos),nivelJuego=bolsa(rango(3)),nivelEjercicio=bolsa(rango(3));
-    const tablas=niveles.map(n=>bolsa(rango(n.max-1,2)));
-    const multiplicadores=niveles.map(n=>bolsa(rango(n.max-1,2)));
-    let formatosPendientes=[];
-    const retos=mezcla.map(esJuego=>{
-      const d=esJuego?nivelJuego():nivelEjercicio();
-      let q;
-      if(esJuego)q=minijuego(juego(),d);
-      else{
-        if(!formatosPendientes.length)formatosPendientes=formatos(13);
-        q=ejercicio(formatosPendientes.pop(),tablas[d](),multiplicadores[d](),d,escena);
+  function bolsa(lista){
+    let cola=[],ultimo;
+    return ()=>{
+      if(!cola.length){
+        cola=barajar(lista);
+        if(cola.at(-1)===ultimo)cola.reverse();
       }
-      return {...q,dificultad:d};
+      return ultimo=cola.pop();
+    };
+  }
+  function mezclarRetos(total,numJuegos,crearJuego,crearEjercicio){
+    const patron=rango(total).map(i=>i<numJuegos);
+    let orden;
+    for(let i=0;i<40;i++){
+      orden=barajar(patron);
+      if(!/0{5}|1{5}/.test(orden.map(Number).join('')))break;
+    }
+    return orden.map(esJuego=>esJuego?crearJuego():crearEjercicio());
+  }
+  function dinamico(escena,formato,total){
+    const sacarJuego=bolsa(juegos);
+    return niveles.map(({max},d)=>{
+      const inicio=Math.round(total*d/3),fin=Math.round(total*(d+1)/3);
+      const n=fin-inicio,cuantos=Math.round(fin/2)-Math.round(inicio/2);
+      const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
+      const repasar=barajar(rango(foco-2,2));
+      const tablas=barajar([...repasar,...rango(n-cuantos-repasar.length).map(nuevas)]);
+      const multiplicadores=rango(max+1).map(()=>bolsa(rango(max-1,2)));
+      const retos=mezclarRetos(n,cuantos,()=>sacarMinijuego(),()=>{
+        const a=tablas.pop();
+        return ejercicio(formato(),a,multiplicadores[a](),d,escena);
+      });
+      function sacarMinijuego(){return minijuego(sacarJuego(),d,true)}
+      for(const q of retos)q.dificultad=d;
+      return {tabla:null,tramo:d+1,retos};
     });
-    return [{tabla:null,super:true,retos}];
+  }
+  function factoresPara(d,n){
+    const factores=[];
+    if(!d){
+      // En Fácil puede volver un par, siempre en un formato diferente.
+      const inicial=barajar(rango(8,2)).slice(0,n-2);
+      while(inicial.length<n)inicial.push(elegir(rango(8,2).filter(x=>x!==inicial.at(-1)&&inicial.filter(y=>y===x).length<2)));
+      return inicial;
+    }
+    while(factores.length<n){
+      const vuelta=barajar(rango(8,2));
+      if(factores.at(-1)===vuelta[0])vuelta.reverse();
+      factores.push(...vuelta.slice(0,n-factores.length));
+    }
+    return factores;
   }
   function camino(d,guiones,sortearTotal=azar){
     const nivel=niveles[d], etapas=[];
@@ -310,46 +464,34 @@ const Motor = (() => {
       }
       return tanda.pop();
     };
-    let tipos=[];
-    function formatos(n){
-      const bloque=['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra'];
-      const extras=['historia','historia','directa','directa','circulos','palabras','alternativas','falso','segundo'];
-      return barajar([...bloque,...barajar(extras).slice(0,Math.max(n-bloque.length,0))]).slice(0,n);
+    const formato=bolsa(['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos']);
+    if(d===DINAMICO){
+      const total=sortearTotal(45,60)*2;
+      return dinamico(escena,formato,total);
     }
-    if(d===SUPER)return superAleatorio(escena,formatos,sortearTotal(60,140));
     for(let a=2;a<=nivel.max;a++){
-      // Cada grupo recorre todos los multiplicadores antes de repetir.
-      const n=cantidades[a], factores=[];
-      while(factores.length<n){
-        const vuelta=barajar(rango(8,2));
-        if(factores.at(-1)===vuelta[0])vuelta.reverse();
-        factores.push(...vuelta.slice(0,n-factores.length));
-      }
-      tipos = formatos(n);
-      if(a===2){
-        tipos.splice(tipos.indexOf('historia'),1);
-        tipos.unshift('historia');
-      }
-      const retos=factores.map(b=>ejercicio(tipos.shift(),a,b,d,escena));
+      const factores=factoresPara(d,cantidades[d][a-2]);
+      const vistos=new Map();
+      const retos=factores.map(b=>{
+        let tipo=formato();
+        const familia=x=>['falso','verdad'].includes(x)?'verificar':x;
+        // Si se repite la cuenta, cambia la forma de resolverla.
+        if(vistos.get(b)===familia(tipo))tipo=tipo==='directa'?'puntos':'directa';
+        vistos.set(b,familia(tipo));
+        return ejercicio(tipo,a,b,d,escena);
+      });
       etapas.push({tabla:a,retos});
     }
-    const cuantos=azar(...limites[d]);
-    const juegosElegidos=barajar(juegos).slice(0,cuantos);
-    const casillas=barajar(rango(nivel.final)).slice(0,cuantos);
-    const retos=[];
-    tipos=formatos(nivel.final-cuantos);
-    for(let i=0;i<nivel.final;i++){
-      if(casillas.includes(i)) retos.push(minijuego(juegosElegidos.pop(),d));
-      else{
-        if(!base.length) base=ruedaDePares(nivel.max);
-        const {a,b}=base.pop();
-        retos.push(ejercicio(tipos.shift()||elegir(['historia','directa','alternativas']),a,b,d,escena));
-      }
-    }
+    const sacarJuego=bolsa(juegos);
+    const retos=mezclarRetos(nivel.final,juegosFinales[d],()=>minijuego(sacarJuego(),d),()=>{
+      if(!base.length)base=ruedaDePares(nivel.max);
+      const {a,b}=base.pop();
+      return ejercicio(formato(),a,b,d,escena);
+    });
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,modos,SUPER,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,limites,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {niveles,modos,DINAMICO,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

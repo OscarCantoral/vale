@@ -1,0 +1,32 @@
+.lobo .zona{background:linear-gradient(#141847,#3371af 47%,#8495e9 70%,#202043)}
+.momia .zona{background:linear-gradient(#67326a,#f47854 35%,#ffcf75 58%)}
+.mezcla .zona{background:linear-gradient(#17113f 0%,#4d237b 48%,#fd70b4 75%)}
+.horda [data-especie=momia] canvas,.mezcla [data-especie=alien] canvas{height:117%;width:88%;margin-left:2%}
+.horda [data-especie=lobo] canvas,.mezcla [data-especie=vampiro] canvas{margin-left:-4%}
+.mezcla .horda .valor,.lobo .horda .valor,.momia .horda .valor{top:1%}
+.lobo .horda .enemigo:not(.peligro) .valor{background:#e6fcff;color:#103164;border-color:#5fddff}
+.momia .horda .enemigo:not(.peligro) .valor{background:#fff8ca;color:#57291b;border-color:#ffbd32}
+.mezcla .horda .enemigo:not(.peligro) .valor{background:#fdf2ff;color:#41235a;border-color:#d194ff}
+.bruma{animation:pasoNubes 9s linear infinite alternate}
+.anilloPortal{transform-origin:300px 173px;animation:giroPortal 23s linear infinite}
+.luciernagas{animation:brillar 3s infinite alternate ease-in-out}
+@keyframes pasoNubes{from{translate:-19px}to{translate:46px}}
+@keyframes giroPortal{to{rotate:360deg}}
+@keyframes brillar{to{translate:10px -22px;opacity:.24}}
+.meteoritos .zona{background:radial-gradient(ellipse at 53% 58%,#42317c 0%,transparent 55%),radial-gradient(ellipse at 20% 33%,#0d4b79,transparent 45%),#0c1137}
+.meteoritos .cabina{position:absolute;inset:0;z-index:11;pointer-events:none;width:100%;height:100%;filter:drop-shadow(0 -2px 7px #41e6ff59)}
+.meteoritos .horda .enemigo{aspect-ratio:1.1;transform:translate(-50%,-50%)}
+.meteoritos .zona .enemigo canvas{animation:none;filter:drop-shadow(0 0 9px #ff8e4b9e);transform-origin:center}
+.meteoritos .horda .enemigo .valor{top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid #79f7ff;background:#111c42ee;color:#fff;box-shadow:0 0 10px #83caff7d}
+.meteoritos .horda[data-cantidad="3"] .enemigo .valor{font-size:clamp(15px,5.2cqw,24px);padding:4px 5px}
+.meteoritos .horda .enemigo.peligro .valor{background:#851e3a;border-color:#ffae89}
+.meteoritos .horda .enemigo.acertado{animation:romperRoca .65s ease-out forwards}
+.meteoritos .horda .enemigo.muerde{animation:chocaRoca .79s ease-out forwards;transform-origin:center}
+.meteoritos .estela{animation:crucero 3s linear infinite;transform-origin:300px 151px}
+.rayos{position:absolute;inset:0;pointer-events:none;z-index:13}
+.rayos i{position:absolute;top:83%;height:3px;background:#fff;border-radius:8px;box-shadow:0 0 6px 2px #31ffff,0 0 14px 3px #1b95ff;transform-origin:left center;animation:laser .3s linear both}
+@keyframes crucero{from{scale:.1;opacity:0}55%{opacity:.8}to{scale:2.4;opacity:0}}
+@keyframes laser{0%{scale:.09 1}21%{scale:1 1.5}65%{opacity:.9}100%{opacity:0;scale:1 .5}}
+@keyframes romperRoca{0%{scale:.95;filter:brightness(1.9)}45%{scale:1.22;opacity:1}100%{scale:1.6;opacity:0}}
+@keyframes chocaRoca{from{scale:1}40%{opacity:1;scale:2.4}100%{scale:3;opacity:0}}
+

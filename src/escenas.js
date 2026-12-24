@@ -42,6 +42,8 @@ function auto(color){
     <path d="M13 24 27 20 21 35H16Z" fill="#baf0ff"/><path d="M14 11h11m22 0h11" stroke="#fff7b2" stroke-width="6"/><path d="M13 95h13m20 0h13" stroke="#b82342" stroke-width="6"/>`);
 }
 function paisaje(tipo){
+  if(['lobo','momia','mezcla','meteoritos'].includes(tipo))return paisajeNuevo(tipo);
+  if(tipo==='alien'||tipo==='vampiro')return fondoInvasion(tipo);
   const noche=['zombis','canon','baile'].includes(tipo);
   const edificios=tipo==='avion'||tipo==='zombis';
   if(tipo==='baile')return '<div class="pistaBaile"></div>';
@@ -58,26 +60,53 @@ function paisaje(tipo){
     <path d="M0 287Q90 240 212 277T452 260Q533 224 600 270V350H0Z" fill="${noche?'#221b4f':tipo==='ninja'?'#3182c4':'#5fba69'}"/>
     <path d="M0 313H600V350H0Z" fill="${noche?'#161436':tipo==='ninja'?'#176eaf':'#319765'}"/>`,'paisaje').replace('<svg ','<svg preserveAspectRatio="none" ');
 }
-// Se dibujan los cuatro PNG originales como sprites. La clave de color solo afecta al fondo exterior.
-const fuentesPNG={zombi:'@png-zombi',impacto:'@png-impacto',mordida:'@png-mordida',pistola:'@png-pistola'};
-const sprites={};
-let spritesPedidos=false;
-function cargarSprites(){
-  if(spritesPedidos)return;
-  spritesPedidos=true;
-  for(const [nombre,url] of Object.entries(fuentesPNG)){
+// Los archivos fuente mantienen las poses originales. La transparencia se
+// aplica al dibujar. Los blancos interiores, como el balón, se conservan.
+const fuentesPNG={}/* @sprites */;
+const sprites={},pedidos=new Set();
+function cargarSprites(tipo){
+  const poses=t=>t==='zombis'?['zombi','impacto','mordida']:[t,t+'Impacto',t+'Mordida'];
+  const nombres=tipo==='meteoritos'?['cabina','meteorito','meteoritoImpacto']:
+    tipo==='veterinaria'?['canela','manchas','misha'].flatMap(t=>[t,t+'Feliz',t+'Mal']):
+    M.esHorda(tipo)?['pistola',...(tipo==='mezcla'?M.monstruos:[tipo]).flatMap(poses)]:
+    tipo==='bateo'?['bateria','contacto','remate']:
+    ['listo','balon','centro','saltaIzq','tapaIzq','saltaDer','tapaDer','caeIzq','guardaIzq','caeDer','guardaDer'];
+  for(const nombre of nombres){
+    if(pedidos.has(nombre))continue;
+    pedidos.add(nombre);
+    const url=fuentesPNG[nombre];
     const img=new Image();
     img.onload=()=>{
       const lienzo=document.createElement('canvas');
       const w=lienzo.width=img.width,h=lienzo.height=img.height;
       const ctx=lienzo.getContext('2d');
       ctx.drawImage(img,0,0);
+      if(nombre==='cabina'){
+        // El parabrisas tiene un contorno curvo y un panel muy claro.
+        // Se recorta a escala con los bordes del dibujo de 648 por 379.
+        ctx.save();
+        ctx.scale(w/648,h/379);
+        ctx.globalCompositeOperation='destination-out';
+        ctx.fill(new Path2D('M111 18 Q325 46 536 18 Q607 119 633 278 L605 278 L603 317 Q547 303 404 304 L378 280 L254 280 L233 305 Q88 305 47 317 L46 278 L13 278 Q36 123 111 18Z M0 0H56 Q22 41 0 86Z M648 0H592 Q628 39 648 85Z'));
+        ctx.restore();
+        sprites[nombre]=lienzo;
+        document.querySelectorAll('canvas[data-dibujo="cabina"]').forEach(c=>pintarSprite(c,nombre));
+        return;
+      }
       const datos=ctx.getImageData(0,0,w,h), px=datos.data;
       const cola=new Int32Array(w*h);
       let primero=0,ultimo=0;
+      // En el fotograma del golpe, las líneas de velocidad atraviesan
+      // el uniforme. Protege el blanco de la cintura al buscar el fondo.
+      const bateando=nombre==='contacto';
+      const umbral=/^manchas/.test(nombre)?243:221;
       function borde(i){
         const k=i*4;
-        if(px[k+3]&&px[k]>221&&px[k+1]>221&&px[k+2]>221){px[k+3]=0;cola[ultimo++]=i}
+        if(bateando&&i>=588*w&&i<707*w){
+          const x=i%w,y=Math.floor(i/w);
+          if(x>265+(y-588)*.14&&x<447+(y-588)*1.07)return;
+        }
+        if(px[k+3]&&px[k]>umbral&&px[k+1]>umbral&&px[k+2]>umbral){px[k+3]=0;cola[ultimo++]=i}
       }
       for(let x=0;x<w;x++){borde(x);borde(w*(h-1)+x)}
       for(let y=0;y<h;y++){borde(w*y);borde(w*y+w-1)}
@@ -88,7 +117,14 @@ function cargarSprites(){
         if(j>=w)borde(j-w);
         if(j<w*(h-1))borde(j+w);
       }
-      ctx.putImageData(datos,0,0);sprites[nombre]=lienzo;
+      ctx.putImageData(datos,0,0);
+      // Conserva en memoria una textura adecuada al tamaño máximo de pantalla.
+      if(Math.max(w,h)>700){
+        const textura=document.createElement('canvas'),r=700/Math.max(w,h);
+        textura.width=Math.round(w*r);textura.height=Math.round(h*r);
+        const tr=textura.getContext('2d');tr.imageSmoothingQuality='high';
+        tr.drawImage(lienzo,0,0,textura.width,textura.height);sprites[nombre]=textura;
+      }else sprites[nombre]=lienzo;
       document.querySelectorAll('canvas[data-dibujo="'+nombre+'"]').forEach(c=>pintarSprite(c,nombre));
     };
     img.src=url;
@@ -100,5 +136,9 @@ function pintarSprite(canvas,nombre){
   const png=sprites[nombre];if(!png)return;
   const ctx=canvas.getContext('2d');
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.drawImage(png,0,0,canvas.width,canvas.height);
+  const marco=encuadres[nombre];
+  if(marco){
+    const [x,y,w,h]=marco;
+    ctx.drawImage(png,x*png.width,y*png.height,w*png.width,h*png.height,0,0,canvas.width,canvas.height);
+  }else ctx.drawImage(png,0,0,canvas.width,canvas.height);
 }

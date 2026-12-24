@@ -1,0 +1,86 @@
+/* Estadio al atardecer. La cuenta atrás y el marcador tienen su propio espacio. */
+.estadio{max-width:615px;margin:6px auto 0}
+.estadoEstadio,.instruccionEstadio,.mensajeEstadio,.teclasBate{display:flex;gap:8px;align-items:center;justify-content:center}
+.estadoEstadio{justify-content:space-between;color:#504087;font-size:16px}
+.estadoEstadio b{color:#11655e;background:#d8f7ee;padding:5px 10px;border-radius:30px}
+.instruccionEstadio{margin:9px 0;color:#55488e;font-size:17px}
+.instruccionEstadio b{font-size:23px;letter-spacing:-.02em;color:#302269;background:#f1edff;padding:4px 12px;border-radius:12px}
+.instruccionEstadio .verdadera{color:#096c55;background:#d6fae9}
+.instruccionEstadio .falsa{color:#a71d51;background:#ffe3ed}
+.deporteZona{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 16% at 50% 29%,#8adaff,transparent),linear-gradient(#293d87 0%,#686eb7 19%,#ffa693 38%,#42557c 39%);height:clamp(314px,48svh,405px);box-shadow:inset 0 0 0 1px #ffffff26;border-radius:22px}
+.publico{position:absolute;inset:25% -25% auto;height:36%;background:
+  radial-gradient(circle at 5px 10px,#96bded 1.25px,transparent 1.7px) 0 0/29px 15px,
+  radial-gradient(circle at 1px 2px,#ffefa6 1.3px,transparent 2px) 0 0/22px 14px,
+  radial-gradient(circle at 8px 4px,#70f5cb 1.4px,transparent 2px) 0 0/15px 14px,
+  radial-gradient(circle at 6px 4px,#fc8f97 1.32px,transparent 1.8px) 0 0/35px 12px,
+  repeating-linear-gradient(#33437b 0 19px,#1a2954 20px 24px);
+  border-top:7px solid #293765;border-bottom:7px solid #d8effb}
+.publico:before,.publico:after{content:'';position:absolute;top:-75%;left:20%;width:11%;height:21%;border:3px solid #253154;box-shadow:0 2px 17px #fffbd1;background:radial-gradient(circle,#fff 2.5px,#fff8ae 3.2px,transparent 4px) 0 0/10px 10px,#364372;transform:rotate(9deg)}
+.publico:after{left:auto;right:31%;rotate:-18deg}
+.publico i{position:absolute;top:-54%;left:25.6%;width:1.3%;height:54%;background:linear-gradient(to right,#163250,#6898ae,#183e59)}
+.publico i+i{left:auto;right:36%}
+.bateo .publico:before,.bateo .publico:after{display:block;z-index:1;box-shadow:0 -2px 18px #fffbd1,0 5px 27px #ffda8582}
+.porteria .publico>* , .penal .publico>*,.porteria .publico:before,.porteria .publico:after,.penal .publico:before,.penal .publico:after{display:none}
+.cesped{position:absolute;inset:54% 0 0;background:repeating-linear-gradient(102deg,#1b865e 0 11%,#209665 11% 22%);border-top:4px solid #64d69a}
+.cesped:before{content:"";position:absolute;inset:28% 0 auto;height:2px;background:#eaffffd6}
+.cesped:after{content:"";position:absolute;inset:52% 0 auto;height:70%;border:3px solid #c6ffdbb3;border-radius:50%}
+.arco{position:absolute;left:2.2%;width:95.6%;height:62%;top:9%;background:
+  repeating-linear-gradient(90deg,#ffffff70 0 1px,transparent 1px 13px),
+  repeating-linear-gradient(0deg,#ffffff70 0 1px,transparent 1px 13px),#13255156;
+  box-shadow:inset 0 0 14px #14294973,0 -3px 0 #889ccf; border:clamp(5px,1.35cqw,8px) solid #f0fbff;border-bottom-width:2px;border-radius:7px 7px 0 0}
+.areaGol{position:absolute;inset:69% 7% auto;height:26%;border:3px solid #e4ffefab;transform:perspective(105px) rotateX(23deg)}
+.tresLados{position:absolute;left:5%;width:90%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5%;top:4%;z-index:4}
+.destinoGol{background:linear-gradient(#fff,#f1f7ff);color:#1c2d5e;gap:1px;flex-direction:column;padding:6px 1px 8px;border:2px solid #e2e6ff;box-shadow:0 4px #8588c3,0 6px 9px #0d0e4135;border-radius:15px;line-height:1.03}
+.destinoGol small{display:block;color:#4e5993;font-size:clamp(12px,3.65cqw,15px);margin-bottom:3px}
+.destinoGol strong,.destinoGol b{font-size:clamp(19px,5.85cqw,27px);letter-spacing:0}
+.destinoGol b{font-size:clamp(18px,5.3cqw,24px)}
+.destinoGol.elegida,.factorBate.elegida{color:#562a04;background:#ffdd57;border-color:#fff1b0;box-shadow:0 4px #ce7930,0 0 16px #ffdb5c91}
+.destinoGol.buena{background:#aaf4d1;color:#093e3b;border-color:#d5ffdb;box-shadow:0 4px #149760}
+.destinoGol.equivocada{background:#ffd4e4;color:#852448;border-color:#fff;box-shadow:0 4px #cd4170}
+.destinoGol:focus-visible{outline-color:#ffeb64}
+.destinoGol:disabled:not(.elegida,.buena){opacity:.93}
+.portero,.balon,.bateador,.bolaBeisbol{position:absolute;pointer-events:none;filter:drop-shadow(0 3px 2px #12123e59);z-index:2}
+.portero,.balon,.bolaBeisbol{translate:-50% -50%}
+.balon{z-index:3;width:18%;max-width:75px;max-height:20%;object-fit:contain;aspect-ratio:1}
+.balon.enRed{animation:red .6s ease-out forwards}
+@keyframes red{0%,34%{scale:.47}100%{scale:.48;top:65%;opacity:.9}}
+.conteo{position:absolute;top:74%;left:50%;translate:-50% -50%;background:#22214dcc;box-shadow:0 2px 0 #11142ebb;color:#fff3a2;border:2px solid #ffe783;font-size:clamp(21px,6cqw,35px);height:clamp(35px,9cqw,51px);aspect-ratio:1;line-height:1;border-radius:50%;display:grid;place-items:center;z-index:4}
+.conteo[hidden],.balon[hidden]{display:none}
+.mensajeEstadio{font-size:16px;margin:11px 0 0;min-height:34px;padding:5px 7px;color:#564c82;background:#f1effd;border-radius:12px;font-variant-numeric:tabular-nums}
+.mensajeEstadio.tanto{background:#cdf6e9;color:#0a604d}
+.mensajeEstadio.fallo{background:#ffe2ef;color:#9a1841}
+.bateo .deporteZona{height:clamp(225px,38svh,331px);background:radial-gradient(circle at 24% 42%,#ffe7aa,transparent 31%),linear-gradient(#4379c1,#88cfee 22%,#ffbf92 46%)}
+.bateo .publico{top:38%;height:33%}
+.bateo .cesped{top:67%}
+.bateo .cesped:after,.bateo .cesped:before{display:none}
+.diamante{position:absolute;bottom:-26%;left:-27%;width:79%;height:48%;border-radius:50%;background:#c6794d;box-shadow:inset 0 6px 0 #d68f60,0 0 0 5px #f5c297}
+.diamante i{position:absolute;right:-74%;top:24%;width:125%;height:5px;background:#fff5d3;rotate:-4deg}
+.diamante i+i{right:22%;top:17%;width:12%;height:11%;border-radius:4px;background:#fff;rotate:0deg}
+.bateador{height:min(81%,64cqw);width:auto;left:1%;bottom:6%}
+.bolaBeisbol{display:grid;place-items:center;background:radial-gradient(circle at 38% 25%,#fff 13%,#fdffed 45%,#ddd7ce 89%);color:#1b204b;border-radius:50%;aspect-ratio:1;width:clamp(53px,18cqw,91px);font-size:clamp(22px,7.3cqw,39px);box-shadow:inset 0 -4px 6px #27225324;isolation:isolate}
+.bolaBeisbol:after{content:'';position:absolute;inset:6% 14%;border-radius:50%;border:3px dashed #c23941;border-block-color:transparent;rotate:var(--giro)}
+.bolaBeisbol b{z-index:1;letter-spacing:-.04em;text-shadow:1px 1px 0 white,-1px -1px 0 white}
+.bolaBeisbol.lanzada{box-shadow:12px 0 #ffe7a87d,24px 0 #fff4bc44}
+.bolaBeisbol.bateada{box-shadow:-15px 12px #ffe7929c,-30px 24px #ffcf4144}
+.bateo .conteo{top:20%;left:85%;height:clamp(39px,10cqw,58px)}
+.teclasBate{margin-top:12px;flex-wrap:wrap;gap:9px}
+.factorBate{flex:1 1 0;max-width:112px;min-width:42px;height:50px;background:#f0edff;color:#4833aa;box-shadow:0 4px #b9afe8;border:1px solid #d1c9fb;font-size:24px}
+.factorBate:not(:disabled):hover,.destinoGol:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-2px)}
+@media(max-width:520px){
+ .panel:has(.estadio){padding:14px 11px 18px}
+ .estadoEstadio{font-size:13px;gap:3px}.estadoEstadio b,.estadoEstadio .vidas{font-size:13px;padding:5px 7px}
+ .instruccionEstadio{font-size:14px;gap:6px;flex-wrap:wrap}
+ .instruccionEstadio b{font-size:16px;padding-inline:8px}
+ .mensajeEstadio{font-size:14px}
+ .teclasBate:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(4,1fr)}
+ .teclasBate{gap:9px 5px}.factorBate{height:44px;font-size:22px}
+ .deporteZona{height:clamp(284px,43svh,355px)}
+ .bateo .deporteZona{height:clamp(223px,34svh,300px)}
+ .destinoGol{padding:5px 0 7px;border-radius:11px}
+}
+@media(max-width:359px){
+ .estadoEstadio,.estadoEstadio b,.estadoEstadio .vidas{font-size:12px}
+ .instruccionEstadio{font-size:13px}.instruccionEstadio b{font-size:15px}
+ .deporteZona{height:289px}
+}
+

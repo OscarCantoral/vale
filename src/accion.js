@@ -2,12 +2,12 @@
 const formulaCorta=p=>p.a+' × '+p.b;
 const productoDe=q=>M.producto(q.retos[s.m.i]);
 const carril=i=>[17,50,83][i];
-const esTeclado=t=>['ninja','baile','zombis'].includes(t);
+const esTeclado=t=>['ninja','baile'].includes(t)||M.esHorda(t);
 const duracion=(q)=>q.lapso*(s.repaso?1.6:1);
 function prepararAccion(q,m){
   Object.assign(m,{vidas:q.vidas,t:0,rutaTren:0,turno:0,entrada:'',pos:1});
   if(enPista(q.tipo))return iniciarPista(q,m);
-  if(q.tipo==='zombis'){
+  if(M.esHorda(q.tipo)){
     // Al repasar una partida migrada se vuelve a jugar la invasión completa.
     if(!q.oleadas||q.oleadas.reduce((n,x)=>n+x,0)!==q.meta)M.poblarZombis(q,dificultad(q));
     return iniciarOleada(q,m);
@@ -81,11 +81,11 @@ function pantallaAccion(q,m){
   const t=q.tipo, p=q.retos[m.i],f=formulaCorta(p),valor=M.producto(p);
   const objetivo=t==='tren'?'Vagón · '+valor:enPista(t)?metaPista(q,m):f+' = ?';
   const pide=['avion','carrera','salto','topos','canon','cesta','tren'].includes(t);
-  const info=({
+  const info=t==='meteoritos'?'Resuelve para disparar los láseres':M.esHorda(t)?'Resuelve en cualquier orden':({
     avion:'Busca la nube correcta',carrera:'Alcanza el auto correcto',cesta:'Atrapa la pelota correcta',
     canon:'Apunta y dispara',salto:'Esquiva los demás números',
     tren:'Suelta la carga al pasar',topos:'¡Toca el topo correcto!',
-    zombis:'Resuelve en cualquier orden',ninja:'Resuelve el globo marcado',baile:'Responde antes de la línea'
+    ninja:'Resuelve el globo marcado',baile:'Responde antes de la línea'
   })[t];
   let elementos='';
   if(enPista(t))elementos=ilustrarPista(t,m);
@@ -99,15 +99,16 @@ function pantallaAccion(q,m){
      <div class="locomotora"><span class="vapor" aria-hidden="true"><i></i><i></i><i></i></span>${piezas.tren}${numeral(valor)}</div>
      <div class="carga" hidden></div>`;
   }
-  if(t==='zombis'){
-    elementos=`<div class="horda"></div>
-      <canvas class="arma" data-dibujo="pistola" width="300" height="357" aria-hidden="true"></canvas><i class="destello"></i>`;
+  if(M.esHorda(t)){
+    elementos='<div class="horda"></div>'+(t==='meteoritos'?
+      '<canvas class="cabina" data-dibujo="cabina" width="648" height="379" aria-hidden="true"></canvas><div class="rayos"></div>':
+      '<canvas class="arma" data-dibujo="pistola" width="300" height="357" aria-hidden="true"></canvas><i class="destello"></i>');
   }
   if(t==='baile'){
     const otra=q.retos[m.i+1];
     elementos=`<div class="corte"></div><div class="notaJuego notaActual">${f}</div>${otra?`<div class="notaJuego proxima">${formulaCorta(otra)}</div>`:''}<div class="pulsos">${'<i></i>'.repeat(18)}</div>`;
   }
-  const avance=q.tipo==='baile'?'Paso':q.tipo==='zombis'?'Zombis':'Meta';
+  const avance=q.tipo==='baile'?'Paso':M.esHorda(q.tipo)?pluralEnemigo(q):'Meta';
   const fijas=t==='baile';
   return `<div class="partidaAccion">
     <div class="datosAccion"><b>${avance} ${m.i+(fijas?1:0)}/${q.meta}</b>
@@ -146,9 +147,9 @@ function terminarTurno(ok,motivo='',demora=670){
   if(finalNinja)$('.zona').classList.add('aSalvo');
   despues(finalNinja?1280:!ok&&t==='tren'?1080:demora,()=>{
     if(ok)m.i++;
-    if(m.vidas<=0)return calificar(false,'Se acabaron las vidas',false,'Conseguiste '+m.bien+' de '+q.meta+' aciertos. Puedes volver a practicar en el repaso.');
+    if(m.vidas<=0)return calificar(false,'Se acabaron las vidas',false,'Conseguiste '+m.bien+' de '+q.meta+' aciertos.'+(s.practica?'':' Puedes volver a practicar en el repaso.'));
     if(m.i>=q.meta){
-      if(!m.bien)return calificar(false,'Vuelve a intentarlo',false,'Puedes resolver las operaciones con más tiempo en el repaso.');
+      if(!m.bien)return calificar(false,'Vuelve a intentarlo',false,s.practica?'Prueba otra vez cuando quieras.':'Puedes resolver las operaciones con más tiempo en el repaso.');
       const titulo=({ninja:'¡Llegaste a la otra orilla!',tren:'¡Carga entregada!'})[t]||'¡Misión superada!';
       return calificar(true,titulo,false,'Lograste '+m.bien+' de '+q.meta+' aciertos. '+'Vidas restantes · '+m.vidas+'.');
     }
@@ -175,7 +176,7 @@ function impacto(t,ok,m){
 function procesarCifra(q,m,n){
   const campo=$('#tecladoAccion');
   if(!campo)return;
-  if(q.tipo==='zombis')return apuntarZombi(q,m,n);
+  if(M.esHorda(q.tipo))return apuntarZombi(q,m,n);
   const esperado=String(productoDe(q));
   if(n<0)m.entrada=m.entrada.slice(0,-1);
   else if(n!==10)m.entrada+=String(n);
@@ -217,6 +218,7 @@ function controlAccion(q,m,a,v){
 }
 function teclaAccion(e){
   const t=actual().tipo,k=e.key;
+  if(actual().deporte)return teclaDeporte(e);
   let a=null,v=0;
   if(t==='avion'&&['ArrowUp','ArrowDown'].includes(k)){a='mover';v=k==='ArrowUp'?-1:1}
   if(['cesta','carrera','canon'].includes(t)&&['ArrowLeft','ArrowRight'].includes(k)){a='mover';v=k==='ArrowLeft'?-1:1}
@@ -257,9 +259,10 @@ function animarTren(q,m,dt){
   }
 }
 function instante(q,m,dt){
+  if(q.deporte)return moverDeporte(q,m,dt);
   m.t+=dt;dejarAviso(m);
   if(enPista(q.tipo))return moverPista(q,m,dt);
-  if(q.tipo==='zombis')return avanzarHorda(q,m);
+  if(M.esHorda(q.tipo))return avanzarHorda(q,m);
   if(q.tipo==='baile')return avanzarNotas(q,m);
   const t=q.tipo,u=m.t/duracion(q);
   const bueno=i=>i>=0&&M.producto(m.objetivos[i])===productoDe(q);
@@ -301,7 +304,7 @@ function iniciarEscenas(){
       if(!tablero)return;
       if(q.tipo==='tren'&&m.disparo)mostrarCarga(m);
       if(q.tipo==='canon'&&m.disparo)$('.bala').style.left=carril(m.disparo.lane)+'%';
-      if(q.tipo!=='tren'&&!enPista(q.tipo))tablero.insertAdjacentHTML('beforeend','<div class="ritmo"></div>');
+      if(!q.deporte&&q.tipo!=='tren'&&!enPista(q.tipo))tablero.insertAdjacentHTML('beforeend','<div class="ritmo"></div>');
     }
     const dt=ultimo?Math.max(0,Math.min(.1,(ahora-ultimo)/1000)):0;
     ultimo=ahora;

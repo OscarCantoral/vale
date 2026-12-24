@@ -92,10 +92,10 @@ function dejarAviso(m){
 function cerrarContinuo(q,m){
   if(m.vidas>0&&m.i<q.meta)return false;
   const bien=m.vidas>0&&m.bien>0;
-  const nombre=({zombis:'¡Zona despejada!',baile:'¡Terminaste el baile!',carrera:'¡Llegaste a la meta!',avion:'¡Vuelo completado!',salto:'¡Llegaste a la meta!',cesta:'¡Canasta completa!'})[q.tipo];
+  const nombre=({zombis:'¡Zona despejada!',alien:'¡Estación a salvo!',vampiro:'¡Amaneció en el castillo!',lobo:'¡El bosque está a salvo!',momia:'¡El templo está a salvo!',mezcla:'¡Cerraste el portal!',meteoritos:'¡Salvaste la nave!',baile:'¡Terminaste el baile!',carrera:'¡Llegaste a la meta!',avion:'¡Vuelo completado!',salto:'¡Llegaste a la meta!',cesta:'¡Canasta completa!'})[q.tipo];
   const mal=m.vidas<=0?(q.tipo==='baile'?'Se agotaron los intentos':'Se acabaron las vidas'):'Vuelve a intentarlo';
-  const resumen=`Lograste ${m.bien} de ${q.meta} aciertos. `+(bien?(q.tipo==='baile'?'Fallos · '+m.errores:'Vidas restantes · '+m.vidas):'Puedes practicar otra vez en el repaso.');
-  despues(q.tipo==='zombis'?840:540,()=>calificar(bien,bien?nombre:mal,false,resumen));
+  const resumen=`Lograste ${m.bien} de ${q.meta} aciertos. `+(bien?(q.tipo==='baile'?'Fallos · '+m.errores:'Vidas restantes · '+m.vidas):s.practica?'Puedes volver a jugar o probar otro nivel.':'Puedes practicar otra vez en el repaso.');
+  despues(M.esHorda(q.tipo)?840:540,()=>calificar(bien,bien?nombre:mal,false,resumen));
   return true;
 }
 function contacto(q,m,g,o,el,atrapo){
