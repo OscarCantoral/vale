@@ -1,6 +1,7 @@
 /* Ventana de cada pose dentro del PNG. Las tres del bateador comparten
    origen para que el pie delantero permanezca plantado durante el golpe. */
 const encuadres={
+  ...Object.fromEntries([0,1,2,3].map(i=>['tortuga'+i,[.096,.13,.807,.758]])),
   balon:[.252,.252,.496,.496],listo:[.052,.21,.896,.726],centro:[.052,.21,.896,.726],
   caeDer:[.027,.335,.946,.44],caeIzq:[.027,.335,.946,.44],
   guardaDer:[.027,.27,.946,.555],guardaIzq:[.027,.27,.946,.555]

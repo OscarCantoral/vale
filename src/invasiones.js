@@ -4,7 +4,7 @@ function paisajeNuevo(tipo){
     const x=(i*183+21)%607,y=(i*53+6)%231;
     return `<circle cx="${x}" cy="${y}" r="${i%11?.96:2.1}" opacity="${.23+i%7*.11}"/>`;
   }).join('');
-  const entorno={lobo:bosqueLunar,momia:valleDelSol,mezcla:portal,meteoritos:espacioExterior}[tipo]();
+  const entorno={lobo:bosqueLunar,aranas:cavernaMQ,momia:valleDelSol,mezcla:portal,meteoritos:espacioExterior}[tipo]();
   return dibujo('600 350',`<g fill="#fff">${cielo}</g>${entorno}`,'paisaje').replace('<svg ','<svg preserveAspectRatio="none" ');
 }
 function bosqueLunar(){
@@ -83,11 +83,16 @@ function situarMeteorito(el,z,n,u,t){
   const x=n===1?50:n===2?[31,69][z.lugar]:[22,50,78][z.lugar];
   const deriva=sinMovimiento()?0:Math.sin(t*.94+z.indice*13)*(n===1?6:1.1);
   const y=n===1?42:n===2?[36,48][z.lugar]:[45,31,48][z.lugar];
-  const ancho=n===1?26+62*escala:n===2?22+33*escala:17+23*escala;
-  el.style.width='min('+ancho+'%,'+(n===1?126+234*escala:95+141*escala)+'px)';
+  const clase=el.dataset.especie;
+  // El panel solar es mucho más ancho que alto. Deja espacio para que se vea girar.
+  const extra=clase==='chatarra'?(n===1?13:n===2?9:7)*(1-escala):0;
+  const ancho=(n===1?26+62*escala:n===2?22+33*escala:17+23*escala)+extra;
+  const tope=(n===1?126+234*escala:95+141*escala)+extra*4;
+  el.style.width='min('+ancho+'%,'+tope+'px)';
   el.style.left=(x+deriva)+'%';el.style.top=(y+escala*5.5)+'%';
   el.style.zIndex=String(Math.floor(10*u));el.classList.toggle('peligro',u>.76);
-  if(!sinMovimiento())el.firstElementChild.style.rotate=(z.indice%2?-1:1)*(t*16+u*45)+'deg';
+  const giro=clase==='ovnis'?Math.sin(t*1.25+z.indice)*5:clase==='chatarra'?t*13+u*9:t*16+u*45;
+  el.firstElementChild.style.rotate=(sinMovimiento()?0:(z.indice%2?-1:1)*giro)+'deg';
 }
 function reaccionNave(el,acierto){
   const zona=$('.zona');
@@ -108,3 +113,15 @@ function reaccionNave(el,acierto){
   }
 }
 
+function cavernaMQ(){
+  const red=`<g stroke="#c0fdfc" fill="none" stroke-width="1.6">
+    ${M.rango(7).map(i=>`<path transform="rotate(${i*15})" d="M0 0H230"/>`).join('')}
+    ${[32,57,88,125,169,212].map(r=>`<path transform="scale(${r/100})" d="M100 0Q90 13 96.6 25.9Q84 36 86.6 50Q73 58 70.7 70.7Q58 73 50 86.6Q35 81 25.9 96.6Q12 89 0 100"/>`).join('')}</g>`;
+  return `<path fill="#10162d" d="M0 0H600V230L540 184 506 76 406 63 372 84 316 34 190 38 144 65 92 60 20 229 0 246Z"/>
+    <path fill="#33454e" d="M0 234L76 113 144 82 89 197 95 229ZM412 239L527 144 579 83 600 216Z"/>
+    <path fill="#162a32" d="M0 230Q130 180 234 226T600 193V350H0Z"/>
+    <path fill="#426348" d="M15 350L249 212H354L568 350Z"/>
+    <path fill="#19342e" d="M143 350L286 212H320L374 350Z"/>
+    <g opacity=".68">${red}</g><g transform="translate(600 0) scale(-.86 .9)" opacity=".64">${red}</g>
+    <g fill="#cbff77" class="luciernagas">${M.rango(26).map(i=>`<circle cx="${(37+137*i)%600}" cy="${98+(i*71)%162}" r="${1+i%3}"/>`).join('')}</g>`;
+}

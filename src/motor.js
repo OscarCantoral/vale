@@ -7,11 +7,14 @@ const Motor = (() => {
     {nombre:'Avanzado', max:9, final:22, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
   ];
   const DINAMICO=niveles.length;
-  const modos=[...niveles,{nombre:'Dinámico',max:9}];
+  const modos=[...niveles,{nombre:'Dinámico',max:11}];
   const cantidades = [[6,6,8],[8,8,8,11,11],[11,11,11,14,14,17,17,17]];
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const monstruos=['zombis','alien','vampiro','lobo','momia'];
-  const esHorda=tipo=>monstruos.includes(tipo)||tipo==='mezcla'||tipo==='meteoritos';
+  const espacial=tipo=>['meteoritos','ovnis','chatarra'].includes(tipo);
+  const esHorda=tipo=>monstruos.includes(tipo)||tipo==='mezcla'||tipo==='aranas'||espacial(tipo);
+  const esCarrera=t=>['rieles','tortugas','caracoles'].includes(t);
+  const estreno=['tortugas','caracoles','sapo','bomba','rescate','ovnis','chatarra','aranas'];
   const nuevos={
     avion:['Vuelo entre nubes','✈️',[5,8,12],'Mantén ↑ o ↓ para volar hacia la nube correcta del grupo más cercano. A veces buscas el producto y otras veces la operación. También puedes deslizar el dedo sobre el cielo.'],
     cesta:['Canasta de números','🏀',[5,8,12],'Mantén ← o → o desliza el dedo para atrapar la pelota correcta del grupo más cercano. Una pelota equivocada o dejar pasar la correcta cuesta una vida.'],
@@ -48,9 +51,24 @@ const Motor = (() => {
     luna:['Misión lunar','🚀',[2,4,6],'Estás en el control de misión de la NASA. Revisa los cálculos de la computadora para que el cohete llegue a la Luna. Tu última hoja autoriza el lanzamiento.'],
     cena:['Cena de Navidad','🎄',[2,4,6],'Cada familia te envió su presupuesto para Nochebuena. Comprueba las compras antes de que salgan al mercado. Si algo falla, te escribirán al grupo familiar.'],
     regalos:['El taller de Papá Noel','🎅',[2,4,6],'¡Jo, jo, jo! ¡Qué alegría verte, duendecito! Ayúdame con la lista de los niños buenos. Multiplica los paquetes por los juguetes que trae cada uno y escribe los totales antes de que salga el trineo.'],
-    moda:['Caja de la boutique','👗',[3,6,9],'Atiende a una clienta en la tienda de ropa. Multiplica la cantidad de cada prenda por su precio y cobra cada artículo. Al final entrégale su boleta.']
+    moda:['Caja de la boutique','👗',[3,6,9],'Atiende a una clienta en la tienda de ropa. Multiplica la cantidad de cada prenda por su precio y cobra cada artículo. Al final entrégale su boleta.'],
+    estudiante:['Hoy doy examen','✏️',[5,10,20],'Resuelve cada operación. Puedes revisar y cambiar tus respuestas antes de entregar. Tu nota es sobre 20. Si sacas menos de 15, mamá va a querer hablar contigo.'],
+    enigmas:['El factor secreto','🔍',[4,8,15],'Busca dos factores de una cifra. Si hay un número prohibido, evítalo. Cuando veas fichas, usa cada cifra una vez para formar la operación completa. El orden de los factores es libre.'],
+    orbita:['Órbita de letras','🪐',[3,6,10],'Toca las letras o desliza el dedo para formar el nombre de un número. Usa todas las letras, sin espacios ni tildes. Después, busca dos factores que den ese número.'],
+    frase:['El panel secreto','🔤',[1,3,6],'Destapa la frase eligiendo letras. Si una letra no aparece o te equivocas al resolver, le toca a Nova. Escribe solo los tres números de la operación. Gana más de la mitad de los paneles.'],
+    raspa:['Raspa y resuelve','🎟️',[3,7,13],'Frota la zona plateada con el dedo o el ratón. Descubre la multiplicación y escribe el resultado para pasar a la siguiente cartilla.'],
+    paquetes:['Regalos de Navidad','🎁',[2,4,6],'Elige un regalo y ábrelo. Cada caja esconde entre 1 y 10 operaciones. Resuélvelas para abrir el siguiente regalo.'],
+    rieles:['A toda máquina','🛤️',[5,8,12],'Elige equipo y compite hasta la meta de la derecha. Cada acierto impulsa tu vagoneta. Si tardas en responder, perderás velocidad. ¡Llega antes que tu rival!'],
+    tortugas:['Tortugas a la meta','🐢',[5,8,12],'Elige tu tortuga. La meta está a la izquierda. Resuelve las multiplicaciones para avanzar por la playa y llegar antes que tu rival.'],
+    caracoles:['Rally de caracoles','🐌',[5,8,12],'Elige tu caracol y corre hacia la derecha. Cada acierto te hace avanzar. ¡Encadena varios para ganar velocidad!'],
+    sapo:['El sapo glotón','🐸',[5,9,14],'Escribe el resultado de cualquiera de los insectos para que el sapo lo atrape con la lengua. Atrápalos todos antes de perder tus tres vidas.'],
+    bomba:['Corta el cable','💣',[3,5,7],'Resuelve la operación y toca el cable que lleva el resultado correcto. Completa todos los cortes antes de que el reloj llegue a cero. ¡Un error y explota la maleta!'],
+    rescate:['¡Salva al rey!','👑',[4,6,8],'Resuelve el bloque iluminado bajo los pies del rey para que baje un piso. Cada fallo acerca la trampa. ¡Llévalo hasta la puerta antes de que lo alcance!'],
+    ovnis:['Ataque de ovnis','🛸',[7,14,20],'¡Una flota extraterrestre se acerca! Escribe el resultado de cualquier ovni para disparar los láseres antes del choque.'],
+    chatarra:['Chatarra espacial','🛰️',[7,14,20],'Los satélites rotos giran hacia tu nave. Calcula sus productos para destruirlos. Puedes empezar por el que prefieras.'],
+    aranas:['Arañas mutantes','🕷️',[7,14,20],'¡Arañas gigantes en la cueva! Resuelve las operaciones en cualquier orden. Cada acierto elimina una araña y cada mordida cuesta una vida.']
   };
-  const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos'];
+  const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos','ovnis','chatarra','aranas'];
   const juegosFinales=[4,6,9];
   const demoras={
     avion:[8,6.5,5],cesta:[8,6.5,5],carrera:[7.8,6.2,4.8],salto:[5.8,4.7,3.8],
@@ -135,7 +153,7 @@ const Motor = (() => {
     g.retos=g.retos.slice(0,desde);
     for(const tam of g.oleadas){
       const usados=[];
-      for(const p of ruedaDePares(niveles[d].max,g.prioridad)){
+      for(const p of ruedaDePares(g.maximo??niveles[d].max,g.prioridad)){
         const n=String(producto(p));
         if(usados.some(v=>n.startsWith(v)||v.startsWith(n)))continue;
         usados.push(n);g.retos.push(p);
@@ -184,9 +202,10 @@ const Motor = (() => {
     g.medicinas=[2,5,7][d];
     // Los pesos varían entre pacientes. En Dinámico se refuerzan las tablas del tramo.
     const numeros=rango(max-1,2);
+    const dosis=g.minimoFactor===1?[1,...numeros]:numeros;
     const pesos=g.prioridad?barajar([...barajar(numeros.filter(k=>k>=g.prioridad)),...barajar(numeros.filter(k=>k<g.prioridad))].slice(0,3)):barajar(numeros);
     g.pacientes=['canela','manchas','misha'].map((nombre,j)=>({
-      nombre,peso:pesos[j],dosis:barajar(numeros).slice(0,g.medicinas).map(b=>({a:pesos[j],b}))
+      nombre,peso:pesos[j],dosis:barajar(dosis).slice(0,g.medicinas).map(b=>({a:pesos[j],b}))
     }));
     return 15+3*g.medicinas*(d===1?27:16);
   }
@@ -198,6 +217,7 @@ const Motor = (() => {
       const numeros=barajar(rango(max-1,2));
       const foco=g.prioridad||2;
       const valores=numeros.filter(k=>k>=foco).concat(numeros.filter(k=>k<foco)).slice(0,n);
+      if(g.minimoFactor===1&&g.figuras.length===1)valores[n-1]=1;
       const anterior=g.figuras.find(f=>f.length===n);
       let figura=barajar(valores);
       // Con tres cifras disponibles cambian de lugar las tres entre rondas.
@@ -296,9 +316,137 @@ const Motor = (() => {
     });
     return {marcas:marcas.slice(),fallos,total};
   }
+  // Reglas que comparten el selector libre, la ronda final y Dinámico.
+  const aventuras=['estudiante','enigmas','orbita','frase','raspa','paquetes','rieles','tortugas','caracoles','sapo','bomba','rescate'];
+  const sinEspacios=s=>normalizar(s).toUpperCase().replaceAll(' ','');
+  function parejasDe(n,min,max){
+    const lista=[];
+    for(let a=min;a*a<=n&&a<=max;a++)if(n%a===0&&n/a<=max)lista.push({a,b:n/a});
+    return lista;
+  }
+  function aceptaPareja(p,a,b,min,max){
+    return [a,b].every(v=>Number.isInteger(v)&&v>=min&&v<=max&&v!==p.prohibido)&&a*b===producto(p);
+  }
+  function aceptaCifras(p,cifras,min){
+    if(cifras.length!==p.fichas.length||cifras.slice().sort().join('')!==p.fichas.slice().sort().join(''))return false;
+    const [a,b,...resto]=cifras;
+    return a>=min&&b>=min&&a<=9&&b<=9&&String(a*b)===resto.join('');
+  }
+  function desordenar(texto){
+    const letras=barajar([...texto]);
+    if(letras.join('')===texto)letras.push(letras.shift());
+    return letras;
+  }
+  function crearEnigmas(g,d,max){
+    const min=g.minimoFactor,lim=Math.min(9,max),n=g.meta;
+    const disponibles=rango(lim-min+1,min).flatMap(a=>rango(lim-a+1,a).map(b=>({a,b})));
+    const numeros=[...new Set(disponibles.map(producto))];
+    const ambiguos=numeros.filter(v=>parejasDe(v,min,9).length>1);
+    const otros=bolsa(numeros),varios=bolsa(ambiguos.length?ambiguos:numeros);
+    const conFichas=bolsa(disponibles.filter(p=>producto(p)>=10));
+    const salidas=new Set();
+    return rango(n).map(i=>{
+      if(i%2){
+        const p=conFichas(),fichas=desordenar(''+p.a+p.b+producto(p)).map(Number);
+        return {...p,fichas};
+      }
+      const excluir=i%4===0;
+      let r=excluir?varios():otros();
+      for(let j=0;j<numeros.length&&salidas.has(r);j++)r=otros();
+      salidas.add(r);
+      const opciones=parejasDe(r,min,9);
+      const p=elegir(opciones.filter(k=>k.b<=lim));
+      const rival=opciones.find(k=>k.a!==p.a);
+      const prohibido=excluir?(rival?elegir([rival.a,rival.b]):elegir(rango(10-min,min).filter(x=>x!==p.a&&x!==p.b))):null;
+      return {...p,prohibido};
+    });
+  }
+  function fraseDe(p,modelo){
+    const a=letras(p.a),b=letras(p.b),r=letras(producto(p));
+    return normalizar([
+      `${a} por ${b} es ${r}`,
+      `${a} veces ${b} resulta ${r}`,
+      `${r} es el producto de ${a} y ${b}`,
+      `multiplica ${a} por ${b} y obtienes ${r}`,
+      `${a} por ${b} da ${r}`,
+      `${r} es igual a ${a} por ${b}`
+    ][modelo]).toUpperCase();
+  }
+  const mascara=(frase,dichas)=>[...frase].map(c=>c===' '||dichas.includes(c)?c:'_').join('');
+  function juegaNova(g,p,d,dichas,errores){
+    // Nova solo ve la longitud de las palabras y las letras que ya se han dicho.
+    const vista=mascara(p.frase,dichas),posibles=[];
+    for(let a=g.minimoFactor;a<=g.maximo;a++)for(let b=g.minimoFactor;b<=g.maximo;b++){
+      const frase=fraseDe({a,b},p.modelo);
+      if(mascara(frase,dichas)===vista)posibles.push({a,b,frase});
+    }
+    const candidata=posibles[0];
+    const deducida=candidata&&posibles.every(k=>k.a===candidata.a&&k.b===candidata.b);
+    if(deducida&&errores>=[5,4,3][d])return {resuelve:true};
+    const letrasLibres=[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].filter(x=>!dichas.includes(x));
+    if(!letrasLibres.length)return {resuelve:true};
+    const puntos=c=>posibles.reduce((s,r)=>s+Number(r.frase.includes(c)),0);
+    const mejores=barajar(letrasLibres).map(c=>({c,p:puntos(c)})).sort((a,b)=>b.p-a.p);
+    return {letra:Math.random()<[.22,.62,.97][d]?mejores[0].c:elegir(letrasLibres)};
+  }
+  function generarAventura(g,d,max){
+    const {tipo,meta:n,prioridad}=g;
+    g.aventura=true;g.maximo=max;g.minimoFactor??=2;
+    const serie=k=>grupo(max,k,prioridad);
+    if(tipo==='sapo'){
+      g.vidas=3;
+      // Al acertar se captura un insecto, sin tener que apuntar ni distinguir productos iguales.
+      g.retos=cartas(max,n,prioridad);
+      g.bichos=rango(n).map(bolsa(['mosca','hormiga','mosquito','cucaracha']));
+      return [0,120,108][d];
+    }
+    if(tipo==='bomba'){
+      g.retos=serie(n).map(p=>({...p,cables:opciones(p.a,p.b)}));
+      return [60,55,49][d];
+    }
+    if(tipo==='rescate'){
+      g.retos=serie(n);g.vidas=3;g.trampa=elegir(['fuego','puas']);
+      return [0,90,64][d];
+    }
+    if(tipo==='enigmas'){
+      g.retos=crearEnigmas(g,d,max);
+      return n*(d===1?55:38)+15;
+    }
+    if(tipo==='orbita'){
+      g.retos=cartas(max,n,prioridad).map(p=>{
+        const palabra=sinEspacios(letras(producto(p)));
+        return {...p,palabra,fichas:desordenar(palabra)};
+      });
+      return n*(d===1?90:68)+20;
+    }
+    if(tipo==='frase'){
+      const modelo=bolsa(rango(6));
+      g.retos=serie(n).map(p=>{
+        const k=modelo();
+        return {...p,modelo:k,frase:fraseDe(p,k)};
+      });
+      return n*(d===1?110:80)+20;
+    }
+    if(tipo==='paquetes'){
+      g.cajas=rango(n).map(()=>serie(azar(1,10)));
+      return 10*n+g.cajas.flat().length*(d===1?26:16);
+    }
+    g.retos=serie(n);
+    if(esCarrera(tipo)){
+      g.duracion=[65,58,49][d];
+      return 0; // El rival marca el tiempo a partir de la salida.
+    }
+    return 14+n*(tipo==='raspa'?(d===1?32:21):(d===1?28:17));
+  }
+  function calificarExamen(g,respuestas){
+    const marcas=g.retos.map((p,i)=>producto(p)===Number(respuestas[i]));
+    const bien=marcas.filter(Boolean).length;
+    return {marcas,bien,nota:20*bien/g.meta};
+  }
   function ampliar(g,d){
-    const tipo=g.tipo,max=niveles[d].max,n=nuevos[tipo][2][d];
+    const tipo=g.tipo,max=g.maximo??niveles[d].max,n=nuevos[tipo][2][d];
     g.meta=n;
+    if(aventuras.includes(tipo))return generarAventura(g,d,max);
     if(informes.includes(tipo))return documentos(g,d,max);
     if(tipo==='baraja'){
       g.rondas=n;
@@ -331,7 +479,8 @@ const Motor = (() => {
     }
     if(tipo==='candado'){
       g.digitos=d===2?4:3;
-      g.claves=rango(n).map(()=>pistas(max,g.digitos,true,g.prioridad));
+      g.claves=rango(n).map(()=>pistas(max,max>9?55:g.digitos,true,g.prioridad)
+        .filter(p=>esperada(p)<10).slice(0,g.digitos));
       return 22+n*g.digitos*(d===1?23:18);
     }
     g.pistas=pistas(max,n,false,g.prioridad).map((p,i)=>({...p,sentido:i%2?-1:1}));
@@ -353,6 +502,8 @@ const Motor = (() => {
     'dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco '+
     'veintiséis veintisiete veintiocho veintinueve').split(' ');
   function letras(n){
+    if(n===100)return 'cien';
+    if(n>100&&n<200)return 'ciento '+letras(n-100);
     if(n<30) return simples[n];
     const base = ['treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'][Math.floor(n/10)-3];
     return base + (n%10?' y '+simples[n%10]:'');
@@ -362,18 +513,18 @@ const Motor = (() => {
   const producto = ({a,b}) => a*b;
   const formula = ({a,b}) => a+' × '+b+' = '+a*b;
   function distinto(a,b){
-    return elegir([a*b+1, a*b-1, a*b+a, a*b-b, a*b-2, a*b+b].filter(n=>n>0 && n!==a*b && n<=81));
+    return elegir([a*b+1, a*b-1, a*b+a, a*b-b, a*b-2, a*b+b].filter(n=>n>0 && n!==a*b && n<=(a*b>81?121:81)));
   }
   function opciones(a,b){
     const n=a*b;
     const otros = barajar([...new Set([n+1,n-1,n+a,n-a,n+b,n-b,n+2,n-2,2,4,6,8])]
-      .filter(x=>x>0 && x<=81 && x!==n));
+      .filter(x=>x>0 && x<=(n>81?121:81) && x!==n));
     return barajar([n,...otros.slice(0,3)]);
   }
   // En los dos últimos tramos se prioriza la tabla que se está aprendiendo.
   // Mantiene todos los pares disponibles para juegos con soluciones únicas.
-  function ruedaDePares(max,prioridad=0){
-    const nums=rango(max-1,2);
+  function ruedaDePares(max,prioridad=0,min=max===11&&prioridad===7?1:2){
+    const nums=rango(max-min+1,min);
     const pares=barajar(nums.flatMap(a=>nums.map(b=>({a,b}))));
     if(!prioridad)return pares;
     const fuertes=pares.filter(p=>p.a>=prioridad),otras=pares.filter(p=>p.a<prioridad);
@@ -383,7 +534,15 @@ const Motor = (() => {
       if(otras.length)lote.push(otras.pop());
       result.push(...barajar(lote));
     }
-    return result.concat(otras);
+    const lista=result.concat(otras);
+    // Las primeras rondas incluyen las nuevas tablas, incluso en juegos breves.
+    if(max===11&&prioridad===7){
+      const objetivos=[p=>p.a===10&&p.b>=2,p=>p.a===11&&p.b>=2];
+      if(min===1)objetivos.push(p=>p.a===1&&p.b>1);
+      const inicio=objetivos.map(buscar=>lista.splice(lista.findIndex(buscar),1)[0]);
+      return barajar([...inicio,...lista.splice(0,4)]).concat(lista);
+    }
+    return lista;
   }
   function cartas(max,cantidad,prioridad=0){
     const lista=[], vistos=new Set();
@@ -402,7 +561,7 @@ const Motor = (() => {
     const faltan = elegir([n, azar(1,5), n-azar(1,6), azar(6,n-7), azar(6,n-7)]);
     return barajar(celdas).slice(0,faltan).sort((a,b)=>a-b);
   }
-  const celda = i => ({a:2+Math.floor(i/8), b:2+i%8});
+  const celda = (i,ancho=8) => ({a:2+Math.floor(i/ancho), b:2+i%ancho});
   const alimentos = [
     ['Carne','🥩','kilo'],['Manzanas','🍎','kilo'],['Zanahorias','🥕','kilo'],
     ['Leche','🥛','caja'],['Huevos','🥚','paquete'],['Arroz','🍚','kilo'],
@@ -410,10 +569,15 @@ const Motor = (() => {
     ['Galletas','🍪','paquete'],['Yogur','🥣','vaso'],['Maíz','🌽','unidad'],['Atún','🐟','lata']
   ];
   function minijuego(tipo,d,dinamico=false) {
-    const nivel=niveles[d], {max,pares,rondas,productos,filas}=nivel;
+    const nivel=niveles[d], {pares,rondas,productos,filas}=nivel;
     const g={tipo,juego:true};
     if(dinamico)g.prioridad=[0,5,7][d];
-    const paresPosibles=ruedaDePares(max,g.prioridad);
+    if(dinamico&&d===2){
+      g.maximo=11;
+      g.minimoFactor=tipo==='cuadro'?2:1;
+    }
+    const max=g.maximo??nivel.max;
+    const paresPosibles=ruedaDePares(max,g.prioridad,g.minimoFactor);
     let base=0;
     if(nuevos[tipo])base=ampliar(g,d);
     else if(tipo==='memoria'){
@@ -426,7 +590,8 @@ const Motor = (() => {
       if(dinamico){
         // Solo se pide completar productos de este tramo.
         const cantidad=Math.min(g.huecos.length,Math.ceil((max-1)**2*(d?.45:1)));
-        g.huecos=paresPosibles.slice(0,cantidad).map(p=>(p.a-2)*8+p.b-2).sort((a,b)=>a-b);
+        if(max>9)g.ancho=max-1;
+        g.huecos=paresPosibles.slice(0,cantidad).map(p=>(p.a-2)*(g.ancho||8)+p.b-2).sort((a,b)=>a-b);
       }
       base=(d===1?55:18)+g.huecos.length*(d===1?10:7);
     }else if(tipo==='puente'){
@@ -447,7 +612,7 @@ const Motor = (() => {
       g.rondas=rondas;
       base=15+rondas*(d===1?25:16)+(tipo==='ruleta'?3*rondas:0);
     }
-    g.segundos=d?base:0;
+    g.segundos=d||tipo==='bomba'?base:0;
     return g;
   }
   const lineas = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -525,11 +690,12 @@ const Motor = (() => {
     const sacarJuego=bolsa(juegos);
     // Se suman diez preguntas y dos juegos al sorteo original por partida.
     const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
-    // Ampliación exclusiva de Avanzado, después de distribuir la ruta anterior.
-    const preguntasExtra=10, juegosExtra=4;
+    // Avanzado recibe 10 + 5 ejercicios y 4 + 5 juegos adicionales tras el reparto.
+    const preguntasExtra=15, juegosExtra=9;
     largos[2]+=preguntasExtra+juegosExtra;
     juegosEnRuta[2]+=juegosExtra;
-    return niveles.map(({max},d)=>{
+    return niveles.map((nivel,d)=>{
+      const max=d===2?11:nivel.max;
       const n=largos[d],cuantos=juegosEnRuta[d];
       const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
       const repasar=barajar(rango(foco-2,2));
@@ -600,7 +766,7 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {estreno,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

@@ -26,7 +26,7 @@ function instruccionEstadio(q,m){
   return `<span>${esPortero(q)?'Eres el arquero':'Tú pateas'}</span><b class="${bien?'verdadera':'falsa'}">Elige la ${bien?'correcta':'incorrecta'}</b>`;
 }
 function respuestasBate(q){
-  return M.rango(niveles[dificultad(q)].max-1,2).map(n=>boton('batear',n,'factorBate',n,`aria-label="Factor ${n}"`)).join('');
+  return numerosDeJuego(q).map(n=>boton('batear',n,'factorBate',n,`aria-label="Factor ${n}"`)).join('');
 }
 function destinos(q,m){
   return q.tiros[m.i].opciones.map((o,i)=>boton('patear',
@@ -51,15 +51,16 @@ function panelDeporte(q,m){
       <div class="conteo" role="status" hidden></div>
     </div>
     <div class="mensajeEstadio" role="status"></div>
-    ${bate?`<div class="teclasBate">${respuestasBate(q)}</div>`:''}
+    ${bate?`<div class="teclasBate">${respuestasBate(q)}</div>${q.maximo?'<small>Teclado · 0 para 10 y − para 11</small>':''}`:''}
   </div>`;
 }
 function teclaDeporte(e){
   const q=actual();
   const pos=({ArrowLeft:0,ArrowUp:1,ArrowRight:2,'1':0,'2':1,'3':2})[e.key];
   if(esBate(q)){
-    if(!/^[2-9]$/.test(e.key)||Number(e.key)>niveles[dificultad(q)].max)return;
-    e.preventDefault();if(!e.repeat)accionJuego('batear',+e.key);
+    const n=e.key==='0'?10:e.key==='-'?11:Number(e.key);
+    if(!numerosDeJuego(q).includes(n))return;
+    e.preventDefault();if(!e.repeat)accionJuego('batear',n);
   }else if(pos!=null){
     e.preventDefault();if(!e.repeat)accionJuego('patear',pos);
   }
@@ -67,7 +68,7 @@ function teclaDeporte(e){
 function controlDeporte(q,m,a,v){
   if(m.bloqueado||m.ok!==null)return;
   if(esBate(q)){
-    if(a!=='batear'||v<2||v>niveles[dificultad(q)].max)return;
+    if(a!=='batear'||!numerosDeJuego(q).includes(v))return;
   }else{
     if(a!=='patear'||![0,1,2].includes(v))return;
     const bien=q.tiros[m.i].posicion===v;

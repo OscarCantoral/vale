@@ -31,7 +31,7 @@ function controlCalculo(q,m,a,v){
     return comprobarLado(q,m);
   }
   if(v===-1)m.valor=m.valor.slice(0,-1);
-  else if(m.valor.length<2)m.valor=(m.valor==='0'?'':m.valor)+v;
+  else if(m.valor.length<(q.maximo>9?3:2))m.valor=(m.valor==='0'?'':m.valor)+v;
   else return;
   const salida=$('.valorCalculo');
   salida.textContent=m.valor||'?';

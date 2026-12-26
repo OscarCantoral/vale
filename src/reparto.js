@@ -1,6 +1,6 @@
 /* Cartas de la mesa. Posiciones de los palos en un naipe convencional. */
 const puntosNaipe={
-  2:[[50,27],[50,73]],3:[[50,23],[50,50],[50,77]],
+  1:[[50,50]],2:[[50,27],[50,73]],3:[[50,23],[50,50],[50,77]],
   4:[[32,26],[68,26],[32,74],[68,74]]
 };
 puntosNaipe[5]=puntosNaipe[4].concat([[50,50]]);
@@ -8,6 +8,8 @@ puntosNaipe[6]=puntosNaipe[4].concat([[32,50],[68,50]]);
 puntosNaipe[7]=puntosNaipe[6].concat([[50,38]]);
 puntosNaipe[8]=puntosNaipe[7].concat([[50,62]]);
 puntosNaipe[9]=[21,40,60,79].flatMap(y=>[[32,y],[68,y]]).concat([[50,50]]);
+puntosNaipe[10]=[20,40,60,80].flatMap(y=>[[31,y],[69,y]]).concat([[50,30],[50,70]]);
+puntosNaipe[11]=puntosNaipe[10].concat([[50,50]]);
 function naipe(n,palo,i,listo){
   const simbolo=['♥','♠','♦','♣'][palo];
   const indice=`<small>${n}<span>${simbolo}</span></small>`;

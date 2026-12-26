@@ -16,7 +16,7 @@ function prepararAccion(q,m){
   prepararTurno(q,m);
 }
 function prepararTurno(q,m){
-  const p=q.retos[m.i],valor=M.producto(p),max=niveles[dificultad(q)].max;
+  const p=q.retos[m.i],valor=M.producto(p),max=q.maximo??niveles[dificultad(q)].max;
   m.turno++;m.t=0;m.entrada='';m.disparo=null;m.brinca=null;m.acierto=null;
   const posibles=M.cartas(max,64).filter(o=>M.producto(o)!==valor);
   const orden=n=>M.barajar([p,...posibles.slice(0,n-1)]);
@@ -30,7 +30,7 @@ function controles(q,m){
   const b=(a,t,v,alt,clase='mando')=>botonera(a,v,t,clase,alt);
   if(esTeclado(q.tipo)){
     return `<div class="digitar"><label for="tecladoAccion">Resultado</label>
-      <input id="tecladoAccion" inputmode="none" maxlength="2" autocomplete="off" placeholder="?" value="${esc(m.entrada)}" aria-label="Resultado de la multiplicación">
+      <input id="tecladoAccion" inputmode="none" maxlength="3" autocomplete="off" placeholder="?" value="${esc(m.entrada)}" aria-label="Resultado de la multiplicación">
       ${b('digitar',icono('borrar'),-1,'Borrar cifra','limpiar')}</div>
       <div class="padNumeros">${M.rango(10).map(i=>boton('digitar',i,'numero',i)).join('')}</div>`;
   }
@@ -81,7 +81,7 @@ function pantallaAccion(q,m){
   const t=q.tipo, p=q.retos[m.i],f=formulaCorta(p),valor=M.producto(p);
   const objetivo=t==='tren'?'Vagón · '+valor:enPista(t)?metaPista(q,m):f+' = ?';
   const pide=['avion','carrera','salto','topos','canon','cesta','tren'].includes(t);
-  const info=t==='meteoritos'?'Resuelve para disparar los láseres':M.esHorda(t)?'Resuelve en cualquier orden':({
+  const info=M.espacial(t)?'Resuelve para disparar los láseres':M.esHorda(t)?'Resuelve en cualquier orden':({
     avion:'Busca la nube correcta',carrera:'Alcanza el auto correcto',cesta:'Atrapa la pelota correcta',
     canon:'Apunta y dispara',salto:'Esquiva los demás números',
     tren:'Suelta la carga al pasar',topos:'¡Toca el topo correcto!',
@@ -94,13 +94,13 @@ function pantallaAccion(q,m){
     if(t==='canon')elementos+=`<div class="piloto jugador" style="left:${carril(m.pos)}%">${piezas.canon}${numeral(f)}</div>`;
   }
   if(t==='tren'){
-    elementos=`<div class="rieles"></div>
+    elementos=`<div class="rielesTren"></div>
      ${m.objetivos.map((o,i)=>boton('soltar',piezas.globo+numeral(formulaCorta(o)),'aerostato pos'+i,i,`style="left:${carril(i)}%" aria-label="Soltar ${formulaCorta(o)}"`)).join('')}
      <div class="locomotora"><span class="vapor" aria-hidden="true"><i></i><i></i><i></i></span>${piezas.tren}${numeral(valor)}</div>
      <div class="carga" hidden></div>`;
   }
   if(M.esHorda(t)){
-    elementos='<div class="horda"></div>'+(t==='meteoritos'?
+    elementos='<div class="horda"></div>'+(M.espacial(t)?
       '<canvas class="cabina" data-dibujo="cabina" width="648" height="379" aria-hidden="true"></canvas><div class="rayos"></div>':
       '<canvas class="arma" data-dibujo="pistola" width="300" height="357" aria-hidden="true"></canvas><i class="destello"></i>');
   }
@@ -295,6 +295,10 @@ function iniciarEscenas(){
   let ultimo=0,tablero=null;
   function ciclo(ahora){
     requestAnimationFrame(ciclo);
+    if(s?.pantalla==='reto'&&M.esCarrera(actual().tipo)&&!document.hidden&&!modal.open&&!pendiente){
+      const dt=ultimo?Math.min(.1,Math.max(0,(ahora-ultimo)/1000)):0;
+      ultimo=ahora;avanzarRieles(actual(),s.m,dt);return;
+    }
     if(!s||s.pantalla!=='reto'||!actual().accion||document.hidden||modal.open||pendiente){
       ultimo=0;return;
     }
@@ -312,7 +316,7 @@ function iniciarEscenas(){
   }
   document.addEventListener('input',e=>{
     if(e.target.id!=='tecladoAccion'||!s||pendiente||modal.open)return;
-    const valor=e.target.value.replace(/\D/g,'').slice(0,2);
+    const valor=e.target.value.replace(/\D/g,'').slice(0,3);
     s.m.entrada='';
     for(const n of valor){if(pendiente)break;procesarCifra(actual(),s.m,+n)}
     if(!valor)e.target.value='';

@@ -23,7 +23,7 @@ function extender(q,m){
   while(m.proximo<m.distancia+72){
     const num=m.serie++,p=q.retos[num%q.meta];
     const g={num,p,origen:m.proximo,inverso:t==='avion'&&!!((q.inverso+num)%2),objetos:[],resuelta:false};
-    const falsos=M.cartas(niveles[dificultad(q)].max,64).filter(x=>M.producto(x)!==M.producto(p));
+    const falsos=M.cartas(q.maximo??niveles[dificultad(q)].max,64).filter(x=>M.producto(x)!==M.producto(p));
     if(t==='salto'){
       // Como máximo un señuelo entre dos números correctos. Hay espacio para aterrizar.
       if(Math.random()<.56)g.objetos.push({p:falsos[0],alto:M.elegir([0,0,24,51]),paso:m.proximo});
@@ -92,7 +92,7 @@ function dejarAviso(m){
 function cerrarContinuo(q,m){
   if(m.vidas>0&&m.i<q.meta)return false;
   const bien=m.vidas>0&&m.bien>0;
-  const nombre=({zombis:'¡Zona despejada!',alien:'¡Estación a salvo!',vampiro:'¡Amaneció en el castillo!',lobo:'¡El bosque está a salvo!',momia:'¡El templo está a salvo!',mezcla:'¡Cerraste el portal!',meteoritos:'¡Salvaste la nave!',baile:'¡Terminaste el baile!',carrera:'¡Llegaste a la meta!',avion:'¡Vuelo completado!',salto:'¡Llegaste a la meta!',cesta:'¡Canasta completa!'})[q.tipo];
+  const nombre=({zombis:'¡Zona despejada!',alien:'¡Estación a salvo!',vampiro:'¡Amaneció en el castillo!',lobo:'¡El bosque está a salvo!',momia:'¡El templo está a salvo!',mezcla:'¡Cerraste el portal!',meteoritos:'¡Salvaste la nave!',ovnis:'¡Flota derrotada!',chatarra:'¡Órbita despejada!',aranas:'¡Cueva despejada!',baile:'¡Terminaste el baile!',carrera:'¡Llegaste a la meta!',avion:'¡Vuelo completado!',salto:'¡Llegaste a la meta!',cesta:'¡Canasta completa!'})[q.tipo];
   const mal=m.vidas<=0?(q.tipo==='baile'?'Se agotaron los intentos':'Se acabaron las vidas'):'Vuelve a intentarlo';
   const resumen=`Lograste ${m.bien} de ${q.meta} aciertos. `+(bien?(q.tipo==='baile'?'Fallos · '+m.errores:'Vidas restantes · '+m.vidas):s.practica?'Puedes volver a jugar o probar otro nivel.':'Puedes practicar otra vez en el repaso.');
   despues(M.esHorda(q.tipo)?840:540,()=>calificar(bien,bien?nombre:mal,false,resumen));

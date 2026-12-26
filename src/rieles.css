@@ -1,0 +1,52 @@
+/* La línea de llegada queda al 95 % de ambos carriles. */
+.via0{--equipo:#334ab2;--sombra:#243578;--tonoEquipo:#dbeaff}
+.via1{--equipo:#b74b1b;--sombra:#883713;--tonoEquipo:#ffedc7}
+.escuadras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,20px);width:min(100%,498px);margin:12px auto 18px;container-type:inline-size}
+.grupoRiel{flex-direction:column;overflow:hidden;background:linear-gradient(to top,var(--tonoEquipo),#fff);border-radius:20px;border:2px solid var(--equipo);color:var(--equipo);box-shadow:0 4px var(--sombra);transition:translate .2s;padding-bottom:10px;gap:6px}
+.grupoRiel:hover{translate:0 -3px}
+.viaEquipo{background:var(--equipo);color:white;padding:6px 4px;width:100%;font-size:clamp(13px,4cqw,15px)}
+.grupoRiel canvas{width:85%;aspect-ratio:3/4;display:block}
+.grupoRiel b{font-weight:900;font-size:clamp(14px,4.7cqw,22px)}
+.elegirme{background:var(--equipo);color:white;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-radius:14px;padding:8px 13px;margin:4px 0}
+.carreraMQ{max-width:626px;margin:10px auto 0;container-type:inline-size}
+.tableroRiel{display:flex;gap:9px;justify-content:space-between;margin-bottom:10px}
+.tableroRiel span{border-radius:12px;padding:5px 9px;background:var(--tonoEquipo);color:var(--equipo);flex:1;font-size:clamp(12px,3.65cqw,16px);display:flex;justify-content:space-between;align-items:center;gap:4px;line-height:1.14}
+.tableroRiel b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.campoRiel{width:100%;height:clamp(196px,58cqw,363px);position:relative;border-radius:19px;isolation:isolate;overflow:hidden;background:#70b7ce;box-shadow:0 4px #233559}
+.valleMQ{position:absolute;width:100%;height:100%;inset:0}
+.metaRiel{position:absolute;top:9%;bottom:0;right:3%;width:3%;min-width:8px;background:conic-gradient(#fff 0 25%,#28234b 0 50%,#fff 0 75%,#28234b 0) 0 0/100% 3cqw;box-shadow:0 0 0 1px #061d45}
+.metaRiel span{position:absolute;background:#e33754;color:white;font-size:clamp(9px,2.5cqw,13px);right:-4px;top:-6%;padding:2px 6px;border-radius:5px}
+.carrilMQ{width:100%;position:absolute;bottom:52%;height:1px}
+.carrilMQ.via1{bottom:6%}
+.durmientes{height:clamp(8px,2.4cqw,14px);width:100%;background:linear-gradient(#eef4fd 12%,#7a8aa0 15% 35%,#303550 35% 50%,transparent 50%),repeating-linear-gradient(90deg,#773c2e 0 3%,#4f3429 3% 4%,transparent 4% 6%);border-bottom:2px solid #3e2b28}
+.carroMQ{width:28%;position:absolute;bottom:-2px;left:2%;filter:drop-shadow(0 2px 1px #311f3744)}
+.carroMQ canvas{display:block;width:100%;height:auto}
+.carroMQ span{display:block;width:fit-content;white-space:nowrap;margin:0 auto 1px;color:#fff;background:var(--equipo);border-radius:7px;font-size:clamp(9px,2.5cqw,13px);padding:1px 6px;border:1px solid white}
+.salidaRiel{position:absolute;top:50%;left:50%;translate:-50% -50%;background:#172257e6;border:2px solid #fff;border-radius:18px;min-width:70px;line-height:1.05;font-size:clamp(27px,8cqw,46px);padding:10px;color:#fff6cd;box-shadow:0 5px #102450;pointer-events:none}
+.motorMQ{width:100%;display:flex;align-items:center;gap:11px;font-size:15px;color:#323961;margin:17px auto 9px}
+.motorMQ>div{flex:1;background:#e5e8f7;border-radius:16px;height:12px;overflow:hidden}
+.motorMQ i{display:block;height:100%;background:linear-gradient(90deg,#32c989,#fcbd4b,#ff5540);border-radius:16px}
+.motorMQ small{font-size:15px}
+.retoRiel{font-weight:900;font-size:clamp(28px,8cqw,40px);line-height:1.16;color:#472d96}
+.carreraMQ #resolver{margin-top:8px}
+.podioMQ{display:grid;justify-items:center;color:#4e369a}
+.podioMQ img{width:120px}
+.podioMQ b{font-size:20px}
+.podioMQ small{font-size:15px;color:#5d5478}
+@container(max-width:360px){
+ .tableroRiel span{padding:5px 4px;font-size:11px}
+ .tableroRiel{gap:4px}
+}
+
+/* El ejercicio y el campo quedan a la vista en una laptop de poca altura. */
+@media(min-width:660px) and (max-height:900px){
+  .panel:has(.carreraMQ){padding-block:17px 20px}
+  .carreraMQ{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;column-gap:14px}
+  .carreraMQ :is(.tableroRiel,.campoRiel,.motorMQ,.mensaje){grid-column:1/-1}
+  .carreraMQ .retoRiel{font-size:clamp(27px,5.5cqw,34px)}
+  .carreraMQ #resolver{width:100%;margin:5px 0}
+  .carreraMQ #resolver label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .campoRiel{height:clamp(212px,min(58cqw,100svh - 440px),363px)}
+  .carroMQ{width:min(28%,max(112px,65svh - 307px))}
+}
+

@@ -1,7 +1,10 @@
 /* Los tres sorteos comparten la misma presentación, el reloj y la entrega de resultados.
    El giro termina en los valores sorteados. Los efectos nunca deciden la respuesta. */
-const gamaRueda=['#8543e8','#0987dc','#05ada5','#ef4b6c','#ee841d','#6450e2','#118db4','#cd429a'];
-const numerosDeJuego=()=>M.rango(niveles[dificultad()].max-1,2);
+const gamaRueda=['#8543e8','#0987dc','#05ada5','#ef4b6c','#ee841d','#6450e2','#118db4','#cd429a','#5042b2','#068170','#e23f70'];
+const numerosDeJuego=(q=actual())=>{
+  const min=q.minimoFactor??2;
+  return M.rango((q.maximo??niveles[dificultad(q)].max)-min+1,min);
+};
 function luces(n){
   return M.rango(n).map(i=>`<i style="--i:${i}"></i>`).join('');
 }
@@ -76,7 +79,7 @@ function efectoEn(el,ms,fn){
 function girarDisco(n){
   const disco=$('.rueda'),puntero=$('.aguja');
   const paso=360/numerosDeJuego().length,desde=+disco.dataset.angulo;
-  const hasta=360*5-(n-2)*paso;
+  const hasta=360*5-numerosDeJuego().indexOf(n)*paso;
   const rot=angulo=>'rotate('+angulo+'deg)';
   animar(disco,[
     {transform:rot(desde),offset:0,easing:'cubic-bezier(.28,0,.64,1)'},
@@ -154,10 +157,10 @@ function rodarDados(valores){
 }
 function lanzar(q,m){
   if(m.b||pendiente)return;
-  const max=niveles[dificultad(q)].max,rueda=q.tipo==='ruleta';
+  const max=q.maximo??niveles[dificultad(q)].max,min=q.minimoFactor??2,rueda=q.tipo==='ruleta';
   // Solo el primer factor de Dinámico da prioridad a las nuevas tablas.
-  const n=M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:2,max);
-  const segundo=rueda?null:M.azar(2,max);
+  const n=M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:min,max);
+  const segundo=rueda?null:M.azar(min,max);
   document.querySelectorAll('[data-accion="azar"]').forEach(el=>el.disabled=true);
   $('.accionar').textContent=rueda?'Girando…':q.tipo==='dados'?'Lanzando…':'Girando rodillos…';
   $('.pistaSorteo').classList.add('enMarcha');

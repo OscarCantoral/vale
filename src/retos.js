@@ -1,7 +1,7 @@
 /* Retos de lógica y comprobante de la tienda */
 function fichaNueva(q){
   const [nombre,,,reglas]=M.nuevos[q.tipo];
-  const unidad=({baraja:'rondas',moda:'prendas',planilla:'planillas',logistica:'sedes',equipos:'sedes',obras:'obras',luna:'controles',cena:'familias',regalos:'listas',tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
+  const unidad=({estudiante:'preguntas',enigmas:'adivinanzas',orbita:'palabras',frase:q.meta===1?'frase':'frases',raspa:'cartillas',paquetes:'regalos',rieles:'impulsos',tortugas:'impulsos',caracoles:'impulsos',sapo:'insectos',bomba:'cortes',rescate:'bloques',ovnis:'ovnis',chatarra:'satélites',aranas:'arañas',baraja:'rondas',moda:'prendas',planilla:'planillas',logistica:'sedes',equipos:'sedes',obras:'obras',luna:'controles',cena:'familias',regalos:'listas',tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
   let cuenta=q.meta+' '+unidad;
   if(q.informes)cuenta+=' · '+(q.meta*5)+' operaciones';
   if(q.tipo==='tarjetas')cuenta+=' · '+q.fichas.length+' casillas';
@@ -33,6 +33,7 @@ function prepararNuevo(q,m){
   if(!M.nuevos[q.tipo])return;
   Object.assign(m,{usadas:[],origen:null,destino:null,digitos:Array(q.digitos||0).fill(0),
     pasos:0,rotacion:0,letras:[],inicio:null,buscando:false});
+  if(q.aventura)return prepararAventura(q,m);
   if(q.informes)return prepararInformes(q,m);
   if(q.tipo==='tarjetas'){m.orden=Array(q.fichas.length).fill(null);m.fallos=[];return}
   if(q.tipo==='veterinaria')return prepararClinica(m);
@@ -42,6 +43,7 @@ function prepararNuevo(q,m){
   if(q.accion)prepararAccion(q,m);
 }
 function juegoNuevo(q,m){
+  if(q.aventura)return vistaAventura(q,m);
   if(q.informes)return panelInforme(q,m);
   if(q.tipo==='baraja')return panelBaraja(q,m);
   if(q.tipo==='moda')return boutique(q,m);
@@ -135,15 +137,15 @@ function probarClave(q,m){
 function panelBoveda(q,m){
   return `<div class="avancePuzzle">Giro ${m.i+1} de ${q.meta} · ${q.pistas[m.i].sentido>0?'Derecha ↻':'Izquierda ↺'}</div>
     <div class="romper"><div class="frente">
-    <div class="cajaFuerte"><div class="dial" style="transform:rotate(${(m.rotacion+m.pasos)*12}deg)"><i></i></div>
-      <output id="pasos">${textoGiro(m.pasos)}</output></div>
+    <div class="cofreMQ"><div class="cajaFuerte"><div class="dial" style="transform:rotate(${(m.rotacion+m.pasos)*12}deg)"><i></i></div>
+      <output id="pasos">${textoGiro(m.pasos)}</output><i class="bisagraMQ"></i></div></div>
     <div class="controlesGiro">${boton('girar', '↺ Izq.','suave',-1)}${boton('cero','0','suave',0,'aria-label="Reiniciar giro"')}${boton('girar','Der. ↻','suave',1)}</div>
     <p class="piePuzzle">Mantén pulsado para avanzar rápido.</p></div>
     ${nota(q.pistas,m.i)}</div>${boton('confirmarGiro','Confirmar giro','primario amplio')}`;
 }
 const textoGiro=pasos=>pasos===0?'0':(pasos>0?'↻ ':'↺ ')+Math.abs(pasos);
 function unPaso(m,dir){
-  m.pasos=dir?Math.min(99,Math.max(-99,m.pasos+dir)):0;
+  m.pasos=dir?Math.min(121,Math.max(-121,m.pasos+dir)):0;
   $('.dial').style.transform='rotate('+((m.rotacion+m.pasos)*12)+'deg)';
   $('#pasos').textContent=textoGiro(m.pasos);
   if(m.ultima){m.ultima='';$('.ultimo').textContent=''}
@@ -154,12 +156,20 @@ function validarGiro(q,m){
     m.ultima='Revisa el sentido y la cantidad de pasos.';tocar(false);
   }else{
     premio($('.dial'),10);m.rotacion+=m.pasos;m.pasos=0;m.i++;m.ultima='¡Giro correcto!';
-    if(m.i===q.meta)return calificar(true,'¡Bóveda abierta!',false,'Completaste los '+q.meta+' giros de la combinación.');
+    if(m.i===q.meta){
+      $('.avancePuzzle').textContent='¡Combinación correcta!';
+      $('.cofreMQ').classList.add('abreMQ');
+      $('.boveda .romper').inert=true;
+      $('[data-accion="confirmarGiro"]').disabled=true;
+      golpeSonoro(172,.08);
+      return despues(1820,()=>calificar(true,'¡Bóveda abierta!',false,'Completaste los '+q.meta+' giros de la combinación.'));
+    }
     tocar();
   }
   actualizarJuego();
 }
 function controlNuevo(q,m,a,v){
+  if(q.aventura)return controlAventura(q,m,a,v);
   if(q.informes)return controlInforme(q,m,a,v);
   if(q.tipo==='baraja'&&a==='azar')return repartir(q,m);
   if(q.tipo==='tarjetas')return controlTarjetas(q,m,a,v);

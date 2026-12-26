@@ -73,7 +73,7 @@ function quejasDoc(q,m){
     return ['¡Se activó el grupo familiar!',chatDoc(t,'Navidad en familia',notas)];
   }
   if(t==='regalos')return ['¡Alto, duendecito!',bocadillo(t,'Papá Noel',
-    `¡¿QUÉ PASÓ CON MI LISTA?! ¡Son ${M.producto(p)} para ${p.nombre} y anotaste ${r.marcas[r.fallos[0]]}! ¡Detengan el trineo! ¡A contar de nuevo, AHORA!`)];
+    `¡¿PERO QUÉ $&amp;/# HICISTE?! ¡¿CÓMO #%&amp;"#% PASÓ ESTO?! ¡Son ${M.producto(p)} para ${p.nombre} y anotaste ${r.marcas[r.fallos[0]]}! ¡Detengan el trineo! ¡A contar de nuevo, AHORA!`)];
   const desvio=q.incidente==='desvio';
   return [desvio?'¡Fuera de rumbo!':'¡El cohete explotó!',bocadillo(t,'Dirección de la NASA',
     (desvio?'¡El cohete se desvió y jamás llegó a la Luna! Los astronautas se perdieron para siempre en el espacio.':'¡El cohete explotó al salir de la atmósfera! Perdimos a la tripulación.')+

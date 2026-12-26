@@ -42,7 +42,8 @@ function auto(color){
     <path d="M13 24 27 20 21 35H16Z" fill="#baf0ff"/><path d="M14 11h11m22 0h11" stroke="#fff7b2" stroke-width="6"/><path d="M13 95h13m20 0h13" stroke="#b82342" stroke-width="6"/>`);
 }
 function paisaje(tipo){
-  if(['lobo','momia','mezcla','meteoritos'].includes(tipo))return paisajeNuevo(tipo);
+  if(M.espacial(tipo))return paisajeNuevo('meteoritos');
+  if(['lobo','momia','mezcla','aranas'].includes(tipo))return paisajeNuevo(tipo);
   if(tipo==='alien'||tipo==='vampiro')return fondoInvasion(tipo);
   const noche=['zombis','canon','baile'].includes(tipo);
   const edificios=tipo==='avion'||tipo==='zombis';
@@ -66,7 +67,11 @@ const fuentesPNG={}/* @sprites */;
 const sprites={},pedidos=new Set();
 function cargarSprites(tipo){
   const poses=t=>t==='zombis'?['zombi','impacto','mordida']:[t,t+'Impacto',t+'Mordida'];
-  const nombres=tipo==='meteoritos'?['cabina','meteorito','meteoritoImpacto']:
+  const nombres=tipo==='tortugas'?['tortuga0','tortuga1','tortuga2','tortuga3']:
+    tipo==='caracoles'?['caracol0','caracol1']:
+    tipo==='sapo'?['sapoQuieto','sapoCome','sapoFeliz','sapoTriste']:
+    tipo==='ovnis'||tipo==='chatarra'?['cabina',tipo,tipo+'Impacto']:
+    tipo==='rieles'?['rielA','rielB','rielA0','rielA1','rielB0','rielB1']:tipo==='meteoritos'?['cabina','meteorito','meteoritoImpacto']:
     tipo==='veterinaria'?['canela','manchas','misha'].flatMap(t=>[t,t+'Feliz',t+'Mal']):
     M.esHorda(tipo)?['pistola',...(tipo==='mezcla'?M.monstruos:[tipo]).flatMap(poses)]:
     tipo==='bateo'?['bateria','contacto','remate']:
@@ -116,6 +121,11 @@ function cargarSprites(tipo){
         if(j%w!==w-1)borde(j+1);
         if(j>=w)borde(j-w);
         if(j<w*(h-1))borde(j+w);
+      }
+      // En las vagonetas también se ve el paisaje entre radios y travesaños.
+      if(nombre.startsWith('riel')||nombre.startsWith('chatarra'))for(let k=0;k<px.length;k+=4){
+        const blanco=Math.min(px[k],px[k+1],px[k+2]);
+        if(blanco>222)px[k+3]*=Math.max(0,(247-blanco)/25);
       }
       ctx.putImageData(datos,0,0);
       // Conserva en memoria una textura adecuada al tamaño máximo de pantalla.

@@ -119,7 +119,7 @@
 .matriz .activa,.pieza.seleccionada{animation:seleccion .24s ease-out}
 @keyframes seleccion{from{scale:.92}60%{scale:1.06}to{scale:1}}
 .enemigo canvas{transform-origin:50% 92%}
-.zona:not(.tiro):not(.mordida) .enemigo canvas{animation:caminarZ 1.06s ease-in-out infinite alternate}
+:where(.juego:not(.meteoritos)) .zona:not(.tiro):not(.mordida) .enemigo canvas{animation:caminarZ 1.06s ease-in-out infinite alternate}
 @keyframes caminarZ{from{rotate:-2.1deg}to{rotate:2.1deg}}
 .vapor{position:absolute;left:86%;top:13%;height:90%;width:12%;pointer-events:none}
 .vapor i{position:absolute;width:65%;aspect-ratio:1;border-radius:50%;background:#fff;left:5%;top:-16%;animation:humo 1.8s linear infinite}

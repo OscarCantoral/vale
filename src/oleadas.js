@@ -1,11 +1,12 @@
 /* El número escrito apunta a uno de los enemigos activos. Los aciertos
    y las mordidas tienen animaciones independientes del resto de la oleada. */
-const pluralEnemigo=q=>({zombis:'Zombis',alien:'Aliens',vampiro:'Vampiros',lobo:'Lobos',momia:'Momias',mezcla:'Monstruos',meteoritos:'Meteoritos'})[q.tipo];
+const pluralEnemigo=q=>({zombis:'Zombis',alien:'Aliens',vampiro:'Vampiros',lobo:'Lobos',momia:'Momias',mezcla:'Monstruos',meteoritos:'Meteoritos',ovnis:'Ovnis',chatarra:'Satélites',aranas:'Arañas'})[q.tipo];
 const especie=(q,z)=>q.tipo==='mezcla'?q.especies[z.indice]:q.tipo;
 function poseEnemigo(q,z){
   const t=especie(q,z);
   if(t==='zombis')return z.estado;
   if(t==='meteoritos')return z.estado==='impacto'?'meteoritoImpacto':'meteorito';
+  if(M.espacial(t))return t+(z.estado==='impacto'?'Impacto':'');
   return t+({zombi:'',impacto:'Impacto',mordida:'Mordida'})[z.estado];
 }
 function iniciarOleada(q,m){
@@ -23,7 +24,7 @@ function mostrarHorda(q,m){
   const grupo=$('.horda');
   grupo.dataset.cantidad=m.frente.length;
   grupo.innerHTML=m.frente.map(z=>{
-    const t=especie(q,z),alto=t==='meteoritos'?408:['alien','momia'].includes(t)?600:450;
+    const t=especie(q,z),alto=t==='chatarra'?253:t==='meteoritos'?408:['alien','momia'].includes(t)?600:450;
     return `<div class="enemigo" data-z="${z.indice}" data-especie="${t}">
       <canvas width="450" height="${alto}" data-dibujo="${poseEnemigo(q,z)}" aria-label="${pluralEnemigo({tipo:t})}"></canvas>
       <b class="valor">${formulaCorta(q.retos[z.indice])}</b></div>`;
@@ -43,7 +44,7 @@ function caerZombi(q,m,z,acierto){
   const el=$('.enemigo[data-z="'+z.indice+'"]');
   pintarSprite(el.querySelector('canvas'),poseEnemigo(q,z));
   el.classList.add(acierto?'acertado':'muerde');
-  if(q.tipo==='meteoritos')reaccionNave(el,acierto);
+  if(M.espacial(q.tipo))reaccionNave(el,acierto);
   else if(acierto){
     const arma=$('.arma'),destello=$('.destello');
     const area=$('.zona').getBoundingClientRect(),b=el.getBoundingClientRect();
@@ -59,7 +60,7 @@ function caerZombi(q,m,z,acierto){
     animar($('.zona'),[{boxShadow:'inset 0 0 36px 12px #ec3359'},{boxShadow:'inset 0 0 0 0 transparent'}],590);
   }
   m.i++;
-  alDarle(q,m,acierto,q.tipo==='meteoritos'?'Choque':especie(q,z)==='momia'?'Ataque':'Mordida',q.retos[z.indice]);
+  alDarle(q,m,acierto,M.espacial(q.tipo)?'Choque':especie(q,z)==='momia'?'Ataque':'Mordida',q.retos[z.indice]);
   $('.datosAccion>b').textContent=pluralEnemigo(q)+' '+m.i+'/'+q.meta;
   // Si muerde uno, conserva las cifras que aún pueden acertar a otro.
   if(acierto||!vivos(q,m).length)limpiarCifras(m);
@@ -88,7 +89,7 @@ function apuntarZombi(q,m,n){
   }
 }
 function situarEnemigo(el,z,n,u,t){
-  if(el.dataset.especie==='meteoritos')return situarMeteorito(el,z,n,u,t);
+  if(M.espacial(el.dataset.especie))return situarMeteorito(el,z,n,u,t);
   const centro=n===1?50:n===2?[26,74][z.lugar]:[17,50,83][z.lugar];
   const ancho=n===1?31+89*u:n===2?34+42*u:27+24*u;
   const max=n===1?117+262*u:n===2?135+199*u:120+158*u;

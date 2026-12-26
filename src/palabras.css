@@ -1,0 +1,67 @@
+/* Adivinanzas y números en letras */
+.cuentaMQ{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,14px);margin:16px auto 4px;font-size:25px}
+.cuentaMQ input{width:clamp(51px,14vw,78px);font-size:24px;height:51px}
+.cuentaMQ strong{color:#433290}
+.resolverPareja{width:min(100%,370px)}
+.juego .ultimo.avisoFallo{color:#8f3623;background:#fff0e6}
+.enigmaMQ{color:#f6f2ff;background:radial-gradient(ellipse at top,#5b469e,transparent 92%),#2b255d;border-radius:23px;width:min(475px,100%);margin:0 auto 17px;padding:22px 9px;box-shadow:0 4px #190e41,inset 0 0 0 1px #332461;position:relative}
+.enigmaMQ small{font-size:13px;letter-spacing:.13em;color:#e6dcff}
+.enigmaMQ p{line-height:1.3;font-size:16px}
+.enigmaMQ p b{color:#ffd14d}
+.misterioMQ{margin:19px auto;display:flex;justify-content:center;align-items:center;font-size:clamp(24px,5.8vw,32px);gap:clamp(6px,1.9vw,12px)}
+.misterioMQ>div{display:flex;gap:4px}
+.misterioMQ span,.misterioMQ strong{background:#ffffff17;display:grid;place-items:center;min-width:clamp(35px,11.3vw,58px);height:clamp(48px,14.5vw,68px);border-radius:11px;color:#ffe685;box-shadow:inset 0 0 0 2px #c7bdf14a;font-weight:900}
+.misterioMQ strong{font-size:1.2em;background:#5df0d1;color:#152954;padding:0 12px;box-shadow:0 4px #229398}
+.cifrasMQ,.ordenMQ,.pieOrbita{display:flex;gap:10px;align-items:center;justify-content:center}
+.cifrasMQ .piezaMQ{background:#f2edff;box-shadow:0 4px #b8a5fe;border:2px solid #d2c4ff;color:#4922ab;font-size:28px;min-width:44px;width:15%;max-width:64px;aspect-ratio:1/1.15;border-radius:14px}
+.cifrasMQ .conectada{opacity:.36;box-shadow:none;translate:0 3px}
+.ordenMQ{margin:17px auto 2px}
+.limpiarMQ{padding:8px 11px;gap:5px;font-size:14px;color:#483383;background:#f4f0ff;border-radius:12px}
+.cosmosMQ,.numeroOrbita{width:min(100%,475px);border-radius:24px;margin:auto;background:
+ radial-gradient(ellipse,#fff9 1px,transparent 1.4px) 15px 11px/57px 61px,
+ radial-gradient(ellipse,#8af4fb 1px,transparent 1.3px) 29px 37px/117px 101px,
+ radial-gradient(ellipse at 20% 12%,#394e9d,#201849 72%);padding:14px 8px}
+.palabraMQ{display:flex;justify-content:center;gap:2px;margin-bottom:10px}
+.palabraMQ b{height:31px;min-width:0;width:min(8%,25px);display:grid;place-items:center;font-size:clamp(14px,4.4vw,20px);background:#ffffff16;color:#fff;border-radius:5px;border-bottom:3px solid #b1e6ff}
+.orbitaMQ{position:relative;margin:auto;width:min(96%,335px,42svh);aspect-ratio:1;user-select:none;touch-action:none}
+.orbitaMQ svg{width:100%;height:100%;position:absolute;inset:0;filter:drop-shadow(0 0 4px #89fff788)}
+.orbitaMQ .piezaMQ{position:absolute;border-radius:50%;aspect-ratio:1;translate:-50% -50%;background:#fbf8ff;color:#292063;box-shadow:0 3px #ada9e3,inset 0 0 0 3px #e4e3ff;font-size:clamp(18px,6vw,25px);font-weight:900;touch-action:none;transition:background .16s}
+.orbitaMQ .conectada{background:#7cf3de;box-shadow:0 3px #117c8c,inset 0 0 0 2px #cafffd}
+.orbitaMQ .puntaMQ{background:#ffd456;box-shadow:0 3px #ae673a}
+.planetaMQ{position:absolute;width:29%;aspect-ratio:1;inset:35.5%;border-radius:50%;background:radial-gradient(circle at 32% 24%,#ffe587,#ff8957 38%,#c84a81 76%);rotate:-22deg;box-shadow:inset -.25em -.45em #7a287969,0 0 17px #f695ae47;opacity:.84;pointer-events:none}
+.planetaMQ:before{content:'';position:absolute;inset:33% -32%;border:6px solid #f9c66e;border-top-color:transparent;border-radius:50%;box-shadow:0 3px #b96989}
+.cosmosMQ:has(.conectada) .planetaMQ{opacity:.2}
+.cosmosMQ .limpiarMQ{background:#ffffff15;color:#f7f6fe}
+.cosmosMQ .ordenMQ{margin-top:10px}
+.pieOrbita{margin-top:14px}
+.pieOrbita button{font-size:16px;padding-inline:14px}
+.numeroOrbita{color:white;padding:28px 12px;margin-bottom:19px}
+.numeroOrbita strong{font-size:clamp(21px,6vw,32px);color:#79fee0;display:block;margin-top:10px;overflow-wrap:anywhere}
+/* Panel iluminado y teclado de las 27 letras. */
+.concursoMQ{max-width:574px;margin:13px auto 0;container-type:inline-size}
+.puntosPanel{display:flex;justify-content:space-between;gap:6px;align-items:center;color:#534974;font-size:15px;margin-bottom:10px}
+.puntosPanel b{background:#e1f5ff;color:#175686;padding:5px 12px;border-radius:20px}
+.puntosPanel b:last-child{background:#f8e5ff;color:#8a3399}
+.panelLetras{min-height:132px;background:radial-gradient(ellipse at top,#17649d,#08285c);box-shadow:inset 0 0 0 4px #0b1b5a,inset 0 0 0 6px #88e4fb,0 4px #0d1952;display:flex;align-items:center;align-content:center;justify-content:center;gap:6px 2.8cqw;flex-wrap:wrap;border-radius:18px;padding:19px 10px}
+.vocabloMQ{display:flex;gap:2px;justify-content:center}
+.vocabloMQ b{color:#1c2453;font-size:clamp(13px,4.3cqw,22px);width:min(5.45cqw,27px);height:min(7.1cqw,36px);font-weight:900;border-radius:3px;background:#fffeeb;box-shadow:0 2px #a6afd4;display:grid;place-items:center;animation:giraCasilla .3s ease-out}
+.vocabloMQ .tapadaMQ{background:linear-gradient(135deg,#63c7f5,#2586d4);box-shadow:inset 0 0 0 1px #8cd8ff77,0 2px #092063;animation:none}
+@keyframes giraCasilla{from{transform:perspective(90px) rotateY(85deg)}}
+.vozNova{color:#534c7b;font-size:15px;line-height:1.27;min-height:43px;display:grid;align-items:center;padding:8px 0 2px}
+.letrasPanel{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px 5px;margin:6px auto 0;max-width:443px}
+.letrasPanel button{height:clamp(35px,11cqw,42px);border-radius:9px;font-size:19px;font-weight:900;background:#ede8ff;color:#443191;box-shadow:0 3px #c0b4ed}
+.letrasPanel .usadaMQ{background:#ccf4e8;box-shadow:0 2px #9bdccc;color:#198572}
+.letrasPanel .ausenteMQ{background:#eff0f7;box-shadow:0 2px #d0d3e1;color:#737697;text-decoration:line-through}
+@container(max-width:340px){
+ .panelLetras{gap:6px 9px;padding:16px 9px}
+ .puntosPanel{font-size:14px}
+ .letrasPanel{gap:6px 3px}
+ .letrasPanel button{font-size:16px}
+ .puntosPanel b{padding:5px 8px}
+ .cuentaMQ{gap:6px}
+ .cuentaMQ input{height:45px}
+}
+@media(max-width:360px){
+  .pieOrbita button{padding-inline:10px;font-size:14px}
+  .enigmaMQ p{font-size:14px}
+}

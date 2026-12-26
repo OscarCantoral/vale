@@ -1,0 +1,94 @@
+/* Actividades de las tablas 10 y 11. */
+.matrizGrande{gap:2px}
+.matrizGrande>*{font-size:clamp(11px,3vw,16px);padding:0;min-width:0;letter-spacing:-.04em}
+.teclasBate:has(button:nth-child(11)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,430px);margin-inline:auto}
+.teclasBate:has(button:nth-child(11)) button{width:100%}
+.rueda:has(b:nth-of-type(10)) b{font-size:clamp(18px,6.2cqw,26px)}
+.cursoMQ{margin:12px auto 18px;display:flex;align-items:center;justify-content:space-between;max-width:430px;gap:18px;color:#494877;font-size:15px}
+.cursoMQ>div{background:#eeeafc;border-radius:15px;height:8px;flex:1}
+.cursoMQ i,.nivelRaspa i{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,#6152e8,#9370f9)}
+.campoMQ{width:79px;min-width:0;text-align:center;font:inherit;font-size:23px;padding:4px;height:45px;border:2px solid #acb5d6;border-radius:11px;background:white;color:#36217a;outline-offset:1px}
+.campoMQ:focus{background:#fff9e9;border-color:#efb329;outline:2px solid #fff0bd}
+.examenMQ,.notaMQ{width:min(100%,492px);margin:13px auto 0}
+.bandaExamen{background:#414890;color:white;display:flex;border-radius:17px 17px 0 0;align-items:center;justify-content:space-between;padding:11px 18px}
+.bandaExamen span{display:flex;gap:9px;align-items:center}
+.hechosMQ{background:#ffffff20;padding:3px 10px;border-radius:10px}
+.hojaExamen{border:1px solid #ced5ef;background:linear-gradient(90deg,transparent 40px,#fdbcc8 40px 42px,transparent 42px),#fffef9;border-radius:0 0 15px 15px;overflow:hidden;box-shadow:0 5px #eef0fa}
+.hojaExamen header{display:flex;justify-content:space-between;color:#434772;font-size:16px;padding:13px 16px 9px 53px;gap:8px;text-align:left}
+.hojaExamen header span{white-space:nowrap;color:#696e8b}
+.hojaExamen label{display:grid;grid-template-columns:40px 1fr 1fr;align-items:center;padding:6px 0;gap:0;border-top:1px solid #d4e3f6;margin:0;text-align:center;font-size:22px;color:#29406a}
+.hojaExamen label small{font-size:15px;color:#777397}
+.hojaExamen input{justify-self:center;border-color:#c4d2eb}
+.pieHoja{font-size:14px;color:#52547d;border-top:1px solid #d4e3f6;padding:12px 9px 12px 50px;text-align:left}
+.navExamen{margin:19px auto 4px;display:flex;gap:10px}
+.navExamen button{padding:10px 14px}
+.navExamen .primario{flex:1}
+.selloNota{display:inline-block;font-size:19px;padding:0px 16px;font-weight:900;border:3px solid;border-radius:17px;color:#047964;transform:rotate(-6deg);margin:0 auto 16px}
+.selloNota strong{font-size:40px}
+.rojaMQ .selloNota{color:#c12547}
+.notaMQ .hablaDoc{margin-top:15px;background:#dff8f0;--claro:#dff8f0}
+.notaMQ .alarmaDoc{background:#ffebde}
+.repasoMQ{text-align:left;color:#175349;margin:19px auto 0}
+.repasoMQ h3{color:#383262;font-size:17px;margin-bottom:6px}
+.repasoMQ>div{display:grid;grid-template-columns:28px 1fr auto;align-items:center;padding:7px 10px;font-size:16px;border-radius:9px;margin-top:4px;background:#e6faf3}
+.repasoMQ>div.malMQ{background:#fff0f3;color:#b32240}
+.repasoMQ small{font-size:14px}
+/* Cartilla con cubierta que se desgasta bajo el puntero. */
+.boletoMQ{position:relative;width:min(100%,415px);margin:20px auto 27px;padding:18px 7% 16px;background:
+  radial-gradient(circle at 37% -16%,#fffbba,#ffc951 40%,#f8972d 100%);border-radius:21px;border:3px solid #f48924;box-shadow:0 6px #b34f17,0 14px 18px #8236191a;color:#482087;transform:rotate(-1deg);user-select:none}
+.boletoMQ:before,.boletoMQ:after{content:'';position:absolute;background:white;width:19px;height:24px;top:47%;border-radius:50%}
+.boletoMQ:before{left:-12px}.boletoMQ:after{right:-12px}
+.boletoMQ header{font-size:clamp(17px,4.9vw,27px);font-weight:900;text-shadow:1px 2px white;letter-spacing:-.04em;-webkit-text-stroke:.5px}
+.boletoMQ header span{color:#ef4665}
+.boletoMQ footer{display:flex;align-items:center;justify-content:space-between;gap:13px;font-size:13px}
+.boletoMQ footer i{flex:1;height:18px;background:repeating-linear-gradient(90deg,#523672 0 1px,transparent 1px 3px,#523672 3px 6px,transparent 6px 7px,#523672 7px 9px,transparent 9px 13px)}
+.plataMQ{width:100%;aspect-ratio:540/166;position:relative;border-radius:11px;overflow:hidden;box-shadow:0 0 0 4px #61368c,0 5px 0 #ffecaa;margin:18px auto 20px;background:#fffbeb}
+.plataMQ>div,.plataMQ canvas{position:absolute;inset:0;width:100%;height:100%}
+.plataMQ>div{display:grid;place-content:center;font-size:clamp(26px,8vw,42px);font-weight:900}
+.plataMQ canvas{cursor:grab;touch-action:none}
+.plataMQ canvas:active{cursor:grabbing}
+.descubierto .plataMQ>div{animation:premioBoleto .33s ease-out}
+@keyframes premioBoleto{from{scale:.8;opacity:.4}}
+.raspando p{font-size:16px;color:var(--tenue)}
+.nivelRaspa{width:min(245px,95%);margin:10px auto 18px;height:7px;border-radius:14px;background:#e5e2f5}
+.nivelRaspa i{width:0}
+/* Regalos, lazos y luces dibujados con formas y gradientes. */
+.invierno{margin:15px auto 0;position:relative;overflow:hidden;width:min(100%,550px);border-radius:24px;padding:49px 12px 20px;color:white;background:radial-gradient(ellipse at 40% 112%,#418c91,transparent 69%),linear-gradient(#19214d,#194163)}
+.invierno:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.47;background:radial-gradient(ellipse,#d8f2ff 1.3px,transparent 1.6px) 13px 10px/53px 42px,radial-gradient(ellipse,#d8edff 1px,transparent 1.3px) 7px 24px/34px 57px;animation:nieveMQ 12s linear infinite}
+@keyframes nieveMQ{to{background-position:13px 304px,7px 366px}}
+.invierno h2,.invierno p,.invierno small{position:relative}
+.invierno h2{font-size:26px;color:#fff2c7}
+.invierno p,.invierno small{font-size:15px;color:#d6e8ff}
+.guirnalda{position:absolute;top:-32px;left:0;width:100%;height:52px;border-bottom:3px solid #10193a;border-radius:50%;display:flex;align-items:end;justify-content:space-evenly}
+.guirnalda i{width:12px;height:19px;transform:translateY(15px);border-radius:60%;background:currentColor;color:#ffca38;box-shadow:0 0 10px,0 -4px #1e1640;animation:brillaMQ 1.2s calc(var(--i)*-.23s) infinite alternate}
+.guirnalda i:nth-child(3n+2){color:#fa698a}
+.guirnalda i:nth-child(3n){color:#75f3d9}
+@keyframes brillaMQ{to{opacity:.65}}
+.estanteMQ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px auto 16px;max-width:370px}
+.estanteMQ:has(button:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 6px;max-width:470px}
+.regaloMQ{background:#ffffff0f;border:1px solid #ffffff38;padding:7px 2px 9px;flex-direction:column;gap:8px;font-size:14px;transition:background .18s}
+.regaloMQ:not(:disabled):hover{background:#95e9e338}
+.regaloMQ:disabled{opacity:.54}
+.cajaFiesta{font-size:clamp(12px,3.3vw,20px);display:inline-block;width:4.8em;height:4.8em;position:relative;--papel:#ef4a62;--lazo:#ffce44;filter:drop-shadow(0 5px 0 #12153c55)}
+.colorCaja1{--papel:#00ab9f;--lazo:#ffebac}.colorCaja2{--papel:#885ce0;--lazo:#fcb2dc}
+.colorCaja3{--papel:#fab336;--lazo:#cd335e}.colorCaja4{--papel:#228be1;--lazo:#FFF}.colorCaja5{--papel:#ff6f45;--lazo:#fff196}
+.cajaFiesta i,.cajaFiesta b{position:absolute;border-radius:.2em;bottom:0;left:7%;width:86%;height:62%;background:linear-gradient(90deg,transparent 39%,var(--lazo) 39% 61%,transparent 61%),radial-gradient(circle,#ffffff69 .08em,transparent .09em) 0 0/.74em .76em,var(--papel);box-shadow:inset -.32em -.24em #2c074323,inset 0 .31em #2c074333}
+.cajaFiesta b{bottom:54%;height:24%;left:0;width:100%;box-shadow:inset -.29em -.18em #2c074322;transition:transform .22s}
+.cajaFiesta u:before,.cajaFiesta u:after{content:'';position:absolute;left:49%;bottom:85%;width:22%;height:55%;border:.25em solid var(--lazo);border-radius:60% 60% 60% 0;transform:rotate(-24deg);transform-origin:10% 90%}
+.cajaFiesta u:after{transform:scaleX(-1) rotate(-24deg)}
+.regaloMQ:not(:disabled):hover b{transform:translateY(-10%)}
+.saltaTapa .cajaFiesta b{animation:levantarMQ .55s ease-out forwards}
+@keyframes levantarMQ{to{translate:12% -170%;rotate:30deg;opacity:0}}
+.cajaAbierta{padding-top:14px}
+.cajaAbierta .cajaFiesta{font-size:14px;margin:10px 0}
+.cajaAbierta .cajaFiesta b{transform:translate(20%,-84%) rotate(13deg)}
+.tarjetaRegalo{background:#fff9ef;color:#c02847;font-size:clamp(30px,7vw,40px);font-weight:900;position:relative;border-radius:16px;width:min(280px,92%);margin:16px auto 0;padding:10px 6px;box-shadow:0 4px #eed8ac;transform:rotate(-2deg)}
+@media(max-width:420px){
+  .juego:is(.estudiante,.paquetes,.raspa,.rieles,.orbita,.frase,.enigmas) .cabJuego h1{font-size:22px}
+  .estanteMQ:has(button:nth-child(5)) .regaloMQ{font-size:12px}
+  .hojaExamen header{font-size:14px}
+  .hojaExamen label{font-size:19px}
+  .navExamen button{font-size:14px}
+  .matrizGrande>*{font-size:clamp(10px,2.8vw,13px);border-width:1px}
+  .matrizGrande .casilla{border-width:1px}
+}

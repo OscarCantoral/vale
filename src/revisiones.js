@@ -108,7 +108,7 @@ function controlInforme(q,m,a,v){
     }else{
       const previo=m.marcas[j]??'';
       if(v===-1)m.marcas[j]=previo.slice(0,-1)||null;
-      else m.marcas[j]=(previo==='0'||previo.length===2?'':previo)+String(v);
+      else m.marcas[j]=(previo==='0'||previo.length===(q.maximo>9?3:2)?'':previo)+String(v);
     }
     document.querySelectorAll('.totalNoel').forEach((b,i)=>{
       b.setAttribute('aria-pressed',String(m.seleccion===i));
