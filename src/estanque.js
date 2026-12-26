@@ -25,16 +25,19 @@ function fondoEstanque(){
     <g transform="translate(481 328)">${flor}</g><g transform="translate(251 334) scale(.65)">${flor}</g>
     <g transform="translate(387 231) scale(.5)"><ellipse rx="67" ry="12" fill="#80c94d"/>${flor}</g></svg>`;
 }
+function insectosVisibles(q,m,lugares){
+  return m.insectos.map((k,i)=>k==null?'':`<div class="objetivoSapo" data-insecto="${k}" style="left:${lugares[i][0]}%;top:${lugares[i][1]}%;--demora:-${i*1.24}s">
+        <b>${formulaCorta(q.retos[k])}</b>
+        <div class="voladorMQ"><div class="bichoMQ ${q.bichos[k]}" role="img" aria-label="${q.bichos[k]}"><i></i><i></i><i></i><em></em></div></div>
+      </div>`).join('');
+}
 function estanque(q,m){
   const tres=m.insectos.length===3;
   const lugares=tres?[[49,23],[81,24],[72,61]]:[[51,24],[77,54]];
   return `${vidasMision(q,m,'Capturas')}
     <div class="charcaMQ">
       ${fondoEstanque()}
-      ${m.insectos.map((k,i)=>k==null?'':`<div class="objetivoSapo" data-insecto="${k}" style="left:${lugares[i][0]}%;top:${lugares[i][1]}%;--demora:-${i*1.24}s">
-        <b>${formulaCorta(q.retos[k])}</b>
-        <div class="voladorMQ"><div class="bichoMQ ${q.bichos[k]}" role="img" aria-label="${q.bichos[k]}"><i></i><i></i><i></i><em></em></div></div>
-      </div>`).join('')}
+      ${insectosVisibles(q,m,lugares)}
       <div class="lenguaMQ"></div><canvas width="440" height="383" class="sapoMQ" aria-label="Sapo"></canvas>
     </div>
     ${entrada(false,'Resuelve cualquier insecto',s.borrador,'Atrapar')}`;
@@ -43,14 +46,27 @@ function capturar(q,m,n){
   const indice=m.insectos.findIndex(k=>k!=null&&M.producto(q.retos[k])===n);
   if(indice<0){
     m.vidas--;m.errores++;tocar(false);
-    if(!m.vidas)return finalSapo(q,m,false,false);
+    if(!m.vidas)return finalInsectos(q,m,false,false);
     s.borrador='';actualizarJuego();
     mensaje('Ese resultado no está en pantalla. ¡Otra vez!');
     animar($('.saludMQ'),[{scale:1},{scale:1.22},{scale:1}],340);return;
   }
   const k=m.insectos[indice],grupo=$('[data-insecto="'+k+'"]'),presa=grupo.querySelector('.voladorMQ');
-  const rana=$('.sapoMQ'),lengua=$('.lenguaMQ'),campo=$('.charcaMQ');
   presa.style.animationPlayState='paused';grupo.querySelector('b').style.opacity='0';
+  if(q.tipo==='plagas')rociarBicho(presa);
+  else lanzarLengua(presa);
+  tocar();premio(presa,6);
+  despues(655,()=>{
+    m.i++;m.bien++;
+    m.ultima=(q.tipo==='sapo'?'¡Ñam! ':'¡Fuera! ')+M.formula(q.retos[k]);
+    const siguiente=m.i+m.insectos.length-1;
+    m.insectos[indice]=siguiente<q.meta?siguiente:null;
+    if(m.i===q.meta)return finalInsectos(q,m,true,false);
+    actualizarJuego();
+  });
+}
+function lanzarLengua(presa){
+  const rana=$('.sapoMQ'),lengua=$('.lenguaMQ'),campo=$('.charcaMQ');
   const a=rana.getBoundingClientRect(),b=presa.getBoundingClientRect(),c=campo.getBoundingClientRect();
   // Boca abierta del dibujo de 1100 × 957. La base queda oculta bajo la mandíbula.
   const x=a.left+a.width*.926,y=a.top+a.height*.38;
@@ -60,19 +76,11 @@ function capturar(q,m,n){
   pintarSprite(rana,'sapoCome');
   animar(lengua,[{scale:'0 1'},{scale:'1 1',offset:.41},{scale:'1 1',offset:.53},{scale:'0 1'}],610,0,'ease-in-out');
   animar(presa,[{translate:'0 0'},{translate:(-dx)+'px '+(-dy)+'px',scale:.48}],302,300,'ease-in');
-  tocar();premio(presa,6);
-  despues(655,()=>{
-    m.i++;m.bien++;
-    m.ultima='¡Ñam! '+M.formula(q.retos[k]);
-    const siguiente=m.i+m.insectos.length-1;
-    m.insectos[indice]=siguiente<q.meta?siguiente:null;
-    if(m.i===q.meta)return finalSapo(q,m,true,false);
-    actualizarJuego();
-  });
 }
-function finalSapo(q,m,gana,agotado){
+function finalInsectos(q,m,gana,agotado){
   const p=m.insectos.find(k=>k!=null);
   if(!gana&&p!=null)m.revisar.push(M.formula(q.retos[p]));
+  if(q.tipo==='plagas')return finPlagas(q,m,gana,agotado);
   const campo=$('.charcaMQ');
   campo.classList.add('finCharca');
   $('#mensaje').textContent='';

@@ -1,6 +1,6 @@
 /* El número escrito apunta a uno de los enemigos activos. Los aciertos
    y las mordidas tienen animaciones independientes del resto de la oleada. */
-const pluralEnemigo=q=>({zombis:'Zombis',alien:'Aliens',vampiro:'Vampiros',lobo:'Lobos',momia:'Momias',mezcla:'Monstruos',meteoritos:'Meteoritos',ovnis:'Ovnis',chatarra:'Satélites',aranas:'Arañas'})[q.tipo];
+const pluralEnemigo=q=>({mutante:'Mutantes',zombis:'Zombis',alien:'Aliens',vampiro:'Vampiros',lobo:'Lobos',momia:'Momias',mezcla:'Monstruos',meteoritos:'Meteoritos',ovnis:'Ovnis',chatarra:'Satélites',aranas:'Arañas'})[q.tipo];
 const especie=(q,z)=>q.tipo==='mezcla'?q.especies[z.indice]:q.tipo;
 function poseEnemigo(q,z){
   const t=especie(q,z);
@@ -24,7 +24,7 @@ function mostrarHorda(q,m){
   const grupo=$('.horda');
   grupo.dataset.cantidad=m.frente.length;
   grupo.innerHTML=m.frente.map(z=>{
-    const t=especie(q,z),alto=t==='chatarra'?253:t==='meteoritos'?408:['alien','momia'].includes(t)?600:450;
+    const t=especie(q,z),alto=t==='mutante'?600:t==='chatarra'?253:t==='meteoritos'?408:['alien','momia'].includes(t)?600:450;
     return `<div class="enemigo" data-z="${z.indice}" data-especie="${t}">
       <canvas width="450" height="${alto}" data-dibujo="${poseEnemigo(q,z)}" aria-label="${pluralEnemigo({tipo:t})}"></canvas>
       <b class="valor">${formulaCorta(q.retos[z.indice])}</b></div>`;

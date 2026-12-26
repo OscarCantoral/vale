@@ -43,7 +43,7 @@ function auto(color){
 }
 function paisaje(tipo){
   if(M.espacial(tipo))return paisajeNuevo('meteoritos');
-  if(['lobo','momia','mezcla','aranas'].includes(tipo))return paisajeNuevo(tipo);
+  if(['lobo','momia','mezcla','aranas','mutante'].includes(tipo))return paisajeNuevo(tipo);
   if(tipo==='alien'||tipo==='vampiro')return fondoInvasion(tipo);
   const noche=['zombis','canon','baile'].includes(tipo);
   const edificios=tipo==='avion'||tipo==='zombis';
@@ -67,12 +67,12 @@ const fuentesPNG={}/* @sprites */;
 const sprites={},pedidos=new Set();
 function cargarSprites(tipo){
   const poses=t=>t==='zombis'?['zombi','impacto','mordida']:[t,t+'Impacto',t+'Mordida'];
-  const nombres=tipo==='tortugas'?['tortuga0','tortuga1','tortuga2','tortuga3']:
+  const nombres=tipo==='patos'?['pato0','pato1','pato2','pato3']:tipo==='guardia'?['grito0','grito1','grito2']:tipo==='cuarto'?['asomo']:tipo==='tortugas'?['tortuga0','tortuga1','tortuga2','tortuga3']:
     tipo==='caracoles'?['caracol0','caracol1']:
     tipo==='sapo'?['sapoQuieto','sapoCome','sapoFeliz','sapoTriste']:
     tipo==='ovnis'||tipo==='chatarra'?['cabina',tipo,tipo+'Impacto']:
     tipo==='rieles'?['rielA','rielB','rielA0','rielA1','rielB0','rielB1']:tipo==='meteoritos'?['cabina','meteorito','meteoritoImpacto']:
-    tipo==='veterinaria'?['canela','manchas','misha'].flatMap(t=>[t,t+'Feliz',t+'Mal']):
+    tipo==='veterinaria'?actual().pacientes.map(p=>p.nombre).flatMap(t=>[t,t+'Feliz',t+'Mal']):
     M.esHorda(tipo)?['pistola',...(tipo==='mezcla'?M.monstruos:[tipo]).flatMap(poses)]:
     tipo==='bateo'?['bateria','contacto','remate']:
     ['listo','balon','centro','saltaIzq','tapaIzq','saltaDer','tapaDer','caeIzq','guardaIzq','caeDer','guardaDer'];
@@ -104,14 +104,15 @@ function cargarSprites(tipo){
       // En el fotograma del golpe, las líneas de velocidad atraviesan
       // el uniforme. Protege el blanco de la cintura al buscar el fondo.
       const bateando=nombre==='contacto';
-      const umbral=/^manchas/.test(nombre)?243:221;
+      const azul=nombre.startsWith('tobi');
+      const umbral=/^(manchas|pato|kiwi|copito|nube)/.test(nombre)?244:221;
       function borde(i){
         const k=i*4;
         if(bateando&&i>=588*w&&i<707*w){
           const x=i%w,y=Math.floor(i/w);
           if(x>265+(y-588)*.14&&x<447+(y-588)*1.07)return;
         }
-        if(px[k+3]&&px[k]>umbral&&px[k+1]>umbral&&px[k+2]>umbral){px[k+3]=0;cola[ultimo++]=i}
+        if(px[k+3]&&(azul?px[k+2]-px[k]>20&&px[k+1]>106:px[k]>umbral&&px[k+1]>umbral&&px[k+2]>umbral)){px[k+3]=0;cola[ultimo++]=i}
       }
       for(let x=0;x<w;x++){borde(x);borde(w*(h-1)+x)}
       for(let y=0;y<h;y++){borde(w*y);borde(w*y+w-1)}
@@ -129,7 +130,7 @@ function cargarSprites(tipo){
       }
       ctx.putImageData(datos,0,0);
       // Conserva en memoria una textura adecuada al tamaño máximo de pantalla.
-      if(Math.max(w,h)>700){
+      if(!nombre.startsWith('pato')&&Math.max(w,h)>700){
         const textura=document.createElement('canvas'),r=700/Math.max(w,h);
         textura.width=Math.round(w*r);textura.height=Math.round(h*r);
         const tr=textura.getContext('2d');tr.imageSmoothingQuality='high';

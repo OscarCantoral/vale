@@ -4,7 +4,7 @@ function paisajeNuevo(tipo){
     const x=(i*183+21)%607,y=(i*53+6)%231;
     return `<circle cx="${x}" cy="${y}" r="${i%11?.96:2.1}" opacity="${.23+i%7*.11}"/>`;
   }).join('');
-  const entorno={lobo:bosqueLunar,aranas:cavernaMQ,momia:valleDelSol,mezcla:portal,meteoritos:espacioExterior}[tipo]();
+  const entorno={mutante:vertederoMQ,lobo:bosqueLunar,aranas:cavernaMQ,momia:valleDelSol,mezcla:portal,meteoritos:espacioExterior}[tipo]();
   return dibujo('600 350',`<g fill="#fff">${cielo}</g>${entorno}`,'paisaje').replace('<svg ','<svg preserveAspectRatio="none" ');
 }
 function bosqueLunar(){
@@ -124,4 +124,24 @@ function cavernaMQ(){
     <path fill="#19342e" d="M143 350L286 212H320L374 350Z"/>
     <g opacity=".68">${red}</g><g transform="translate(600 0) scale(-.86 .9)" opacity=".64">${red}</g>
     <g fill="#cbff77" class="luciernagas">${M.rango(26).map(i=>`<circle cx="${(37+137*i)%600}" cy="${98+(i*71)%162}" r="${1+i%3}"/>`).join('')}</g>`;
+}
+function vertederoMQ(){
+  const tanque=(x,y,escala)=>`<g transform="translate(${x} ${y}) scale(${escala})">
+    <rect x="-25" y="-63" width="50" height="63" fill="#687342" stroke="#162c39" stroke-width="4"/>
+    <path d="M-24 -54H24V-9H-24Z" fill="#f5ca43"/><path d="M-27 -62H27M-27 -7H27" stroke="#283644" stroke-width="6"/>
+    <g transform="translate(0 -32)" fill="#25333a"><circle r="4"/>
+    ${[0,120,240].map(a=>`<path d="M-9-15A18 18 0 0 1 9-15L3-5A6 6 0 0 0-3-5Z" transform="rotate(${a})"/>`).join('')}</g>
+    <path d="M-24 -66Q-7 -72 4 -67T25 -65V-49Q23 -45 20 -49V-58Q16 -55 13 -58V-54Q8 -51 8 -61H-24Z" fill="#b9fa3f"/></g>`;
+  return `<defs><linearGradient id="brumaResiduos" x2="0" y2="1"><stop stop-color="#173955"/><stop offset=".71" stop-color="#b4e592"/><stop offset="1" stop-color="#539e65"/></linearGradient></defs>
+    <rect width="600" height="350" fill="url(#brumaResiduos)"/>
+    <circle cx="297" cy="128" r="68" fill="#e6ffb1" opacity=".5"/>
+    ${[41,181,415,522].map((x,i)=>`<g transform="translate(${x} ${i%2?46:10})">
+      <path d="M15 53Q58 40 41 10T133-20" stroke="#c4e49b" stroke-width="29" fill="none" opacity=".24"/>
+      <path d="M-17 206Q6 114 0 53H43Q35 118 63 206Z" fill="#386470"/>
+      <path d="M-1 62H44M0 84H43" stroke="#e7d573" stroke-width="9"/></g>`).join('')}
+    <path d="M0 174 87 146V174L156 147V179L236 148V205H368V173H480V136H600V314H0Z" fill="#224653"/>
+    <path d="M0 191H240M408 196H600" stroke="#e1e881" stroke-width="8" stroke-dasharray="8 9"/>
+    <path d="M0 222H600V350H0Z" fill="#285052"/><path d="M0 245Q99 222 196 255T382 260T600 268V350H0Z" fill="#518653"/>
+    <path d="M0 313Q69 285 162 313T327 326T600 311V350H0Z" fill="#9edc43"/>
+    ${tanque(50,262,1.13)}${tanque(103,244,.75)}${tanque(560,284,1.4)}${tanque(478,251,.85)}`;
 }

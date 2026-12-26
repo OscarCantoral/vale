@@ -1,0 +1,109 @@
+/* Visor nocturno. Los controles quedan fuera de los huecos de la oficina. */
+.panel:has(.guardia),.panel:has(.cuarto){padding:clamp(12px,2vw,20px)}
+.marcoNoche{isolation:isolate;background:#000;position:relative;overflow:hidden}
+.lienzoNoche{display:block;width:100%;height:auto}
+.esperaNoche,.finalNoche{position:absolute;inset:0;display:grid;place-items:center;color:white;overflow:hidden;background:#030308}
+.marcoNoche [hidden]{display:none}
+.consolaNoche{background:#11131f;border-radius:20px;overflow:hidden;color:#edf5ff;box-shadow:0 4px #060914;max-width:720px;margin:auto;container-type:inline-size}
+.barraGuardia,.pistaGuardia,.pilaGuardia,.teclasGuardia,.mandoMQ label,.cuentasCuarto{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.barraGuardia{padding:8px 14px;font-size:clamp(14px,3.7cqw,19px);background:linear-gradient(#242a40,#17192a);font-variant-numeric:tabular-nums}
+.relojGuardia{color:#fff;font-weight:900;text-shadow:0 0 8px #d3eaff69}
+.visitasMQ{color:#c4ccea}
+.visitasMQ:before{content:"Visitas · "}
+.pilaGuardia{color:#73f6bc}
+.pilaGuardia i{display:block;width:29px;height:15px;border-radius:3px;border:1.5px solid currentColor;margin-right:3px;padding:2px;position:relative}
+.pilaGuardia em{display:block;height:100%;background:currentColor}
+.pilaGuardia i:after{content:"";position:absolute;height:5px;top:3px;right:-4px;background:currentColor;width:3px}
+.pilaGuardia.baja{color:#ff9f84}
+.avanzaVisita{background:#3c4267;height:5px}
+.avanzaVisita i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#70f4d5,#ffdc76 65%,#ff745e)}
+.pistaGuardia{padding:8px 12px;font-size:clamp(14px,3.8cqw,18px);font-weight:900;text-align:left;line-height:1.14;color:#ffe4a0}
+.pistaGuardia time{letter-spacing:.04em;font-variant-numeric:tabular-nums;font-weight:bold;white-space:nowrap}
+.pistaGuardia.peligro{color:#ff8e87}
+.mandosMQ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:3px 11px}
+.mandoMQ{border-radius:14px;background:#22283e;border:2px solid #3d4868;padding:9px 12px;min-width:0}
+.mandoMQ.riesgo{border-color:#ffcb63;box-shadow:inset 0 1px 18px #ffba421c}
+.mandoMQ.cerrada{border-color:#64ddb2}
+.mandoMQ label{font-size:clamp(13px,3.9cqw,18px);line-height:1.15}
+.mandoMQ label span{white-space:nowrap;font-size:clamp(14px,4.5cqw,22px);font-variant-numeric:tabular-nums;color:#fff}
+.teclasGuardia{margin:9px 0 6px}
+.teclasGuardia input,.teclasGuardia button{min-height:44px;padding:4px;border:0;border-radius:10px}
+.teclasGuardia input{flex:1;width:0;min-width:0;text-align:center;background:white;font-family:inherit;font-weight:900;font-size:clamp(18px,5cqw,23px);color:#191f3e}
+.teclasGuardia input:focus{outline:3px solid #ffc248;outline-offset:0}
+.teclasGuardia button{width:52%;background:#6be1c0;color:#0e353a;font-size:clamp(13px,4.4cqw,18px);font-weight:900;box-shadow:0 3px #167261}
+.cerrada .teclasGuardia button{background:#ffce77;color:#432903;box-shadow:0 3px #a56a19}
+.mandoMQ small{display:block;color:#cbd5f4;font-size:clamp(11px,3.6cqw,15px);line-height:1.2;text-align:center}
+.cerrada small{color:#ffe2ad}
+.avisoGuardia{padding:6px 10px;min-height:35px;line-height:1.2;font-size:clamp(13px,3.8cqw,16px);color:#e1ebff}
+.alba{font-size:clamp(38px,12cqw,75px);font-weight:900;background:radial-gradient(circle at 50% 104%,#ffe37d,#e77660 43%,#6446b7 80%,#302356);text-shadow:0 3px 0 #5d384a7a;animation:subeSolMQ 1.05s ease-out both}
+@keyframes subeSolMQ{from{opacity:.2;letter-spacing:-.1em}to{opacity:1;letter-spacing:.04em}}
+.finalNoche.sobresalto{display:flex;align-items:flex-end;justify-content:center;background:transparent}
+.saltaMQ{display:block;position:relative;max-width:none;animation:saltoNocheMQ 1.46s cubic-bezier(.2,.84,.35,1) both;transform-origin:50% 53%}
+.robotMQ{height:103%;width:auto}
+.pelusaMQ{height:84%;width:auto}
+@keyframes saltoNocheMQ{
+  0%{transform:translateY(43%) scale(.47)}
+  40%{transform:translateY(4%) scale(1.12)}
+  56%{transform:translateY(0) scale(1.24) rotate(-3deg)}
+  80%{transform:translateY(3%) scale(1.38) rotate(2deg)}
+  100%{transform:translateY(5%) scale(1.48)}
+}
+.reducido .saltaMQ{animation:none;transform:none}
+.cuartoMQ{width:min(100%,600px);margin:auto;container-type:inline-size}
+.cuartoMQ .marcoNoche{border-radius:17px 17px 0 0}
+.cuartoMQ .pistaGuardia{background:#1b2041;color:#f5efff;border-radius:0 0 14px 14px;min-height:38px}
+.cuartoMQ .pistaGuardia.peligro{color:#ffb38c}
+.cuentasCuarto{justify-content:center;margin:9px auto 4px;max-width:320px}
+.cuentasCuarto i{height:9px;flex:1;max-width:44px;border-radius:7px;background:#e3e1f6}
+.cuentasCuarto .lista{background:#11bc9a}
+.cuentasCuarto b{font-size:15px;white-space:nowrap;color:#5d567c}
+.preguntaNoche{font-size:clamp(24px,6cqw,32px);color:#43259c;font-weight:900;line-height:1.2}
+.cuarto #resolver{margin-top:7px}
+.defenderMQ{width:min(100%,494px);margin:12px auto 5px;min-height:44px}
+.bloqueadaMQ:disabled{font-size:16px;background:#eeeefa;color:#555478;opacity:1}
+.defensaLista{font-size:21px;color:#127563;margin:16px auto 2px}
+@container(max-width:480px){
+  .mandoMQ{padding:8px 6px 7px}
+  .mandosMQ{gap:6px;padding:0 6px}
+  .teclasGuardia{gap:5px}
+  .mandoMQ label{flex-direction:column;gap:3px}
+  .mandoMQ label span{font-size:19px}
+  .mandoMQ small{min-height:2.4em;display:grid;align-items:center}
+  .pistaGuardia{padding:9px 10px}
+  .barraGuardia{padding:8px 10px}
+}
+@media (max-height:900px) and (min-width:680px){
+  body:has(.lienzoNoche) #barra{height:62px}
+  .escenario:has(.lienzoNoche) .estado{display:flex;align-items:center;gap:22px;margin:4px 4px 11px}
+  .escenario:has(.lienzoNoche) .filaEstado{gap:22px}
+  .escenario:has(.lienzoNoche) .pasos{flex:1;margin-top:0}
+  .escenario:has(.lienzoNoche) .lugar b{font-size:17px}
+  .consolaNoche{max-width:clamp(450px,calc(180svh - 785px),720px)}
+  .cuartoMQ{max-width:clamp(415px,calc(168svh - 782px),600px)}
+  .panel:has(.lienzoNoche){padding-block:12px}
+  .cuarto .cabJuego,.guardia .cabJuego{margin-bottom:6px}
+  .cuarto .cabJuego h1,.guardia .cabJuego h1{font-size:25px}
+  .cuarto .marchaMQ{margin-bottom:6px}
+  .cuarto #resolver label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cuarto .ultimo:not(:empty){margin-top:8px;padding-block:4px}
+  .cuarto .defensaLista{margin-top:8px}
+  .cuarto .mensaje:not(:empty){margin-top:7px}
+  .cuarto .defenderMQ{margin-top:8px}
+}
+@media (max-width:460px){.guardia .cabJuego h1,.cuarto .cabJuego h1{font-size:20px}}
+.audioNoche{display:block;font-size:14px;line-height:1.35;color:#763856;margin:12px auto;max-width:420px}
+.listaCuentas{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;font-size:clamp(13px,3.2cqw,18px)}
+.listaCuentas b{background:#161a2e;color:#bbbfd8;border-radius:8px;padding:3px 6px;white-space:nowrap}
+.listaCuentas .resuelta{color:#7ae1be}
+.listaCuentas .enCurso{color:#102738;background:#fff3cc}
+@container(max-width:515px){
+ .listaCuentas{flex-direction:column;gap:2px;font-size:16px;margin:4px 0}
+ .listaCuentas b{width:100%;padding:1px 2px}
+ .mandoMQ:has(.listaCuentas) label{flex-direction:row}
+ .mandoMQ:has(.listaCuentas) label span{font-size:12px}
+}
+@media(min-width:680px) and (max-height:830px){
+ .consolaNoche:has(.listaCuentas){max-width:clamp(520px,calc(170svh - 690px),660px)}
+ .consolaNoche:has(.listaCuentas) .mandoMQ{padding:6px 8px}
+ .consolaNoche:has(.listaCuentas) .listaCuentas{margin-top:2px;font-size:15px}
+}

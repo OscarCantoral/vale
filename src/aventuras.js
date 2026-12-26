@@ -1,7 +1,13 @@
 /* Actividades de práctica. La partida conserva los datos y las marcas, nunca el DOM. */
 function prepararAventura(q,m){
   if(q.vidas)m.vidas=q.vidas;
-  if(q.tipo==='sapo')m.insectos=M.rango(Math.min(q.meta,dificultad(q)===0?2:3));
+  if(M.nocturno(q.tipo)||q.tipo==='patos')m.t=0;
+  if(q.tipo==='guardia'){
+    Object.assign(m,{puertas:[false,false],carga:100,escrito:['',''],aviso:'',avisoT:0});
+    M.iniciarGuardia(q,m);
+  }
+  if(q.tipo==='panaderia')Object.assign(m,{cocina:false,bolsa:null});
+  if(q.tipo==='sapo'||q.tipo==='plagas')m.insectos=M.rango(Math.min(q.meta,dificultad(q)===0?2:3));
   Object.assign(m,{usadas:[],campos:[],fase:0,fallos:0,terminadas:[],rayas:[],caja:null,sub:0,
     respuestas:Array(q.meta).fill(''),hoja:0,seleccionados:[],bot:0,ganadas:0,dichas:[],historial:[],equipo:null});
 }
@@ -10,10 +16,13 @@ function estadoRonda(q,m,nombre){
 }
 function vistaAventura(q,m){
   return ({estudiante:examenAlumno,raspa:cartilla,paquetes:arbolRegalos,rieles:panelRieles,tortugas:panelRieles,caracoles:panelRieles,
-    sapo:estanque,bomba:panelMaleta,rescate:torreReal,
+    barcos:panelRieles,carritos:panelRieles,panaderia:panelPan,patos:panelPatos,
+    sapo:estanque,bomba:panelMaleta,rescate:torreReal,guardia:panelGuardia,cuarto:panelCuarto,benito:panelBenito,plagas:panelPlagas,
     enigmas:vistaEnigma,orbita:vistaOrbita,frase:vistaPanel})[q.tipo](q,m);
 }
 function montarAventura(q,m){
+  if(q.tipo==='patos')montarPatos(q,m);
+  if(M.nocturno(q.tipo))montarNoche(q,m);
   if(q.tipo==='raspa'&&!m.fase)prepararRaspa(m);
   if(M.esCarrera(q.tipo))montarRieles(q,m);
   if(q.tipo==='sapo')pintarSprite($('.sapoMQ'),'sapoQuieto');
@@ -26,7 +35,9 @@ function montarAventura(q,m){
   }
 }
 function controlAventura(q,m,a,v){
+  if(q.tipo==='panaderia')return accionPan(q,m,a,v);
   if(q.tipo==='estudiante')return accionExamen(q,m,a,v);
+  if(q.tipo==='cuarto'&&a==='defenderMQ')return defenderCuarto(q,m);
   if(q.tipo==='bomba'&&a==='cortarMQ')return cortarCable(q,m,v);
   if(M.esCarrera(q.tipo))return controlRieles(q,m,a,v);
   if(q.tipo==='paquetes'&&a==='abrirCaja'&&m.caja===null&&!m.terminadas.includes(v)){
@@ -38,7 +49,11 @@ function controlAventura(q,m,a,v){
   if(['enigmas','orbita','frase'].includes(q.tipo))return controlPalabras(q,m,a,v);
 }
 function resolverAventura(q,m,n){
-  if(q.tipo==='sapo')return capturar(q,m,n);
+  if(q.tipo==='sapo'||q.tipo==='plagas')return capturar(q,m,n);
+  if(q.tipo==='patos')return dispararPato(q,m,n);
+  if(q.tipo==='cuarto')return responderCuarto(q,m,n);
+  if(q.tipo==='benito')return responderBenito(q,m,n);
+  if(q.tipo==='guardia')return;
   if(q.tipo==='rescate')return romperBloque(q,m,n);
   if(M.esCarrera(q.tipo))return impulsar(q,m,n);
   if(q.tipo==='raspa'&&!m.fase||q.tipo==='paquetes'&&m.caja===null)return;

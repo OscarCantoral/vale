@@ -4,6 +4,7 @@ const escuadras=[
   {nombre:'Rayo Andino',img:'rielB',via:'Vía de abajo'}
 ];
 function elegirCuadrilla(q){
+  if(juguete(q))return elegirJuguete(q);
   if(q.tipo!=='rieles')return elegirAnimal(q);
   return `<p class="consigna">Elige tu equipo</p><div class="escuadras">
   ${escuadras.map(({nombre,img,via},i)=>boton('equipoMQ',`<span class="viaEquipo">${via}</span>
@@ -35,6 +36,7 @@ function fondoValle(){
    </svg>`;
 }
 function recorridoRieles(m,q){
+  if(juguete(q))return pistaJuguete(q,m);
   if(q.tipo!=='rieles')return pistaAnimal(q,m);
   return `<div class="campoRiel">
    ${fondoValle()}
@@ -59,7 +61,7 @@ function panelRieles(q,m){
   </div>`;
 }
 function montarRieles(q,m){
-  cargarSprites(q.tipo);
+  if(!juguete(q))cargarSprites(q.tipo);
   if(m.equipo===null){
     for(const c of document.querySelectorAll('.grupoRiel canvas'))pintarSprite(c,c.dataset.dibujo);
   }else{
@@ -105,7 +107,7 @@ function avanzarRieles(q,m,dt){
   if(m.t>=0){
     const trayecto=m.t/(q.duracion*(s.repaso?1.6:1));
     m.rival=Math.min(100,100*trayecto+Math.sin(trayecto*10*Math.PI)*.62);
-    const avance=Math.min(m.reserva,dt*(9+15*m.ritmo));
+    const avance=Math.min(m.reserva,dt*(9+15*m.ritmo)*(q.impulso??1));
     m.metros+=avance;m.reserva-=avance;m.giro+=avance;
     m.ritmo=Math.max(0,m.ritmo-dt*.5);
   }
@@ -134,13 +136,15 @@ function dibujarRieles(q,m){
     carro.style.translate=(izquierda?dist-100:-dist)+'% 0';
     const pos=sinMovimiento()?0:Math.floor(dist/(izquierda?.95:1.7))%(izquierda?4:2);
     const nombre=equipo.img+pos;
-    if(lienzo.dataset.dibujo!==nombre)pintarSprite(lienzo,nombre);
+    if(!lienzo&&!sinMovimiento())carro.style.setProperty('--rodar',dist*29+'deg');
+    if(lienzo&&lienzo.dataset.dibujo!==nombre)pintarSprite(lienzo,nombre);
     const etiqueta=$('.tableroRiel .via'+i+' b'),pct=Math.floor(dist)+' %';
     if(etiqueta.textContent!==pct)etiqueta.textContent=pct;
   }
 }
 function podioRieles(m,q){
   const id=m.gana?m.equipo:1-m.equipo,gana=equiposDe(q)[id];
+  if(juguete(q))return `<div class="podioMQ via${id}">${miniJuguete(q,id)}<b>${gana.nombre}</b><small>Tu avance · ${Math.floor(m.metros)} %</small></div>`;
   if(q.tipo!=='rieles')return `<div class="podioMQ ganadorAnimal via${id}"><img src="${fuentesPNG[gana.img+'0']}" alt=""><b>${gana.nombre}</b><small>Tu avance · ${Math.floor(m.metros)} %</small></div>`;
   return `<div class="podioMQ"><img src="${fuentesPNG[gana.img]}" alt=""><b>${gana.nombre}</b><small>Tu avance · ${Math.floor(m.metros)} %</small></div>`;
 }

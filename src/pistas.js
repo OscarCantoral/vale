@@ -1,6 +1,8 @@
 /* Dos recorridos con el mismo impulso de las vagonetas. */
 const corredoresMQ={
   rieles:escuadras,
+  barcos:[{nombre:'Brisa'},{nombre:'Coral'}],
+  carritos:[{nombre:'Rayo'},{nombre:'Cometa'}],
   tortugas:[{nombre:'Lima',img:'tortuga'},{nombre:'Coral',img:'tortuga'}],
   caracoles:[{nombre:'Canela',img:'caracol'},{nombre:'Ciruela',img:'caracol'}]
 };

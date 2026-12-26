@@ -1,0 +1,24 @@
+/* La imagen de los desenlaces tiene dos viñetas. Cada resultado muestra una sola. */
+.inicioBenito,.escenaBenito,.desenlaceBenito{position:relative;overflow:hidden;border-radius:18px;background-color:#231420}
+.inicioBenito{max-width:360px;margin:4px auto 14px}
+.tratoMQ{max-width:560px;margin:auto}
+.fotoBenito{display:block;width:100%;height:auto}
+.vozBenito{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,30px);padding:8px;color:#fff5cc;background:#37223c;font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.3}
+.vozBenito b{border-radius:20px;font-size:clamp(13px,3.9vw,16px);background:#ffd891;color:#522438;padding:4px 12px}
+.despedidaMQ{position:absolute;inset:0;display:grid;place-items:center;background:#211a37;color:white;padding:8%;font-size:clamp(18px,4vw,25px);font-weight:800}
+.despedidaMQ span{animation:despedida .38s ease-out both}
+@keyframes despedida{from{opacity:0;transform:translateY(8px)}}
+.despedidaMQ[hidden],.selloLimpio[hidden],.plagasMQ .objetivoSapo[hidden]{display:none}
+.desenlaceBenito{width:100%;max-width:500px;aspect-ratio:2.06;margin:14px auto;background-size:100% auto;background-repeat:no-repeat;background-position:center top}
+.desenlaceBenito.cenaVacia{background-position:center bottom}
+.guisoMQ{line-height:1.55;font-size:clamp(16px,4.5vw,20px);margin-bottom:12px}
+.guisoMQ strong{font-size:1.1em}
+.plagasMQ{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:min(600px,100%);margin:0 auto;aspect-ratio:1.8;min-height:220px;border-radius:18px;background:#a3d3d0}
+.plagasMQ .objetivoSapo{z-index:1;gap:6px}
+.plagasMQ .objetivoSapo b{box-shadow:0 3px #834129,0 4px 6px #18152b40}
+.pulverizadorMQ{position:absolute;width:26%;height:auto;bottom:-2%;left:0;z-index:3}
+.rocioMQ{position:absolute;transform-origin:0 50%;pointer-events:none;z-index:2;height:1px}
+.rocioMQ i{position:absolute;opacity:0;width:clamp(5px,1.6cqw,10px);aspect-ratio:1;top:0;border-radius:50%;background:#efffff;box-shadow:0 0 0 1px #3dafe4,0 0 6px 2px #e2ffff}
+.selloLimpio{position:absolute;z-index:4;top:40%;left:50%;translate:-50% -50%;color:white;border:3px solid #fff9d9;border-radius:16px;padding:10px 16px;white-space:nowrap;font-size:clamp(17px,6cqw,30px);font-weight:900;background:#153559;box-shadow:0 4px 0 #20334866;transform:rotate(-5deg)}
+@media(max-height:760px) and (min-width:650px){.tratoMQ{max-width:468px}.inicioBenito{max-width:290px}}
+

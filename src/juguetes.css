@@ -1,0 +1,10 @@
+.grupoRiel .miniJuguete{display:block;width:82%;margin:9% auto}
+.podioMQ .miniJuguete{width:min(46%,196px)}
+.pistaJuguetes .carroMQ{width:21.5%}
+.pistaJuguetes .miniJuguete{display:block;width:100%}
+.pistaJuguetes .carrilMQ{bottom:41%}
+.pistaJuguetes .carrilMQ.via1{bottom:6%}
+.pistaJuguetes .metaRiel{top:27%}
+.pistaJuguetes .aroJuguete{transform-origin:center;transform-box:fill-box;transform:rotate(var(--rodar,0deg))}
+.barcos .pistaJuguetes .carroMQ:before{content:"";position:absolute;bottom:1%;width:60%;left:-32%;height:10%;border-block:2px solid #c7fdff;border-radius:50%;z-index:-1}
+

@@ -12,9 +12,11 @@ const Motor = (() => {
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const monstruos=['zombis','alien','vampiro','lobo','momia'];
   const espacial=tipo=>['meteoritos','ovnis','chatarra'].includes(tipo);
-  const esHorda=tipo=>monstruos.includes(tipo)||tipo==='mezcla'||tipo==='aranas'||espacial(tipo);
-  const esCarrera=t=>['rieles','tortugas','caracoles'].includes(t);
-  const estreno=['tortugas','caracoles','sapo','bomba','rescate','ovnis','chatarra','aranas'];
+  const esHorda=tipo=>monstruos.includes(tipo)||tipo==='mezcla'||tipo==='aranas'||tipo==='mutante'||espacial(tipo);
+  const esCarrera=t=>['rieles','tortugas','caracoles','barcos','carritos'].includes(t);
+  const estreno=['panaderia','mutante','barcos','carritos','patos'];
+  const mascotas=['canela','manchas','misha','copito','tobi','nube','kiwi'];
+  const nocturno=t=>t==='guardia'||t==='cuarto';
   const nuevos={
     avion:['Vuelo entre nubes','✈️',[5,8,12],'Mantén ↑ o ↓ para volar hacia la nube correcta del grupo más cercano. A veces buscas el producto y otras veces la operación. También puedes deslizar el dedo sobre el cielo.'],
     cesta:['Canasta de números','🏀',[5,8,12],'Mantén ← o → o desliza el dedo para atrapar la pelota correcta del grupo más cercano. Una pelota equivocada o dejar pasar la correcta cuesta una vida.'],
@@ -55,7 +57,7 @@ const Motor = (() => {
     estudiante:['Hoy doy examen','✏️',[5,10,20],'Resuelve cada operación. Puedes revisar y cambiar tus respuestas antes de entregar. Tu nota es sobre 20. Si sacas menos de 15, mamá va a querer hablar contigo.'],
     enigmas:['El factor secreto','🔍',[4,8,15],'Busca dos factores de una cifra. Si hay un número prohibido, evítalo. Cuando veas fichas, usa cada cifra una vez para formar la operación completa. El orden de los factores es libre.'],
     orbita:['Órbita de letras','🪐',[3,6,10],'Toca las letras o desliza el dedo para formar el nombre de un número. Usa todas las letras, sin espacios ni tildes. Después, busca dos factores que den ese número.'],
-    frase:['El panel secreto','🔤',[1,3,6],'Destapa la frase eligiendo letras. Si una letra no aparece o te equivocas al resolver, le toca a Nova. Escribe solo los tres números de la operación. Gana más de la mitad de los paneles.'],
+    frase:['El panel secreto','🔤',[1,3,6],'Tú y Nova juegan por turnos. Elige una letra o intenta resolver el panel con los tres números. Cada letra revela todas sus apariciones. Cuantas más letras se vean, más probable es que Nova resuelva el panel. ¡Gana más paneles que Nova!'],
     raspa:['Raspa y resuelve','🎟️',[3,7,13],'Frota la zona plateada con el dedo o el ratón. Descubre la multiplicación y escribe el resultado para pasar a la siguiente cartilla.'],
     paquetes:['Regalos de Navidad','🎁',[2,4,6],'Elige un regalo y ábrelo. Cada caja esconde entre 1 y 10 operaciones. Resuélvelas para abrir el siguiente regalo.'],
     rieles:['A toda máquina','🛤️',[5,8,12],'Elige equipo y compite hasta la meta de la derecha. Cada acierto impulsa tu vagoneta. Si tardas en responder, perderás velocidad. ¡Llega antes que tu rival!'],
@@ -66,9 +68,18 @@ const Motor = (() => {
     rescate:['¡Salva al rey!','👑',[4,6,8],'Resuelve el bloque iluminado bajo los pies del rey para que baje un piso. Cada fallo acerca la trampa. ¡Llévalo hasta la puerta antes de que lo alcance!'],
     ovnis:['Ataque de ovnis','🛸',[7,14,20],'¡Una flota extraterrestre se acerca! Escribe el resultado de cualquier ovni para disparar los láseres antes del choque.'],
     chatarra:['Chatarra espacial','🛰️',[7,14,20],'Los satélites rotos giran hacia tu nave. Calcula sus productos para destruirlos. Puedes empezar por el que prefieras.'],
-    aranas:['Arañas mutantes','🕷️',[7,14,20],'¡Arañas gigantes en la cueva! Resuelve las operaciones en cualquier orden. Cada acierto elimina una araña y cada mordida cuesta una vida.']
+    aranas:['Arañas mutantes','🕷️',[7,14,20],'¡Arañas gigantes en la cueva! Resuelve las operaciones en cualquier orden. Cada acierto elimina una araña y cada mordida cuesta una vida.'],
+    guardia:['Turno de medianoche','🔦',[4,7,10],'Vigila las ventanas hasta las 6 a. m. Resuelve todas las cuentas de un monitor en orden para cerrar o abrir su puerta. Si fallas, cambia esa cuenta. Mantén la puerta cerrada hasta que pase el visitante y vuelve a abrirla para ahorrar energía.'],
+    cuarto:['El monstrito nocturno','🌙',[5,8,11],'Ayuda al niño a dormir. Resuelve las multiplicaciones y pulsa la defensa que se ilumina. Cada error o ataque cuesta una vida. ¡Si pierdes todas, el monstrito saltará de frente!'],
+    benito:['Rescata a Benito','🐰',[4,8,12],'Tu tío Jairo ya tiene a Benito en su jaula y te propone un trato. «Si aciertas todas mis preguntas, el conejito se queda contigo. Si fallas una, me lo llevo».'],
+    plagas:['Exterminador de plagas','🪰',[5,9,14],'¡Hay bichos en la cocina! Escribe el producto de cualquier insecto para apuntar y hacerlo desaparecer. Tienes tres vidas para dejar la cocina impecable.'],
+    panaderia:['La panadería','🥖',[3,5,7],'Mira los precios y el dinero que ofrece cada cliente. Ve a la cocina, toma una bolsa y toca el cajón una vez por unidad. Vuelve al mostrador para entregar. ¡Atiende bien a más de la mitad de los clientes!'],
+    mutante:['Mutantes radiactivos','☢️',[7,14,20],'¡Hay mutantes entre los residuos radiactivos! Escribe el resultado de cualquiera de ellos para disparar antes de que te alcance.'],
+    barcos:['Regata de juguete','⛵',[5,8,12],'Elige tu barquito y llévalo hasta la meta. Cada acierto le da un impulso. Responde varias veces seguidas para mantener la velocidad.'],
+    carritos:['Carrera de carritos','🏎️',[5,8,12],'Elige un carrito y corre hasta la bandera a cuadros. Resuelve las multiplicaciones para acelerar y adelantar al rival.'],
+    patos:['Patos al vuelo','🦆',[6,12,20],'Resuelve la multiplicación y pulsa Disparar antes de que el pato escape. Cada ronda es más rápida. Por cada pato que se escape pierdes una vida. ¡Termina las rondas con al menos una vida!']
   };
-  const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos','ovnis','chatarra','aranas'];
+  const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos','ovnis','chatarra','aranas','mutante'];
   const juegosFinales=[4,6,9];
   const demoras={
     avion:[8,6.5,5],cesta:[8,6.5,5],carrera:[7.8,6.2,4.8],salto:[5.8,4.7,3.8],
@@ -204,7 +215,7 @@ const Motor = (() => {
     const numeros=rango(max-1,2);
     const dosis=g.minimoFactor===1?[1,...numeros]:numeros;
     const pesos=g.prioridad?barajar([...barajar(numeros.filter(k=>k>=g.prioridad)),...barajar(numeros.filter(k=>k<g.prioridad))].slice(0,3)):barajar(numeros);
-    g.pacientes=['canela','manchas','misha'].map((nombre,j)=>({
+    g.pacientes=barajar(mascotas).slice(0,3).map((nombre,j)=>({
       nombre,peso:pesos[j],dosis:barajar(dosis).slice(0,g.medicinas).map(b=>({a:pesos[j],b}))
     }));
     return 15+3*g.medicinas*(d===1?27:16);
@@ -317,7 +328,7 @@ const Motor = (() => {
     return {marcas:marcas.slice(),fallos,total};
   }
   // Reglas que comparten el selector libre, la ronda final y Dinámico.
-  const aventuras=['estudiante','enigmas','orbita','frase','raspa','paquetes','rieles','tortugas','caracoles','sapo','bomba','rescate'];
+  const aventuras=['estudiante','enigmas','orbita','frase','raspa','paquetes','rieles','tortugas','caracoles','sapo','bomba','rescate','guardia','cuarto','benito','plagas','panaderia','barcos','carritos','patos'];
   const sinEspacios=s=>normalizar(s).toUpperCase().replaceAll(' ','');
   function parejasDe(n,min,max){
     const lista=[];
@@ -373,27 +384,67 @@ const Motor = (() => {
     ][modelo]).toUpperCase();
   }
   const mascara=(frase,dichas)=>[...frase].map(c=>c===' '||dichas.includes(c)?c:'_').join('');
-  function juegaNova(g,p,d,dichas,errores){
-    // Nova solo ve la longitud de las palabras y las letras que ya se han dicho.
-    const vista=mascara(p.frase,dichas),posibles=[];
-    for(let a=g.minimoFactor;a<=g.maximo;a++)for(let b=g.minimoFactor;b<=g.maximo;b++){
-      const frase=fraseDe({a,b},p.modelo);
-      if(mascara(frase,dichas)===vista)posibles.push({a,b,frase});
-    }
-    const candidata=posibles[0];
-    const deducida=candidata&&posibles.every(k=>k.a===candidata.a&&k.b===candidata.b);
-    if(deducida&&errores>=[5,4,3][d])return {resuelve:true};
-    const letrasLibres=[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].filter(x=>!dichas.includes(x));
-    if(!letrasLibres.length)return {resuelve:true};
-    const puntos=c=>posibles.reduce((s,r)=>s+Number(r.frase.includes(c)),0);
-    const mejores=barajar(letrasLibres).map(c=>({c,p:puntos(c)})).sort((a,b)=>b.p-a.p);
-    return {letra:Math.random()<[.22,.62,.97][d]?mejores[0].c:elegir(letrasLibres)};
+  // Cuenta posiciones reveladas, incluidas las repeticiones, sin contar espacios.
+  function estadoPanel(frase,dichas){
+    const letras=[...frase].filter(c=>c!==' ');
+    const avance=Math.floor(100*letras.filter(c=>dichas.includes(c)).length/letras.length);
+    const probabilidad=avance>=99?90:avance>=90?50:avance>=80?35:avance>=70?20:
+      avance>=60?10:avance>=50?5:avance>=40?2:0;
+    return {avance,probabilidad};
+  }
+  function juegaNova(p,dichas,tirada=Math.random()){
+    const {probabilidad}=estadoPanel(p.frase,dichas);
+    if(tirada<probabilidad/100)return {resuelve:true};
+    const libres=[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].filter(c=>!dichas.includes(c));
+    const frecuentes=libres.filter(c=>'AEOSRNITULCDPM'.includes(c));
+    return {letra:libres.length?elegir(frecuentes.length&&Math.random()<.74?frecuentes:libres):null};
+  }
+  function plazoPato(q,i){
+    return q.plazo-Math.floor(i/q.porRonda)*.55;
   }
   function generarAventura(g,d,max){
     const {tipo,meta:n,prioridad}=g;
     g.aventura=true;g.maximo=max;g.minimoFactor??=2;
     const serie=k=>grupo(max,k,prioridad);
-    if(tipo==='sapo'){
+    if(tipo==='guardia'){
+      // Las dos entradas alternan por parejas. No se repite un personaje hasta ver a los tres.
+      const visitante=bolsa([0,1,2]);
+      const lados=rango(Math.ceil(n/2)).flatMap(()=>barajar([0,1]));
+      g.visitas=rango(n).map(i=>({lado:lados[i],actor:visitante()}));
+      g.cuota=d+1;
+      g.retos=serie((n*4+4)*g.cuota);
+      g.plazo=[12,14,16][d];g.bateria=[106,99,92][d];g.tregua=[6,7,8][d];
+      return 0;
+    }
+    if(tipo==='panaderia'){
+      // Cada artículo tiene un precio fijo durante la partida.
+      g.precios=[[2,3,4],[2,3,6,4,5],[2,4,8,6,7,9]][d].slice();
+      if(max===11)g.precios=[2,5,11,7,8,10];
+      const articulo=bolsa(rango(g.precios.length)),cantidad=bolsa(rango(max-1,2));
+      g.retos=rango(n).map(i=>{
+        const item=articulo();
+        return {item,a:g.precios[item],b:cantidad(),cliente:i};
+      });
+      return n*(d===1?40:30);
+    }
+    if(tipo==='patos'){
+      g.vidas=3;g.porRonda=d+2;g.plazo=[12,9,7][d];
+      g.retos=serie(n);
+      const color=bolsa([0,1,2,3]);
+      g.bandada=rango(n).map(()=>({color:color(),rumbo:azar(0,1),altura:azar(0,2)}));
+      return 0;
+    }
+    if(tipo==='cuarto'){
+      g.vidas=[5,4,3][d];g.cuota=[2,4,6][d];g.plazo=[32,42,42][d];
+      g.rincones=rango(n).map(bolsa([0,1,2,3]));
+      g.retos=serie(n*g.cuota);
+      return 0;
+    }
+    if(tipo==='benito'){
+      g.retos=serie(n);
+      return [0,130,108][d];
+    }
+    if(tipo==='sapo'||tipo==='plagas'){
       g.vidas=3;
       // Al acertar se captura un insecto, sin tener que apuntar ni distinguir productos iguales.
       g.retos=cartas(max,n,prioridad);
@@ -434,6 +485,7 @@ const Motor = (() => {
     g.retos=serie(n);
     if(esCarrera(tipo)){
       g.duracion=[65,58,49][d];
+      g.impulso=[1.18,1,.86][d];
       return 0; // El rival marca el tiempo a partir de la salida.
     }
     return 14+n*(tipo==='raspa'?(d===1?32:21):(d===1?28:17));
@@ -690,8 +742,8 @@ const Motor = (() => {
     const sacarJuego=bolsa(juegos);
     // Se suman diez preguntas y dos juegos al sorteo original por partida.
     const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
-    // Avanzado recibe 10 + 5 ejercicios y 4 + 5 juegos adicionales tras el reparto.
-    const preguntasExtra=15, juegosExtra=9;
+    // Las ampliaciones se suman después de repartir los tramos para no alterar los dos primeros.
+    const preguntasExtra=15+2, juegosExtra=9+6;
     largos[2]+=preguntasExtra+juegosExtra;
     juegosEnRuta[2]+=juegosExtra;
     return niveles.map((nivel,d)=>{
@@ -766,7 +818,53 @@ const Motor = (() => {
     etapas.push({tabla:null,retos});
     return etapas;
   }
-  return {estreno,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  // Una respuesta nunca cambia el otro monitor. No se reutiliza el mismo producto al sustituirlo.
+  function cuentaPuerta(q,m,lado){
+    return q.retos[m.paneles[lado][m.resueltas[lado]]];
+  }
+  function renovarCuenta(q,m,lado,i){
+    const vistas=new Set(m.paneles.flat().map(k=>producto(q.retos[k])));
+    // Los dos monitores usan la misma baraja. No repetir la cuenta recién corregida.
+    for(let j=0;j<q.retos.length;j++){
+      const k=m.proxima;
+      m.proxima=(k+1)%q.retos.length;
+      if(!vistas.has(producto(q.retos[k]))){
+        m.paneles[lado][i]=k;
+        return;
+      }
+    }
+  }
+  function iniciarGuardia(q,m){
+    if(m.paneles)return;
+    q.cuota??=1;
+    m.resueltas=[0,0];
+    m.paneles=m.pantallas?m.pantallas.map(k=>[k]):[[],[]];
+    if(!m.pantallas){
+      m.proxima=0;
+      for(let lado=0;lado<2;lado++)for(let j=0;j<q.cuota;j++)renovarCuenta(q,m,lado,j);
+    }
+  }
+  function moverPuerta(q,m,lado,valor){
+    const ok=producto(cuentaPuerta(q,m,lado))===valor;
+    if(!ok)renovarCuenta(q,m,lado,m.resueltas[lado]);
+    else if(++m.resueltas[lado]===q.cuota){
+      m.puertas[lado]=!m.puertas[lado];
+      m.resueltas[lado]=0;
+      for(let i=0;i<q.cuota;i++)renovarCuenta(q,m,lado,i);
+    }
+    return ok;
+  }
+  function relojGuardia(q,m,dt){
+    const consumo=Number(m.puertas[0])+Number(m.puertas[1]);
+    m.carga=Math.max(0,m.carga-dt*100*consumo/q.bateria);
+    m.t+=dt;
+    if(m.carga<=0)return 'apagon';
+    if(m.t<q.plazo)return '';
+    if(!m.puertas[q.visitas[m.i].lado])return 'intruso';
+    m.i++;m.t=-q.tregua;
+    return m.i===q.meta?'amanecer':'bloqueo';
+  }
+  return {mascotas,estadoPanel,plazoPato,iniciarGuardia,cuentaPuerta,estreno,nocturno,moverPuerta,relojGuardia,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;

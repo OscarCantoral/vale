@@ -4,9 +4,9 @@ Abre **index.html** con el navegador del celular o de la computadora. El archivo
 
 ## Probar un juego
 
-En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Encontrarás **Los 8 nuevos** en el primer grupo. Debajo aparecen otros 24. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
+En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Encontrarás **Los 5 nuevos** en el primer grupo. Debajo aparecen otros 36. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
 
-La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que los ocho juegos nuevos participen en el sorteo, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
+La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que los cinco juegos nuevos participen en el sorteo, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
 
 ## Jugar en familia
 
@@ -42,9 +42,9 @@ En la ronda final se mezclan los ejercicios y los minijuegos al azar. Cada minij
 
 ## Dinámico
 
-El planeta rosa con audífonos abre una partida independiente. Cada partida nueva tiene **entre 126 y 156 retos**, con 70 a 85 ejercicios y 56 a 71 minijuegos. Si continúas una partida guardada, conservas el recorrido y tu avance. Las preguntas pendientes de Avanzado ya reciben el tiempo extra.
+El planeta rosa con audífonos abre una partida independiente. Cada partida nueva tiene **entre 134 y 164 retos**, con 72 a 87 ejercicios y 62 a 77 minijuegos. Si continúas una partida guardada, conservas el recorrido y tu avance. Las preguntas pendientes de Avanzado ya reciben el tiempo extra.
 
-Avanzado conserva los **5 ejercicios y 5 minijuegos** adicionales. Por ejemplo, una partida de 144 retos se reparte en 20 fáciles, 40 intermedios y 84 avanzados.
+El tramo **Avanzado de Dinámico** incorpora 6 minijuegos y 2 preguntas adicionales. Por ejemplo, una partida de 152 retos se reparte en 20 fáciles, 40 intermedios y 92 avanzados.
 
 En el último tramo aparecen el 10 y el 11 como factores tanto en los ejercicios como en los minijuegos. El 1 solo puede salir en los minijuegos de ese tramo, salvo en **Completa el cuadro**, que usa filas y columnas del 2 al 11. En **El factor secreto** ambos factores siguen siendo de una cifra. Los tres niveles por tablas y las prácticas individuales mantienen sus rangos habituales.
 
@@ -52,11 +52,11 @@ En el último tramo aparecen el 10 y el 11 como factores tanto en los ejercicios
 | --- | --- | ---: | --- | --- |
 | 1 de 3 | Fácil | 17 a 22 | Del 2 al 4 | Sin límite |
 | 2 de 3 | Intermedio | 34 a 44 | Del 2 al 6, con prioridad para el 5 y el 6 | 30 a 60 s |
-| 3 de 3 | Avanzado | 75 a 90 | Del 2 al 11, con prioridad del 7 al 11 | 5 a 20 s de base y tiempo extra |
+| 3 de 3 | Avanzado | 83 a 98 | Del 2 al 11, con prioridad del 7 al 11 | 5 a 20 s de base y tiempo extra |
 
 Cada tramo intercala los dos tipos de retos desde el inicio, con las tablas en desorden. Antes del segundo y del tercer tramo verás un aviso con los nuevos tiempos. Puedes empezar el tramo o seguir después. El reloj espera a que empieces.
 
-Los 59 minijuegos entran en el sorteo de Dinámico. Se reparten sin repetir hasta agotar el catálogo. Si el recorrido tiene entre 56 y 58 espacios para minijuegos, quedarán fuera entre uno y tres títulos al azar. Puedes jugar cualquiera desde **Minijuegos**.
+Los 68 minijuegos entran en el sorteo de Dinámico. Se reparten sin repetir hasta agotar el catálogo. Si el recorrido tiene entre 62 y 67 espacios para minijuegos, quedarán fuera entre uno y seis títulos al azar. Puedes jugar cualquiera desde **Minijuegos**.
 
 ## Dos formas de descubrir la multiplicación
 
@@ -65,11 +65,49 @@ Los 59 minijuegos entran en el sorteo de Dinámico. Se reparten sin repetir hast
 
 En ambas actividades la multiplicación aparece después de responder. El juego muestra también el resultado, los grupos y la suma para comprobarlo.
 
-## Los 59 minijuegos
+## Los 68 minijuegos
 
 Las cantidades de las tres últimas columnas indican los objetivos de cada partida. La barra amarilla indica cuánto tiempo queda para responder en los juegos por turnos. En las invasiones y en la nave señala cuánto falta para el próximo ataque o choque. Las pistas de movimiento son continuas y el tren pasa una y otra vez.
 
-### Los 8 nuevos
+### Los 5 nuevos
+
+| Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
+| --- | --- | ---: | ---: | ---: |
+| La panadería | Prepara y entrega el pedido de cada cliente en soles. | 3 clientes | 5 clientes | 7 clientes |
+| Mutantes radiactivos | Escribe el resultado de una de las operaciones para disparar al mutante correspondiente. | 7 mutantes | 14 mutantes | 20 mutantes |
+| Regata de juguete | Elige el barquito de uno de los dos niños. Acertar le da impulso. | 5 impulsos | 8 impulsos | 12 impulsos |
+| Carrera de carritos | Elige tu carrito y resuelve las multiplicaciones para adelantar al rival. | 5 impulsos | 8 impulsos | 12 impulsos |
+| Patos al vuelo | Responde antes de que cada pato escape. Cada ronda es más rápida. | 3 rondas de 2 | 4 rondas de 3 | 5 rondas de 4 |
+
+**La panadería.** Consulta el precio por unidad en el mostrador. Si el pan cuesta S/ 2 y el cliente pide S/ 10 de pan, ve a la cocina, toma una bolsa y pulsa cinco veces el cajón del pan. Para corregir el pedido puedes quitar la última pieza o vaciar la bolsa. Vuelve al mostrador y pulsa **Entregar**. Cada cliente reacciona al recibir su bolsa. Para ganar, entrega correctamente más de la mitad de los pedidos.
+
+**Patos al vuelo.** Empiezas con tres vidas. En la primera ronda cada pato tarda 12, 9 o 7 segundos en escapar, según el nivel. Cada ronda reduce el plazo en 0,55 segundos. Escribe el producto y pulsa **Disparar** o Intro. Puedes volver a intentarlo mientras siga en el aire. Cada escape cuesta una vida. Ganas si terminas todas las rondas con alguna vida.
+
+### Turnos de noche, Benito y plagas
+
+| Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
+| --- | --- | ---: | ---: | ---: |
+| Turno de medianoche | Cierra la puerta por la que va a entrar el visitante. Resuelve la nueva serie para abrirla cuando se vaya. | 4 visitas | 7 visitas | 10 visitas |
+| El monstrito nocturno | Termina las cuentas de cada aparición y pulsa la defensa iluminada. | 5 rondas de 2 | 8 rondas de 4 | 11 rondas de 6 |
+| Rescata a Benito | Responde todas las preguntas del tío Jairo sin equivocarte para que Benito se quede contigo. | 4 preguntas | 8 preguntas | 12 preguntas |
+| Exterminador de plagas | Resuelve la multiplicación de cualquiera de los bichos en pantalla. El pulverizador apunta al que elegiste. | 5 insectos | 9 insectos | 14 insectos |
+
+En **Turno de medianoche**, elige el monitor izquierdo o derecho. Responde en orden con Intro o con el botón de ese lado. Para cada apertura o cierre necesitas 1, 2 o 3 aciertos según el nivel. Si fallas, cambia la operación pendiente y conservas las que ya resolviste. Mantén la puerta cerrada al terminar la cuenta regresiva y ábrela cuando pase el visitante.
+
+| Turno hasta las 6 a. m. | Fácil | Intermedio | Avanzado |
+| --- | ---: | ---: | ---: |
+| Segundos por visita | 12 | 14 | 16 |
+| Segundos entre visitas | 6 | 7 | 8 |
+| Duración total del turno en segundos | 66 | 140 | 232 |
+| Segundos que dura la batería con una puerta cerrada | 106 | 99 | 92 |
+
+Las dos puertas cerradas duplican el consumo. Si alguien entra o si se agota la batería, verás el susto en la misma pizzería. En los dos juegos nocturnos, el susto reproduce el archivo **GritoFNAF.mp3**. El sonido de estas dos actividades viene activado y puedes silenciarlo con el altavoz. El navegador recuerda tu elección.
+
+En **El monstrito nocturno**, enciende la linterna si el monstruo aparece por la izquierda. Si se asoma por la puerta o el armario, ciérralos. Si viene por la ventana, corre la cortina. Se abrirá sola. Tienes 32, 42 o 42 segundos por aparición. Si te equivocas o él llega primero, pierdes una vida y conservas los aciertos de la ronda. Al completar las cuentas, se detiene el tiempo hasta que pulses la defensa.
+
+En **Rescata a Benito**, un error o el fin del tiempo termina la partida. En **Exterminador de plagas** pueden aparecer dos insectos en Fácil y hasta tres en los demás niveles. Cada respuesta incorrecta cuesta una vida.
+
+### Carreras, estanque, castillo e invasiones
 
 | Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
 | --- | --- | ---: | ---: | ---: |
@@ -82,11 +120,11 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 | Chatarra espacial | Destruye los restos de satélites que giran hacia la nave. | 7 satélites | 14 satélites | 20 satélites |
 | Arañas mutantes | Elimina las arañas de la cueva resolviendo sus operaciones en cualquier orden. | 7 arañas | 14 arañas | 20 arañas |
 
-**Carreras.** Puedes elegir el carril superior o el inferior. Tu corredor lleva el letrero **TÚ**. Cada acierto lo impulsa y varios aciertos seguidos le dan más velocidad. El rival tarda 65, 58 o 49 segundos según la dificultad.
+**Carreras.** En las carreras de tortugas, caracoles, vagonetas, barquitos y carritos puedes elegir el carril superior o el inferior. Tu corredor lleva el letrero **TÚ**. Cada acierto lo impulsa y varios aciertos seguidos le dan más velocidad. En Fácil cada acierto te lleva más lejos y en Avanzado necesitarás más impulsos. El rival tarda 65, 58 o 49 segundos según la dificultad.
 
 **Estanque.** Empiezas con tres vidas. Verás dos insectos en Fácil y hasta tres en los demás niveles. Sus productos son distintos, así que la respuesta basta para elegir la presa. El sapo termina feliz si los atrapa todos y llora si se queda sin vidas o sin tiempo.
 
-**Maleta.** Un solo error o llegar a cero provoca la explosión. Si completas los cortes, el reloj se detiene en verde durante 2,3 segundos antes del mensaje de felicitación. Hay cuenta regresiva incluso en Fácil. En el repaso de errores puedes practicar sin reloj.
+**Maleta.** Hay cuatro casillas arriba y cuatro abajo. La primera muestra la cuenta y el reloj. Los compartimentos se abren de izquierda a derecha. Cada corte correcto deja visibles los cables sin números y abre el siguiente compartimento. Un solo error o llegar a cero provoca la explosión. Si completas los cortes, el reloj se detiene en verde durante 2,3 segundos antes del mensaje de felicitación. Hay cuenta regresiva incluso en Fácil. En el repaso de errores puedes practicar sin reloj.
 
 **Castillo.** Hay tres vidas. En Fácil la trampa baja con cada error. En Intermedio y Avanzado también avanza con el tiempo. Cada acierto destruye un bloque y deja que el rey baje hacia la puerta.
 
@@ -110,7 +148,13 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 
 **Letras.** Toca o desliza el dedo de letra en letra para formar el número, sin espacios ni tildes. Puedes usar el teclado o pedir una pista. Si te equivocas, toca una letra ya marcada para deshacer desde esa posición. Una vez que aciertes la palabra, escribe cualquier pareja de factores permitida.
 
-**Concurso.** Cada letra revela todas sus apariciones. Si fallas una letra o una operación, juega Nova. Según el nivel, Nova aprovecha mejor las letras visibles y necesita menos fallos tuyos para intentar resolver la frase. Escribe los dos factores y el resultado, por ejemplo, 3 × 4 = 12. Gana quien consiga más paneles. Si empatan en Avanzado, puedes repetir el reto.
+**El panel secreto.** Empiezas tú. Elige una letra o intenta resolver el panel escribiendo los dos factores y el producto. Si la letra está en la frase se pinta de verde y aparecen todas sus repeticiones. Si falta, se pinta de rojo. En ambos casos le toca a Nova. Una solución incorrecta también cede el turno. Nova intenta resolver la frase o escoge una sola letra libre. Gana quien resuelva más paneles.
+
+El porcentaje visible cuenta cada posición de la frase, sin espacios. La probabilidad de que Nova resuelva el panel en su turno se calcula antes de elegir una letra.
+
+| Porcentaje visible | Menos de 40 % | 40–49 % | 50–59 % | 60–69 % | 70–79 % | 80–89 % | 90–98 % | 99–100 % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Acierto de Nova | 0 % | 2 % | 5 % | 10 % | 20 % | 35 % | 50 % | 90 % |
 
 **Raspado.** Frota la zona plateada con el dedo o el ratón. También puedes pulsar **Raspar una franja**. Al destapar suficiente superficie, escribe el resultado de la operación.
 
@@ -168,13 +212,13 @@ En **los penales**, el rol se mantiene durante toda la tanda. Hay una sola respu
 | Las momias del desierto | Resuelve las multiplicaciones de las momias que salen de las pirámides. | 7 | 14 | 20 |
 | Noche de monstruos | Enfréntate a zombis, extraterrestres, vampiros, hombres lobo y momias. | 7 | 14 | 20 |
 | Lluvia de meteoritos | Dispara desde la cabina escribiendo el producto de la roca que se acerca. | 7 | 14 | 20 |
-| Clínica de patitas | Atiende a Canela, Manchas y Misha. Cada paciente recibe la cantidad de medicinas indicada. | 2 por paciente | 5 por paciente | 7 por paciente |
+| Clínica de patitas | Atiende a tres pacientes distintos elegidos al azar. Cada paciente recibe la cantidad de medicinas indicada. | 2 por paciente | 5 por paciente | 7 por paciente |
 | Productos por lados | Completa un producto por cada lado de la figura. | 2 triángulos, 6 respuestas | 2 cuadrados, 8 respuestas | 4 figuras, 14 respuestas |
 | Casillas en juego | Coloca las fichas en las igualdades incompletas. | 2 operaciones, 3 huecos | 4 operaciones, 6 huecos | 6 operaciones, 10 huecos |
 
 **Las oleadas.** En Fácil los objetivos aparecen de uno en uno. En Intermedio aparecen uno o dos y en Avanzado llegan hasta tres juntos. Puedes responder en cualquier orden. Acertar dispara al instante. Un ataque o un choque cuesta una vida. En Noche de monstruos aparecen las cinco especies antes de volver a sortearlas y cada oleada reúne especies distintas.
 
-**Clínica de patitas.** La balanza indica un peso entero en kilos. Multiplica ese peso por las estrellas por kilo del frasco y pulsa **Aplicar**. Las estrellas y las medicinas son inventadas para practicar las tablas. Cada paciente necesita todas sus dosis correctas para sonreír y sobrevivir. Si fallas en una, su tratamiento termina en ese instante. La ficha muestra el cálculo correcto y el reloj se detiene hasta que elijas **Siguiente paciente** o **Ver resumen**. Para ganar debes salvar a los tres.
+**Clínica de patitas.** En cualquier nivel se eligen tres pacientes entre Canela, Manchas, Misha, Copito, Tobi, Nube y Kiwi. La balanza indica un peso entero en kilos. Multiplica ese peso por las estrellas por kilo del frasco y pulsa **Aplicar**. Las estrellas y las medicinas son inventadas para practicar las tablas. Cada paciente necesita todas sus dosis correctas para sonreír y sobrevivir. Si fallas en una, su tratamiento termina en ese instante. La ficha muestra el cálculo correcto y el reloj se detiene hasta que elijas **Siguiente paciente** o **Ver resumen**. Para ganar debes salvar a los tres.
 
 **Productos por lados.** Elige un círculo con «?». Se resaltan los dos números que debes multiplicar. Con 5, 3 y 4, los tres productos son 5 × 3 = 15, 3 × 4 = 12 y 4 × 5 = 20. El cuadrado tiene cuatro respuestas, una por lado, sin diagonales. En Avanzado el orden es triángulo, cuadrado, triángulo y cuadrado. Puedes elegir otro lado en cualquier momento. Confirma cada respuesta con ✓ o Intro.
 
@@ -215,12 +259,14 @@ En celular, usa los botones en pantalla. Para las invasiones, los meteoritos, el
 | Vidas o fallos disponibles | Fácil | Intermedio | Avanzado |
 | --- | ---: | ---: | ---: |
 | Avión, canasta, carrera, dinosaurio, cañón, tren y topos | 7 | 5 | 3 |
-| Invasiones, arañas, meteoritos, ovnis, chatarra y ninja | 9 | 6 | 3 |
+| Invasiones, mutantes, arañas, meteoritos, ovnis, chatarra y ninja | 9 | 6 | 3 |
 | Bateo (strikes) | 7 | 5 | 3 |
 | Arquero y penales | 3 | 3 | 3 |
 | Baile | 13 | 9 | 5 |
+| El monstrito nocturno | 5 | 4 | 3 |
+| El sapo glotón, Exterminador de plagas y Patos al vuelo | 3 | 3 | 3 |
 
-En **A toda máquina**, **Tortugas a la meta** y **Rally de caracoles** el rival marca el límite de tiempo. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
+En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado y Patos al vuelo mide cada vuelo. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
 
 ## Editar el proyecto
 
@@ -254,12 +300,19 @@ En **A toda máquina**, **Tortugas a la meta** y **Rally de caracoles** el rival
 | `src/estanque.js` y `src/estanque.css` | Escenario, insectos, movimiento de la lengua y expresiones del sapo. |
 | `src/maleta.js` y `src/maleta.css` | Cables, cronómetro de la maleta, explosión y apertura de la puerta de la bóveda. |
 | `src/castillo.js` y `src/castillo.css` | Rey, pisos, puerta, llamas, púas y descenso de la trampa. |
-| `src/recursos/` | 44 PNG y 21 WebP. El ovni y su explosión están en `ovnis.png` y `ovnisImpacto.png` con fondo transparente. Las demás poses se recortan al dibujar. |
+| `src/noches.js` y `src/noches.css` | Oficina con dos monitores, batería, puertas, aparición de los visitantes y defensas del dormitorio. |
+| `src/casa.js` y `src/casa.css` | Trato con el tío Jairo, desenlaces de Benito, cocina y pulverizador. |
+| `src/juguetes.js` y `src/juguetes.css` | Corredores de juguete, personajes y circuitos. |
+| `src/panaderia.js` y `src/panaderia.css` | Mostrador, precios, cocina, pedidos y bolsa. |
+| `src/patos.js` y `src/patos.css` | Fotogramas de los patos, vuelos y disparos. |
+| `src/recursos/` | 44 PNG, 57 WebP y GritoFNAF.mp3. El ovni y su explosión están en `ovnis.png` y `ovnisImpacto.png` con fondo transparente. Las demás poses se recortan al dibujar. |
 | `src/base.html` y archivos CSS | Estructura y presentación para celular y computadora. |
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortean de 45 a 60 pares de ejercicio y minijuego. La función `dinamico` incluye 10 ejercicios y 2 minijuegos adicionales en el reparto de `tramosDinamicos`, que traslada la mitad del primer tramo al último. Después añade al último tramo las 10 preguntas y 4 minijuegos de la ampliación anterior más 5 preguntas y 5 minijuegos de esta versión. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
+En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortean de 45 a 60 pares de ejercicio y minijuego. La función `dinamico` incluye 10 ejercicios y 2 minijuegos adicionales en el reparto de `tramosDinamicos`, que traslada la mitad del primer tramo al último. Después añade al último tramo las 17 preguntas y los 15 minijuegos acumulados en las ampliaciones. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
+
+En `src/motor.js`, la función `generarAventura` configura la panadería, los vuelos, las carreras y los dos juegos nocturnos. Las oleadas del mutante se preparan con `poblarZombis`. Para las noches puedes ajustar `plazo` (segundos por aparición), `tregua` (pausa entre visitantes), `bateria` (segundos que dura la carga con una puerta cerrada), `vidas` y `cuota` (aciertos necesarios por defensa). Las funciones `moverPuerta` y `relojGuardia` resuelven los dos monitores y el gasto de energía.
 
 Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Consulta `nuevos` para las metas, `prepararEspecial` para los exámenes y los deportes, `demoras` para los tiempos de reacción y `ampliar` para las vidas de los juegos de acción. Ajusta la velocidad de la carrera y la canasta en `rapidez`, la del baile en `tiempoPaso` y el tamaño de las oleadas en `oleadas`.
 

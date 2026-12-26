@@ -40,7 +40,7 @@ function vistaEnigma(q,m){
 }
 function avanzarPalabra(q,m,texto){
   const fin=++m.i===q.meta;
-  m.usadas=[];m.campos=[];m.fase=0;m.fallos=0;m.dichas=[];
+  m.usadas=[];m.campos=[];m.fase=0;m.fallos=0;m.dichas=[];m.vozPanel='';
   m.ultima=texto;
   if(q.tipo!=='frase')m.bien++;
   if(fin){
@@ -149,11 +149,12 @@ function tableroFrase(p,dichas){
     `<span class="vocabloMQ">${[...w].map(c=>`<b class="${c==='_'?'tapadaMQ':''}">${c==='_'?'':c}</b>`).join('')}</span>`).join('')}</div>`;
 }
 function vistaPanel(q,m){
-  const p=q.retos[m.i];
+  const p=q.retos[m.i],estado=M.estadoPanel(p.frase,m.dichas);
   return `<div class="concursoMQ">
     <div class="puntosPanel"><b>Tú · ${m.ganadas}</b><span>Panel ${m.i+1} / ${q.meta}</span><b>Nova · ${m.bot}</b></div>
     ${tableroFrase(p,m.dichas)}
-    <p class="vozNova" role="status">${esc(m.ultima||'Elige una letra o resuelve la operación.')}</p>
+    <div class="riesgoNova"><b>Tu turno</b><span>Visible · ${estado.avance} %</span><span>Nova · ${estado.probabilidad} %</span></div>
+    <p class="vozNova" role="status">${esc(m.vozPanel||'Elige una letra o resuelve la operación.')}</p>
     <div class="letrasPanel">${alfabetoMQ.map((x,i)=>boton('descubrirMQ',x,
       m.dichas.includes(x)?(p.frase.includes(x)?'usadaMQ':'ausenteMQ'):'',i,m.dichas.includes(x)?'disabled':'')).join('')}</div>
     ${camposPareja(q,m)}
@@ -167,21 +168,30 @@ function cerrarPanel(q,m,gano){
   tocar(gano);
   $('.panelLetras').outerHTML=tableroFrase(p,m.dichas);
   $('.vozNova').textContent=titulo;
-  $('.letrasPanel').inert=true;
+  $('.concursoMQ').inert=true;
+  $('.riesgoNova b').textContent=gano?'¡Acertaste!':'Nova acertó';
   if(gano)premio($('.panelLetras'),17);
   despues(1680,()=>avanzarPalabra(q,m,''));
 }
-function refrescarPanel(q,m,txt){
-  m.ultima='';actualizarJuego();
-  $('.vozNova').textContent=txt;
-}
-function turnoNova(q,m,motivo){
+function turnoNova(q,m,motivo,acierto=false){
+  if(!acierto){m.fallos++;m.errores++}
+  tocar(acierto);
   const p=q.retos[m.i];
-  m.fallos++;m.errores++;tocar(false);
-  const jugada=M.juegaNova(q,p,dificultad(q),m.dichas,m.fallos);
-  if(jugada.resuelve)return cerrarPanel(q,m,false);
-  const x=jugada.letra;m.dichas.push(x);
-  refrescarPanel(q,m,motivo+' Nova eligió '+x+(p.frase.includes(x)?' y acertó.':' y falló.'));
+  m.ultima='';m.vozPanel=motivo+' Le toca a Nova…';
+  // Se muestra primero la elección humana. El tablero queda bloqueado hasta que la CPU complete su turno.
+  const caja=$('.concursoMQ');
+  caja.outerHTML=vistaPanel(q,m);
+  $('.concursoMQ').inert=true;
+  $('.riesgoNova b').textContent='Turno de Nova';
+  $('.letrasPanel').querySelectorAll('button').forEach(b=>b.disabled=true);
+  despues(910,()=>{
+    const jugada=M.juegaNova(p,m.dichas);
+    if(jugada.resuelve)return cerrarPanel(q,m,false);
+    const x=jugada.letra;
+    if(x)m.dichas.push(x);
+    m.vozPanel=x?('Nova eligió '+x+(p.frase.includes(x)?' y acertó.':' y falló.')):'Nova pasó. ¡Resuelve el panel!';
+    actualizarJuego();
+  });
 }
 function informePaneles(q,m){
   return `<div class="repasoMQ">${q.retos.slice(0,m.historial.length+(s.resultado.tiempoAgotado?1:0)).map((p,i)=>`<div class="${m.historial[i]?'':'malMQ'}"><span>${i+1}.</span><b>${M.formula(p)}</b><small>${m.historial[i]?'Tú':i===m.historial.length?'Pendiente':'Nova'}</small></div>`).join('')}</div>`;
@@ -192,7 +202,7 @@ function controlPalabras(q,m,a,v){
     const x=alfabetoMQ[v];if(!x||m.dichas.includes(x))return;
     m.dichas.push(x);
     if(!p.frase.includes(x))return turnoNova(q,m,'No hay '+x+'.');
-    tocar();return refrescarPanel(q,m,'¡Apareció la '+x+'! Puedes seguir eligiendo.');
+    return turnoNova(q,m,'¡Apareció la '+x+'!',true);
   }
   if(a==='parejaMQ')return comprobarPareja(q,m);
   if(a==='usarMQ')return fichaPalabra(q,m,v);

@@ -18,12 +18,13 @@ function ficha(q){
 function presentacion(){
   const q=actual(),f=ficha(q);
   return `<div class="centro presentacion">
-    ${q.tipo==='regalos'?'<div class="saludoNoel">'+retratoOficio('regalos',false)+'</div>':'<div class="insignia">'+miniIcono(q.tipo)+'</div>'}
+    ${q.tipo==='benito'?'<div class="inicioBenito">'+fotoBenito()+'</div>':q.tipo==='regalos'?'<div class="saludoNoel">'+retratoOficio('regalos',false)+'</div>':'<div class="insignia">'+miniIcono(q.tipo)+'</div>'}
     ${cabecera('Minijuego',f.nombre)}
     <p>${f.reglas}</p>
     ${q.informes?leyendaInforme(q):''}
+    ${M.nocturno(q.tipo)?'<small class="audioNoche">El susto incluye un grito. Puedes silenciarlo con el altavoz.</small>':''}
     ${ejemploOpcional(q.tipo)}
-    <div class="ficha"><b>${f.cuenta}</b><b>${icono(s.ms?'reloj':'infinito',18)}${M.esCarrera(q.tipo)?'Contra un rival':s.ms?tiempo(s.ms/1000):'Sin cronómetro'}</b></div>
+    <div class="ficha"><b>${f.cuenta}</b><b>${icono(s.ms||M.nocturno(q.tipo)||q.tipo==='patos'?'reloj':'infinito',18)}${M.nocturno(q.tipo)?q.plazo+(s.repaso?' s × 1,6':' s')+' por visita':q.tipo==='patos'?'Vuelo cada vez más rápido':M.esCarrera(q.tipo)?'Contra un rival':s.ms?tiempo(s.ms/1000):'Sin cronómetro'}</b></div>
     ${boton('empezarJuego',icono('jugar',18)+'Empezar','primario amplio')}</div>`;
 }
 function miniIcono(tipo){
@@ -41,6 +42,8 @@ function miniIcono(tipo){
   return `<svg width="74" height="74" viewBox="0 0 72 72" aria-hidden="true" text-anchor="middle">${dibujos[tipo]}</svg>`;
 }
 function empezarJuego(){
+  $('#fiesta').replaceChildren();
+  if(M.nocturno(actual().tipo)&&sonido)prepararGrito();
   s.m={i:0,errores:0,revisar:[],arriba:null,abajo:null,pares:[],completas:{},seleccion:0,valor:'',
     tablero:Array(9).fill(''),elegida:null,camino:[],a:null,b:null,ultima:'',bien:0};
   prepararNuevo(actual(),s.m);s.pantalla='reto';guardar();render();
@@ -85,6 +88,8 @@ function anotarError(par){
 }
 function resumenJuego(q){
   const m=s.m;
+  if(q.tipo==='panaderia')return resumenPan(q,m);
+  if(q.tipo==='benito')return historiaBenito(s.resultado.ok)+recordatorioMQ(m);
   if(q.tipo==='frase')return informePaneles(q,m);
   if(M.esCarrera(q.tipo))return podioRieles(m,q);
   if(q.tipo==='sapo')return '<canvas class="gestoSapo" width="360" height="305" aria-label="'+(s.resultado.ok?'Sapo feliz':'Sapo llorando')+'"></canvas>'+recordatorioMQ(m);
@@ -101,7 +106,8 @@ function recordatorioMQ(m){
 function agotadoJuego(){
   const q=actual(),m=s.m;
   if(q.tipo==='estudiante')return entregarExamen(q,m,true);
-  if(q.tipo==='sapo')return finalSapo(q,m,false,true);
+  if(q.tipo==='sapo'||q.tipo==='plagas')return finalInsectos(q,m,false,true);
+  if(q.tipo==='benito')return finBenito(q,m,false,true);
   if(q.tipo==='bomba')return finMaleta(q,m,false,true);
   if(q.tipo==='rescate')return finalCastillo(q,m,false,true);
   let par=q.tiros?q.tiros[m.i]?.opciones[q.tiros[m.i].posicion]:q.accion?q.retos[m.i]:q.tipo==='sopa'?q.objetivos[m.i]:q.tipo==='boveda'?q.pistas[m.i]:null;

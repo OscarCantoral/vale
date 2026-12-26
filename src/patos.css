@@ -1,0 +1,9 @@
+.patosVueloMQ{width:min(100%,610px);margin:auto;container-type:inline-size}
+.campoPato{border:2px solid #494276;box-shadow:0 3px #34296925;border-radius:18px;background:white;overflow:hidden;margin:5px 0 9px}
+.campoPato canvas{display:block;width:100%;height:auto}
+.rondaPato{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:7px 11px;background:#f2f0ff;font-size:clamp(12px,3.4cqw,17px)}
+.tiempoPato{color:#af4313;font-variant-numeric:tabular-nums}
+.limitePato{height:7px;background:#f3dfb9}
+.limitePato div{height:100%;background:#6c44ee;transform-origin:left}
+.tiroPato{font-size:clamp(26px,7cqw,39px);font-weight:900;line-height:1.14;color:#352881}
+.patosVueloMQ #resolver{margin-top:4px}

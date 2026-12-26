@@ -54,11 +54,14 @@ function celebrar(){
   setTimeout(()=>capa.replaceChildren(),1800);
 }
 function barra(){
+  // En los sustos se usa el MP3 adjunto. El altavoz tiene la última palabra.
+  if(leer('multiquest.audio')==null)sonido=!!(s&&['presentacion','reto','lectura'].includes(s.pantalla)&&M.nocturno(actual().tipo));
   $('#barra').innerHTML=`<div class="marca">${cohete}<span>Multi<b>Quest</b></span></div>
   <nav aria-label="Opciones">${boton('efectos',icono(sinMovimiento()?'sinEfectos':'efectos',22),'redondo','',`title="${sinMovimiento()?'Activar':'Reducir'} animaciones" aria-label="Animaciones" aria-pressed="${!sinMovimiento()}"`)}${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
   ${s?redondo('pausa',s.pantalla==='fin'?'casa':'pausa',s.pantalla==='fin'?'Volver al inicio':'Pausar partida'):redondo('ayuda','ayuda','Cómo jugar')}</nav>`;
 }
 function inicio(){
+  detenerGrito();
   cancelarAnimacion();s=null;marca=0;barra();
   document.body.className='inicio';
   app.innerHTML=`<div class="portada">
@@ -67,12 +70,12 @@ function inicio(){
   <div class="mundos">${M.modos.map((n,d)=>{
     const partida=leer(clave(d));
     const enCurso=partida&&partida.pantalla!=='fin';
-    const texto=enCurso?((partida.version||0)<9?'Elegir partida':'Continuar'):partida?'Volver a jugar':'Jugar';
-    const info=enCurso?((partida.version||0)<9?'Partida anterior':nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
+    const texto=enCurso?((partida.version||0)<11?'Elegir partida':'Continuar'):partida?'Volver a jugar':'Jugar';
+    const info=enCurso?((partida.version||0)<11?'Partida anterior':nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 126–156 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 134–164 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -95,15 +98,15 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> pasas de Fácil a Intermedio y terminas en Avanzado. Cada partida nueva tiene de 70 a 85 ejercicios y de 56 a 71 minijuegos. El último tramo incluye las tablas del 10 y del 11. La del 1 se reserva para los minijuegos de ese tramo, excepto el cuadro. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> pasas de Fácil a Intermedio y terminas en Avanzado. Cada partida nueva tiene de 72 a 87 ejercicios y de 62 a 77 minijuegos. El último tramo incluye las tablas del 10 y del 11. La del 1 se reserva para los minijuegos de ese tramo, excepto el cuadro. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('reloj')}<span><b>Tiempo extra en Avanzado.</b> Las historias reciben 4 o 6 segundos más según su extensión. Escribir en letras añade otros 4 segundos. El reloj ya incluye el tiempo extra.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene al mostrar la solución.</span></p>
-  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones. En Corta el cable hay una cuenta regresiva incluso en Fácil.</span></p>
+  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
-  soltarDireccion();
+  soltarDireccion();detenerGrito();
   if(!s||modal.open)return;
   if(s.pantalla==='fin'){inicio();return}
   descontar();completarAccion();
@@ -119,8 +122,8 @@ function partida(d,nueva=false,repaso=null,continuarAnterior=false){
   cerrar(false);cancelarAnimacion();
   const existente=nueva||repaso?null:leer(clave(d));
   if(existente&&existente.pantalla!=='fin'){
-    if((existente.version||0)<9&&!continuarAnterior){
-      abrir('Tienes una partida guardada','<p>Puedes conservar tu recorrido y tus puntos o empezar otro con los ocho minijuegos nuevos en el sorteo. Si empiezas de nuevo, se reemplaza el avance de este nivel.</p>','version',
+    if((existente.version||0)<11&&!continuarAnterior){
+      abrir('Tienes una partida guardada','<p>Puedes conservar tu recorrido y tus puntos o empezar otro con los cinco minijuegos nuevos en el sorteo. Si empiezas de nuevo, se reemplaza el avance de este nivel.</p>','version',
         boton('anterior','Continuar la anterior','suave',d)+boton('renovar','Empezar el nuevo recorrido','primario',d));
       return;
     }
@@ -136,10 +139,13 @@ function partida(d,nueva=false,repaso=null,continuarAnterior=false){
       return;
     }
     if(s.version<6)actualizarPartida();
-    if(s.pantalla==='reto')return guardarYMostrarReto();
+    if(s.pantalla==='reto'){
+      if(M.nocturno(actual().tipo)&&leer('multiquest.audio')!==false){sonido=true;prepararGrito()}
+      return guardarYMostrarReto();
+    }
     render();return;
   }
-  s={d,version:9,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
+  s={d,version:11,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
      puntos:0,racha:0,mejor:0,errores:[],repaso:!!repaso};
   comenzar();
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
@@ -149,6 +155,7 @@ const dificultad=(q=actual())=>q.dificultad??s.d;
 const total=()=>s.ruta.reduce((a,e)=>a+e.retos.length,0);
 const numeroActual=()=>s.paso+1+s.ruta.slice(0,s.etapa).reduce((n,e)=>n+e.retos.length,0);
 function comenzar(){
+  detenerGrito();
   cancelarAnimacion();marca=0;
   s.m=null;s.correccion=false;s.confusion=false;s.borrador='';s.resultado=null;
   s.pantalla=actual().juego?'presentacion':'reto';
@@ -208,6 +215,8 @@ function render(){
     default:html=actual().juego?jugar():preguntar(actual());
   }
   const conEstado=!['entre','fin'].includes(s.pantalla);
+  if(conEstado&&M.nocturno(actual().tipo))prepararEscenaNocturna(actual().tipo);
+  if(conEstado&&actual().tipo==='patos')cargarSprites('patos');
   if(conEstado&&['sapo','tortugas','caracoles'].includes(actual().tipo))cargarSprites(actual().tipo);
   if(conEstado&&(M.esHorda(actual().tipo)||actual().deporte||actual().tipo==='veterinaria'))cargarSprites(actual().tipo);
   app.innerHTML=`<div class="escenario">${conEstado?progreso():''}<section class="panel">${html}</section></div>`;
@@ -301,7 +310,7 @@ function calificar(ok,respuesta='',tiempoAgotado=false,detalle=''){
     s.errores.push({q,respuesta,tiempoAgotado});
   }
   s.resultado={ok,respuesta,tiempoAgotado,detalle};
-  s.pantalla='lectura';guardar();render();tocar(ok);
+  s.pantalla='lectura';guardar();render();if(ok||!M.nocturno(q.tipo))tocar(ok);
   if(ok&&q.tipo!=='luna'&&(q.juego||s.racha%5===0))celebrar();
 }
 function resultado(){
@@ -386,7 +395,7 @@ function pulsar(el){
     if($('.conVuelo'))repetirVuelo();
     aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
   }
-  if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);barra();tocar();return}
+  if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);if(!sonido)detenerGrito();barra();tocar();return}
   if(a==='ayuda')return ayuda();
   if(a==='catalogo')return catalogo();
   if(a==='nivelLibre')return elegirNivelLibre(v);
@@ -402,7 +411,7 @@ function pulsar(el){
   if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 126 y 156 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 134 y 164 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
   if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
@@ -427,8 +436,16 @@ function iniciar(){
     const el=e.target.closest('button[data-accion]');
     if(el)pulsar(el);
   });
-  document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='resolver')responder()});
+  document.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(e.target.id==='resolver')responder();
+    if(e.target.matches('[data-monitor]')&&activo('guardia'))enviarMonitor(actual(),s.m,Number(e.target.dataset.monitor));
+  });
   document.addEventListener('input',e=>{
+    if(e.target.matches('[data-puerta]')&&activo('guardia')){
+      e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);
+      s.m.escrito[+e.target.dataset.puerta]=e.target.value;
+    }
     if(s&&e.target.id==='respuesta')s.borrador=e.target.value;
   });
   document.addEventListener('keydown',e=>{
@@ -444,6 +461,7 @@ function iniciar(){
   });
   modal.addEventListener('cancel',e=>{e.preventDefault();cerrar()});
   document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)detenerGrito();
     if(document.hidden&&s?.pantalla==='reto'&&!modal.open)pausar();
   });
   window.addEventListener('pagehide',()=>{descontar();completarAccion();guardar()});

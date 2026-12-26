@@ -44,13 +44,13 @@ function controlCalculo(q,m,a,v){
   $('.aceptarCalc').disabled=!m.valor;guardar();
 }
 // Medicinas de fantasía. La unidad de juego es una estrella.
-const nombresMascota={canela:'Canela',manchas:'Manchas',misha:'Misha'};
+const nombresMascota={canela:'Canela',manchas:'Manchas',misha:'Misha',copito:'Copito',tobi:'Tobi',nube:'Nube',kiwi:'Kiwi'};
 const coloresMedicina=['#8056ea','#009981','#e36e20','#db4e84','#247dee','#ac4eb4','#358442'];
 function prepararClinica(m){
   Object.assign(m,{medicina:0,historial:[],diagnostico:null,valor:'',ultimaDosis:''});
 }
 function retratoPaciente(nombre,estado=''){
-  const alto=nombre==='canela'?445:nombre==='manchas'?425:350;
+  const alto=nombre==='canela'?445:['manchas','copito'].includes(nombre)?425:350;
   return `<canvas width="350" height="${alto}" data-dibujo="${nombre+estado}" aria-label="${nombresMascota[nombre]}"></canvas>`;
 }
 function pintarPacientes(){

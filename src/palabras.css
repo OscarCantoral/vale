@@ -65,3 +65,9 @@
   .pieOrbita button{padding-inline:10px;font-size:14px}
   .enigmaMQ p{font-size:14px}
 }
+.riesgoNova{display:flex;align-items:center;gap:6px;justify-content:space-between;max-width:465px;margin:12px auto 0;color:#4a4673;font-size:clamp(11px,3.5cqw,15px)}
+.riesgoNova b{background:#e5e1ff;color:#492ab4;border-radius:9px;padding:4px 8px}
+.concursoMQ[inert] .riesgoNova b{background:#ffe1ac;color:#71370a}
+.letrasPanel .usadaMQ:disabled{opacity:1;background:#aaf3c8;color:#075438;box-shadow:0 3px #5cc995}
+.letrasPanel .ausenteMQ:disabled{opacity:1;background:#ffcecf;color:#9e1c35;box-shadow:0 3px #ee8d9a}
+

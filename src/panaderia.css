@@ -1,0 +1,54 @@
+.localPan{width:min(100%,584px);margin:8px auto;container-type:inline-size}
+.turnoPan,.mandosPan{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.turnoPan{margin:8px 2px;font-size:clamp(12px,3.35cqw,16px);font-weight:800}
+.turnoPan span:last-child{color:#17734d}
+.tiendaPan{--bordes:#7d4330;overflow:hidden;position:relative;background:repeating-linear-gradient(90deg,#ffebc4 0 12%,#ffe3b2 12% 24%);border:3px solid var(--bordes);border-radius:18px;color:#552d28;padding-top:clamp(28px,8cqw,44px)}
+.tiendaPan:before{content:"";position:absolute;top:0;left:0;right:0;height:clamp(18px,6cqw,32px);background:repeating-linear-gradient(90deg,#ef584c 0 10%,#fff6d6 10% 20%);box-shadow:0 4px #bc4e38,0 8px #6d36271a}
+.atencionPan{display:grid;grid-template-columns:.93fr 1.07fr;align-items:end}
+.personaPan{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;margin:4px 2% 0 6%}
+.bocadilloPan,.comandaPan{line-height:1.2;color:#552d28;background:white;border-radius:16px;position:relative;padding:10px 7px;font-size:clamp(14px,4cqw,20px);box-shadow:0 3px #d39b6d}
+.bocadilloPan:after{content:"";position:absolute;left:42%;top:100%;border:9px solid transparent;border-top:12px solid #fff}
+.clientePan{width:91%;max-width:155px;display:block}
+.preciosPan{margin:4px 6% 11px 3%;padding:6px;background:#234948;color:white;align-self:center;font-size:clamp(11px,2.9cqw,16px);line-height:1.07;border-radius:11px;border:3px solid #b56833;box-shadow:0 3px #753c29}
+.preciosPan>strong{display:block;padding:4px 0 6px;color:#ffdf8e;border-bottom:1px dashed #b5d8bf}
+.preciosPan>div{display:grid;grid-template-columns:22% 1fr auto;min-height:26px;align-items:center;gap:4px;text-align:left;padding-block:2px}
+.preciosPan>div span{white-space:nowrap;color:#ffefbd;font-weight:800}
+.piezaPan{display:block;width:100%;max-height:36px}
+.mesaPan{font-size:clamp(13px,3.5cqw,18px);font-weight:800;min-height:65px;border-top:5px solid #edac6e;box-shadow:0 -3px #864a30;background:#9d5436;display:flex;justify-content:center;align-items:center;color:#fffbe3;padding:7px}
+.mandosPan{justify-content:center;gap:10px;margin:14px auto 0;min-height:49px}
+.mandosPan button,.mesaPan button.primario{font-size:clamp(14px,3.7cqw,17px);padding:10px 14px}
+.mandosPan small{max-width:45%;font-size:clamp(12px,3.3cqw,16px);font-weight:700}
+.tiendaPan.cocinaPan{background:#f8eaca;padding-top:10px}
+.cocinaPan:before{display:none}
+.comandaPan{margin:0 3% 8px;font-size:clamp(14px,3.8cqw,18px)}
+.cajonesPan{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 3% 13px;gap:10px 6px}
+.cajonPan{background:#ffd38c;border:2px solid #b36035;box-shadow:0 4px #88462e,inset 0 5px #f5b46a;flex-direction:column;line-height:1.05;gap:2px;font-size:clamp(12px,3.4cqw,16px);border-radius:8px;padding:6px 1px}
+.cajonPan:disabled{filter:saturate(.5)}
+.cajonPan:not(:disabled):hover{background:#ffe9a7}
+.cajonPan .piezaPan{width:69%;max-height:clamp(38px,12cqw,66px)}
+.cajonPan span{background:#843e2d;border-radius:7px;color:#fff4db;font-size:.92em;padding:3px 10px;margin-top:auto}
+.bolsaPan{background:#ffe9bb;border-radius:2px 2px 12px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 7px;color:#623726;padding:6px 8px;width:100%;border-top:3px dashed #d6904e}
+.bolsaPan>div,.bolsaPan span{display:flex;align-items:center;justify-content:center;gap:3px}
+.bolsaPan>div{flex-wrap:wrap;flex:1 1 83px}
+.bolsaPan span{white-space:nowrap}
+.bolsaPan .piezaPan{width:clamp(23px,7cqw,35px)}
+.corregirPan{font-size:clamp(12px,3cqw,15px);border-radius:8px;background:#fff8e4;padding:7px 6px;color:#82352a}
+.corregirPan:disabled{color:#a78d78}
+.resumenPan{font-size:clamp(13px,3.5vw,17px);line-height:1.5}
+@media(prefers-reduced-motion:no-preference){.salirPan{animation:clienteSale .55s 1.35s ease-in forwards}}
+@keyframes clienteSale{to{transform:translateX(-115%);opacity:0}}
+.bolsitaPan{width:clamp(27px,7cqw,40px);display:inline-block;vertical-align:middle;margin-inline-end:3px}
+.bolsaPan>b{white-space:nowrap}
+.mesaPan button.primario:has(.bolsitaPan){padding-block:5px}
+@container (max-width:388px){
+  .bolsaPan{gap:4px;font-size:12px}
+  .bolsaPan>div{flex-basis:60px}
+  .bolsaPan .corregirPan{padding-inline:4px}
+  .bolsaPan .bolsitaPan{width:23px}
+  .bolsaPan .piezaPan{width:19px}
+}
+
+@container (max-width:365px){
+  .bolsaPan:has(.corregirPan){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bolsaPan .corregirPan{min-height:32px}
+}

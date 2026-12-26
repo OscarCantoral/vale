@@ -1,6 +1,7 @@
 /* Ilustraciones vectoriales de la galaxia y controles. */
 const destellos='<path d="M10 3c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM18 2v5m-2.5-2.5h5M20 16v4m-2-2h4"/>';
 const trazos={
+  candado:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>',
   efectos:destellos,sinEfectos:destellos+'<path d="M2 2 22 22"/>',
   sonido:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/>',
   silencio:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/>',
