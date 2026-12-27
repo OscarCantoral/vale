@@ -295,17 +295,14 @@ function iniciarEscenas(){
   let ultimo=0,tablero=null;
   function ciclo(ahora){
     requestAnimationFrame(ciclo);
-    if(s?.pantalla==='reto'&&actual().tipo==='patos'&&!document.hidden&&!modal.open&&!pendiente){
-      const dt=ultimo?Math.min(.1,Math.max(0,(ahora-ultimo)/1000)):0;
-      ultimo=ahora;avanzarPatos(actual(),s.m,dt);return;
-    }
-    if(s?.pantalla==='reto'&&M.nocturno(actual().tipo)&&!document.hidden&&!modal.open&&!pendiente){
-      const dt=ultimo?Math.min(.1,Math.max(0,(ahora-ultimo)/1000)):0;
-      ultimo=ahora;avanzarNoche(actual(),s.m,dt);return;
-    }
-    if(s?.pantalla==='reto'&&M.esCarrera(actual().tipo)&&!document.hidden&&!modal.open&&!pendiente){
-      const dt=ultimo?Math.min(.1,Math.max(0,(ahora-ultimo)/1000)):0;
-      ultimo=ahora;avanzarRieles(actual(),s.m,dt);return;
+    if(s?.pantalla==='reto'&&!document.hidden&&!modal.open&&!pendiente){
+      const q=actual(),tipo=q.tipo;
+      const avanzar=tipo==='heroes'?avanzarDuelo:tipo==='ascensor'?avanzarAscensor:
+        tipo==='patos'?avanzarPatos:M.nocturno(tipo)?avanzarNoche:M.esCarrera(tipo)?avanzarRieles:null;
+      if(avanzar){
+        const dt=ultimo?Math.min(.1,Math.max(0,(ahora-ultimo)/1000)):0;
+        ultimo=ahora;avanzar(q,s.m,dt);return;
+      }
     }
     if(!s||s.pantalla!=='reto'||!actual().accion||document.hidden||modal.open||pendiente){
       ultimo=0;return;

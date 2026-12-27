@@ -14,7 +14,7 @@ function catalogo(){
   const anteriores=M.juegos.filter(t=>!destacados.includes(t)&&!recientes.includes(t));
   abrir('Minijuegos',`<p>Elige uno para practicar. Conservas tu avance en los niveles.</p>
     <div class="nivelLibre" role="group" aria-label="Dificultad">${niveles.map((n,i)=>boton('nivelLibre',n.nombre,'modoLibre',i,`aria-pressed="${i===nivelLibre}"`)).join('')}</div>
-    <h3>Los 5 nuevos</h3>
+    <h3>Los ${destacados.length} nuevos</h3>
     <div class="listaLibre ultimos">${destacados.map(fichaLibre).join('')}</div>
     <h3 class="tambien">Más para practicar</h3>
     <div class="listaLibre">${recientes.map(fichaLibre).join('')}</div>

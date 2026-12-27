@@ -17,6 +17,8 @@ function ficha(q){
 }
 function presentacion(){
   const q=actual(),f=ficha(q);
+  if(q.tipo==='heroes')return seleccionHeroes(q,f);
+  if(q.tipo==='ascensor')return presentacionAscensor(q,f);
   return `<div class="centro presentacion">
     ${q.tipo==='benito'?'<div class="inicioBenito">'+fotoBenito()+'</div>':q.tipo==='regalos'?'<div class="saludoNoel">'+retratoOficio('regalos',false)+'</div>':'<div class="insignia">'+miniIcono(q.tipo)+'</div>'}
     ${cabecera('Minijuego',f.nombre)}
@@ -28,6 +30,8 @@ function presentacion(){
     ${boton('empezarJuego',icono('jugar',18)+'Empezar','primario amplio')}</div>`;
 }
 function miniIcono(tipo){
+  if(tipo==='heroes')return emblemaDuelo();
+  if(tipo==='ascensor')return emblemaAscensor();
   if(M.nuevos[tipo])return '<span class="sello" aria-hidden="true">'+M.nuevos[tipo][1]+'</span>';
   const dibujos={
     memoria:'<rect x="2" y="16" width="33" height="47" rx="6" fill="#52c4ff" transform="rotate(-13 20 42)"/><rect x="29" y="8" width="35" height="48" rx="6" fill="#8951ed" transform="rotate(12 43 28)"/><text x="48" y="44" fill="white" font-size="29">?</text>',
@@ -41,12 +45,14 @@ function miniIcono(tipo){
   };
   return `<svg width="74" height="74" viewBox="0 0 72 72" aria-hidden="true" text-anchor="middle">${dibujos[tipo]}</svg>`;
 }
-function empezarJuego(){
+function empezarJuego(heroe){
   $('#fiesta').replaceChildren();
   if(M.nocturno(actual().tipo)&&sonido)prepararGrito();
   s.m={i:0,errores:0,revisar:[],arriba:null,abajo:null,pares:[],completas:{},seleccion:0,valor:'',
     tablero:Array(9).fill(''),elegida:null,camino:[],a:null,b:null,ultima:'',bien:0};
-  prepararNuevo(actual(),s.m);s.pantalla='reto';guardar();render();
+  prepararNuevo(actual(),s.m);
+  if(actual().tipo==='heroes'&&!M.iniciarDuelo(actual(),s.m,heroe))return;
+  s.pantalla='reto';guardar();render();
 }
 // El reloj solo corre cuando se puede interactuar. Al salir se guarda el movimiento resuelto.
 function cancelarAnimacion(){
@@ -89,6 +95,7 @@ function anotarError(par){
 }
 function resumenJuego(q){
   const m=s.m;
+  if(q.tipo==='heroes')return escenarioHeroes(q,m)+recordatorioMQ(m);
   if(q.tipo==='panaderia')return resumenPan(q,m);
   if(q.tipo==='benito')return historiaBenito(s.resultado.ok)+recordatorioMQ(m);
   if(q.tipo==='frase')return informePaneles(q,m);

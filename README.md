@@ -4,9 +4,9 @@ Abre **index.html** con el navegador del celular o de la computadora. El archivo
 
 ## Probar un juego
 
-En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Encontrarás **Los 5 nuevos** en el primer grupo. Debajo aparecen otros 36. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
+En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. **Ascensor de medianoche** y **Duelo de héroes** encabezan el grupo **Los 7 nuevos**. Debajo aparecen otros 36. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
 
-Pulsa el logo de MultiQuest en la esquina superior izquierda para volver al menú. El juego guarda el avance de los niveles. La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que los cinco juegos nuevos participen en el sorteo, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
+Pulsa el logo de MultiQuest en la esquina superior izquierda para volver al menú. El juego guarda el avance de los niveles. La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Las partidas nuevas incluyen **Ascensor de medianoche** y **Duelo de héroes** en el sorteo. Los recorridos ya guardados mantienen su selección original.
 
 ## Jugar en familia
 
@@ -54,9 +54,9 @@ El planeta rosa abre el selector de duración. Se empieza con un 15 % de retos f
 | 120 | 18 | 30 | 72 | 78 | 42 |
 | 140 | 21 | 35 | 84 | 91 | 49 |
 
-Los 68 minijuegos se sortean sin repetir hasta agotar el catálogo. Antes del segundo y tercer tramo verás un aviso. El cronómetro espera a que empieces. Si continúas una partida, se conservan su duración, su orden y tus puntos.
+Los 70 minijuegos se sortean sin repetir hasta agotar el catálogo. Antes del segundo y tercer tramo verás un aviso. El cronómetro espera a que empieces. Si continúas una partida, se conservan su duración, su orden y tus puntos.
 
-Solo algunos minijuegos de Avanzado, como las invasiones, las carreras y los patos, incluyen de vez en cuando un 0 o un 1. Los ejercicios normales, la panadería y **Completa el cuadro** usan factores de 2 en adelante.
+Solo algunos minijuegos de Avanzado, como las invasiones, las carreras, los duelos y los patos, incluyen de vez en cuando un 0 o un 1. Los ejercicios normales, la panadería y **Completa el cuadro** usan factores de 2 en adelante.
 
 ## Exámenes y corrección
 
@@ -73,19 +73,37 @@ Las respuestas empiezan en una hoja aparte. Comprueba que el código de la prueb
 
 En ambas actividades la multiplicación aparece después de responder. El juego muestra también el resultado, los grupos y la suma para comprobarlo.
 
-## Los 68 minijuegos
+## Los 70 minijuegos
 
 Las cantidades de las tres últimas columnas indican los objetivos de cada partida. La barra amarilla indica cuánto tiempo queda para responder en los juegos por turnos. En las invasiones y en la nave señala cuánto falta para el próximo ataque o choque. Las pistas de movimiento son continuas y el tren pasa una y otra vez.
 
-### Los 5 nuevos
+### Los 7 nuevos
 
 | Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
 | --- | --- | ---: | ---: | ---: |
+| Ascensor de medianoche | Resuelve el panel, abre a los humanos y cierra a los fantasmas. | 4 pisos | 6 pisos | 8 pisos |
+| Duelo de héroes | Elige un héroe y conecta seis patadas por rival. | 1 rival | 2 rivales | 3 rivales |
 | La panadería | Prepara y entrega el pedido de cada cliente en soles. | 3 clientes | 5 clientes | 7 clientes |
 | Mutantes radiactivos | Escribe el resultado de una de las operaciones para disparar al mutante correspondiente. | 7 mutantes | 14 mutantes | 20 mutantes |
 | Regata de juguete | Elige el barquito de uno de los dos niños. Acertar le da impulso. | 5 impulsos | 8 impulsos | 12 impulsos |
 | Carrera de carritos | Elige tu carrito y resuelve las multiplicaciones para adelantar al rival. | 5 impulsos | 8 impulsos | 12 impulsos |
 | Patos al vuelo | Resuelve la cuenta que vuela encima de cada pato. | 3 rondas de 1 | 6 rondas de 2 | 9 rondas de 1 a 4 |
+
+**Ascensor de medianoche**
+
+El indicador rojo marca el piso actual. La cabina se detiene y las puertas se entreabren. Al fondo del pasillo verás a un hombre, una anciana o un niño. Al principio todos parecen humanos. Observa si se les ponen los ojos blancos y si aparece niebla alrededor de su cuerpo.
+
+Resuelve la multiplicación de la pantalla derecha en Fácil e Intermedio, o las dos en Avanzado. Puedes corregir una cuenta mientras quede tiempo. Si acabas pronto, espera un instante para ver si el visitante cambia de aspecto. Pulsa **Abrir** para que pase una persona o **Cerrar** para bloquear a un fantasma.
+
+Tienes 15 segundos en Fácil, 12 en Intermedio y 16 en Avanzado para resolver y decidir en cada piso. Una decisión equivocada o quedarte sin tiempo te cuesta una de tus tres vidas. Si todavía te quedan vidas, vuelves a intentarlo en ese piso con otro visitante. Si aciertas, bajas un piso. Ganas al llegar a la planta baja. Los ocho pasillos se sortean sin repetir en el mismo descenso.
+
+**Duelo de héroes**
+
+Elige a Batman, Superman, Spider-Man o Hulk. El juego sortea a los demás héroes y te enfrentas a ellos de uno en uno. Tienes 12 segundos por operación en Fácil, 9 en Intermedio y 7 en Avanzado. En el repaso dispones de un 60 % más de tiempo.
+
+En Fácil e Intermedio, resuelve una multiplicación y pulsa **Patear** o Intro. En Avanzado necesitas dos aciertos seguidos. Pulsa **Seguir** tras la primera respuesta. La operación resuelta se queda en pantalla, el reloj vuelve a empezar y puedes resolver la segunda. La patada se produce al completar ambas cuentas. Si fallas una de ellas o se agota el tiempo, ataca tu rival y aparece la solución.
+
+Los dos combatientes empiezan con seis puntos de energía cada uno. Cada patada quita un punto. Pulsa **Luchar con…** para empezar el siguiente duelo con toda tu energía. Vence a todos los rivales para sumar el punto del minijuego.
 
 **La panadería.** Consulta el precio por unidad en el mostrador. Si el pan cuesta S/ 2 y el cliente pide S/ 10 de pan, ve a la cocina, toma una bolsa y pulsa cinco veces el cajón del pan. Para corregir el pedido puedes quitar la última pieza o vaciar la bolsa. Vuelve al mostrador y pulsa **Entregar**. Cada cliente reacciona al recibir su bolsa. Para ganar, entrega correctamente más de la mitad de los pedidos.
 
@@ -277,8 +295,10 @@ En los minijuegos, usa el teclado numérico integrado para responder multiplicac
 | Baile | 13 | 9 | 5 |
 | El monstrito nocturno | 5 | 4 | 3 |
 | El sapo glotón, Exterminador de plagas y Patos al vuelo | 3 | 3 | 3 |
+| Duelo de héroes, por rival | 6 | 6 | 6 |
+| Ascensor de medianoche, por partida | 3 | 3 | 3 |
 
-En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado y Patos al vuelo tiene un reloj para cada grupo de patos. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
+En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado. El reloj de Patos al vuelo se reinicia por grupo, el de Duelo de héroes por operación y el de Ascensor de medianoche por visita. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
 
 ## Editar el proyecto
 
@@ -319,14 +339,20 @@ En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos j
 | `src/juguetes.js` y `src/juguetes.css` | Corredores de juguete, personajes y circuitos. |
 | `src/panaderia.js` y `src/panaderia.css` | Mostrador, precios, cocina, pedidos y bolsa. |
 | `src/patos.js` y `src/patos.css` | Fotogramas de los patos, vuelos y disparos. |
-| `src/recursos/` | 44 PNG, 57 WebP y GritoFNAF.mp3. El ovni y su explosión están en `ovnis.png` y `ovnisImpacto.png` con fondo transparente. Las demás poses se recortan al dibujar. |
+| `src/heroes.js` y `src/heroes.css` | Selección de personaje, escenario, puntos de apoyo de los sprites, patadas y marcador de energía. |
+| `src/ascensor.js` y `src/ascensor.css` | Cabina, indicador digital, puertas, visitantes, panel de operaciones y controles. |
+| `src/recursos/` | 70 PNG, 71 WebP y GritoFNAF.mp3. Los cuatro héroes tienen cinco PNG transparentes cada uno. `azotea.webp` es el escenario. El ovni y su explosión están en `ovnis.png` y `ovnisImpacto.png` con fondo transparente. |
 | `src/base.html` y archivos CSS | Estructura y presentación para celular y computadora. |
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
 En `src/motor.js`, `cantidades` y `porTabla` indican cuántos ejercicios y juegos hay en cada tabla. `niveles` configura los multiplicadores, el tamaño de la ronda final y el reloj. `juegosFinales` establece los juegos de cada ronda final. `distribucion` reparte las duraciones de `largosDinamicos`. `examen` prepara los ejercicios de la prueba y `escalaExamen` usa la misma función `notaSobre20` que el marcador final. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
 
-En `src/motor.js`, la función `generarAventura` configura la panadería, los vuelos, las carreras y los dos juegos nocturnos. Las oleadas del mutante se preparan con `poblarZombis`. Para las noches puedes ajustar `plazo` (segundos por aparición), `tregua` (pausa entre visitantes), `bateria` (segundos que dura la carga con una puerta cerrada), `vidas` y `cuota` (aciertos necesarios por defensa). Las funciones `moverPuerta` y `relojGuardia` resuelven los dos monitores y el gasto de energía.
+Para cambiar el descenso, consulta `prepararAscensor` y `tiempoAscensor` en `src/motor.js`. En `src/recursos/`, `ascCabina.webp` ocupa 1280 × 720 píxeles. Las planchas `ascMetal0` y `ascMetal1` van al frente, la primera a la izquierda. Detrás van `ascMetal2` y `ascMetal3`. Los ocho fondos van de `ascPasillo0.webp` a `ascPasillo7.webp`. Cada `ascHumano` tiene su `ascFantasma` con el mismo número, del 0 al 2, en orden de hombre, anciana y niño. Los seis PNG llevan transparencia.
+
+En `src/motor.js`, las funciones `iniciarDuelo`, `patada` y `siguienteDuelo` controlan los enfrentamientos. Los PNG de cada personaje se numeran del 01 al 05 en orden de reposo, patada, defensa, derrota y victoria. El arreglo `combatientes` de `src/heroes.js` indica las coordenadas del apoyo, del pie extendido y de la defensa.
+
+La función `generarAventura` configura los duelos, la panadería, los vuelos, las carreras y los dos juegos nocturnos. Las oleadas del mutante se preparan con `poblarZombis`. Para las noches puedes ajustar `plazo` (segundos por aparición), `tregua` (pausa entre visitantes), `bateria` (segundos que dura la carga con una puerta cerrada), `vidas` y `cuota` (aciertos necesarios por defensa). Las funciones `moverPuerta` y `relojGuardia` resuelven los dos monitores y el gasto de energía.
 
 Cada grupo de tres valores sigue el orden Fácil, Intermedio, Avanzado. Consulta `nuevos` para las metas, `prepararEspecial` para los exámenes y los deportes, `demoras` para los tiempos de reacción y `ampliar` para las vidas de los juegos de acción. Ajusta la velocidad de la carrera y la canasta en `rapidez`, la del baile en `tiempoPaso` y el tamaño de las oleadas en `oleadas`.
 

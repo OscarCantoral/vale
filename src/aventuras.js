@@ -1,5 +1,6 @@
 /* Actividades de práctica. La partida conserva los datos y las marcas, nunca el DOM. */
 function prepararAventura(q,m){
+  if(q.tipo==='ascensor')return M.iniciarAscensor(q,m);
   if(q.vidas)m.vidas=q.vidas;
   if(M.nocturno(q.tipo)||q.tipo==='patos')m.t=0;
   if(q.tipo==='guardia'){
@@ -17,11 +18,13 @@ function estadoRonda(q,m,nombre){
 }
 function vistaAventura(q,m){
   return ({estudiante:examenAlumno,raspa:cartilla,paquetes:arbolRegalos,rieles:panelRieles,tortugas:panelRieles,caracoles:panelRieles,
-    barcos:panelRieles,carritos:panelRieles,panaderia:panelPan,patos:panelPatos,
+    barcos:panelRieles,carritos:panelRieles,panaderia:panelPan,patos:panelPatos,heroes:panelHeroes,ascensor:panelAscensor,
     sapo:estanque,bomba:panelMaleta,rescate:torreReal,guardia:panelGuardia,cuarto:panelCuarto,benito:panelBenito,plagas:panelPlagas,
     enigmas:vistaEnigma,orbita:vistaOrbita,frase:vistaPanel})[q.tipo](q,m);
 }
 function montarAventura(q,m){
+  if(q.tipo==='ascensor')montarAscensor(q,m);
+  if(q.tipo==='heroes')montarHeroes(q,m);
   if(q.tipo==='patos')montarPatos(q,m);
   if(M.nocturno(q.tipo))montarNoche(q,m);
   if(q.tipo==='raspa'&&!m.fase)prepararRaspa(m);
@@ -36,6 +39,8 @@ function montarAventura(q,m){
   }
 }
 function controlAventura(q,m,a,v){
+  if(q.tipo==='ascensor'&&a==='puertaAsc')return elegirPuertaAsc(q,m,v===1?'abrir':'cerrar');
+  if(q.tipo==='heroes'&&a==='otroRival'&&M.siguienteDuelo(q,m))return actualizarJuego();
   if(q.tipo==='panaderia')return accionPan(q,m,a,v);
   if(q.tipo==='estudiante')return accionExamen(q,m,a,v);
   if(q.tipo==='cuarto'&&a==='defenderMQ')return defenderCuarto(q,m);
@@ -51,6 +56,8 @@ function controlAventura(q,m,a,v){
 }
 function resolverAventura(q,m,n){
   if(q.tipo==='sapo'||q.tipo==='plagas')return capturar(q,m,n);
+  if(q.tipo==='ascensor')return responderAsc(q,m,n);
+  if(q.tipo==='heroes')return lanzarPatada(q,m,n);
   if(q.tipo==='patos')return dispararPato(q,m,n);
   if(q.tipo==='cuarto')return responderCuarto(q,m,n);
   if(q.tipo==='benito')return responderBenito(q,m,n);

@@ -95,9 +95,9 @@ for(let d=0;d<3;d++)for(const t of M.juegosTabla)for(let a=2;a<=M.niveles[d].max
   if(q.oleadas)assert.equal(q.retos.length,q.meta);
 }
 const casos=new Set();
-assert.equal(M.juegos.length,68);
-assert.equal(new Set(M.juegos).size,68);
-assert.deepEqual(M.estreno,['panaderia','mutante','barcos','carritos','patos']);
+assert.equal(M.juegos.length,70);
+assert.equal(new Set(M.juegos).size,M.juegos.length);
+assert.deepEqual(M.estreno,['ascensor','heroes','panaderia','mutante','barcos','carritos','patos']);
 assert(M.estreno.every(t=>M.juegos.includes(t)));
 assert.deepEqual(M.juegos.filter(M.esCarrera),['rieles','tortugas','caracoles','barcos','carritos']);
 assert.deepEqual(M.juegos.filter(M.espacial),['meteoritos','ovnis','chatarra']);
@@ -110,7 +110,7 @@ const pista={fichas:[3,1,4,2]};
 assert(M.aceptaCifras(pista,[3,4,1,2],2));
 assert(M.aceptaCifras(pista,[4,3,1,2],2));
 assert(!M.aceptaCifras(pista,[2,6,1,2],2));
-const metas={panaderia:[3,5,7],patos:[3,6,9],carritos:[5,8,12],barcos:[5,8,12],guardia:[4,7,10],cuarto:[5,8,11],benito:[4,8,12],plagas:[5,9,14],estudiante:[5,10,20],enigmas:[4,8,15],orbita:[3,6,10],frase:[1,3,6],raspa:[3,7,13],paquetes:[2,4,6],rieles:[5,8,12],tortugas:[5,8,12],caracoles:[5,8,12],sapo:[5,9,14],rescate:[4,6,8],bomba:[3,5,7]};
+const metas={ascensor:[4,6,8],heroes:[1,2,3],panaderia:[3,5,7],patos:[3,6,9],carritos:[5,8,12],barcos:[5,8,12],guardia:[4,7,10],cuarto:[5,8,11],benito:[4,8,12],plagas:[5,9,14],estudiante:[5,10,20],enigmas:[4,8,15],orbita:[3,6,10],frase:[1,3,6],raspa:[3,7,13],paquetes:[2,4,6],rieles:[5,8,12],tortugas:[5,8,12],caracoles:[5,8,12],sapo:[5,9,14],rescate:[4,6,8],bomba:[3,5,7]};
 // Comprobar los 100 resultados del sorteo sin depender del azar.
 for(let d=0;d<=2;d++){
   const cantidades=[0,0,0,0];
@@ -122,6 +122,30 @@ function comprobarAventura(q,d){
   if(q.tipo==='panaderia'){
     assert.equal(q.precios[0],2);
     q.retos.forEach((p,j)=>{assert.equal(p.a,q.precios[p.item]);assert(p.b>=2);assert.equal(p.cliente,j)});
+  }
+  if(q.tipo==='heroes'){
+    assert.equal(q.resistencia,6);
+    assert.equal(q.cuota,d===2?2:1);
+    assert.equal(q.segundos,0);
+    assert.equal(q.plazo,[12,9,7][d]);
+    assert.equal(q.retos.length,11*q.meta*q.cuota);
+  }
+  if(q.tipo==='ascensor'){
+    assert.equal(q.vidas,3);
+    assert.equal(q.segundos,0);
+    assert.equal(q.cuota,d===2?2:1);
+    assert.equal(q.plazo,[15,12,16][d]);
+    assert.equal(q.pasillos.length,q.meta);
+    assert.equal(new Set(q.pasillos).size,q.meta);
+    assert(q.pasillos.every(i=>Number.isInteger(i)&&i>=0&&i<8));
+    assert.equal(q.visitas.length,q.meta+2);
+    assert.equal(q.visitas.slice(0,q.meta).filter(v=>v.fantasma).length,q.meta/2);
+    for(const [i,v] of q.visitas.entries()){
+      assert([0,1,2].includes(v.persona));
+      if(i)assert.notEqual(v.persona,q.visitas[i-1].persona);
+      assert(v.revela>=2.3&&v.revela<=3.4);
+    }
+    assert.equal(q.retos.length,(q.meta+2)*q.cuota);
   }
   if(q.tipo==='patos'){
     assert.equal(q.vidas,3);
@@ -220,7 +244,7 @@ function comprobarAventura(q,d){
   if(q.cajas){
     assert.equal(q.cajas.length,q.meta);
     for(const c of q.cajas)assert(c.length>=1&&c.length<=10);
-  }else if(q.tipo!=='patos')assert.equal(q.retos.length,q.tipo==='guardia'?(4*q.meta+4)*q.cuota:q.tipo==='cuarto'?q.meta*q.cuota:q.meta);
+  }else if(!['patos','heroes','ascensor'].includes(q.tipo))assert.equal(q.retos.length,q.tipo==='guardia'?(4*q.meta+4)*q.cuota:q.tipo==='cuarto'?q.meta*q.cuota:q.meta);
   for(const p of (q.cajas?.flat()||q.retos)){
     assert(Math.min(p.a,p.b)>=q.minimoFactor&&Math.max(p.a,p.b)<=q.maximo);
     if(q.tipo==='enigmas'){
@@ -274,7 +298,7 @@ for(const [d,n] of M.niveles.entries()){
             continue;
           }
           if(q.tipo==='bomba')assert.equal(q.segundos,[60,55,49][d]);
-          else assert(d===0||M.esCarrera(q.tipo)||M.nocturno(q.tipo)||q.tipo==='patos'?q.segundos===0:q.segundos>n.reloj[1]);
+          else assert(d===0||M.esCarrera(q.tipo)||M.nocturno(q.tipo)||q.tipo==='patos'||q.tipo==='heroes'||q.tipo==='ascensor'?q.segundos===0:q.segundos>n.reloj[1]);
           casos.add(d+'-'+q.tipo);
           if(q.aventura){comprobarAventura(q,d);continue}
           if(q.tipo==='memoria'){
@@ -465,7 +489,7 @@ for(const [d,n] of M.niveles.entries()){
   assert.deepEqual([...cantidades].sort((a,b)=>a-b),[esperados]);
   console.log(n.nombre,'·',cuentas[d].reduce((a,b)=>a+b),'retos · 350 recorridos correctos');
 }
-assert.equal(casos.size,204);
+assert.equal(casos.size,3*M.juegos.length);
 assert.deepEqual(M.ganadora(['X','','','','X','','','','X']),[0,4,8]);
 assert.equal(M.ganadora(['X','X','O','O','O','X','X','O','X']),undefined);
 for(let i=0;i<100;i++){
@@ -487,7 +511,7 @@ for(const [total,f,i,a,j] of repartos){
     const juegos=todos.filter(q=>q.juego),ej=todos.filter(q=>!q.juego);
     assert.equal(juegos.length,j);assert.equal(ej.length,total-j);
     assert.equal(new Set(ej.map(q=>q.a+'x'+q.b)).size,ej.length);
-    assert.equal(new Set(juegos.map(q=>q.tipo)).size,Math.min(j,68));
+    assert.equal(new Set(juegos.map(q=>q.tipo)).size,Math.min(j,M.juegos.length));
     const factores=new Set();
     for(const [d,e] of ruta.entries()){
       assert.equal(e.tramo,d+1);
@@ -624,3 +648,152 @@ assert.equal(M.notaSobre20(10,40),5);
 assert.equal(M.notaSobre20(22,44),10);
 assert.equal(M.notaSobre20(11,44),5);
 console.log('500 exámenes sin preguntas duplicadas. Soluciones, formatos y escalas del 0 al 20 verificados.');
+
+// Todas las rutas posibles de un duelo: elegir, acertar, fallar, agotar tiempo y continuar.
+assert.deepEqual(M.luchadores,['Batman','Superman','Spider-Man','Hulk']);
+assert(M.juegosTabla.includes('heroes'));
+for(const nombre of M.luchadores){
+  for(const pose of ['01Reposo','02Patada','03Defensa','04Derrota','05Victoria']){
+    const clave=nombre.replace('-','').toLowerCase()+pose;
+    const png=fs.readFileSync(path.join(__dirname,'../src/recursos/'+clave+'.png'));
+    assert.equal(png.toString('ascii',1,4),'PNG');
+    assert.equal(png[25],6); // PNG RGBA.
+    assert(html.includes('"'+clave+'":"data:image/png;base64,'+png.toString('base64')+'"'));
+  }
+}
+for(let d=0;d<3;d++)for(let h=0;h<4;h++){
+  const q=M.minijuego('heroes',d);
+  comprobarAventura(q,d);
+  for(const perderEn of M.rango(q.meta+1)){
+    let m={};
+    assert(!M.iniciarDuelo(q,m,4));
+    assert(M.iniciarDuelo(q,m,h));
+    assert(!M.iniciarDuelo(q,m,(h+1)%4));
+    assert.equal(m.rivales.length,d+1);
+    assert.equal(new Set([h,...m.rivales]).size,d+2);
+    for(let j=0;j<q.meta;j++){
+      assert.equal(m.duelo,j);
+      assert.equal(m.energia,6);assert.equal(m.energiaRival,6);
+      assert(!M.siguienteDuelo(q,m));
+      for(const [turno,bien] of [true,false,true,false,true,false,true,false,true,false,perderEn!==j].entries()){
+        const a=m.energia,b=m.energiaRival;
+        let anterior=null;
+        if(q.cuota===2){
+          anterior=q.retos[m.i];
+          m.t=4;
+          const parcial=M.patada(q,m,M.producto(anterior));
+          assert(parcial.acierto&&parcial.parcial);
+          assert.equal(m.t,0);
+          assert.equal(m.energia,a);assert.equal(m.energiaRival,b);
+          m=JSON.parse(JSON.stringify(m));
+          assert.deepEqual(m.primera,anterior);
+        }
+        const i=m.i,valor=M.producto(q.retos[i]);
+        const n=bien?valor:turno%4===1?null:valor+1;
+        const golpe=M.patada(q,m,n);
+        assert.equal(golpe.acierto,bien);assert.equal(golpe.agotado,n===null);
+        assert.deepEqual(golpe.primera,anterior);assert.equal(m.primera,null);
+        assert.equal(m.i,i+1);
+        assert.equal(m.energia,a-Number(!bien));assert.equal(m.energiaRival,b-Number(bien));
+        m=JSON.parse(JSON.stringify(m));
+      }
+      assert.equal(m.i,11*q.cuota*(j+1));assert.equal(M.patada(q,m,0),null);
+      if(j===perderEn){assert.equal(m.estadoDuelo,'derrota');break}
+      if(j+1===q.meta){assert.equal(m.estadoDuelo,'victoria');break}
+      assert.equal(m.estadoDuelo,'pase');
+      assert(M.siguienteDuelo(q,m));
+    }
+    assert(!M.siguienteDuelo(q,m));
+  }
+}
+{
+  const q=M.minijuego('heroes',2),m={};
+  q.retos[0]={a:0,b:11};q.retos[1]={a:11,b:0};q.retos[2]={a:11,b:11};
+  M.iniciarDuelo(q,m,1);
+  assert.equal(M.patada(q,m,null).acierto,false);
+  assert.equal(m.energia,5);
+  assert(M.patada(q,m,0).parcial);
+  assert.equal(m.energiaRival,6);
+  assert(M.patada(q,m,121).acierto);
+  assert.equal(m.energiaRival,5);
+}
+{
+  const q=M.minijuego('heroes',2),m={};
+  q.resistencia=3;q.retos.length=15;delete q.cuota;
+  M.iniciarDuelo(q,m,0);
+  const rival=m.rivales[0],proxima=q.retos[3];
+  Object.assign(m,{energia:1,energiaRival:2,i:3});
+  assert(M.actualizarDuelo(q,m,2));
+  assert.equal(m.rivales[0],rival);assert.equal(q.retos[m.i],proxima);
+  assert.equal(m.energia,4);assert.equal(m.energiaRival,5);
+  assert.equal(q.cuota,2);assert.equal(q.retos.length,66);
+  assert(!M.actualizarDuelo(q,m,2));
+  assert.equal(m.energia,4);
+}
+console.log('Duelo de héroes verificado con los 20 PNG y los cuatro luchadores en los tres niveles.');
+
+// Comprueba cada recurso del ascensor y el archivo que lleva el juego autónomo.
+assert(M.juegosTabla.includes('ascensor'));
+for(const [base,n] of [['ascCabina',1],['ascPasillo',8],['ascMetal',4],['ascHumano',3],['ascFantasma',3]]){
+  for(let i=0;i<n;i++){
+    const id=base+(n===1?'':i),ext=n===3?'png':'webp';
+    const f=fs.readFileSync(path.join(__dirname,'../src/recursos/'+id+'.'+ext));
+    if(ext==='png'){assert.equal(f.toString('ascii',1,4),'PNG');assert.equal(f[25],6)}
+    else assert.equal(f.toString('ascii',8,12),'WEBP');
+    assert(html.includes('"'+id+'":"data:image/'+ext+';base64,'+f.toString('base64')+'"'));
+  }
+}
+for(let d=0;d<3;d++){
+  const q=M.minijuego('ascensor',d);
+  comprobarAventura(q,d);
+  for(const fallos of [0,1,2,3]){
+    let m={};
+    M.iniciarAscensor(q,m);
+    while(m.estadoAsc==='bajada'){
+      const piso=m.i,vidas=m.vidas,intento=m.visita;
+      const v=q.visitas[intento],correcta=v.fantasma?'cerrar':'abrir';
+      assert.equal(M.resolverAscensor(q,m,0),null);
+      assert(!M.decidirAscensor(q,m,correcta));
+      assert.equal(M.tiempoAscensor(q,m,1.5),'visita');
+      assert(!M.decidirAscensor(q,m,correcta));
+      const error=intento<fallos;
+      if(error&&intento===1){
+        assert.equal(M.tiempoAscensor(q,m,q.plazo),'maniobra');
+        assert.equal(m.accionAsc,'tiempo');
+      }else{
+        for(let j=0;j<q.cuota;j++){
+          assert.equal(m.sub,j);
+          const par=M.cuentaAscensor(q,m),valor=M.producto(par);
+          assert.deepEqual(par,q.retos[intento*q.cuota+j]);
+          assert.equal(M.resolverAscensor(q,m,valor+1),false);
+          assert.equal(m.sub,j);assert.equal(m.vidas,vidas);
+          assert(M.resolverAscensor(q,m,valor));
+          m=JSON.parse(JSON.stringify(m));
+          assert(!M.decidirAscensor(q,m,correcta));
+        }
+        assert.equal(M.resolverAscensor(q,m,0),null);
+        assert.equal(M.tiempoAscensor(q,m,v.revela+.4),null);
+        assert(!M.listoAscensor(q,m));
+        assert.equal(M.tiempoAscensor(q,m,.35),'elegir');
+        assert(M.listoAscensor(q,m));
+        assert(!M.decidirAscensor(q,m,'otra'));
+        assert(M.decidirAscensor(q,m,error?(v.fantasma?'abrir':'cerrar'):correcta));
+      }
+      assert(!M.decidirAscensor(q,m,correcta));
+      assert.equal(m.aciertoAsc,!error);
+      assert.equal(m.vidas,vidas-Number(error));
+      assert.equal(m.i,piso);
+      M.tiempoAscensor(q,m,3);
+      assert.equal(m.i,piso+Number(!error));
+      assert.equal(m.i,m.rescatados+m.rechazados);
+      if(m.estadoAsc==='bajada')assert.equal(m.visita,intento+1);
+    }
+    if(fallos===3){assert.equal(m.estadoAsc,'derrota');assert.equal(m.vidas,0)}
+    else{
+      assert.equal(m.estadoAsc,'llegada');assert.equal(m.i,q.meta);
+      assert.equal(M.tiempoAscensor(q,m,1.2),'victoria');
+      assert.equal(m.vidas,3-fallos);assert.equal(m.visita,q.meta+fallos-1);
+    }
+  }
+}
+console.log('Ascensor verificado con 19 recursos, dos decisiones, reintentos y límite de tiempo en los tres niveles.');

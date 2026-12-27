@@ -104,7 +104,7 @@ function ayuda(){
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
   <p>${icono('bien')}<span><b>Tu nota sobre 20.</b> Cada ejercicio o minijuego vale un acierto. Al terminar verás tus aciertos y la nota redondeada. En Avanzado puedes encontrar algún 0 o 1 en los juegos de acción.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene al mostrar la solución.</span></p>
-  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los minijuegos puedes responder con las teclas en pantalla. Para volver al inicio, toca el logo de MultiQuest. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
+  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los minijuegos puedes responder con las teclas en pantalla. Para volver al inicio, toca el logo de MultiQuest. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo, Duelo de héroes, Ascensor de medianoche y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
@@ -210,7 +210,10 @@ function progreso(){
     <span>Reto ${numero} de ${tope}</span></div></div>`;
 }
 function render(){
-  if(s.pantalla==='presentacion'||s.pantalla==='reto')actualizarPatosPrevios(actual(),s.m);
+  if(s.pantalla==='presentacion'||s.pantalla==='reto'){
+    actualizarPatosPrevios(actual(),s.m);
+    if(M.actualizarDuelo(actual(),s.m,dificultad()))guardar();
+  }
   barra();
   document.body.className='partida d'+dificultad()+(s.d===M.DINAMICO?' mixta':'');
   let html;
@@ -223,10 +226,14 @@ function render(){
   }
   const conEstado=!['entre','fin'].includes(s.pantalla);
   if(conEstado&&M.nocturno(actual().tipo))prepararEscenaNocturna(actual().tipo);
+  if(conEstado&&actual().tipo==='heroes')cargarHeroes();
+  if(conEstado&&actual().tipo==='ascensor')cargarAscensor();
   if(conEstado&&actual().tipo==='patos')cargarSprites('patos');
   if(conEstado&&['sapo','tortugas','caracoles'].includes(actual().tipo))cargarSprites(actual().tipo);
   if(conEstado&&(M.esHorda(actual().tipo)||actual().deporte||actual().tipo==='veterinaria'))cargarSprites(actual().tipo);
   app.innerHTML=`<div class="escenario">${conEstado?progreso():''}<section class="panel">${html}</section></div>`;
+  if(conEstado&&actual().tipo==='ascensor'&&s.pantalla==='presentacion')montarPortadaAsc(actual());
+  if(conEstado&&actual().tipo==='heroes'&&s.pantalla!=='reto')montarHeroes(actual(),s.m);
   if(s.pantalla==='reto'&&M.esHorda(actual().tipo)){
     mostrarHorda(actual(),s.m);
     if(M.espacial(actual().tipo))pintarSprite($('.cabina'),'cabina');
@@ -425,7 +432,7 @@ function pulsar(el){
   if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
   if(a==='siguiente')return siguiente();
   if(a==='etapa'&&s.pantalla==='entre'){s.etapa++;s.paso=0;comenzar();return}
-  if(a==='empezarJuego'&&s.pantalla==='presentacion')return empezarJuego();
+  if(a==='empezarJuego'&&s.pantalla==='presentacion')return empezarJuego(v);
   if(s.pantalla!=='reto'||pendiente||descontar())return;
   const q=actual();
   if(a==='cifraMQ'&&q.juego)return escribirProducto(v);

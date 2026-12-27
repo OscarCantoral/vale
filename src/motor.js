@@ -17,7 +17,8 @@ const Motor = (() => {
   const espacial=tipo=>['meteoritos','ovnis','chatarra'].includes(tipo);
   const esHorda=tipo=>monstruos.includes(tipo)||tipo==='mezcla'||tipo==='aranas'||tipo==='mutante'||espacial(tipo);
   const esCarrera=t=>['rieles','tortugas','caracoles','barcos','carritos'].includes(t);
-  const estreno=['panaderia','mutante','barcos','carritos','patos'];
+  const luchadores=['Batman','Superman','Spider-Man','Hulk'];
+  const estreno=['ascensor','heroes','panaderia','mutante','barcos','carritos','patos'];
   const mascotas=['canela','manchas','misha','copito','tobi','nube','kiwi'];
   const nocturno=t=>t==='guardia'||t==='cuarto';
   const nuevos={
@@ -80,7 +81,9 @@ const Motor = (() => {
     mutante:['Mutantes radiactivos','☢️',[7,14,20],'¡Hay mutantes entre los residuos radiactivos! Escribe el resultado de cualquiera de ellos para disparar antes de que te alcance.'],
     barcos:['Regata de juguete','⛵',[5,8,12],'Elige tu barquito y llévalo hasta la meta. Cada acierto le da un impulso. Responde varias veces seguidas para mantener la velocidad.'],
     carritos:['Carrera de carritos','🏎️',[5,8,12],'Elige un carrito y corre hasta la bandera a cuadros. Resuelve las multiplicaciones para acelerar y adelantar al rival.'],
-    patos:['Patos al vuelo','🦆',[3,6,9],'Cada pato lleva una multiplicación. Escribe el resultado de cualquiera y pulsa Disparar o Intro. ¡Puedes acertar en cualquier orden! Los patos vuelan más rápido en cada ronda. Pierdes una vida por cada uno que se escape.']
+    patos:['Patos al vuelo','🦆',[3,6,9],'Cada pato lleva una multiplicación. Escribe el resultado de cualquiera y pulsa Disparar o Intro. ¡Puedes acertar en cualquier orden! Los patos vuelan más rápido en cada ronda. Pierdes una vida por cada uno que se escape.'],
+    ascensor:['Ascensor de medianoche','🛗',[4,6,8],'Todos parecen humanos al principio. Resuelve las operaciones del panel mientras se acercan. Abre si sigue siendo una persona y cierra si se convierte en fantasma.'],
+    heroes:['Duelo de héroes','⚡',[1,2,3],'Si fallas o se acaba el tiempo, patea tu rival. Gana quien conecte seis patadas.']
   };
   const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos','ovnis','chatarra','aranas','mutante'];
   const juegosFinales=[8,12,18];
@@ -331,7 +334,7 @@ const Motor = (() => {
     return {marcas:marcas.slice(),fallos,total};
   }
   // Reglas que comparten el selector libre, la ronda final y Dinámico.
-  const aventuras=['estudiante','enigmas','orbita','frase','raspa','paquetes','rieles','tortugas','caracoles','sapo','bomba','rescate','guardia','cuarto','benito','plagas','panaderia','barcos','carritos','patos'];
+  const aventuras=['estudiante','enigmas','orbita','frase','raspa','paquetes','rieles','tortugas','caracoles','sapo','bomba','rescate','guardia','cuarto','benito','plagas','panaderia','barcos','carritos','patos','heroes','ascensor'];
   const sinEspacios=s=>normalizar(s).toUpperCase().replaceAll(' ','');
   function parejasDe(n,min,max){
     const lista=[];
@@ -436,6 +439,120 @@ const Motor = (() => {
   function buscarPato(q,activos,n){
     return activos.find(k=>producto(q.retos[k])===n);
   }
+  // Cada duelo dura entre seis y once ataques. Se guarda el orden completo al elegir héroe.
+  function actualizarDuelo(q,m,d){
+    if(q.tipo!=='heroes'||q.cuota)return false;
+    // Mantén el rival y las operaciones de una partida anterior. Añade las vidas nuevas
+    // sin resucitar a un oponente que ya perdió el combate.
+    const nuevo=minijuego('heroes',d,q.prioridad!=null,q.tabla);
+    const extra=nuevo.resistencia-q.resistencia;
+    if(m){
+      if(m.energia>0)m.energia+=extra;
+      if(m.energiaRival>0)m.energiaRival+=extra;
+      m.primera=null;
+    }
+    q.resistencia=nuevo.resistencia;q.cuota=nuevo.cuota;
+    q.retos.push(...nuevo.retos.slice(q.retos.length));
+    q.minimoFactor=Math.min(nuevo.minimoFactor,q.minimoFactor);
+    return true;
+  }
+  function iniciarDuelo(q,m,heroe){
+    if(!luchadores[heroe]||m.rivales)return false;
+    const rivales=barajar(rango(luchadores.length).filter(i=>i!==heroe)).slice(0,q.meta);
+    Object.assign(m,{heroe,rivales,duelo:0,i:0,bien:0});
+    return prepararCombate(q,m);
+  }
+  function prepararCombate(q,m){
+    Object.assign(m,{energia:q.resistencia,energiaRival:q.resistencia,t:0,estadoDuelo:'pelea',primera:null,ultimoGolpe:null});
+    return true;
+  }
+  function siguienteDuelo(q,m){
+    if(m.estadoDuelo!=='pase'||m.duelo+1>=m.rivales.length)return false;
+    m.duelo++;
+    return prepararCombate(q,m);
+  }
+  function patada(q,m,respuesta){
+    if(m.estadoDuelo!=='pelea')return null;
+    const par=q.retos[m.i++];
+    const acierto=respuesta!==null&&respuesta===producto(par);
+    m.t=0;
+    if(acierto){
+      m.bien++;
+      if(q.cuota===2&&!m.primera){
+        m.primera=par;
+        return {par,acierto,parcial:true};
+      }
+      m.energiaRival--;
+      if(!m.energiaRival)m.estadoDuelo=m.duelo+1===m.rivales.length?'victoria':'pase';
+    }else{
+      m.energia--;
+      if(!m.energia)m.estadoDuelo='derrota';
+    }
+    m.ultimoGolpe={par,primera:m.primera,acierto,agotado:respuesta===null};
+    m.primera=null;
+    return m.ultimoGolpe;
+  }
+  // Los pasillos se asocian a los pisos y los visitantes a los intentos.
+  // De este modo se repite la parada, pero cambia el visitante si se pierde una vida.
+  function prepararAscensor(g,d){
+    g.vidas=3;
+    g.cuota=d===2?2:1;
+    g.plazo=[15,12,16][d];
+    g.pasillos=barajar(rango(8)).slice(0,g.meta);
+    const persona=bolsa([0,1,2]),total=g.meta+g.vidas-1;
+    const apariciones=barajar(rango(g.meta).map(i=>i%2===0)).concat(barajar([true,false]));
+    g.visitas=rango(total).map(i=>({
+      persona:persona(),fantasma:apariciones[i],revela:azar(23,34)/10
+    }));
+    g.retos=serieJuego(g,total*g.cuota);
+  }
+  function iniciarAscensor(q,m){
+    Object.assign(m,{estadoAsc:'bajada',i:0,t:0,visita:0,sub:0,vidas:q.vidas,
+      rescatados:0,rechazados:0,accionAsc:null,bien:0,instante:0});
+  }
+  const cuentaAscensor=(q,m)=>q.retos[m.visita*q.cuota+m.sub];
+  const listoAscensor=(q,m)=>m.estadoAsc==='visita'&&m.sub===q.cuota&&
+    m.t>=q.visitas[m.visita].revela+.65&&m.t<q.plazo;
+  function resolverAscensor(q,m,n){
+    if(m.estadoAsc!=='visita'||m.sub>=q.cuota||m.t>=q.plazo)return null;
+    if(n!==producto(cuentaAscensor(q,m)))return false;
+    m.bien++;m.sub++;
+    return true;
+  }
+  function decidirAscensor(q,m,accion){
+    if(m.estadoAsc!=='visita')return false;
+    const agotado=m.t>=q.plazo;
+    if(!agotado&&(!listoAscensor(q,m)||!['abrir','cerrar'].includes(accion)))return false;
+    m.accionAsc=agotado?'tiempo':accion;
+    m.aciertoAsc=m.accionAsc===(q.visitas[m.visita].fantasma?'cerrar':'abrir');
+    m.instante=m.t;
+    m.estadoAsc='maniobra';m.t=0;
+    if(!m.aciertoAsc)m.vidas--;
+    else if(accion==='abrir')m.rescatados++;
+    else m.rechazados++;
+    return true;
+  }
+  function tiempoAscensor(q,m,dt){
+    const antes=m.estadoAsc;
+    if(antes==='victoria'||antes==='derrota')return null;
+    const listo=listoAscensor(q,m);
+    m.t+=dt;
+    if(antes==='bajada'&&m.t>=1.45){
+      m.estadoAsc='visita';m.t=0;
+    }else if(antes==='visita'){
+      if(m.t>=q.plazo)decidirAscensor(q,m,'tiempo');
+      else if(!listo&&listoAscensor(q,m))return 'elegir';
+    }else if(antes==='maniobra'&&m.t>=(m.accionAsc==='abrir'?2.9:2.25)){
+      if(m.aciertoAsc)m.i++;
+      m.t=0;
+      if(m.i===q.meta)m.estadoAsc='llegada';
+      else if(!m.vidas)m.estadoAsc='derrota';
+      else{
+        m.visita++;m.sub=0;m.instante=0;m.estadoAsc='bajada';m.accionAsc=null;
+      }
+    }else if(antes==='llegada'&&m.t>=1.1)m.estadoAsc='victoria';
+    return antes!==m.estadoAsc?m.estadoAsc:null;
+  }
   function generarAventura(g,d,max){
     const {tipo,meta:n,prioridad}=g;
     g.aventura=true;g.maximo=max;g.minimoFactor??=2;
@@ -460,6 +577,12 @@ const Motor = (() => {
         return {item,a:g.precios[item],b:cantidad(),cliente:i};
       });
       return n*(d===1?40:30);
+    }
+    if(tipo==='ascensor'){prepararAscensor(g,d);return 0}
+    if(tipo==='heroes'){
+      g.resistencia=6;g.cuota=d===2?2:1;g.plazo=[12,9,7][d];
+      g.retos=serie(n*(2*g.resistencia-1)*g.cuota);
+      return 0;
     }
     if(tipo==='patos'){prepararPatos(g,d);return 0}
     if(tipo==='cuarto'){
@@ -655,9 +778,9 @@ const Motor = (() => {
   const juegosTabla=juegos.filter(t=>esHorda(t)||esCarrera(t)||informes.includes(t)||
     ['memoria','ruleta','dados','rodillos','caja','tres','puente','profe','porteria','penal',
      'baile','ninja','moda','baraja','estudiante','raspa','paquetes','bomba','rescate',
-     'guardia','cuarto','benito','patos','frase'].includes(t));
+     'guardia','cuarto','benito','patos','heroes','ascensor','frase'].includes(t));
   function admiteBreves(t){
-    return esHorda(t)||esCarrera(t)||['patos','baile','ninja','raspa','cuarto','benito'].includes(t);
+    return esHorda(t)||esCarrera(t)||['patos','heroes','ascensor','baile','ninja','raspa','cuarto','benito'].includes(t);
   }
   function incluirBreves(g){
     // A lo sumo una cuenta sencilla por cada ocho, alternando 0 y 1.
@@ -1010,7 +1133,8 @@ const Motor = (() => {
     m.i++;m.t=-q.tregua;
     return m.i===q.meta?'amanecer':'bloqueo';
   }
-  return {escalaExamen,cantidadExamen,examen,largosDinamicos,distribucion,porTabla,notaSobre20,juegosTabla,admiteBreves,mascotas,estadoPanel,cantidadPatos,crucePato,buscarPato,plazoPato,iniciarGuardia,cuentaPuerta,estreno,nocturno,moverPuerta,relojGuardia,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {iniciarAscensor,cuentaAscensor,listoAscensor,resolverAscensor,decidirAscensor,tiempoAscensor,
+    luchadores,actualizarDuelo,iniciarDuelo,siguienteDuelo,patada,escalaExamen,cantidadExamen,examen,largosDinamicos,distribucion,porTabla,notaSobre20,juegosTabla,admiteBreves,mascotas,estadoPanel,cantidadPatos,crucePato,buscarPato,plazoPato,iniciarGuardia,cuentaPuerta,estreno,nocturno,moverPuerta,relojGuardia,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;
