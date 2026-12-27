@@ -81,7 +81,7 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 
 | Juego | Cómo jugar | Fácil | Intermedio | Avanzado |
 | --- | --- | ---: | ---: | ---: |
-| Ascensor de medianoche | Resuelve el panel, abre a los humanos y cierra a los fantasmas. | 4 pisos | 6 pisos | 8 pisos |
+| Ascensor de medianoche | Deja pasar a los humanos y cierra antes de que entre un fantasma. | Piso 21 al 1 | Piso 15 al 1 | Piso 13 al 1 |
 | Duelo de héroes | Elige un héroe y conecta seis patadas por rival. | 1 rival | 2 rivales | 3 rivales |
 | La panadería | Prepara y entrega el pedido de cada cliente en soles. | 3 clientes | 5 clientes | 7 clientes |
 | Mutantes radiactivos | Escribe el resultado de una de las operaciones para disparar al mutante correspondiente. | 7 mutantes | 14 mutantes | 20 mutantes |
@@ -91,11 +91,23 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 
 **Ascensor de medianoche**
 
-El indicador rojo marca el piso actual. La cabina se detiene y las puertas se entreabren. Al fondo del pasillo verás a un hombre, una anciana o un niño. Al principio todos parecen humanos. Observa si se les ponen los ojos blancos y si aparece niebla alrededor de su cuerpo.
+El indicador rojo marca el piso actual. El objetivo es llevar a los 15 humanos hasta el piso 1. Ganas con 8 o más a salvo. Si entra un solo fantasma, la partida termina al instante, incluso si ya rescataste a la mayoría.
 
-Resuelve la multiplicación de la pantalla derecha en Fácil e Intermedio, o las dos en Avanzado. Puedes corregir una cuenta mientras quede tiempo. Si acabas pronto, espera un instante para ver si el visitante cambia de aspecto. Pulsa **Abrir** para que pase una persona o **Cerrar** para bloquear a un fantasma.
+| Nivel | Visitantes por piso | Multiplicaciones para habilitar el cierre | Tiempo hasta la entrada del primer fantasma, si lo hay |
+| --- | ---: | ---: | ---: |
+| Fácil | 1 | 1 | 10 s |
+| Intermedio | 1 o 2 | 2 | 14 s |
+| Avanzado | De 1 a 3 | 3 | 18 s |
 
-Tienes 15 segundos en Fácil, 12 en Intermedio y 16 en Avanzado para resolver y decidir en cada piso. Una decisión equivocada o quedarte sin tiempo te cuesta una de tus tres vidas. Si todavía te quedan vidas, vuelves a intentarlo en ese piso con otro visitante. Si aciertas, bajas un piso. Ganas al llegar a la planta baja. Los ocho pasillos se sortean sin repetir en el mismo descenso.
+Las puertas se abren solas. Todos empiezan caminando. Si un visitante se transforma en fantasma, aparece niebla a sus pies, deja de caminar y flota. Mira el reloj para saber cuánto falta para que el próximo visitante llegue a la puerta.
+
+Resuelve las operaciones del panel de la derecha. Si te equivocas en una, corrígela. Al terminar se habilita **Cerrar ascensor**. Puedes pulsar el botón o la barra espaciadora en cualquier momento del resto de la parada.
+
+- Si todos son humanos, espera. Suben solos y las puertas se cierran detrás del último pasajero.
+- Si todos son fantasmas, cierra antes de que llegue el primero.
+- Si vienen juntos, los humanos llegan primero. El contador **A salvo** aumenta en cuanto cada uno cruza el umbral. Tienes cuatro segundos desde que entra el último humano hasta que llega el primer fantasma. Si cierras demasiado pronto, las personas que siguen en el pasillo se quedan fuera.
+
+Cada piso tiene sus propias cuentas. Hay ocho pasillos que se sortean sin repetir hasta agotar los ocho. En el repaso dispones de un 60 % más de tiempo para responder.
 
 **Duelo de héroes**
 
@@ -296,9 +308,9 @@ En los minijuegos, usa el teclado numérico integrado para responder multiplicac
 | El monstrito nocturno | 5 | 4 | 3 |
 | El sapo glotón, Exterminador de plagas y Patos al vuelo | 3 | 3 | 3 |
 | Duelo de héroes, por rival | 6 | 6 | 6 |
-| Ascensor de medianoche, por partida | 3 | 3 | 3 |
+| Ascensor de medianoche, fantasmas que pueden entrar | 0 | 0 | 0 |
 
-En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado. El reloj de Patos al vuelo se reinicia por grupo, el de Duelo de héroes por operación y el de Ascensor de medianoche por visita. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
+En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado. El reloj de Patos al vuelo se reinicia por grupo, el de Duelo de héroes por operación y el de Ascensor de medianoche con cada llegada a la puerta. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
 
 ## Editar el proyecto
 
@@ -348,7 +360,9 @@ En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos j
 
 En `src/motor.js`, `cantidades` y `porTabla` indican cuántos ejercicios y juegos hay en cada tabla. `niveles` configura los multiplicadores, el tamaño de la ronda final y el reloj. `juegosFinales` establece los juegos de cada ronda final. `distribucion` reparte las duraciones de `largosDinamicos`. `examen` prepara los ejercicios de la prueba y `escalaExamen` usa la misma función `notaSobre20` que el marcador final. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
 
-Para cambiar el descenso, consulta `prepararAscensor` y `tiempoAscensor` en `src/motor.js`. En `src/recursos/`, `ascCabina.webp` ocupa 1280 × 720 píxeles. Las planchas `ascMetal0` y `ascMetal1` van al frente, la primera a la izquierda. Detrás van `ascMetal2` y `ascMetal3`. Los ocho fondos van de `ascPasillo0.webp` a `ascPasillo7.webp`. Cada `ascHumano` tiene su `ascFantasma` con el mismo número, del 0 al 2, en orden de hombre, anciana y niño. Los seis PNG llevan transparencia.
+En `src/motor.js`, `prepararAscensor` sortea las paradas, `tiempoAscensor` registra las entradas y `cerrarAscensor` deja fuera a quienes todavía no cruzaron el umbral. En `src/ascensor.js`, `alturaAsc` define el tamaño relativo del hombre, la anciana y el niño. `poseAsc` se encarga de los pasos y la flotación. `cruzarUmbralAsc` dibuja a los pasajeros dentro de la cabina, delante del marco y las puertas.
+
+En `src/recursos/`, `ascCabina.webp` ocupa 1280 × 720 píxeles. Las planchas `ascMetal0` y `ascMetal1` van al frente, la primera a la izquierda. Detrás van `ascMetal2` y `ascMetal3`. Los ocho fondos van de `ascPasillo0.webp` a `ascPasillo7.webp`. Cada `ascHumano` tiene su `ascFantasma` con el mismo número, del 0 al 2, en orden de hombre, anciana y niño. Los seis PNG llevan transparencia.
 
 En `src/motor.js`, las funciones `iniciarDuelo`, `patada` y `siguienteDuelo` controlan los enfrentamientos. Los PNG de cada personaje se numeran del 01 al 05 en orden de reposo, patada, defensa, derrota y victoria. El arreglo `combatientes` de `src/heroes.js` indica las coordenadas del apoyo, del pie extendido y de la defensa.
 

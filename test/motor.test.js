@@ -110,7 +110,7 @@ const pista={fichas:[3,1,4,2]};
 assert(M.aceptaCifras(pista,[3,4,1,2],2));
 assert(M.aceptaCifras(pista,[4,3,1,2],2));
 assert(!M.aceptaCifras(pista,[2,6,1,2],2));
-const metas={ascensor:[4,6,8],heroes:[1,2,3],panaderia:[3,5,7],patos:[3,6,9],carritos:[5,8,12],barcos:[5,8,12],guardia:[4,7,10],cuarto:[5,8,11],benito:[4,8,12],plagas:[5,9,14],estudiante:[5,10,20],enigmas:[4,8,15],orbita:[3,6,10],frase:[1,3,6],raspa:[3,7,13],paquetes:[2,4,6],rieles:[5,8,12],tortugas:[5,8,12],caracoles:[5,8,12],sapo:[5,9,14],rescate:[4,6,8],bomba:[3,5,7]};
+const metas={ascensor:[20,14,12],heroes:[1,2,3],panaderia:[3,5,7],patos:[3,6,9],carritos:[5,8,12],barcos:[5,8,12],guardia:[4,7,10],cuarto:[5,8,11],benito:[4,8,12],plagas:[5,9,14],estudiante:[5,10,20],enigmas:[4,8,15],orbita:[3,6,10],frase:[1,3,6],raspa:[3,7,13],paquetes:[2,4,6],rieles:[5,8,12],tortugas:[5,8,12],caracoles:[5,8,12],sapo:[5,9,14],rescate:[4,6,8],bomba:[3,5,7]};
 // Comprobar los 100 resultados del sorteo sin depender del azar.
 for(let d=0;d<=2;d++){
   const cantidades=[0,0,0,0];
@@ -131,21 +131,37 @@ function comprobarAventura(q,d){
     assert.equal(q.retos.length,11*q.meta*q.cuota);
   }
   if(q.tipo==='ascensor'){
-    assert.equal(q.vidas,3);
+    assert.equal(q.vidas,undefined);
     assert.equal(q.segundos,0);
-    assert.equal(q.cuota,d===2?2:1);
-    assert.equal(q.plazo,[15,12,16][d]);
+    assert.equal(q.cuota,d+1);
+    assert.equal(q.plazo,[10,14,18][d]);
+    assert.equal(q.objetivo,15);
+    assert.equal(q.minimoRescate,8);
     assert.equal(q.pasillos.length,q.meta);
-    assert.equal(new Set(q.pasillos).size,q.meta);
-    assert(q.pasillos.every(i=>Number.isInteger(i)&&i>=0&&i<8));
-    assert.equal(q.visitas.length,q.meta+2);
-    assert.equal(q.visitas.slice(0,q.meta).filter(v=>v.fantasma).length,q.meta/2);
-    for(const [i,v] of q.visitas.entries()){
-      assert([0,1,2].includes(v.persona));
-      if(i)assert.notEqual(v.persona,q.visitas[i-1].persona);
-      assert(v.revela>=2.3&&v.revela<=3.4);
+    assert(q.pasillos.every((p,i)=>p>=0&&p<8&&p!==q.pasillos[i-1]));
+    assert.equal(new Set(q.pasillos.slice(0,8)).size,8);
+    assert.equal(q.grupos.length,q.meta);
+    assert.equal(q.grupos.flat().filter(v=>!v.fantasma).length,q.objetivo);
+    assert.deepEqual([...new Set(q.grupos.map(g=>g.length))].sort(),M.rango(d+1,1));
+    for(let n=1;n<=d+1;n++){
+      for(let f=0;f<=n;f++)assert(q.grupos.some(gr=>gr.length===n&&gr.filter(v=>v.fantasma).length===f));
     }
-    assert.equal(q.retos.length,(q.meta+2)*q.cuota);
+    if(d>0)assert(q.grupos.some(g=>g.some(v=>v.fantasma)&&g.some(v=>!v.fantasma)));
+    for(const grupo of q.grupos){
+      assert.equal(new Set(grupo.map(v=>v.persona)).size,grupo.length);
+      assert.deepEqual(grupo.map(v=>v.carril).sort(),M.rango(grupo.length));
+      for(const [j,v] of grupo.entries()){
+        assert([0,1,2].includes(v.persona));
+        assert(v.revela>=2&&v.revela+.56<v.llega-2);
+        if(j){
+          const ant=grupo[j-1];
+          assert(ant.llega<v.llega);
+          if(ant.fantasma)assert(v.fantasma);
+          if(v.fantasma&&!ant.fantasma)assert(v.llega-ant.llega>=4);
+        }
+      }
+    }
+    assert.equal(q.retos.length,q.meta*q.cuota);
   }
   if(q.tipo==='patos'){
     assert.equal(q.vidas,3);
@@ -746,54 +762,87 @@ for(const [base,n] of [['ascCabina',1],['ascPasillo',8],['ascMetal',4],['ascHuma
 for(let d=0;d<3;d++){
   const q=M.minijuego('ascensor',d);
   comprobarAventura(q,d);
-  for(const fallos of [0,1,2,3]){
+  for(const deseados of [15,8,7,0]){
     let m={};
     M.iniciarAscensor(q,m);
-    while(m.estadoAsc==='bajada'){
-      const piso=m.i,vidas=m.vidas,intento=m.visita;
-      const v=q.visitas[intento],correcta=v.fantasma?'cerrar':'abrir';
+    for(let i=0;i<q.meta;i++){
+      const piso=q.meta+1-i,grupo=q.grupos[i];
+      const humanos=grupo.filter(v=>!v.fantasma).length;
+      const admitir=Math.min(deseados-m.rescatados,humanos);
+      const previos=m.rescatados;
+      assert.equal(M.pisoAscensor(q,m),piso);
       assert.equal(M.resolverAscensor(q,m,0),null);
-      assert(!M.decidirAscensor(q,m,correcta));
-      assert.equal(M.tiempoAscensor(q,m,1.5),'visita');
-      assert(!M.decidirAscensor(q,m,correcta));
-      const error=intento<fallos;
-      if(error&&intento===1){
-        assert.equal(M.tiempoAscensor(q,m,q.plazo),'maniobra');
-        assert.equal(m.accionAsc,'tiempo');
-      }else{
-        for(let j=0;j<q.cuota;j++){
-          assert.equal(m.sub,j);
-          const par=M.cuentaAscensor(q,m),valor=M.producto(par);
-          assert.deepEqual(par,q.retos[intento*q.cuota+j]);
-          assert.equal(M.resolverAscensor(q,m,valor+1),false);
-          assert.equal(m.sub,j);assert.equal(m.vidas,vidas);
-          assert(M.resolverAscensor(q,m,valor));
-          m=JSON.parse(JSON.stringify(m));
-          assert(!M.decidirAscensor(q,m,correcta));
-        }
-        assert.equal(M.resolverAscensor(q,m,0),null);
-        assert.equal(M.tiempoAscensor(q,m,v.revela+.4),null);
-        assert(!M.listoAscensor(q,m));
-        assert.equal(M.tiempoAscensor(q,m,.35),'elegir');
-        assert(M.listoAscensor(q,m));
-        assert(!M.decidirAscensor(q,m,'otra'));
-        assert(M.decidirAscensor(q,m,error?(v.fantasma?'abrir':'cerrar'):correcta));
+      assert(!M.cerrarAscensor(q,m));
+      assert.equal(M.tiempoAscensor(q,m,1.4),'visita');
+      assert.equal(m.sub,0);
+      assert(!M.listoAscensor(q,m));
+      for(let j=0;j<q.cuota;j++){
+        assert(!M.cerrarAscensor(q,m));
+        const par=M.cuentaAscensor(q,m),valor=M.producto(par);
+        assert.deepEqual(par,q.retos[i*q.cuota+j]);
+        assert.equal(M.resolverAscensor(q,m,valor+1),false);
+        assert.equal(m.sub,j);
+        assert(M.resolverAscensor(q,m,valor));
+        m=JSON.parse(JSON.stringify(m));
       }
-      assert(!M.decidirAscensor(q,m,correcta));
-      assert.equal(m.aciertoAsc,!error);
-      assert.equal(m.vidas,vidas-Number(error));
-      assert.equal(m.i,piso);
-      M.tiempoAscensor(q,m,3);
-      assert.equal(m.i,piso+Number(!error));
-      assert.equal(m.i,m.rescatados+m.rechazados);
-      if(m.estadoAsc==='bajada')assert.equal(m.visita,intento+1);
+      assert.equal(M.resolverAscensor(q,m,0),null);
+      assert(M.listoAscensor(q,m));
+      for(let j=0;j<admitir;j++){
+        // Se cuenta al cruzar el umbral, jamás antes ni dos veces.
+        M.tiempoAscensor(q,m,grupo[j].llega-m.t-.01);
+        assert.equal(m.rescatados,previos+j);
+        assert(M.listoAscensor(q,m));
+        M.tiempoAscensor(q,m,.02);
+        m=JSON.parse(JSON.stringify(m));
+        assert.equal(m.rescatados,previos+j+1);
+        assert.equal(m.entraron,j+1);
+      }
+      if(admitir<grupo.length){
+        assert(M.listoAscensor(q,m));
+        assert(M.cerrarAscensor(q,m));
+        assert(!m.automatico);
+      }else assert(m.automatico);
+      assert.equal(m.estadoAsc,'cierre');
+      assert(!M.cerrarAscensor(q,m));
+      assert.equal(m.rescatados,previos+admitir);
+      M.tiempoAscensor(q,m,2.2);
+      assert.equal(M.pisoAscensor(q,m),piso-1);
     }
-    if(fallos===3){assert.equal(m.estadoAsc,'derrota');assert.equal(m.vidas,0)}
-    else{
-      assert.equal(m.estadoAsc,'llegada');assert.equal(m.i,q.meta);
-      assert.equal(M.tiempoAscensor(q,m,1.2),'victoria');
-      assert.equal(m.vidas,3-fallos);assert.equal(m.visita,q.meta+fallos-1);
+    assert.equal(m.estadoAsc,'llegada');
+    assert.equal(M.pisoAscensor(q,m),1);
+    assert.equal(m.rescatados,deseados);
+    assert.equal(m.fuera,15-deseados);
+    assert.equal(m.rechazados,q.grupos.flat().length-15);
+    assert.equal(M.tiempoAscensor(q,m,1.1),deseados>=8?'victoria':'derrota');
+    assert(!m.intruso);assert.equal(M.tiempoAscensor(q,m,70),null);
+  }
+  // Cualquier fantasma termina el viaje, aunque ya estén todos a salvo
+  // o el cierre se haya habilitado. Los humanos suben sin intervención.
+  for(const [i,fila] of q.grupos.entries()){
+    for(const listo of [true,false]){
+      const m={};
+      M.iniciarAscensor(q,m);m.i=i;
+      M.tiempoAscensor(q,m,1.4);
+      if(listo)for(let k=0;k<q.cuota;k++)M.resolverAscensor(q,m,M.producto(M.cuentaAscensor(q,m)));
+      const fantasma=fila.find(v=>v.fantasma);
+      if(fantasma){
+        m.rescatados=15-fila.filter(v=>!v.fantasma).length;
+        assert.equal(M.tiempoAscensor(q,m,fantasma.llega),'derrota');
+        assert(m.intruso);assert.equal(m.rescatados,15);
+        assert(!M.cerrarAscensor(q,m));
+        assert.equal(M.tiempoAscensor(q,m,100),null);
+      }else{
+        assert.equal(M.tiempoAscensor(q,m,q.plazo),'cierre');
+        assert.equal(m.rescatados,fila.length);assert(m.automatico);
+      }
     }
   }
+  const previo={tipo:'ascensor',tabla:3,vidas:3,visitas:[],meta:[4,6,8][d]},m={vidas:2,rescatados:d+1,rechazados:1};
+  assert(M.actualizarAscensor(previo,m,d));
+  assert(!M.actualizarAscensor(previo,m,d));
+  assert.equal(m.rescatados,d+1);
+  assert.equal(previo.grupos.slice(m.i).flat().filter(v=>!v.fantasma).length+m.rescatados,15);
+  assert(previo.retos.every(p=>p.a===3));
+  assert.equal(m.vidas,undefined);
 }
-console.log('Ascensor verificado con 19 recursos, dos decisiones, reintentos y límite de tiempo en los tres niveles.');
+console.log('Ascensor verificado en tres niveles con cierre manual, entrada automática, 15 rescates, mayoría, derrota inmediata y partidas guardadas.');

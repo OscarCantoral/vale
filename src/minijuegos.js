@@ -96,6 +96,7 @@ function anotarError(par){
 function resumenJuego(q){
   const m=s.m;
   if(q.tipo==='heroes')return escenarioHeroes(q,m)+recordatorioMQ(m);
+  if(q.tipo==='ascensor'&&m.intruso)return '<canvas class="intrusoAsc" width="1280" height="720" role="img" aria-label="Un fantasma entró al ascensor"></canvas>'+recordatorioMQ(m);
   if(q.tipo==='panaderia')return resumenPan(q,m);
   if(q.tipo==='benito')return historiaBenito(s.resultado.ok)+recordatorioMQ(m);
   if(q.tipo==='frase')return informePaneles(q,m);

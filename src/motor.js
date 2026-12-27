@@ -82,7 +82,7 @@ const Motor = (() => {
     barcos:['Regata de juguete','⛵',[5,8,12],'Elige tu barquito y llévalo hasta la meta. Cada acierto le da un impulso. Responde varias veces seguidas para mantener la velocidad.'],
     carritos:['Carrera de carritos','🏎️',[5,8,12],'Elige un carrito y corre hasta la bandera a cuadros. Resuelve las multiplicaciones para acelerar y adelantar al rival.'],
     patos:['Patos al vuelo','🦆',[3,6,9],'Cada pato lleva una multiplicación. Escribe el resultado de cualquiera y pulsa Disparar o Intro. ¡Puedes acertar en cualquier orden! Los patos vuelan más rápido en cada ronda. Pierdes una vida por cada uno que se escape.'],
-    ascensor:['Ascensor de medianoche','🛗',[4,6,8],'Todos parecen humanos al principio. Resuelve las operaciones del panel mientras se acercan. Abre si sigue siendo una persona y cierra si se convierte en fantasma.'],
+    ascensor:['Ascensor de medianoche','🛗',[20,14,12],'Las puertas se abren solas. Deja subir a los humanos y resuelve el panel para cerrar antes de que entre un fantasma.'],
     heroes:['Duelo de héroes','⚡',[1,2,3],'Si fallas o se acaba el tiempo, patea tu rival. Gana quien conecte seis patadas.']
   };
   const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos','ovnis','chatarra','aranas','mutante'];
@@ -492,65 +492,122 @@ const Motor = (() => {
     m.primera=null;
     return m.ultimoGolpe;
   }
-  // Los pasillos se asocian a los pisos y los visitantes a los intentos.
-  // De este modo se repite la parada, pero cambia el visitante si se pierde una vida.
+  // Cada letra es un visitante. Los grupos se sortean en cada partida y
+  // contienen en total 15 humanos, con independencia de la dificultad.
   function prepararAscensor(g,d){
-    g.vidas=3;
-    g.cuota=d===2?2:1;
-    g.plazo=[15,12,16][d];
-    g.pasillos=barajar(rango(8)).slice(0,g.meta);
-    const persona=bolsa([0,1,2]),total=g.meta+g.vidas-1;
-    const apariciones=barajar(rango(g.meta).map(i=>i%2===0)).concat(barajar([true,false]));
-    g.visitas=rango(total).map(i=>({
-      persona:persona(),fantasma:apariciones[i],revela:azar(23,34)/10
-    }));
-    g.retos=serieJuego(g,total*g.cuota);
+    const tipos=[
+      [...Array(15).fill('H'),...Array(5).fill('F')],
+      ['H','H','H','H','H','H','F','HH','HH','HH','HF','HF','HF','FF'],
+      ['H','H','F','HH','HF','HF','FF','HHH','HHH','HHF','HFF','FFF']
+    ][d];
+    g.cuota=d+1;
+    g.objetivo=15;g.minimoRescate=Math.floor(g.objetivo/2)+1;
+    g.plazo=[10,14,18][d];
+    g.pasillos=rango(g.meta).map(bolsa(rango(8)));
+    const individual=bolsa([0,1,2]);
+    let anterior=-1;
+    // Evitar rachas largas de pisos seguros. Cada dificultad permite
+    // tanto grupos enteramente humanos como enteramente fantasmales.
+    let orden=barajar(tipos);
+    for(let i=0;i<24;i++){
+      if(!/HHHHHH/.test(orden.map(t=>t.includes('F')?'F':'H').join(''))&&
+        (!d||orden.slice(0,3).some(t=>t.length===g.cuota)))break;
+      orden=barajar(tipos);
+    }
+    g.grupos=orden.map(tipo=>{
+      const cantidad=tipo.length,personas=cantidad===1?[individual()]:barajar([0,1,2]).slice(0,cantidad);
+      if(cantidad===1&&personas[0]===anterior)personas[0]=individual();
+      anterior=cantidad===1?personas[0]:-1;
+      const posiciones=barajar(rango(cantidad));
+      const humanos=tipo.replaceAll('F','').length;
+      // La posición lateral es independiente del orden de entrada. Incluso
+      // en grupos de tres siempre es posible rescatar a todos y luego cerrar.
+      const ultimoHumano=g.plazo-(humanos<cantidad?4:0);
+      return Array.from(tipo,(letra,j)=>{
+        const fantasma=letra==='F';
+        const llega=fantasma?g.plazo+(j-humanos)*1.35:ultimoHumano-(humanos-1-j)*1.65;
+        return {persona:personas[j],carril:posiciones[j],fantasma,llega,revela:azar(24,Math.min(66,Math.floor(llega*4.9)))/10};
+      });
+    });
+    g.retos=serieJuego(g,g.meta*g.cuota);
   }
   function iniciarAscensor(q,m){
-    Object.assign(m,{estadoAsc:'bajada',i:0,t:0,visita:0,sub:0,vidas:q.vidas,
-      rescatados:0,rechazados:0,accionAsc:null,bien:0,instante:0});
+    Object.assign(m,{estadoAsc:'bajada',i:0,t:0,sub:0,entraron:0,fuera:0,automatico:false,
+      rescatados:0,rechazados:0,bien:0,instante:0,intruso:false});
   }
-  const cuentaAscensor=(q,m)=>q.retos[m.visita*q.cuota+m.sub];
-  const listoAscensor=(q,m)=>m.estadoAsc==='visita'&&m.sub===q.cuota&&
-    m.t>=q.visitas[m.visita].revela+.65&&m.t<q.plazo;
+  function actualizarAscensor(q,m,d){
+    if(q.tipo!=='ascensor'||q.grupos)return false;
+    const nuevo=minijuego('ascensor',d,q.prioridad!=null,q.tabla);
+    // Cada rescate de una partida anterior equivale a una parada con un
+    // solo humano. Los fantasmas que ya quedaron fuera no vuelven a contar.
+    if(m){
+      const {rescatados=0,rechazados=0,bien=0}=m;
+      const hechos=[];
+      for(let i=0;i<rescatados;i++){
+        let j=nuevo.grupos.findIndex(fila=>fila.length===1&&!fila[0].fantasma);
+        if(j<0)j=nuevo.grupos.findIndex(fila=>fila.filter(v=>!v.fantasma).length===1);
+        if(j>=0)hechos.push(...nuevo.grupos.splice(j,1));
+      }
+      for(let i=0;i<rechazados;i++){
+        const j=nuevo.grupos.findIndex(fila=>fila.every(v=>v.fantasma));
+        if(j>=0)hechos.push(...nuevo.grupos.splice(j,1));
+      }
+      nuevo.grupos.unshift(...hechos);
+      iniciarAscensor(nuevo,m);
+      Object.assign(m,{i:hechos.length,rescatados,rechazados,bien});
+      delete m.vidas;delete m.visita;delete m.accionAsc;delete m.aciertoAsc;
+    }
+    delete q.vidas;delete q.visitas;
+    Object.assign(q,nuevo);
+    return true;
+  }
+  const pisoAscensor=(q,m)=>q.meta+1-m.i;
+  const cuentaAscensor=(q,m)=>q.retos[m.i*q.cuota+m.sub];
+  const proximoAscensor=(q,m)=>q.grupos[m.i]?.[m.entraron];
+  const listoAscensor=(q,m)=>m.estadoAsc==='visita'&&m.sub===q.cuota&&m.t<proximoAscensor(q,m).llega;
   function resolverAscensor(q,m,n){
-    if(m.estadoAsc!=='visita'||m.sub>=q.cuota||m.t>=q.plazo)return null;
+    if(m.estadoAsc!=='visita'||m.sub>=q.cuota||m.t>=proximoAscensor(q,m).llega)return null;
     if(n!==producto(cuentaAscensor(q,m)))return false;
     m.bien++;m.sub++;
     return true;
   }
-  function decidirAscensor(q,m,accion){
-    if(m.estadoAsc!=='visita')return false;
-    const agotado=m.t>=q.plazo;
-    if(!agotado&&(!listoAscensor(q,m)||!['abrir','cerrar'].includes(accion)))return false;
-    m.accionAsc=agotado?'tiempo':accion;
-    m.aciertoAsc=m.accionAsc===(q.visitas[m.visita].fantasma?'cerrar':'abrir');
-    m.instante=m.t;
-    m.estadoAsc='maniobra';m.t=0;
-    if(!m.aciertoAsc)m.vidas--;
-    else if(accion==='abrir')m.rescatados++;
-    else m.rechazados++;
+  function terminarParada(q,m,automatico){
+    const pendientes=q.grupos[m.i].slice(m.entraron);
+    m.automatico=automatico;
+    m.fuera+=pendientes.filter(v=>!v.fantasma).length;
+    m.rechazados+=pendientes.filter(v=>v.fantasma).length;
+    m.instante=m.t;m.t=0;m.estadoAsc='cierre';
+  }
+  function cerrarAscensor(q,m){
+    if(!listoAscensor(q,m))return false;
+    terminarParada(q,m,false);
     return true;
   }
   function tiempoAscensor(q,m,dt){
     const antes=m.estadoAsc;
     if(antes==='victoria'||antes==='derrota')return null;
-    const listo=listoAscensor(q,m);
     m.t+=dt;
-    if(antes==='bajada'&&m.t>=1.45){
+    if(antes==='bajada'&&m.t>=1.35){
       m.estadoAsc='visita';m.t=0;
     }else if(antes==='visita'){
-      if(m.t>=q.plazo)decidirAscensor(q,m,'tiempo');
-      else if(!listo&&listoAscensor(q,m))return 'elegir';
-    }else if(antes==='maniobra'&&m.t>=(m.accionAsc==='abrir'?2.9:2.25)){
-      if(m.aciertoAsc)m.i++;
-      m.t=0;
-      if(m.i===q.meta)m.estadoAsc='llegada';
-      else if(!m.vidas)m.estadoAsc='derrota';
-      else{
-        m.visita++;m.sub=0;m.instante=0;m.estadoAsc='bajada';m.accionAsc=null;
+      // Las entradas se confirman una sola vez y en el orden en que se
+      // cruza el umbral. Cerrar después nunca revoca un rescate.
+      const previos=m.entraron,fila=q.grupos[m.i];
+      while(m.entraron<fila.length&&m.t>=fila[m.entraron].llega){
+        if(fila[m.entraron].fantasma){
+          m.intruso=true;m.estadoAsc='derrota';
+          return 'derrota';
+        }
+        m.rescatados++;m.entraron++;
       }
-    }else if(antes==='llegada'&&m.t>=1.1)m.estadoAsc='victoria';
+      if(m.entraron===fila.length)terminarParada(q,m,true);
+      else if(m.entraron!==previos)return 'pasajero';
+    }else if(antes==='cierre'&&m.t>=(m.automatico?2.05:1.55)){
+      m.i++;m.t=0;m.instante=0;m.sub=0;m.entraron=0;m.automatico=false;
+      m.estadoAsc=m.i===q.meta?'llegada':'bajada';
+    }else if(antes==='llegada'&&m.t>=1.1){
+      m.estadoAsc=m.rescatados>=q.minimoRescate?'victoria':'derrota';
+    }
     return antes!==m.estadoAsc?m.estadoAsc:null;
   }
   function generarAventura(g,d,max){
@@ -1133,7 +1190,7 @@ const Motor = (() => {
     m.i++;m.t=-q.tregua;
     return m.i===q.meta?'amanecer':'bloqueo';
   }
-  return {iniciarAscensor,cuentaAscensor,listoAscensor,resolverAscensor,decidirAscensor,tiempoAscensor,
+  return {iniciarAscensor,actualizarAscensor,pisoAscensor,cuentaAscensor,proximoAscensor,listoAscensor,resolverAscensor,cerrarAscensor,tiempoAscensor,
     luchadores,actualizarDuelo,iniciarDuelo,siguienteDuelo,patada,escalaExamen,cantidadExamen,examen,largosDinamicos,distribucion,porTabla,notaSobre20,juegosTabla,admiteBreves,mascotas,estadoPanel,cantidadPatos,crucePato,buscarPato,plazoPato,iniciarGuardia,cuentaPuerta,estreno,nocturno,moverPuerta,relojGuardia,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();

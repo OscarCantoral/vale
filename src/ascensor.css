@@ -16,7 +16,15 @@
 .claveAsc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px auto}
 .claveAsc b{display:flex;align-items:center;justify-content:center;gap:8px;background:#173b3e;color:#90f0d8;border:1px solid #2a6966;line-height:1.15;padding:12px 7px;border-radius:12px}
 .claveAsc b+b{color:#ffb59c;border-color:#773e45;background:#432b34}
-.claveAsc svg,.segAsc svg{flex:none}
+.claveAsc b{flex-direction:column;gap:4px}
+.claveAsc small{color:#e2ecf5;font-size:14px;font-weight:700}
+.reglasAsc .metaAsc{margin:12px auto 0;font-size:16px;color:#8cf2dc;font-weight:900}
+.segAsc svg{flex:none}
+.intrusoAsc{display:block;width:min(100%,490px,53svh);margin:12px auto;border-radius:14px;background:#0b0e12}
+@media(max-height:820px){
+ .panel:has(.intrusoAsc){padding:16px}
+ .resultado:has(.intrusoAsc) .medallon{display:none}
+}
 .reglasAsc .ayudaAsc{font-size:15px;color:#b4c6d8;max-width:440px;margin:auto}
 .iniciarAsc{margin:18px auto 3px;width:min(100%,356px)}
 .iniciarAsc,.ascensor #resolver .primario{background:linear-gradient(#86f4dd,#49d7bf);box-shadow:0 4px #208e82;color:#052b2e}
@@ -26,19 +34,21 @@
 .moduloAsc{container-type:inline-size;--altura:210px;position:relative;background:#0c1620;color:#e9f9ff}
 .franjaAsc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:clamp(14px,3.6cqw,17px);font-weight:900;align-items:center;letter-spacing:.01em;padding:5px 14px 6px;font-variant-numeric:tabular-nums}
 .nivelAsc{text-align:left;color:#9ae9df}
-.vidasAsc{font-family:system-ui,sans-serif;line-height:1;letter-spacing:.16em;color:#ff737e;font-size:clamp(16px,5cqw,21px)}
-.vidasAsc i{font-style:normal;color:#43515e}
+.rescateAsc{display:flex;align-items:center;gap:8px;font-size:clamp(13px,3.4cqw,16px);white-space:nowrap}
+.rescateAsc b{color:#8ef3d6;background:#193b3e;border-radius:7px;padding:1px 8px}
 .segAsc{justify-self:end;display:flex;align-items:center;gap:5px}
-.alertaAsc{color:#ff8877}
+.segAsc small{font:inherit;font-size:14px}
+@container(max-width:680px){.segAsc small{display:none}}
+.alertaAsc{color:#ffb485}
 .ventanaAsc{width:100%;position:relative;background:#0b0e12;overflow:hidden}
 .escenaAsc{display:block;width:100%;height:auto}
 .cargandoAsc{display:grid;place-content:center;position:absolute;inset:0}
 .limiteAsc{height:4px;background:#253343}
 .limiteAsc i{display:block;height:100%;background:#57efd0;transform-origin:left}
-.moduloAsc:has(.alertaAsc) .limiteAsc i{background:#ff695d}
+.moduloAsc:has(.alertaAsc) .limiteAsc i{background:#ffa474}
 .controlesAsc{min-height:var(--altura);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 13px 17px;
  background:radial-gradient(ellipse at top,#1b3240,#101c28)}
-.pasosAsc,.decisionAsc>div{display:flex;justify-content:space-between;align-items:center;width:min(100%,435px);gap:6px}
+.pasosAsc{display:flex;justify-content:space-between;align-items:center;width:min(100%,435px);gap:6px}
 .pasosAsc{line-height:1.3;font-size:clamp(12px,3.9cqw,14px);color:#c3d6e5}
 .pasosAsc b{color:#93f3d8}
 .juego.ascensor #resolver{margin:7px auto 0;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;max-width:435px}
@@ -59,13 +69,19 @@
 .aciertoAsc b{color:#8ef2dd}
 .errorAsc b,.repasaAsc{color:#ffc1b9}
 .repasaAsc{margin-top:9px;font-weight:900}
-.decisionAsc>div{margin:4px 0 9px;gap:12px}
-.decisionAsc button{flex:1;gap:9px;min-height:74px;border-radius:13px;font-size:clamp(17px,4.9cqw,23px);line-height:1.1;transition:transform .16s,filter .16s}
-.decisionAsc small{display:block;font-size:clamp(13px,3.8cqw,15px);font-weight:800;margin-top:4px}
-.abrirAsc{background:#66e5c9;box-shadow:0 4px #278e79;color:#062f33}
-.cerrarAsc{background:#ffa484;box-shadow:0 4px #c46958;color:#401825}
-.decisionAsc button:disabled{filter:grayscale(.4);opacity:.58}
-.decisionAsc button:not(:disabled):hover{filter:brightness(1.1)}
+.decisionAsc{gap:9px;max-width:380px;text-align:center}
+.decisionAsc b{color:#8ef3d6}
+.decisionAsc span{line-height:1.32}
+.decisionAsc small{font-size:13px;color:#adbdcd}
+.cerrarAsc{background:linear-gradient(#ffb392,#ff9774);box-shadow:0 4px #b4543d;color:#421e14;gap:9px;border-radius:13px;font-weight:900}
+.decisionAsc button{width:min(100%,335px);min-height:58px;margin:1px 0 5px;font-size:clamp(18px,4.8cqw,22px)}
+.cerrarAsc:disabled{background:#2b414f;color:#b6c3cf;box-shadow:none;border:1px solid #47606b;padding:3px 11px;gap:5px;border-radius:8px;font-size:13px;line-height:1.14}
+.bloqueoAsc svg{width:16px;height:15px}
+.cerrarAsc:not(:disabled):hover{filter:brightness(1.09)}
+.cerrarAsc:active{box-shadow:0 2px #b4543d}
+.estadoAsc,.repasaAsc{text-align:center}
+.repasaAsc{color:#98e9de}
+@media (pointer:coarse),(max-width:600px){.decisionAsc small{display:none}}
 @container (max-width:570px){
  .ventanaAsc{height:clamp(56.25cqw,calc(100svh - 435px),80cqw)}
  .escenaAsc{position:absolute;width:auto;height:100%;left:70%;transform:translateX(-70%);top:0}
@@ -92,7 +108,9 @@
  .panel:has(.inicioAsc,.juego.ascensor){border-radius:17px}
  .reglasAsc{padding:0 14px 19px;font-size:15px}
  .claveAsc{gap:7px;margin-block:12px}
- .claveAsc b{flex-direction:column;gap:4px;font-size:14px;padding:9px 2px}
+ .claveAsc b{font-size:14px;padding:9px 4px}
+ .claveAsc small{font-size:12px}
+ .reglasAsc .metaAsc{font-size:14px;margin-top:8px}
  .fichaAsc{font-size:13px;gap:4px 9px;margin-bottom:9px}
  .reglasAsc .ayudaAsc{font-size:14px}
  .posterAsc{height:clamp(152px,42vw,208px)}
@@ -126,11 +144,14 @@
  .juego.ascensor #resolver .primario{font-size:14px;padding:5px 7px}
  .juego.ascensor #resolver .primario svg{display:none}
  .juego.ascensor .padProducto{gap:7px 4px}
- .decisionAsc>div{gap:7px}
- .decisionAsc button{font-size:17px;flex-direction:column;gap:4px;padding:6px}
- .decisionAsc small{font-size:12px}
+ .decisionAsc button{font-size:16px;min-height:46px;gap:6px;padding:6px}
+ .decisionAsc small{display:none}
+ .rescateAsc{font-size:13px;gap:5px}
+ .rescateAsc b{padding:1px 5px}
  .estadoAsc b,.decisionAsc b{font-size:17px}
  .estadoAsc span,.repasaAsc,.decisionAsc>span{font-size:14px}
+ .claveAsc small,.reglasAsc .metaAsc{font-size:12px}
+ .reglasAsc .metaAsc{margin-top:6px}
  .inicioAsc{display:grid;align-items:center;grid-template-columns:36% 64%}
  .posterAsc{height:100%}
  .posterAsc canvas{height:100%;width:auto;left:50%;transform:translateX(-50%)}
@@ -160,9 +181,11 @@
  .juego.ascensor #respuesta{font-size:26px;min-height:51px}
  .juego.ascensor #resolver .primario{min-height:50px}
  .juego.ascensor .padProducto{grid-template-rows:repeat(2,clamp(40px,5cqw,56px));gap:9px 6px;margin-top:8px}
- .decisionAsc>div{margin:14px auto}
- .decisionAsc button{flex-direction:column;gap:4px;min-height:108px}
- .decisionAsc>span,.repasaAsc{font-size:15px}
+ .decisionAsc{gap:15px}
+ .decisionAsc button{min-height:75px;font-size:22px}
+ .decisionAsc>span{font-size:17px}
+ .repasaAsc{font-size:15px}
+ .cerrarAsc:disabled{padding:6px 12px;font-size:15px}
  .estadoAsc span,.decisionAsc b{line-height:1.3}
 }
 @media(min-width:700px) and (max-width:860px) and (min-height:531px) and (max-height:785px){

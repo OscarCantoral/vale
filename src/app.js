@@ -213,6 +213,7 @@ function render(){
   if(s.pantalla==='presentacion'||s.pantalla==='reto'){
     actualizarPatosPrevios(actual(),s.m);
     if(M.actualizarDuelo(actual(),s.m,dificultad()))guardar();
+    if(M.actualizarAscensor(actual(),s.m,dificultad())){s.borrador='';guardar()}
   }
   barra();
   document.body.className='partida d'+dificultad()+(s.d===M.DINAMICO?' mixta':'');
@@ -233,6 +234,7 @@ function render(){
   if(conEstado&&(M.esHorda(actual().tipo)||actual().deporte||actual().tipo==='veterinaria'))cargarSprites(actual().tipo);
   app.innerHTML=`<div class="escenario">${conEstado?progreso():''}<section class="panel">${html}</section></div>`;
   if(conEstado&&actual().tipo==='ascensor'&&s.pantalla==='presentacion')montarPortadaAsc(actual());
+  if(conEstado&&actual().tipo==='ascensor'&&s.pantalla==='lectura'&&s.m?.intruso)montarIntrusoAsc(actual(),s.m);
   if(conEstado&&actual().tipo==='heroes'&&s.pantalla!=='reto')montarHeroes(actual(),s.m);
   if(s.pantalla==='reto'&&M.esHorda(actual().tipo)){
     mostrarHorda(actual(),s.m);
@@ -468,6 +470,11 @@ function iniciar(){
   document.addEventListener('keydown',e=>{
     if(modal.open||!s)return;
     if(e.key==='Escape'){e.preventDefault();pausar();return}
+    if(e.code==='Space'&&s.pantalla==='reto'&&actual().tipo==='ascensor'&&M.listoAscensor(actual(),s.m)&&
+      !e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('nav,#barra')){
+      e.preventDefault();if(!e.repeat)pulsarCierreAsc(actual(),s.m);
+      return;
+    }
     if(s.pantalla==='reto'&&actual().tipo==='cuadro'){
       if(/^\d$/.test(e.key))accionJuego('tecla',+e.key);
       else if(e.key==='Backspace')accionJuego('tecla',-1);
