@@ -30,7 +30,7 @@ function controles(q,m){
   const b=(a,t,v,alt,clase='mando')=>botonera(a,v,t,clase,alt);
   if(esTeclado(q.tipo)){
     return `<div class="digitar"><label for="tecladoAccion">Resultado</label>
-      <input id="tecladoAccion" inputmode="none" maxlength="3" autocomplete="off" placeholder="?" value="${esc(m.entrada)}" aria-label="Resultado de la multiplicación">
+      <input id="tecladoAccion" readonly inputmode="none" maxlength="3" autocomplete="off" placeholder="?" value="${esc(m.entrada)}" aria-label="Resultado de la multiplicación">
       ${b('digitar',icono('borrar'),-1,'Borrar cifra','limpiar')}</div>
       <div class="padNumeros">${M.rango(10).map(i=>boton('digitar',i,'numero',i)).join('')}</div>`;
   }

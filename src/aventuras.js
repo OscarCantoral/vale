@@ -7,6 +7,7 @@ function prepararAventura(q,m){
     M.iniciarGuardia(q,m);
   }
   if(q.tipo==='panaderia')Object.assign(m,{cocina:false,bolsa:null});
+  if(q.tipo==='patos')m.activos=q.vuelos[0].slice();
   if(q.tipo==='sapo'||q.tipo==='plagas')m.insectos=M.rango(Math.min(q.meta,dificultad(q)===0?2:3));
   Object.assign(m,{usadas:[],campos:[],fase:0,fallos:0,terminadas:[],rayas:[],caja:null,sub:0,
     respuestas:Array(q.meta).fill(''),hoja:0,seleccionados:[],bot:0,ganadas:0,dichas:[],historial:[],equipo:null});
@@ -89,20 +90,10 @@ function configurarAventuras(){
     }else m.campos[i]=el.value;
     guardar();
   });
-  app.addEventListener('keydown',e=>{
-    if(e.key!=='Enter'||!e.target.matches('[data-campo]')||modal.open||pendiente)return;
-    e.preventDefault();
-    const campos=[...app.querySelectorAll('[data-campo]')],siguiente=campos[campos.indexOf(e.target)+1];
-    if(siguiente)return siguiente.focus();
-    const faltante=campos.find(x=>!x.value);
-    if(faltante)return faltante.focus();
-    const listo=$('.resolverPareja')||$('.siguienteHoja');
-    if(listo)listo.click();
-  });
   configurarLetras();
 }
 function campoMQ(i,valor,longitud,etiqueta){
-  return `<input type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" pattern="[0-9]*" class="campoMQ" data-campo="${i}" placeholder="?" value="${esc(valor??'')}" maxlength="${longitud}" aria-label="${esc(etiqueta)}">`;
+  return `<input type="text" readonly inputmode="none" enterkeyhint="next" autocomplete="off" pattern="[0-9]*" class="campoMQ" data-campo="${i}" placeholder="?" value="${esc(valor??'')}" maxlength="${longitud}" aria-label="${esc(etiqueta)}">`;
 }
 // Un examen completo se entrega una sola vez. Es posible volver a hojas anteriores.
 function examenAlumno(q,m){
@@ -114,6 +105,7 @@ function examenAlumno(q,m){
       ${q.retos.slice(desde,desde+5).map((p,i)=>`<label><small>${desde+i+1}.</small><b>${p.a} × ${p.b} =</b>${campoMQ(desde+i,m.respuestas[desde+i],3,'Resultado de '+p.a+' por '+p.b)}</label>`).join('')}
       <div class="pieHoja">Revisa tus respuestas antes de entregar.</div>
     </section>
+    ${tecladoProducto(true)}
     <div class="navExamen">
       ${m.hoja?boton('pagAlumno','Anterior','suave',-1):''}
       ${m.hoja+1<paginas?boton('pagAlumno','Siguiente hoja '+icono('seguir',18),'primario siguienteHoja',1):

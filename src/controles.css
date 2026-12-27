@@ -1,0 +1,78 @@
+.marca{border-radius:10px;min-height:42px}
+.marca:hover svg{filter:drop-shadow(0 2px 7px #95d1fc88)}
+/* Elección del recorrido */
+dialog[data-tipo=duracion]{width:min(478px,94vw);padding:clamp(16px,4vw,27px)}
+dialog[data-tipo=duracion] .cabModal{margin-bottom:4px}
+dialog[data-tipo=duracion] h2{font-size:clamp(21px,6vw,27px)}
+dialog[data-tipo=duracion] .eligeTotal{margin-top:0}
+.opcionesTotal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0 20px}
+.numeroTotal{background:#f0edff;color:#4d39b5;border-radius:12px;min-height:45px;font-size:17px;box-shadow:0 3px #d0c9f3}
+.numeroTotal[aria-pressed=true]{background:linear-gradient(#805ef3,#6545da);color:white;box-shadow:0 3px #402aa8}
+.datosTotal{border-radius:17px;border:1px solid #e1def5;overflow:hidden}
+.tramosDuracion{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;padding:16px 4px 13px}
+.tramosDuracion div{display:flex;flex-direction:column;line-height:1.35;align-items:center}
+.tramosDuracion div+div{border-left:1px solid #e6e2f4}
+.tramosDuracion strong{font-size:28px;line-height:1.18}
+.tramoD0{color:#077658}
+.tramoD1{color:#1261aa}
+.tramoD2{color:#ae4c14}
+.tramosDuracion small{font-size:14px;color:var(--tenue)}
+.mezclaDuracion{display:flex;align-items:center;justify-content:center;gap:18px;background:#f3f1ff;padding:13px 0}
+.mezclaDuracion span{display:inline-flex;align-items:center;gap:5px}
+.mezclaDuracion svg{color:var(--morado)}
+dialog .reglaTotal,dialog .avisoReinicio{font-size:14px;line-height:1.35}
+dialog .avisoReinicio{color:#a5421c}
+dialog[data-tipo=duracion] .botonera{margin-top:18px}
+.ruta{flex-wrap:wrap}
+.balanceMQ{width:min(440px,100%);margin:20px auto 9px;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;font-weight:900}
+.balanceMQ>div{background:#f1efff;color:#5240bb;border-radius:18px;padding:14px 3px}
+.balanceMQ>div+div{background:#fff3d3;color:#924512}
+.balanceMQ .marcador,.notaFinal{display:flex;align-items:center;justify-content:center;gap:5px;margin:4px auto 0;line-height:1.25;font-size:clamp(22px,5.8vw,32px);font-variant-numeric:tabular-nums}
+.notaFinal small{font-size:.7em}
+@media(max-width:410px){
+ .opcionesTotal{grid-template-columns:repeat(8,1fr);gap:10px 7px}
+ .opcionesTotal .numeroTotal{min-height:40px;grid-column:span 2}
+ .opcionesTotal .numeroTotal:nth-child(5){grid-column:2/span 2}
+ .tramosDuracion{font-size:14px}
+ .mezclaDuracion{gap:10px;font-size:14px}
+ .mezclaDuracion span{gap:3px}
+ .balanceMQ{font-size:14px}
+ .balanceMQ .marcador svg{width:20px}
+}
+@media(max-width:350px){
+ .mezclaDuracion svg{display:none}
+ .balanceMQ .marcador svg{display:none}
+ .tramosDuracion{font-size:13px}
+}
+/* Dos filas de cinco cifras dentro del juego. El botón del propio juego valida. */
+.padProducto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.08fr);grid-template-rows:repeat(2,44px);gap:9px 6px;width:min(100%,430px);margin:12px auto 6px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.padProducto .numMQ{font-size:21px;background:linear-gradient(#faf9ff,#ebe8ff);box-shadow:0 3px #c6bdf5;border:1px solid #dcd5ff;color:#352479;border-radius:12px;line-height:1}
+.padProducto .borrarMQ{grid-column:6;grid-row:1/3;color:#862d48;background:#ffeaef;border-color:#f3cad5;box-shadow:0 3px #e8adbe}
+.conPaso .borrarMQ{grid-row:1}
+.padProducto .pasarMQ{grid-column:6;grid-row:2;background:#d5f9ef;border-color:#abead7;box-shadow:0 3px #85d0b8;color:#096445}
+.padProducto .numMQ:active{box-shadow:none;filter:brightness(.94)}
+.juego input[readonly]{caret-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.juego .campoMQ.destinoMQ{outline:2px solid #fdd05c;outline-offset:0;border-color:#eba51f;background:#fff6de}
+.juego .campoMQ:focus:not(.destinoMQ){outline:none;border-color:#acb5d6;background:white}
+.consolaNoche .padProducto{width:min(calc(100% - 20px),420px);margin:0 auto 14px}
+.consolaNoche .numMQ:not(.borrarMQ){background:#373e60;box-shadow:0 3px #0c1022;color:#fff;border-color:#555d83}
+.mandoMQ.elegidoMQ .teclasGuardia input{outline:3px solid #ffd066;outline-offset:0;background:#fff6d7}
+.mandoMQ:not(.elegidoMQ) .teclasGuardia input:focus{outline:none}
+.mandoMQ label,.mandoMQ .listaCuentas{cursor:pointer}
+.juego #resolver:has(input:disabled) .padProducto{opacity:.55;pointer-events:none}
+@media(max-width:420px){
+ .padProducto{gap:7px 4px;grid-template-rows:repeat(2,42px)}
+ .padProducto .numMQ{border-radius:10px;font-size:20px}
+ .consolaNoche .padProducto{width:calc(100% - 12px)}
+}
+@media(max-height:815px) and (max-width:760px){
+ .juego:has(.padProducto) .cabJuego{margin-bottom:5px}
+ .juego #resolver:has(.padProducto){margin-top:6px}
+ .juego #resolver:has(.padProducto) .contestar>*{padding-block:6px;min-height:41px}
+ .juego .padProducto{margin-top:9px;grid-template-rows:repeat(2,40px)}
+ .juego .cursoMQ{margin-block:6px}
+ .juego .hojaExamen label{padding-block:4px}
+ .juego .pieHoja{display:none}
+ .juego .navExamen{margin-top:11px}
+ .juego .cuentaMQ{margin-top:10px}
+}

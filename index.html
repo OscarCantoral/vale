@@ -360,20 +360,6 @@ summary{cursor:pointer;list-style-position:inside}
   .bienvenida p{font-size:14px}
   .pie{margin:12px auto}
 }
-@media print{
-  @page{margin:13mm}
-  body,html{color:black;background:white;margin:0;padding:0}
-  body>*{display:none!important}
-  #impresion{display:block!important;font:10.5pt/1.25 system-ui}
-  #impresion h1{font-size:18pt}
-  #impresion article{break-inside:avoid;border-bottom:1px solid #aaa;padding:10px 0}
-  #impresion .guion{display:block;margin:5px 0}
-  #impresion .dialogo{display:block;font-size:10pt;color:#111;background:white;padding:1px 0}
-  #impresion .dialogo b{font-size:10pt;color:black;margin-right:8px}
-  #impresion .pregunta{font-size:11pt;margin-bottom:7px}
-  #impresion section{break-before:page}
-  #impresion section p{margin:6px 0}
-}
 @media(max-width:760px),(max-height:720px){
   body.partida{overflow-x:clip}
   .estado:has(#tiempo){position:sticky;top:0;z-index:3;background:linear-gradient(#171747,#1c1d54);border-radius:12px;padding:5px 7px}
@@ -1661,8 +1647,9 @@ dialog[data-tipo=catalogo] h3.tambien{margin-top:21px}
 /* Actividades de las tablas 10 y 11. */
 .matrizGrande{gap:2px}
 .matrizGrande>*{font-size:clamp(11px,3vw,16px);padding:0;min-width:0;letter-spacing:-.04em}
-.teclasBate:has(button:nth-child(11)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,430px);margin-inline:auto}
-.teclasBate:has(button:nth-child(11)) button{width:100%}
+.teclasBate:has(button:nth-child(10)){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,430px);margin-inline:auto}
+.teclasBate:has(button:nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.teclasBate:has(button:nth-child(10)) button{width:100%}
 .rueda:has(b:nth-of-type(10)) b{font-size:clamp(18px,6.2cqw,26px)}
 .cursoMQ{margin:12px auto 18px;display:flex;align-items:center;justify-content:space-between;max-width:430px;gap:18px;color:#494877;font-size:15px}
 .cursoMQ>div{background:#eeeafc;border-radius:15px;height:8px;flex:1}
@@ -2242,15 +2229,191 @@ button.cableMQ:hover{background:#ffffff28}
   .bolsaPan:has(.corregirPan){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .bolsaPan .corregirPan{min-height:32px}
 }
-.patosVueloMQ{width:min(100%,610px);margin:auto;container-type:inline-size}
-.campoPato{border:2px solid #494276;box-shadow:0 3px #34296925;border-radius:18px;background:white;overflow:hidden;margin:5px 0 9px}
-.campoPato canvas{display:block;width:100%;height:auto}
-.rondaPato{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:7px 11px;background:#f2f0ff;font-size:clamp(12px,3.4cqw,17px)}
-.tiempoPato{color:#af4313;font-variant-numeric:tabular-nums}
+.patosVueloMQ{width:min(100%,610px);margin:8px auto 0;container-type:inline-size}
+.campoPato{border:2px solid #494276;box-shadow:0 3px #34296925;border-radius:18px;background:white;overflow:hidden;margin:5px 0 14px}
+.rondaPato{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5px;padding:7px 12px;background:#f2f0ff;font-size:clamp(13px,3.9cqw,18px)}
+.rondaPato>b:first-child{text-align:left;white-space:nowrap}
+.rondaPato .saludMQ{font-size:clamp(17px,5cqw,22px)}
+.tiempoPato{color:#482d9b;font-variant-numeric:tabular-nums;justify-self:end;background:#fff;border-radius:9px;padding:3px 10px}
+.apuroPato .tiempoPato{color:#b1243a;background:#ffe1dc}
+.cieloPatos{--altoCuenta:clamp(24px,6cqw,34px);width:100%;height:clamp(237px,54cqw,330px);position:relative;overflow:hidden;isolation:isolate}
+.pradoPatos{position:absolute;inset:auto 0 0;width:100%;height:18%;z-index:3}
+.objetivoPato{position:absolute;display:flex;flex-direction:column;align-items:center;inset:0;pointer-events:none;z-index:2;will-change:transform}
+.objetivoPato b{font-size:clamp(16px,5.3cqw,25px);font-weight:900;border-radius:10px;line-height:var(--altoCuenta);padding:0 clamp(7px,1.9cqw,13px);white-space:nowrap;position:relative;color:#fff;background:#372977;box-shadow:0 2px #20194d;letter-spacing:.015em}
+.objetivoPato b:after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:6px solid transparent;border-top-color:#372977}
+.objetivoPato canvas{height:calc(33% - var(--altoCuenta));width:auto;display:block;margin-top:5px;flex-shrink:0}
+.unPato .objetivoPato canvas{height:calc(52% - var(--altoCuenta))}
+.objetivoPato.aciertoPato,.objetivoPato.escapePato{z-index:1}
+.objetivoPato.aciertoPato b{background:#197c57;box-shadow:0 2px #116248}
+.objetivoPato.aciertoPato b:after{border-top-color:#197c57}
+.objetivoPato.escapePato b{font-size:clamp(11px,3.7cqw,20px);letter-spacing:0;background:#b33343;box-shadow:none;padding-inline:5px}
+.objetivoPato.escapePato b:after{display:none}
 .limitePato{height:7px;background:#f3dfb9}
 .limitePato div{height:100%;background:#6c44ee;transform-origin:left}
-.tiroPato{font-size:clamp(26px,7cqw,39px);font-weight:900;line-height:1.14;color:#352881}
+.apuroPato .limitePato div{background:#e33c4a}
 .patosVueloMQ #resolver{margin-top:4px}
+.patosVueloMQ .mensaje{font-size:clamp(13px,4cqw,16px)}
+@container (max-width:295px){
+  .rondaPato{font-size:12px;padding-inline:7px;gap:3px}
+  .objetivoPato b{font-size:15px;letter-spacing:0;padding-inline:5px}
+  .objetivoPato.escapePato b{font-size:11px}
+  .patosVueloMQ #resolver label{font-size:13px}
+}
+.marca{border-radius:10px;min-height:42px}
+.marca:hover svg{filter:drop-shadow(0 2px 7px #95d1fc88)}
+/* Elección del recorrido */
+dialog[data-tipo=duracion]{width:min(478px,94vw);padding:clamp(16px,4vw,27px)}
+dialog[data-tipo=duracion] .cabModal{margin-bottom:4px}
+dialog[data-tipo=duracion] h2{font-size:clamp(21px,6vw,27px)}
+dialog[data-tipo=duracion] .eligeTotal{margin-top:0}
+.opcionesTotal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0 20px}
+.numeroTotal{background:#f0edff;color:#4d39b5;border-radius:12px;min-height:45px;font-size:17px;box-shadow:0 3px #d0c9f3}
+.numeroTotal[aria-pressed=true]{background:linear-gradient(#805ef3,#6545da);color:white;box-shadow:0 3px #402aa8}
+.datosTotal{border-radius:17px;border:1px solid #e1def5;overflow:hidden}
+.tramosDuracion{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;padding:16px 4px 13px}
+.tramosDuracion div{display:flex;flex-direction:column;line-height:1.35;align-items:center}
+.tramosDuracion div+div{border-left:1px solid #e6e2f4}
+.tramosDuracion strong{font-size:28px;line-height:1.18}
+.tramoD0{color:#077658}
+.tramoD1{color:#1261aa}
+.tramoD2{color:#ae4c14}
+.tramosDuracion small{font-size:14px;color:var(--tenue)}
+.mezclaDuracion{display:flex;align-items:center;justify-content:center;gap:18px;background:#f3f1ff;padding:13px 0}
+.mezclaDuracion span{display:inline-flex;align-items:center;gap:5px}
+.mezclaDuracion svg{color:var(--morado)}
+dialog .reglaTotal,dialog .avisoReinicio{font-size:14px;line-height:1.35}
+dialog .avisoReinicio{color:#a5421c}
+dialog[data-tipo=duracion] .botonera{margin-top:18px}
+.ruta{flex-wrap:wrap}
+.balanceMQ{width:min(440px,100%);margin:20px auto 9px;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;font-weight:900}
+.balanceMQ>div{background:#f1efff;color:#5240bb;border-radius:18px;padding:14px 3px}
+.balanceMQ>div+div{background:#fff3d3;color:#924512}
+.balanceMQ .marcador,.notaFinal{display:flex;align-items:center;justify-content:center;gap:5px;margin:4px auto 0;line-height:1.25;font-size:clamp(22px,5.8vw,32px);font-variant-numeric:tabular-nums}
+.notaFinal small{font-size:.7em}
+@media(max-width:410px){
+ .opcionesTotal{grid-template-columns:repeat(8,1fr);gap:10px 7px}
+ .opcionesTotal .numeroTotal{min-height:40px;grid-column:span 2}
+ .opcionesTotal .numeroTotal:nth-child(5){grid-column:2/span 2}
+ .tramosDuracion{font-size:14px}
+ .mezclaDuracion{gap:10px;font-size:14px}
+ .mezclaDuracion span{gap:3px}
+ .balanceMQ{font-size:14px}
+ .balanceMQ .marcador svg{width:20px}
+}
+@media(max-width:350px){
+ .mezclaDuracion svg{display:none}
+ .balanceMQ .marcador svg{display:none}
+ .tramosDuracion{font-size:13px}
+}
+/* Dos filas de cinco cifras dentro del juego. El botón del propio juego valida. */
+.padProducto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.08fr);grid-template-rows:repeat(2,44px);gap:9px 6px;width:min(100%,430px);margin:12px auto 6px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.padProducto .numMQ{font-size:21px;background:linear-gradient(#faf9ff,#ebe8ff);box-shadow:0 3px #c6bdf5;border:1px solid #dcd5ff;color:#352479;border-radius:12px;line-height:1}
+.padProducto .borrarMQ{grid-column:6;grid-row:1/3;color:#862d48;background:#ffeaef;border-color:#f3cad5;box-shadow:0 3px #e8adbe}
+.conPaso .borrarMQ{grid-row:1}
+.padProducto .pasarMQ{grid-column:6;grid-row:2;background:#d5f9ef;border-color:#abead7;box-shadow:0 3px #85d0b8;color:#096445}
+.padProducto .numMQ:active{box-shadow:none;filter:brightness(.94)}
+.juego input[readonly]{caret-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.juego .campoMQ.destinoMQ{outline:2px solid #fdd05c;outline-offset:0;border-color:#eba51f;background:#fff6de}
+.juego .campoMQ:focus:not(.destinoMQ){outline:none;border-color:#acb5d6;background:white}
+.consolaNoche .padProducto{width:min(calc(100% - 20px),420px);margin:0 auto 14px}
+.consolaNoche .numMQ:not(.borrarMQ){background:#373e60;box-shadow:0 3px #0c1022;color:#fff;border-color:#555d83}
+.mandoMQ.elegidoMQ .teclasGuardia input{outline:3px solid #ffd066;outline-offset:0;background:#fff6d7}
+.mandoMQ:not(.elegidoMQ) .teclasGuardia input:focus{outline:none}
+.mandoMQ label,.mandoMQ .listaCuentas{cursor:pointer}
+.juego #resolver:has(input:disabled) .padProducto{opacity:.55;pointer-events:none}
+@media(max-width:420px){
+ .padProducto{gap:7px 4px;grid-template-rows:repeat(2,42px)}
+ .padProducto .numMQ{border-radius:10px;font-size:20px}
+ .consolaNoche .padProducto{width:calc(100% - 12px)}
+}
+@media(max-height:815px) and (max-width:760px){
+ .juego:has(.padProducto) .cabJuego{margin-bottom:5px}
+ .juego #resolver:has(.padProducto){margin-top:6px}
+ .juego #resolver:has(.padProducto) .contestar>*{padding-block:6px;min-height:41px}
+ .juego .padProducto{margin-top:9px;grid-template-rows:repeat(2,40px)}
+ .juego .cursoMQ{margin-block:6px}
+ .juego .hojaExamen label{padding-block:4px}
+ .juego .pieHoja{display:none}
+ .juego .navExamen{margin-top:11px}
+ .juego .cuentaMQ{margin-top:10px}
+}
+dialog[data-tipo=impresion]{width:min(475px,94vw);padding:clamp(16px,4vw,27px)}
+dialog[data-tipo=impresion] h2{font-size:clamp(20px,6vw,25px)}
+.nivelesPapel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 19px}
+.tipoPapel{flex-direction:column;gap:1px;padding:10px 6px;background:#f1efff;color:#46329d;border:2px solid transparent;font-size:18px;box-shadow:0 3px #d5cff4}
+.tipoPapel small{font-size:14px;font-weight:700}
+.tipoPapel[aria-pressed=true]{background:#6650dc;color:white;box-shadow:0 3px #4433a0}
+.largoPapel{font-size:15px}
+.largoPapel .opcionesTotal{margin:8px 0 16px}
+dialog .resumenPapel{color:var(--tinta);font-weight:900}
+@media(max-width:360px){
+ .nivelesPapel{gap:9px}
+ .tipoPapel{font-size:16px}
+ dialog[data-tipo=impresion] p{font-size:14px}
+}
+/* Las mismas dimensiones se usan al medir la vista previa y al imprimir en A4. */
+#impresion.medirPDF{display:block!important;position:absolute;top:0;left:-20000px;visibility:hidden}
+#impresion{font:10.5pt/1.3 Arial,Helvetica,sans-serif;color:#18243e;background:white;letter-spacing:0;text-align:left}
+#impresion .paginaPDF{display:flex;flex-direction:column;width:185mm;height:269mm;break-inside:avoid;page-break-inside:avoid}
+#impresion .paginaPDF+.paginaPDF{break-before:page;page-break-before:always}
+.topePDF,.piePDF,.identidadPDF,.pieNota,.vfPDF,.lineaEnunciado{display:flex;align-items:center;justify-content:space-between;gap:3mm}
+.topePDF{border-bottom:.6mm solid #433286;padding:0 0 3mm}
+.topePDF small{font:bold 10pt Arial,sans-serif;color:#483692}
+#impresion h1,#impresion h2,#impresion h3{font-family:Nunito,Arial,sans-serif;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+#impresion h1{font-size:19pt;margin-top:.6mm}
+#impresion h2{font-size:15pt}
+#impresion h3{display:inline;font-size:11.8pt;color:#362973;letter-spacing:0}
+.codigoPDF{display:grid;text-align:right;gap:.8mm}
+.codigoPDF span,.piePDF{font-size:9pt;color:#484967}
+.identidadPDF,.notaClave{height:12.5mm;line-height:1.3;border-bottom:1px solid #93a0ba;font-size:10pt;flex:none}
+.identidadPDF{font-weight:bold}
+.identidadPDF i,.respuestaPDF i,.lineaPDF{display:inline-block;min-width:20mm;height:5mm;border-bottom:1px solid #354159}
+.identidadPDF i:first-child,.respuestaPDF i{flex:1}
+.identidadPDF i:last-child{width:38mm}
+.notaClave{display:flex;align-items:center}
+.cuerpoPDF{flex:1;min-height:0}
+.piePDF{border-top:.4mm solid #756b9a;line-height:1;padding-top:2.3mm}
+.piePDF b{color:#312568}
+.ejercicioPDF{margin:0;padding:3.2mm 0;display:grid;grid-template-columns:9mm 1fr;gap:2.5mm;border-bottom:1px solid #c8ccda;break-inside:avoid}
+.indicePDF{display:grid;place-items:center;width:8.5mm;height:7.4mm;font:bold 10pt Arial,sans-serif;color:#433286;border:1.2px solid #8175b1;border-radius:2mm}
+.pistaPDF{margin-left:3mm;font-size:9pt;color:#075952;font-weight:bold}
+.dialogoPDF{margin:1.6mm 0;line-height:1.27}
+.dialogoPDF p+p{margin-top:.4mm}
+.dialogoPDF b{font-size:9pt;margin-right:1.4mm;color:#3f4764}
+.dialogoPDF b:after{content:" ·"}
+.dialogoPDF strong{color:#372784;font-weight:700}
+.respuestaPDF{display:flex;align-items:baseline;gap:2mm;margin-top:1.7mm;font-size:10pt;color:#323959}
+.alternativasPDF{display:flex;gap:6mm;align-items:center;line-height:1;font-size:11pt}
+.historiaPDF .alternativasPDF{margin-top:2.5mm}
+.alternativasPDF b{display:inline-block;text-align:center;border:.32mm solid #727792;border-radius:100%;width:6mm;line-height:5.4mm;font-size:9pt;color:#363458;margin-right:.9mm}
+.lineaEnunciado,.vfPDF{min-height:7.4mm}
+.lineaEnunciado strong{font-size:13pt;letter-spacing:.025em}
+.vfPDF strong{max-width:105mm}
+.vfPDF span{font-size:10pt;white-space:nowrap}
+.vfPDF i{display:inline-block;width:4.5mm;height:4.5mm;border:.3mm solid #5d6481;vertical-align:middle}
+.puntosPDF{display:inline-block;vertical-align:middle;flex:none}
+.coleccionPDF{display:flex;align-items:center;gap:2.4mm;margin-top:1.5mm}
+.filaClave{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #c2c9d7;break-inside:avoid}
+.clavePDF{display:flex;align-items:center;font-size:10pt;gap:1.4mm;padding:1.75mm 1.5mm 1.75mm 0;min-height:9.4mm}
+.clavePDF+.clavePDF{border-left:1px solid #c2c9d7;padding-left:2mm}
+.clavePDF>b{width:8mm;flex:none;color:#473787;text-align:center}
+.clavePDF>div{display:flex;align-items:center;justify-content:space-between;gap:2mm;flex:1}
+.clavePDF span{color:#444d69;font-size:9pt;white-space:nowrap}
+.escalaPDF{break-inside:avoid;padding-top:5mm}
+.escalaPDF p{margin-top:1.5mm;font-size:10pt}
+.tablasNota{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-block:3mm}
+.tablasNota table{width:100%;border-collapse:collapse;text-align:center}
+.tablasNota table :is(th,td){border:1px solid #a3abc2;padding:1.3mm 1mm;font-size:10pt}
+.tablasNota th{color:#312568;background:#f0effb}
+.tablasNota td+td{color:#064e49;font-weight:bold}
+.pieNota{font-size:9.5pt}
+.pieNota b{white-space:nowrap;font-size:11pt}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ html,body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;background:#fff!important;color:black;overflow:visible!important}
+ body>*{display:none!important}
+ #impresion{display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -2269,13 +2432,16 @@ button.cableMQ:hover{background:#ffffff28}
 'use strict';
 const Motor = (() => {
   const niveles = [
-    {nombre:'Fácil', max:4, final:10, reloj:null, rondas:2, pares:3, productos:3, filas:4},
-    {nombre:'Intermedio', max:6, final:15, reloj:[30,60], rondas:5, pares:5, productos:6, filas:8},
-    {nombre:'Avanzado', max:9, final:22, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
+    {nombre:'Fácil', max:4, hasta:6, final:10, reloj:null, rondas:2, pares:3, productos:3, filas:4},
+    {nombre:'Intermedio', max:6, hasta:9, final:16, reloj:[30,60], rondas:5, pares:5, productos:6, filas:8},
+    {nombre:'Avanzado', max:11, hasta:11, final:23, reloj:[5,20], rondas:8, pares:8, productos:9, filas:16}
   ];
   const DINAMICO=niveles.length;
   const modos=[...niveles,{nombre:'Dinámico',max:11}];
-  const cantidades = [[6,6,8],[8,8,8,11,11],[11,11,11,14,14,17,17,17]];
+  const cantidades=[[5,5,5],[8,8,8,8,8],[10,10,10,10,10,12,12,12,12,12]];
+  const largosDinamicos=[50,60,70,85,100,120,140];
+  const porTabla=(d,a)=>d+1+Number(d===2&&a>=7);
+  const notaSobre20=(aciertos,total)=>total>0?Math.round(aciertos*20/total):0;
   // Catálogo. Una partida guarda tanto las operaciones como el orden de cada juego.
   const monstruos=['zombis','alien','vampiro','lobo','momia'];
   const espacial=tipo=>['meteoritos','ovnis','chatarra'].includes(tipo);
@@ -2344,10 +2510,10 @@ const Motor = (() => {
     mutante:['Mutantes radiactivos','☢️',[7,14,20],'¡Hay mutantes entre los residuos radiactivos! Escribe el resultado de cualquiera de ellos para disparar antes de que te alcance.'],
     barcos:['Regata de juguete','⛵',[5,8,12],'Elige tu barquito y llévalo hasta la meta. Cada acierto le da un impulso. Responde varias veces seguidas para mantener la velocidad.'],
     carritos:['Carrera de carritos','🏎️',[5,8,12],'Elige un carrito y corre hasta la bandera a cuadros. Resuelve las multiplicaciones para acelerar y adelantar al rival.'],
-    patos:['Patos al vuelo','🦆',[6,12,20],'Resuelve la multiplicación y pulsa Disparar antes de que el pato escape. Cada ronda es más rápida. Por cada pato que se escape pierdes una vida. ¡Termina las rondas con al menos una vida!']
+    patos:['Patos al vuelo','🦆',[3,6,9],'Cada pato lleva una multiplicación. Escribe el resultado de cualquiera y pulsa Disparar o Intro. ¡Puedes acertar en cualquier orden! Los patos vuelan más rápido en cada ronda. Pierdes una vida por cada uno que se escape.']
   };
   const juegosAccion=['avion','cesta','carrera','salto','canon','tren','topos','zombis','baile','ninja','alien','vampiro','bateo','porteria','penal','lobo','momia','mezcla','meteoritos','ovnis','chatarra','aranas','mutante'];
-  const juegosFinales=[4,6,9];
+  const juegosFinales=[8,12,18];
   const demoras={
     avion:[8,6.5,5],cesta:[8,6.5,5],carrera:[7.8,6.2,4.8],salto:[5.8,4.7,3.8],
     canon:[10,8,6],tren:[9.5,8,6.8],topos:[6,5,4],zombis:[12,9,6],
@@ -2431,7 +2597,7 @@ const Motor = (() => {
     g.retos=g.retos.slice(0,desde);
     for(const tam of g.oleadas){
       const usados=[];
-      for(const p of ruedaDePares(g.maximo??niveles[d].max,g.prioridad)){
+      for(const p of mazoJuego(g,niveles[d].max)){
         const n=String(producto(p));
         if(usados.some(v=>n.startsWith(v)||v.startsWith(n)))continue;
         usados.push(n);g.retos.push(p);
@@ -2454,7 +2620,7 @@ const Motor = (() => {
     if(tipo==='profe'){
       g.examenes=rango(n).map(()=>{
         const correctas=azar(1,4);
-        return barajar(grupo(max,5,prioridad).map((p,i)=>({...p,valor:i<correctas?producto(p):distinto(p.a,p.b)})));
+        return barajar(serieJuego(g,5).map((p,i)=>({...p,valor:i<correctas?producto(p):distinto(p.a,p.b)})));
       });
       return n*(d===1?68:44)+14;
     }
@@ -2468,7 +2634,7 @@ const Motor = (() => {
     const consignas=barajar(rango(n).map(i=>i%2===0));
     g.tiros=consignas.map(buscaCorrecta=>{
       const posicion=azar(0,2);
-      const opciones=grupo(max,3,prioridad).map((p,i)=>{
+      const opciones=serieJuego(g,3).map((p,i)=>{
         const vale=(i===posicion)===buscaCorrecta;
         return {...p,valor:vale?producto(p):distinto(p.a,p.b)};
       });
@@ -2565,7 +2731,7 @@ const Motor = (() => {
       regalos?barajar(['Estrellas','Campanas','Renos','Copos de nieve','Muérdagos','Cascabeles']):barajar(sedes);
     const equipo=barajar(nombresPersonal);
     const seleccion=suministros[tipo]?barajar(suministros[tipo]):[];
-    const pares=grupo(max,meta*5,prioridad);
+    const pares=serieJuego(g,meta*5);
     if(tipo==='luna')g.incidente=elegir(['explosion','desvio']);
     g.informes=titulos.slice(0,meta).map((titulo,i)=>{
       const correctas=azar(1,4),orden=barajar(rango(5));
@@ -2666,13 +2832,44 @@ const Motor = (() => {
     const frecuentes=libres.filter(c=>'AEOSRNITULCDPM'.includes(c));
     return {letra:libres.length?elegir(frecuentes.length&&Math.random()<.74?frecuentes:libres):null};
   }
-  function plazoPato(q,i){
-    return q.plazo-Math.floor(i/q.porRonda)*.55;
+  function cantidadPatos(d,sorteo=azar(1,100)){
+    if(d<2)return d+1;
+    // En Avanzado los grupos de cuatro son poco frecuentes.
+    return sorteo<=20?1:sorteo<=60?2:sorteo<=95?3:4;
+  }
+  function prepararPatos(g,d){
+    g.vidas=3;g.plazo=[12,9,7][d];
+    g.retos=[];g.vuelos=[];
+    let mazo=mazoJuego(g);
+    let colores=[];
+    for(let r=0;r<g.meta;r++){
+      const tam=cantidadPatos(d),vistos=new Set(),usados=new Set(),vivos=[];
+      const rumbo=azar(0,1);
+      for(let j=0;j<tam;j++){
+        // Dos multiplicaciones equivalentes no pueden compartir la pantalla.
+        if(!mazo.some(p=>!vistos.has(producto(p))))mazo=mazoJuego(g);
+        const k=mazo.findIndex(p=>!vistos.has(producto(p)));
+        const [p]=mazo.splice(k,1);
+        vistos.add(producto(p));
+        if(!colores.length)colores=barajar([0,1,2,3]);
+        const [color]=colores.splice(colores.findIndex(c=>!usados.has(c)),1);
+        usados.add(color);
+        vivos.push(g.retos.length);
+        g.retos.push({...p,color,rumbo,fase:azar(0,99)/100});
+      }
+      g.vuelos.push(vivos);
+    }
+  }
+  // El tiempo extra para responder a varios objetivos no disminuye su velocidad.
+  const crucePato=(q,r)=>q.plazo-r*.35;
+  const plazoPato=(q,r)=>crucePato(q,r)+3*(q.vuelos[r].length-1);
+  function buscarPato(q,activos,n){
+    return activos.find(k=>producto(q.retos[k])===n);
   }
   function generarAventura(g,d,max){
     const {tipo,meta:n,prioridad}=g;
     g.aventura=true;g.maximo=max;g.minimoFactor??=2;
-    const serie=k=>grupo(max,k,prioridad);
+    const serie=k=>serieJuego(g,k);
     if(tipo==='guardia'){
       // Las dos entradas alternan por parejas. No se repite un personaje hasta ver a los tres.
       const visitante=bolsa([0,1,2]);
@@ -2694,13 +2891,7 @@ const Motor = (() => {
       });
       return n*(d===1?40:30);
     }
-    if(tipo==='patos'){
-      g.vidas=3;g.porRonda=d+2;g.plazo=[12,9,7][d];
-      g.retos=serie(n);
-      const color=bolsa([0,1,2,3]);
-      g.bandada=rango(n).map(()=>({color:color(),rumbo:azar(0,1),altura:azar(0,2)}));
-      return 0;
-    }
+    if(tipo==='patos'){prepararPatos(g,d);return 0}
     if(tipo==='cuarto'){
       g.vidas=[5,4,3][d];g.cuota=[2,4,6][d];g.plazo=[32,42,42][d];
       g.rincones=rango(n).map(bolsa([0,1,2,3]));
@@ -2769,12 +2960,12 @@ const Motor = (() => {
     if(informes.includes(tipo))return documentos(g,d,max);
     if(tipo==='baraja'){
       g.rondas=n;
-      g.manos=grupo(max,n,g.prioridad).map(p=>({...p,palos:barajar(rango(4)).slice(0,2)}));
+      g.manos=serieJuego(g,n).map(p=>({...p,palos:barajar(rango(4)).slice(0,2)}));
       return 15+n*(d===1?25:16);
     }
     if(tipo==='moda'){
       const items=barajar(rango(prendas.length));
-      g.lista=grupo(max,n,g.prioridad).map((p,i)=>({...p,item:items[i]}));
+      g.lista=serieJuego(g,n).map((p,i)=>({...p,item:items[i]}));
       return 15+n*(d===1?27:17);
     }
     if(tipo==='tarjetas')return prepararTarjetas(g,d,max);
@@ -2785,7 +2976,7 @@ const Motor = (() => {
       g.accion=true;
       g.vidas=tipo==='baile'?[13,9,5][d]:(esHorda(tipo)||tipo==='ninja')?[9,6,3][d]:[7,5,3][d];
       g.lapso=demoras[esHorda(tipo)?'zombis':tipo][d];
-      g.retos=grupo(max,n,g.prioridad);
+      g.retos=serieJuego(g,n);
       if(esHorda(tipo))poblarZombis(g,d);
       g.inverso=azar(0,1);
       const margen=['tren','salto','topos'].includes(tipo)?2.8:1.2;
@@ -2840,28 +3031,30 @@ const Motor = (() => {
       .filter(x=>x>0 && x<=(n>81?121:81) && x!==n));
     return barajar([n,...otros.slice(0,3)]);
   }
-  // En los dos últimos tramos se prioriza la tabla que se está aprendiendo.
-  // Mantiene todos los pares disponibles para juegos con soluciones únicas.
-  function ruedaDePares(max,prioridad=0,min=max===11&&prioridad===7?1:2){
+  // Las tablas ordinarias se generan sin 0 ni 1. Las excepciones se aplican
+  // al final y solo a juegos que piden directamente el producto.
+  function ruedaDePares(max,prioridad=0,min=2){
     const nums=rango(max-min+1,min);
     const pares=barajar(nums.flatMap(a=>nums.map(b=>({a,b}))));
     if(!prioridad)return pares;
     const fuertes=pares.filter(p=>p.a>=prioridad),otras=pares.filter(p=>p.a<prioridad);
-    const result=[];
+    const lista=[];
     while(fuertes.length){
       const lote=fuertes.splice(0,3);
       if(otras.length)lote.push(otras.pop());
-      result.push(...barajar(lote));
+      lista.push(...barajar(lote));
     }
-    const lista=result.concat(otras);
-    // Las primeras rondas incluyen las nuevas tablas, incluso en juegos breves.
-    if(max===11&&prioridad===7){
-      const objetivos=[p=>p.a===10&&p.b>=2,p=>p.a===11&&p.b>=2];
-      if(min===1)objetivos.push(p=>p.a===1&&p.b>1);
-      const inicio=objetivos.map(buscar=>lista.splice(lista.findIndex(buscar),1)[0]);
-      return barajar([...inicio,...lista.splice(0,4)]).concat(lista);
-    }
-    return lista;
+    return lista.concat(otras);
+  }
+  function mazoJuego(g,limite){
+    const max=g.maximo??limite;
+    if(!g.tabla)return ruedaDePares(max,g.prioridad);
+    return barajar(rango(max-1,2)).map(b=>({a:g.tabla,b}));
+  }
+  function serieJuego(g,n){
+    if(!g.tabla)return grupo(g.maximo,n,g.prioridad);
+    const sacar=bolsa(rango(g.maximo-1,2));
+    return rango(n).map(()=>({a:g.tabla,b:sacar()}));
   }
   function cartas(max,cantidad,prioridad=0){
     const lista=[], vistos=new Set();
@@ -2887,26 +3080,68 @@ const Motor = (() => {
     ['Pan','🥖','bolsa'],['Queso','🧀','pieza'],['Jugo','🧃','caja'],
     ['Galletas','🍪','paquete'],['Yogur','🥣','vaso'],['Maíz','🌽','unidad'],['Atún','🐟','lata']
   ];
-  function minijuego(tipo,d,dinamico=false) {
-    const nivel=niveles[d], {pares,rondas,productos,filas}=nivel;
-    const g={tipo,juego:true};
-    if(dinamico)g.prioridad=[0,5,7][d];
-    if(dinamico&&d===2){
-      g.maximo=11;
-      g.minimoFactor=tipo==='cuadro'?2:1;
+  // Estos juegos permiten fijar el primer factor de TODAS sus cuentas.
+  // Las actividades con precios fijos o reglas geométricas se reservan para las mezclas.
+  const juegosTabla=juegos.filter(t=>esHorda(t)||esCarrera(t)||informes.includes(t)||
+    ['memoria','ruleta','dados','rodillos','caja','tres','puente','profe','porteria','penal',
+     'baile','ninja','moda','baraja','estudiante','raspa','paquetes','bomba','rescate',
+     'guardia','cuarto','benito','patos','frase'].includes(t));
+  function admiteBreves(t){
+    return esHorda(t)||esCarrera(t)||['patos','baile','ninja','raspa','cuarto','benito'].includes(t);
+  }
+  function incluirBreves(g){
+    // A lo sumo una cuenta sencilla por cada ocho, alternando 0 y 1.
+    // Nunca se cambia el primer factor de una tabla dirigida.
+    if(!admiteBreves(g.tipo))return;
+    const grupos=g.vuelos||[];
+    if(g.oleadas){
+      let pos=0;
+      for(const n of g.oleadas){grupos.push(rango(n,pos));pos+=n}
     }
-    const max=g.maximo??nivel.max;
-    const paresPosibles=ruedaDePares(max,g.prioridad,g.minimoFactor);
+    const total=g.retos.length;
+    if(!grupos.length)for(let i=0;i<total;i++)grupos.push([i]);
+    const cantidad=Math.min(grupos.length,Math.floor((total+azar(0,7))/8));
+    const offset=azar(0,1);
+    for(let j=0;j<cantidad;j++){
+      const desde=Math.floor(j*grupos.length/cantidad);
+      const hasta=Math.floor((j+1)*grupos.length/cantidad);
+      const f=(offset+j)%2;
+      // Cada blanco simultáneo debe conservar una respuesta inequívoca.
+      for(const ids of barajar(grupos.slice(desde,hasta))){
+        const candidatos=[];
+        for(const k of ids){
+          const otros=ids.filter(i=>i!==k).map(i=>String(producto(g.retos[i])));
+          for(const x of g.tabla?[g.tabla]:rango(g.maximo-1,2)){
+            const v=String(f*x);
+            if(otros.some(o=>g.oleadas?(v.startsWith(o)||o.startsWith(v)):o===v))continue;
+            candidatos.push({k,x});
+          }
+        }
+        if(!candidatos.length)continue;
+        const {k,x}=elegir(candidatos);
+        Object.assign(g.retos[k],g.tabla||azar(0,1)?{a:x,b:f}:{a:f,b:x});
+        g.minimoFactor=Math.min(g.minimoFactor,f);
+        break;
+      }
+    }
+  }
+  function minijuego(tipo,d,dinamico=false,tabla=null) {
+    const nivel=niveles[d], {pares,rondas,productos,filas}=nivel;
+    const max=tabla?nivel.hasta:nivel.max;
+    const g={tipo,juego:true,maximo:max,minimoFactor:2};
+    if(tabla)g.tabla=tabla;
+    if(dinamico)g.prioridad=0;
+    const paresPosibles=mazoJuego(g);
     let base=0;
     if(nuevos[tipo])base=ampliar(g,d);
     else if(tipo==='memoria'){
-      g.pares=cartas(max,pares,g.prioridad);
+      g.pares=tabla?paresPosibles.slice(0,pares):cartas(max,pares,g.prioridad);
       g.abajo=barajar(g.pares.map(producto));
       if(g.abajo.every((valor,i)=>valor===producto(g.pares[i])))g.abajo.push(g.abajo.shift());
       base=20+pares*(d===1?23:16);
     }else if(tipo==='cuadro'){
       g.huecos=cuadro(max);
-      if(dinamico){
+      if(dinamico||max>9){
         // Solo se pide completar productos de este tramo.
         const cantidad=Math.min(g.huecos.length,Math.ceil((max-1)**2*(d?.45:1)));
         if(max>9)g.ancho=max-1;
@@ -2921,7 +3156,7 @@ const Motor = (() => {
       });
       base=12+filas*(d===1?16:10);
     }else if(tipo==='tres'){
-      g.casillas=paresPosibles.slice(0,9);
+      g.casillas=tabla?serieJuego(g,9):paresPosibles.slice(0,9);
       base=d===1?135:90;
     }else if(tipo==='caja'){
       g.lista=[0,1,2,...barajar(rango(alimentos.length-3,3))].slice(0,productos)
@@ -2929,8 +3164,10 @@ const Motor = (() => {
       base=15+productos*(d===1?27:17);
     }else{
       g.rondas=rondas;
+      if(tabla)g.tiradas=serieJuego(g,rondas);
       base=15+rondas*(d===1?25:16)+(tipo==='ruleta'?3*rondas:0);
     }
+    if(d===2)incluirBreves(g);
     g.segundos=d||tipo==='bomba'?base:0;
     return g;
   }
@@ -2997,60 +3234,63 @@ const Motor = (() => {
     }
     return orden.map(esJuego=>esJuego?crearJuego():crearEjercicio());
   }
-  // El segundo tramo conserva sus límites originales en el reparto por tercios.
-  // Cada plaza que sale del primero pasa al último, incluida la impar.
-  function tramosDinamicos(cantidad){
-    const primero=Math.round(cantidad/3);
-    const intermedio=Math.round(cantidad*2/3)-primero;
-    const facil=Math.floor(primero/2);
-    return [facil,intermedio,cantidad-intermedio-facil];
+  // Reparte unidades enteras por restos mayores, sin perder plazas al redondear.
+  function repartir(total,pesos){
+    const suma=pesos.reduce((a,b)=>a+b,0);
+    const n=pesos.map(p=>Math.floor(total*p/suma));
+    const orden=rango(n.length).sort((a,b)=>(total*pesos[b])%suma-(total*pesos[a])%suma);
+    const faltan=total-n.reduce((a,b)=>a+b,0);
+    for(let i=0;i<faltan;i++)n[orden[i]]++;
+    return n;
   }
-  function dinamico(crearPregunta,pares){
-    const sacarJuego=bolsa(juegos);
-    // Se suman diez preguntas y dos juegos al sorteo original por partida.
-    const largos=tramosDinamicos(2*pares+12), juegosEnRuta=tramosDinamicos(pares+2);
-    // Las ampliaciones se suman después de repartir los tramos para no alterar los dos primeros.
-    const preguntasExtra=15+2, juegosExtra=9+6;
-    largos[2]+=preguntasExtra+juegosExtra;
-    juegosEnRuta[2]+=juegosExtra;
+  function distribucion(total){
+    if(!largosDinamicos.includes(total))throw new RangeError('Duración no disponible');
+    const largos=repartir(total,[15,25,60]);
+    const minijuegos=Math.round(total*65/100);
+    const cuotas=repartir(minijuegos,largos);
+    return {total,largos,minijuegos,ejercicios:total-minijuegos,cuotas};
+  }
+  function paresDeTramo(nivel,n,vistas){
+    const tablas=bolsa(rango(nivel.max-1,2));
+    const opciones=rango(nivel.max+1).map((_,a)=>barajar(rango(nivel.hasta-1,2).filter(b=>!vistas.has(a+'x'+b))));
+    return rango(n).map(()=>{
+      let a=tablas();
+      while(!opciones[a].length)a=tablas();
+      const b=opciones[a].pop();
+      vistas.add(a+'x'+b);
+      return {a,b};
+    });
+  }
+  function dinamico(crearPregunta,total){
+    const {largos,cuotas,minijuegos}=distribucion(total);
+    const siguiente=bolsa(juegos);
+    const orden=rango(minijuegos).map(siguiente);
+    // Que incluso un recorrido breve pueda practicar los factores 0 y 1.
+    const inicioAvanzado=cuotas[0]+cuotas[1];
+    if(!orden.slice(inicioAvanzado).some(esHorda)){
+      const j=azar(inicioAvanzado,minijuegos-1),t=elegir(juegos.filter(esHorda)),i=orden.indexOf(t);
+      if(i>=0)orden[i]=orden[j];
+      orden[j]=t;
+    }
+    const vistas=new Set();
+    let posicion=0;
     return niveles.map((nivel,d)=>{
-      const max=d===2?11:nivel.max;
-      const n=largos[d],cuantos=juegosEnRuta[d];
-      const foco=[2,5,7][d],nuevas=bolsa(rango(max-foco+1,foco));
-      const repasar=barajar(rango(foco-2,2));
-      const tablas=barajar([...repasar,...rango(n-cuantos-repasar.length).map(nuevas)]);
-      const multiplicadores=rango(max+1).map(()=>bolsa(rango(max-1,2)));
-      const retos=mezclarRetos(n,cuantos,()=>sacarMinijuego(),()=>{
-        const a=tablas.pop();
-        return crearPregunta(a,multiplicadores[a](),d);
+      const pares=paresDeTramo(nivel,largos[d]-cuotas[d],vistas);
+      const retos=mezclarRetos(largos[d],cuotas[d],()=>minijuego(orden[posicion++],d,true),()=>{
+        const {a,b}=pares.pop();
+        return crearPregunta(a,b,d);
       });
-      function sacarMinijuego(){return minijuego(sacarJuego(),d,true)}
       for(const q of retos)q.dificultad=d;
       return {tabla:null,tramo:d+1,retos};
     });
   }
-  function factoresPara(d,n){
-    const factores=[];
-    if(!d){
-      // En Fácil puede volver un par, siempre en un formato diferente.
-      const inicial=barajar(rango(8,2)).slice(0,n-2);
-      while(inicial.length<n)inicial.push(elegir(rango(8,2).filter(x=>x!==inicial.at(-1)&&inicial.filter(y=>y===x).length<2)));
-      return inicial;
-    }
-    while(factores.length<n){
-      const vuelta=barajar(rango(8,2));
-      if(factores.at(-1)===vuelta[0])vuelta.reverse();
-      factores.push(...vuelta.slice(0,n-factores.length));
-    }
-    return factores;
-  }
-  function camino(d,guiones,sortearTotal=azar){
-    const nivel=niveles[d], etapas=[];
+  const formatos=['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos'];
+  function crearBanco(d,guiones){
     // Sacar de bolsas sin reposición conserva variedad incluso en recorridos breves.
     const nuevas=guiones.map((s,i)=>i).filter(i=>guiones[i].destacada);
     const comunes=barajar(rango(guiones.length).filter(i=>!nuevas.includes(i)));
     const especiales=barajar(nuevas);
-    let base=[], tanda=[];
+    let tanda=[];
     const escena=()=>{
       if(!tanda.length){
         if(!comunes.length && !especiales.length)return azar(0,guiones.length-1);
@@ -3058,27 +3298,96 @@ const Motor = (() => {
       }
       return tanda.pop();
     };
-    const formato=bolsa(['historia','palabras','circulos','directa','falso','verdad','primero','segundo','alternativas','compra','puntos','sumandos']);
-    const crearPregunta=(a,b,dificultad=d,tipo=formato())=>ejercicio(tipo,a,b,dificultad,escena,guiones);
-    if(d===DINAMICO){
-      return dinamico(crearPregunta,sortearTotal(45,60));
+    const formato=bolsa(formatos);
+    return (a,b,dificultad=d,tipo=formato())=>ejercicio(tipo,a,b,dificultad,escena,guiones);
+  }
+  // Agrupa intervalos consecutivos por nota. En pruebas cortas se omiten
+  // las notas que no se pueden obtener con un número entero de aciertos.
+  function escalaExamen(total){
+    const filas=[];
+    for(let i=0;i<=total;i++){
+      const nota=notaSobre20(i,total),fila=filas.at(-1);
+      if(fila?.nota===nota)fila.hasta=i;
+      else filas.push({desde:i,hasta:i,nota});
     }
-    for(let a=2;a<=nivel.max;a++){
-      const factores=factoresPara(d,cantidades[d][a-2]);
-      const vistos=new Map();
-      const retos=factores.map(b=>{
-        let tipo=formato();
-        const familia=x=>['falso','verdad'].includes(x)?'verificar':x;
-        // Si se repite la cuenta, cambia la forma de resolverla.
-        if(vistos.get(b)===familia(tipo))tipo=tipo==='directa'?'puntos':'directa';
-        vistos.set(b,familia(tipo));
-        return crearPregunta(a,b,d,tipo);
+    return filas;
+  }
+  function cantidadExamen(d,total=100){
+    if(d===DINAMICO)return distribucion(total).ejercicios;
+    return cantidades[d].reduce((s,n)=>s+n,0)+niveles[d].final-juegosFinales[d];
+  }
+  // Generar un examen no construye ni cambia ninguna partida. Se usan el mismo
+  // banco de formatos, las mismas tablas y los mismos cupos de ejercicios.
+  function examen(d,guiones,total=100){
+    const pregunta=crearBanco(d,guiones),pares=[],extras=[];
+    if(d===DINAMICO){
+      const {largos,cuotas}=distribucion(total),vistas=new Set();
+      niveles.forEach((nivel,i)=>{
+        for(const p of paresDeTramo(nivel,largos[i]-cuotas[i],vistas)){
+          pares.push({...p,dificultad:i});
+        }
       });
+    }else{
+      const {max,hasta}=niveles[d];
+      for(let a=2;a<=max;a++){
+        for(let b=2;b<=hasta;b++)pares.push({a,b});
+      }
+      // Reservar primero las inversas de cada tabla. En los dos primeros
+      // niveles se aprovechan factores que aún no han aparecido a la izquierda.
+      const reserva=barajar(rango(max-1,2).flatMap(b=>rango(hasta-1,2)
+        .filter(a=>a!==b&&(max===hasta||a>max)).map(a=>({a,b}))));
+      for(let b=2;b<=max;b++){
+        for(let k=hasta-1;k<cantidades[d][b-2];k++){
+          extras.push(...reserva.splice(reserva.findIndex(p=>p.b===b),1));
+        }
+      }
+      extras.push(...reserva.slice(0,cantidadExamen(d)-pares.length-extras.length));
+    }
+    // «? × 5 = 35» y «5 × ? = 35» piden lo mismo. Asignar estos dos
+    // formatos antes que el resto permite usar cada incógnita una sola vez.
+    const clave=(p,t)=>t==='primero'?p.a+'x'+p.b:p.b+'x'+p.a;
+    const ocupadas=new Set(extras.map(p=>clave(p,'primero')));
+    const sortear=bolsa(formatos),otros=[];
+    for(const tipo of pares.map(sortear)){
+      if(tipo!=='primero'&&tipo!=='segundo'){otros.push(tipo);continue}
+      const par=elegir(pares.filter(p=>!p.tipo&&!ocupadas.has(clave(p,tipo))));
+      par.tipo=tipo;
+      ocupadas.add(clave(par,tipo));
+    }
+    const items=pares.map(({a,b,dificultad,tipo})=>{
+      const q=pregunta(a,b,dificultad??d,tipo??otros.pop());
+      if(d===DINAMICO)q.dificultad=dificultad;
+      return q;
+    });
+    for(const {a,b} of extras)items.push(pregunta(a,b,d,'primero'));
+    // En todas las duraciones hay verificación numérica y verbal.
+    let verbal=!!azar(0,1);
+    for(const q of items)if(q.tipo==='verificar'){q.enLetras=verbal;verbal=!verbal}
+    return d===DINAMICO?items:barajar(items);
+  }
+  function camino(d,guiones,total=100){
+    const nivel=niveles[d],etapas=[],crearPregunta=crearBanco(d,guiones);
+    if(d===DINAMICO)return dinamico(crearPregunta,total);
+    const sacarDirigido=bolsa(juegosTabla);
+    for(let a=2;a<=nivel.max;a++){
+      const factores=barajar(rango(nivel.hasta-1,2));
+      const retos=factores.map(b=>crearPregunta(a,b));
+      // Diez multiplicadores distintos de 2 a 11. Para las tablas altas se
+      // suman dos preguntas inversas con el factor desconocido a la izquierda.
+      const extra=cantidades[d][a-2]-factores.length;
+      if(extra){
+        const candidatos=retos.filter(q=>q.b!==a&&q.tipo!=='segundo');
+        for(const par of barajar(candidatos).slice(0,extra)){
+          retos.push(crearPregunta(par.b,a,d,'primero'));
+        }
+      }
+      for(let i=0;i<porTabla(d,a);i++)retos.push(minijuego(sacarDirigido(),d,false,a));
       etapas.push({tabla:a,retos});
     }
-    const sacarJuego=bolsa(juegos);
-    const retos=mezclarRetos(nivel.final,juegosFinales[d],()=>minijuego(sacarJuego(),d),()=>{
-      if(!base.length)base=ruedaDePares(nivel.max);
+    const ultima=etapas.at(-1).retos.at(-1).tipo;
+    const finales=barajar(juegos.filter(t=>t!==ultima));
+    const base=barajar(rango(nivel.max-1,2).flatMap(a=>rango(nivel.hasta-1,2).map(b=>({a,b}))));
+    const retos=mezclarRetos(nivel.final,juegosFinales[d],()=>minijuego(finales.pop(),d),()=>{
       const {a,b}=base.pop();
       return crearPregunta(a,b);
     });
@@ -3131,7 +3440,7 @@ const Motor = (() => {
     m.i++;m.t=-q.tregua;
     return m.i===q.meta?'amanecer':'bloqueo';
   }
-  return {mascotas,estadoPanel,plazoPato,iniciarGuardia,cuentaPuerta,estreno,nocturno,moverPuerta,relojGuardia,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
+  return {escalaExamen,cantidadExamen,examen,largosDinamicos,distribucion,porTabla,notaSobre20,juegosTabla,admiteBreves,mascotas,estadoPanel,cantidadPatos,crucePato,buscarPato,plazoPato,iniciarGuardia,cuentaPuerta,estreno,nocturno,moverPuerta,relojGuardia,espacial,esCarrera,aventuras,aceptaPareja,aceptaCifras,mascara,juegaNova,calificarExamen,niveles,modos,DINAMICO,informes,prendas,familias,revisarHoja,lado,monstruos,leerTarjetas,rapidez,tiempoPaso,poblarZombis,cantidades,juegos,alimentos,nuevos,juegosFinales,esHorda,juegosAccion,grupo,azar,elegir,barajar,rango,letras,normalizar,esPalabra,producto,
     formula,distinto,opciones,cartas,cuadro,celda,minijuego,ganadora,jugada,ejercicio,ampliarTiempo,esperada,enLetras,camino};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Motor;
@@ -3261,6 +3570,7 @@ const boton=(accion,txt,clase='primario',valor='',extra='')=>`<button type="butt
 const redondo=(accion,nombre,alt)=>boton(accion,icono(nombre,22),'redondo','',`title="${alt}" aria-label="${alt}"`);
 const tiempo=seg=>Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');
 const nombreEtapa=e=>e.tramo?'Tramo '+e.tramo+'/3':e.super?'Partida anterior':e.tabla?'Tabla del '+e.tabla:'Ronda aleatoria';
+const necesitaActualizar=p=>(p.version||0)<13&&!p.continuarAnterior;
 const clave=d=>'multiquest.4.partida.'+d;
 const guardados={};
 let s=null, marca=0, pendiente=null, audio, silenciarAviso;
@@ -3310,7 +3620,7 @@ function celebrar(){
 function barra(){
   // En los sustos se usa el MP3 adjunto. El altavoz tiene la última palabra.
   if(leer('multiquest.audio')==null)sonido=!!(s&&['presentacion','reto','lectura'].includes(s.pantalla)&&M.nocturno(actual().tipo));
-  $('#barra').innerHTML=`<div class="marca">${cohete}<span>Multi<b>Quest</b></span></div>
+  $('#barra').innerHTML=`<button type="button" class="marca" data-accion="menuPrincipal" aria-label="MultiQuest · Volver al menú principal" title="Volver al menú principal">${cohete}<span>Multi<b>Quest</b></span></button>
   <nav aria-label="Opciones">${boton('efectos',icono(sinMovimiento()?'sinEfectos':'efectos',22),'redondo','',`title="${sinMovimiento()?'Activar':'Reducir'} animaciones" aria-label="Animaciones" aria-pressed="${!sinMovimiento()}"`)}${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
   ${s?redondo('pausa',s.pantalla==='fin'?'casa':'pausa',s.pantalla==='fin'?'Volver al inicio':'Pausar partida'):redondo('ayuda','ayuda','Cómo jugar')}</nav>`;
 }
@@ -3324,12 +3634,12 @@ function inicio(){
   <div class="mundos">${M.modos.map((n,d)=>{
     const partida=leer(clave(d));
     const enCurso=partida&&partida.pantalla!=='fin';
-    const texto=enCurso?((partida.version||0)<11?'Elegir partida':'Continuar'):partida?'Volver a jugar':'Jugar';
-    const info=enCurso?((partida.version||0)<11?'Partida anterior':nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
+    const texto=enCurso?(necesitaActualizar(partida)?'Elegir partida':'Continuar'):partida?'Volver a jugar':'Jugar';
+    const info=enCurso?(necesitaActualizar(partida)?'Partida anterior':nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 134–164 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'Elige de 50 a 140 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -3352,11 +3662,12 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> pasas de Fácil a Intermedio y terminas en Avanzado. Cada partida nueva tiene de 72 a 87 ejercicios y de 62 a 77 minijuegos. El último tramo incluye las tablas del 10 y del 11. La del 1 se reserva para los minijuegos de ese tramo, excepto el cuadro. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En Fácil, Intermedio y Avanzado, termina cada tabla con sus minijuegos y completa la ronda aleatoria. En <b>Dinámico</b> eliges de 50 a 140 retos. Empiezas en Fácil (15 %), sigues en Intermedio (25 %) y terminas en Avanzado (60 %). El 65 % son minijuegos. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('reloj')}<span><b>Tiempo extra en Avanzado.</b> Las historias reciben 4 o 6 segundos más según su extensión. Escribir en letras añade otros 4 segundos. El reloj ya incluye el tiempo extra.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
+  <p>${icono('bien')}<span><b>Tu nota sobre 20.</b> Cada ejercicio o minijuego vale un acierto. Al terminar verás tus aciertos y la nota redondeada. En Avanzado puedes encontrar algún 0 o 1 en los juegos de acción.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene al mostrar la solución.</span></p>
-  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
+  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los minijuegos puedes responder con las teclas en pantalla. Para volver al inicio, toca el logo de MultiQuest. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
@@ -3372,19 +3683,22 @@ function pausar(){
     boton('cerrar',icono('jugar',17)+' Seguir jugando')+boton('inicio',icono('casa',18)+' Volver al inicio','suave')+
     (s.repaso?boton('volverResumen','Volver al resumen','texto'):boton('confirmarReinicio','Reiniciar nivel','texto')));
 }
-function partida(d,nueva=false,repaso=null,continuarAnterior=false){
+function partida(d,nueva=false,repaso=null,continuarAnterior=false,cantidad=null){
   cerrar(false);cancelarAnimacion();
   const existente=nueva||repaso?null:leer(clave(d));
   if(existente&&existente.pantalla!=='fin'){
-    if((existente.version||0)<11&&!continuarAnterior){
-      abrir('Tienes una partida guardada','<p>Puedes conservar tu recorrido y tus puntos o empezar otro con los cinco minijuegos nuevos en el sorteo. Si empiezas de nuevo, se reemplaza el avance de este nivel.</p>','version',
+    if(necesitaActualizar(existente)&&!continuarAnterior){
+      abrir('Tienes una partida guardada','<p>Conserva tus puntos y tu recorrido anterior o empieza con la nueva distribución de ejercicios y minijuegos. Si empiezas de nuevo, se reemplaza el avance de este nivel.</p>','version',
         boton('anterior','Continuar la anterior','suave',d)+boton('renovar','Empezar el nuevo recorrido','primario',d));
       return;
     }
     s=existente;
+    if(continuarAnterior)s.continuarAnterior=true;
     if(!s.version){
       // Mantiene el marcador y la posición. Cambian las actividades pendientes de la edición anterior.
       s.version=6;s.ruta=M.camino(d,historias);
+      s.etapa=Math.min(s.etapa,s.ruta.length-1);
+      s.paso=Math.min(s.paso,etapa().retos.length-1);
       s.errores=s.errores.filter(({q})=>q.tipo!=='cuadro'&&q.a!==1&&q.b!==1);
       if(s.pantalla==='lectura')siguiente();
       else if(s.pantalla==='entre'){guardar();render()}
@@ -3399,7 +3713,8 @@ function partida(d,nueva=false,repaso=null,continuarAnterior=false){
     }
     render();return;
   }
-  s={d,version:11,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
+  if(!repaso&&d===M.DINAMICO&&!M.largosDinamicos.includes(cantidad))return elegirDuracion();
+  s={d,version:13,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias,cantidad),etapa:0,paso:0,
      puntos:0,racha:0,mejor:0,errores:[],repaso:!!repaso};
   comenzar();
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
@@ -3458,6 +3773,7 @@ function progreso(){
     <span>Reto ${numero} de ${tope}</span></div></div>`;
 }
 function render(){
+  if(s.pantalla==='presentacion'||s.pantalla==='reto')actualizarPatosPrevios(actual(),s.m);
   barra();
   document.body.className='partida d'+dificultad()+(s.d===M.DINAMICO?' mixta':'');
   let html;
@@ -3483,6 +3799,7 @@ function render(){
   if(s.pantalla==='reto'&&actual().deporte){mostrarEleccion(actual(),s.m);dibujarDeporte(actual(),s.m)}
   if(s.pantalla==='reto'&&actual().aventura)montarAventura(actual(),s.m);
   if(s.pantalla==='lectura'&&actual().tipo==='sapo')pintarEstadoSapo(s.resultado.ok);
+  if(s.pantalla==='reto'&&actual().juego)montarTeclas();
   subir();activarTiempo();
   if(!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
 }
@@ -3500,10 +3817,12 @@ function historia(q){
   <h2 class="pregunta">${esc(h.pregunta)}</h2>`;
 }
 function entrada(palabras=false,label='',valor='',texto='Comprobar'){
+  const juego=!!actual().juego;
   return `<form id="resolver" novalidate>
   <label for="respuesta">${label||(palabras?'Escribe el resultado en letras':'Escribe tu respuesta')}</label>
-  <div class="contestar"><input aria-describedby="mensaje" id="respuesta" type="text" inputmode="${palabras?'text':'numeric'}" maxlength="${palabras?50:3}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="${palabras?'En letras':'?'}" value="${esc(valor)}">
+  <div class="contestar"><input aria-describedby="mensaje" id="respuesta" type="text" ${juego?'readonly inputmode="none"':`inputmode="${palabras?'text':'numeric'}"`} maxlength="${palabras?50:3}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="${palabras?'En letras':'?'}" value="${esc(valor)}">
   <button class="primario" type="submit">${texto} ${icono('bien',18)}</button></div>
+  ${juego?tecladoProducto():''}
   </form><div id="mensaje" class="mensaje" role="status"></div>`;
 }
 function operacion(q){
@@ -3540,7 +3859,9 @@ function preguntar(q){
 function mensaje(txt){
   const el=$('#mensaje');
   if(el)el.textContent=txt;
-  $('#respuesta')?.select();
+  const input=$('#respuesta');
+  if(input?.readOnly)input.dataset.reemplazar='1';
+  else input?.select();
 }
 function responder(){
   if(!s||s.pantalla!=='reto'||pendiente||modal.open||descontar())return;
@@ -3607,7 +3928,7 @@ function entre(){
     return `<div class="centro resumen ascenso">${planeta(proxima.tramo-1,'etapa')}
       ${cabecera('Dinámico · Tramo '+proxima.tramo+' de 3',medio?'¡Subes a Intermedio!':'¡Llegaste a Avanzado!')}
       <div class="tiempoTramo">${icono('reloj',24)} ${medio?'Se activa el cronómetro':'Ahora tienes menos tiempo'}</div>
-      <p>${medio?'De 30 a 60 segundos por ejercicio. Practicarás del 2 al 6, sobre todo el 5 y el 6.':'De 5 a 20 segundos de base. Sumas 4 o 6 segundos por historia y 4 más al escribir en letras. Practicarás hasta la tabla del 11. El 1 solo aparece en minijuegos, salvo en el cuadro.'}</p>
+      <p>${medio?'De 30 a 60 segundos por ejercicio. Practicarás las tablas del 2 al 6.':'De 5 a 20 segundos de base. Sumas 4 o 6 segundos por historia y 4 más al escribir en letras. Practicarás hasta la tabla del 11. A veces saldrá un 0 o un 1 en los juegos de acción.'}</p>
       <p>Los minijuegos tienen su propio tiempo. El reloj se detiene al mostrar la solución.</p>
       ${boton('etapa','Empezar el tramo '+proxima.tramo+' '+icono('seguir'),'primario amplio')}
       ${boton('inicio','Seguir después','texto')}</div>`;
@@ -3625,21 +3946,14 @@ function final(){
     boton('otra','Volver a jugar','suave amplio')+boton('inicio','Volver al inicio','texto');
   return `<div class="centro resumen">${planeta(s.d,'fin')}
   ${cabecera(M.modos[s.d].nombre,s.repaso?'¡Repaso terminado!':'¡Lo lograste! ¡Felicidades!')}
-  <div class="marcador">${estrella(40)} ${s.puntos} / ${total()}</div><p>Retos acertados · Mejor racha de ${s.mejor}</p>
+  <div class="balanceMQ">
+    <div><span>Retos acertados</span><div class="marcador">${estrella(27)} ${s.puntos} / ${total()}</div></div>
+    <div><span>Nota final</span><div class="notaFinal">${M.notaSobre20(s.puntos,total())} <small>/ 20</small></div></div>
+  </div><p>Mejor racha de ${s.mejor} ${s.mejor===1?'acierto':'aciertos'}</p>
   ${acciones}
   ${revisar.length?`<div class="fallos"><h2>Para seguir practicando</h2>${revisar.map(({q,respuesta})=>`<div><b>${q.juego?ficha(q).nombre:M.formula(q)}</b> <span>${esc(respuesta)}</span></div>`).join('')}</div>`:''}</div>`;
 }
 
-function imprimir(d){
-  const guiones=M.barajar(M.rango(historias.length)).slice(0,30);
-  const items=guiones.map(escena=>({
-    tipo:'historia',escena,a:M.azar(2,niveles[d].max),b:M.azar(2,9)
-  }));
-  const hoja=$('#impresion');
-  hoja.innerHTML=`<h1>MultiQuest · ${niveles[d].nombre}</h1>`+items.map((q,i)=>`<article><h3>${i+1}. ${esc(historias[q.escena].titulo)}</h3>${historia(q)}<p>______ × ______ = ______</p></article>`).join('')+
-    `<section><h2>Soluciones para acompañantes</h2>${items.map((q,i)=>`<p>${i+1}. ${M.formula(q)} · ${esc(historias[q.escena].unidad)}</p>`).join('')}</section>`;
-  cerrar(false);window.print();
-}
 function pulsar(el){
   const a=el.dataset.accion, v=Number(el.dataset.valor);
   if(el.disabled||(!modal.contains(el)&&modal.open))return;
@@ -3650,22 +3964,25 @@ function pulsar(el){
     aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
   }
   if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);if(!sonido)detenerGrito();barra();tocar();return}
+  if(a==='menuPrincipal'||a==='inicio')return alMenu();
+  if(a==='duracion')return cambiarDuracion(v);
+  if(a==='iniciarDinamico'&&M.largosDinamicos.includes(v))return partida(M.DINAMICO,true,null,false,v);
   if(a==='ayuda')return ayuda();
   if(a==='catalogo')return catalogo();
   if(a==='nivelLibre')return elegirNivelLibre(v);
   if(a==='juegoLibre')return jugarLibre(v);
   if(a==='cerrar')return cerrar();
-  if(a==='imprimir')return abrir('Imprimir ejercicios','<p>Escoge un nivel para generar 30 historias con las soluciones en una hoja aparte.</p>','impresion',
-    niveles.map((n,i)=>boton('hojas',n.nombre,'suave',i)).join(''));
-  if(a==='hojas')return imprimir(v);
+  if(a==='imprimir')return prepararExamen();
+  if(a==='hojas')return elegirExamen(v);
+  if(a==='cantidadPapel')return longitudExamen(v);
+  if(a==='imprimirAhora')return imprimir();
   if(a==='nivel')return partida(v);
   if(a==='anterior')return partida(v,false,null,true);
   if(a==='renovar')return partida(v,true);
   if(!s)return;
-  if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 134 y 164 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Podrás elegir otra duración. Se reemplazará tu avance al empezar la nueva partida.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
   if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
@@ -3674,6 +3991,7 @@ function pulsar(el){
   if(a==='empezarJuego'&&s.pantalla==='presentacion')return empezarJuego();
   if(s.pantalla!=='reto'||pendiente||descontar())return;
   const q=actual();
+  if(a==='cifraMQ'&&q.juego)return escribirProducto(v);
   if(q.juego)return accionJuego(a,v);
   if(a==='alternativa')return calificar(v===M.producto(q),String(v));
   if(a==='validez'){
@@ -3683,6 +4001,7 @@ function pulsar(el){
   }
 }
 function iniciar(){
+  iniciarTeclas();
   configurarRetos();
   configurarAventuras();
   $('#cielo').innerHTML=cielo();
@@ -3797,6 +4116,7 @@ function actualizarJuego(){
   s.borrador='';guardar();
   $('.panel').innerHTML=jugar();
   if(actual().aventura)montarAventura(actual(),s.m);
+  montarTeclas();
   if(!modal.open&&!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
 }
 function jugar(){
@@ -3854,7 +4174,7 @@ function tableroCuadro(q,m){
   const faltan=q.huecos.filter(i=>!m.completas[i]);
   if(!faltan.includes(m.seleccion))m.seleccion=faltan[0];
   const par=M.celda(m.seleccion,q.ancho),max=q.maximo??niveles[dificultad()].max;
-  const dinamico=q.prioridad!=null;
+  const dinamico=q.prioridad!=null||q.ancho>8;
   const fila=M.rango(dinamico?max-1:8,2);
   const ajuste=dinamico&&max!==9?` style="grid-template-columns:repeat(${max},minmax(0,1fr));width:min(100%,${max*54}px);margin:auto"`:'';
   return `<p class="consigna">${faltan.length===1?'Falta una casilla':'Faltan '+faltan.length+' casillas'}. Toca una para resolverla.</p>
@@ -4148,9 +4468,9 @@ function rodarDados(valores){
 function lanzar(q,m){
   if(m.b||pendiente)return;
   const max=q.maximo??niveles[dificultad(q)].max,min=q.minimoFactor??2,rueda=q.tipo==='ruleta';
-  // Solo el primer factor de Dinámico da prioridad a las nuevas tablas.
-  const n=M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:min,max);
-  const segundo=rueda?null:M.azar(min,max);
+  const fijos=q.tiradas?.[m.i];
+  const n=fijos?(m.a?fijos.b:fijos.a):M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:min,max);
+  const segundo=rueda?null:(fijos?.b??M.azar(min,max));
   document.querySelectorAll('[data-accion="azar"]').forEach(el=>el.disabled=true);
   $('.accionar').textContent=rueda?'Girando…':q.tipo==='dados'?'Lanzando…':'Girando rodillos…';
   $('.pistaSorteo').classList.add('enMarcha');
@@ -4195,7 +4515,7 @@ function fichaNueva(q){
   const [nombre,,,reglas]=M.nuevos[q.tipo];
   const unidad=({panaderia:'clientes',barcos:'impulsos',carritos:'impulsos',mutante:'mutantes',patos:'patos',guardia:'visitas',cuarto:'rondas',benito:'preguntas',plagas:'insectos',estudiante:'preguntas',enigmas:'adivinanzas',orbita:'palabras',frase:q.meta===1?'frase':'frases',raspa:'cartillas',paquetes:'regalos',rieles:'impulsos',tortugas:'impulsos',caracoles:'impulsos',sapo:'insectos',bomba:'cortes',rescate:'bloques',ovnis:'ovnis',chatarra:'satélites',aranas:'arañas',baraja:'rondas',moda:'prendas',planilla:'planillas',logistica:'sedes',equipos:'sedes',obras:'obras',luna:'controles',cena:'familias',regalos:'listas',tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
   let cuenta=q.meta+' '+unidad;
-  if(q.tipo==='patos')cuenta=q.meta/q.porRonda+' rondas de '+q.porRonda+' patos';
+  if(q.tipo==='patos')cuenta=q.meta+' rondas · '+['1 pato','2 patos juntos','1 a 4 patos'][dificultad(q)];
   if(q.tipo==='guardia')cuenta+=' · '+(q.cuota??1)+((q.cuota??1)===1?' cuenta':' cuentas')+' por puerta';
   if(q.tipo==='cuarto')cuenta+=' · '+q.cuota+' cuentas por ronda';
   if(q.informes)cuenta+=' · '+(q.meta*5)+' operaciones';
@@ -4617,7 +4937,7 @@ function controles(q,m){
   const b=(a,t,v,alt,clase='mando')=>botonera(a,v,t,clase,alt);
   if(esTeclado(q.tipo)){
     return `<div class="digitar"><label for="tecladoAccion">Resultado</label>
-      <input id="tecladoAccion" inputmode="none" maxlength="3" autocomplete="off" placeholder="?" value="${esc(m.entrada)}" aria-label="Resultado de la multiplicación">
+      <input id="tecladoAccion" readonly inputmode="none" maxlength="3" autocomplete="off" placeholder="?" value="${esc(m.entrada)}" aria-label="Resultado de la multiplicación">
       ${b('digitar',icono('borrar'),-1,'Borrar cifra','limpiar')}</div>
       <div class="padNumeros">${M.rango(10).map(i=>boton('digitar',i,'numero',i)).join('')}</div>`;
   }
@@ -5471,7 +5791,7 @@ function panelDeporte(q,m){
       <div class="conteo" role="status" hidden></div>
     </div>
     <div class="mensajeEstadio" role="status"></div>
-    ${bate?`<div class="teclasBate">${respuestasBate(q)}</div>${q.maximo?'<small>Teclado · 0 para 10 y − para 11</small>':''}`:''}
+    ${bate?`<div class="teclasBate">${respuestasBate(q)}</div>${q.maximo>9?'<small>Teclado · 0 para 10 y − para 11</small>':''}`:''}
   </div>`;
 }
 function teclaDeporte(e){
@@ -6652,6 +6972,7 @@ function prepararAventura(q,m){
     M.iniciarGuardia(q,m);
   }
   if(q.tipo==='panaderia')Object.assign(m,{cocina:false,bolsa:null});
+  if(q.tipo==='patos')m.activos=q.vuelos[0].slice();
   if(q.tipo==='sapo'||q.tipo==='plagas')m.insectos=M.rango(Math.min(q.meta,dificultad(q)===0?2:3));
   Object.assign(m,{usadas:[],campos:[],fase:0,fallos:0,terminadas:[],rayas:[],caja:null,sub:0,
     respuestas:Array(q.meta).fill(''),hoja:0,seleccionados:[],bot:0,ganadas:0,dichas:[],historial:[],equipo:null});
@@ -6734,20 +7055,10 @@ function configurarAventuras(){
     }else m.campos[i]=el.value;
     guardar();
   });
-  app.addEventListener('keydown',e=>{
-    if(e.key!=='Enter'||!e.target.matches('[data-campo]')||modal.open||pendiente)return;
-    e.preventDefault();
-    const campos=[...app.querySelectorAll('[data-campo]')],siguiente=campos[campos.indexOf(e.target)+1];
-    if(siguiente)return siguiente.focus();
-    const faltante=campos.find(x=>!x.value);
-    if(faltante)return faltante.focus();
-    const listo=$('.resolverPareja')||$('.siguienteHoja');
-    if(listo)listo.click();
-  });
   configurarLetras();
 }
 function campoMQ(i,valor,longitud,etiqueta){
-  return `<input type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" pattern="[0-9]*" class="campoMQ" data-campo="${i}" placeholder="?" value="${esc(valor??'')}" maxlength="${longitud}" aria-label="${esc(etiqueta)}">`;
+  return `<input type="text" readonly inputmode="none" enterkeyhint="next" autocomplete="off" pattern="[0-9]*" class="campoMQ" data-campo="${i}" placeholder="?" value="${esc(valor??'')}" maxlength="${longitud}" aria-label="${esc(etiqueta)}">`;
 }
 // Un examen completo se entrega una sola vez. Es posible volver a hojas anteriores.
 function examenAlumno(q,m){
@@ -6759,6 +7070,7 @@ function examenAlumno(q,m){
       ${q.retos.slice(desde,desde+5).map((p,i)=>`<label><small>${desde+i+1}.</small><b>${p.a} × ${p.b} =</b>${campoMQ(desde+i,m.respuestas[desde+i],3,'Resultado de '+p.a+' por '+p.b)}</label>`).join('')}
       <div class="pieHoja">Revisa tus respuestas antes de entregar.</div>
     </section>
+    ${tecladoProducto(true)}
     <div class="navExamen">
       ${m.hoja?boton('pagAlumno','Anterior','suave',-1):''}
       ${m.hoja+1<paginas?boton('pagAlumno','Siguiente hoja '+icono('seguir',18),'primario siguienteHoja',1):
@@ -6879,7 +7191,7 @@ function camposPareja(q,m,n){
     ${campoMQ(0,m.campos[0],q.tipo==='enigmas'?1:ancho,'Primer factor')}
     <span>×</span>${campoMQ(1,m.campos[1],q.tipo==='enigmas'?1:ancho,'Segundo factor')}
     <span>=</span>${tres?campoMQ(2,m.campos[2],3,'Producto'):`<strong>${n}</strong>`}
-    </div>${boton('parejaMQ',tres?'Resolver panel':'Comprobar', 'primario amplio resolverPareja')}`;
+    </div>${tecladoProducto(true)}${boton('parejaMQ',tres?'Resolver panel':'Comprobar', 'primario amplio resolverPareja')}`;
 }
 function avisoJuego(txt,mal=false){
   s.m.ultima=txt;
@@ -6887,7 +7199,7 @@ function avisoJuego(txt,mal=false){
 }
 function errorPareja(m,txt){
   m.errores++;tocar(false);avisoJuego(txt,true);guardar();
-  const el=$('[data-campo="0"]');if(el&&!matchMedia('(pointer: coarse)').matches)el.select();
+  const el=$('[data-campo="0"]');if(el){destinoProducto(el);el.dataset.reemplazar='1'}
 }
 function ruedaBotones(m,fichas,letra){
   return fichas.map((c,i)=>boton('usarMQ',c,'piezaMQ'+(m.usadas.includes(i)?' conectada':''),i,
@@ -7195,7 +7507,7 @@ function montarRieles(q,m){
   }else{
     dibujarRieles(q,m);
     const input=$('#respuesta');
-    if(input&&m.t<0){input.readOnly=true;$('#resolver button').disabled=true}
+    if(input&&m.t<0){input.disabled=true;$('#resolver button').disabled=true}
   }
 }
 function controlRieles(q,m,a,v){
@@ -7215,7 +7527,7 @@ function impulsar(q,m,n){
   const input=$('#respuesta');
   input.value='';$('#mensaje').textContent='';
   $('.retoRiel').textContent=m.i===q.meta?'¡Último impulso!':formulaCorta(q.retos[m.i])+' = ?';
-  if(m.i===q.meta){input.readOnly=true;$('#resolver button').disabled=true}
+  if(m.i===q.meta){input.disabled=true;$('#resolver button').disabled=true}
   else input.focus({preventScroll:true});
   premio($('.via'+m.equipo+' .carroMQ'),8);
   guardar();
@@ -7227,7 +7539,7 @@ function avanzarRieles(q,m,dt){
   if(previo<0&&m.t>=0){
     const campo=$('#respuesta');
     if(campo){
-      campo.readOnly=false;$('#resolver button').disabled=false;
+      campo.disabled=false;$('#resolver button').disabled=false;
       if(!matchMedia('(pointer: coarse)').matches)campo.focus({preventScroll:true});
     }
     tocar();
@@ -7752,10 +8064,11 @@ function panelGuardia(q,m){
     <div class="mandosMQ">${ladosMQ.map((nombre,i)=>`<form data-monitor="${i}" class="mandoMQ" novalidate>
       <label for="puerta${i}"><b>${nombre}</b><span></span></label>
       ${q.cuota>1?'<div class="listaCuentas"></div>':''}
-      <div class="teclasGuardia"><input type="text" autocomplete="off" maxlength="3" inputmode="numeric" id="puerta${i}" enterkeyhint="go"
+      <div class="teclasGuardia"><input type="text" autocomplete="off" maxlength="3" readonly inputmode="none" id="puerta${i}" enterkeyhint="go"
        placeholder="?" data-puerta="${i}" value="${esc(m.escrito[i])}"><button type="submit"></button></div>
       <small></small></form>`).join('')}</div>
     <div class="avisoGuardia" role="status">${esc(m.aviso)}</div>
+    ${tecladoProducto()}
   </div>`;
 }
 function refrescarPuertas(q,m){
@@ -7778,6 +8091,7 @@ function refrescarPuertas(q,m){
 function enviarMonitor(q,m,i){
   if(i!==0&&i!==1||!listaNoche('guardia'))return;
   const input=$('#puerta'+i),valor=input.value.trim();
+  destinoProducto(input);
   if(!/^\d{1,3}$/.test(valor)){input.focus();actualizarRotulo('.avisoGuardia','Escribe el resultado de ese lado.');return}
   const anterior=M.cuentaPuerta(q,m,i);
   const ok=M.moverPuerta(q,m,i,Number(valor));
@@ -8290,102 +8604,475 @@ function resumenPan(q,m){
   return `<div class="resumenPan">${q.retos.slice(0,Math.min(q.meta,m.i+1)).map((p,i)=>
     `<div><b>${m.historial[i]?'✓':'×'}</b> ${cuentaPan(p)}</div>`).join('')}</div>`;
 }
-/* Los cuatro colores comparten los mismos rectángulos del atlas original. */
+/* Vuelos simultáneos. Cada casilla de vuelos contiene índices de retos que no se
+   renumeran al acertar. Así se conserva la posición y el color de los otros patos. */
 const cuadrosPato=[
   [68,65,241,199],[327,65,246,199],[590,65,243,200],
   [92,309,190,222],[340,310,224,224],[600,310,212,224],
   [95,588,192,212],[327,588,242,212],[605,588,215,212],
   [65,839,228,224],[379,838,151,228]
 ];
+function actualizarPatosPrevios(q,m){
+  if(q.tipo!=='patos'||q.vuelos)return;
+  // Partidas con vuelos individuales. Conserva los puntos, las vidas y el avance proporcional.
+  const total=q.meta;
+  Object.assign(q,M.minijuego('patos',dificultad(q),q.prioridad!=null));
+  delete q.porRonda;delete q.bandada;
+  if(m){
+    m.i=Math.min(q.meta-1,Math.floor(m.i*q.meta/total));
+    m.t=0;m.activos=q.vuelos[m.i].slice();m.escapados=q.vidas-m.vidas;
+    s.borrador='';
+  }
+  guardar();
+}
+function pradoPatos(){
+  const puntas=M.rango(84).map(i=>`L${i*10+5} ${1+i*17%20}L${i*10+10} 22`).join('');
+  return dibujo('800 88',`<path d="M0 33H800V88H0Z" fill="#cd762b"/>
+    <path d="M0 43H800V56H0Z" fill="#efa340"/>
+    <path d="M0 19H800V45H0Z" fill="#419342"/>
+    <path d="M0 24${puntas}V32H0Z" fill="#91cd45"/>`,'pradoPatos').replace('<svg ','<svg preserveAspectRatio="none" ');
+}
 function panelPatos(q,m){
-  const ronda=1+Math.floor(m.i/q.porRonda),n=m.i%q.porRonda+1;
+  const n=q.vuelos[m.i].length;
   return `<div class="patosVueloMQ">
-    ${vidasMision(q,m,'Vuelos')}
     <div class="campoPato">
-      <div class="rondaPato"><b>Ronda ${ronda} de ${q.meta/q.porRonda}</b><span>Pato ${n} de ${q.porRonda}</span><b class="tiempoPato"></b></div>
-      <canvas width="800" height="398" aria-label="Pato en vuelo"></canvas>
+      <div class="rondaPato">
+        <b>Ronda ${m.i+1} de ${q.meta}</b>
+        <span class="saludMQ" aria-label="${m.vidas} vidas">${'♥'.repeat(m.vidas)}<i>${'♥'.repeat(q.vidas-m.vidas)}</i></span>
+        <b class="tiempoPato"></b>
+      </div>
+      <div class="cieloPatos ${n===1?'unPato':''}">
+        ${m.activos.map(id=>`<div class="objetivoPato" data-pato="${id}">
+          <b>${formulaCorta(q.retos[id])}</b><canvas width="240" height="220" aria-hidden="true"></canvas>
+        </div>`).join('')}
+        ${pradoPatos()}
+      </div>
       <div class="limitePato"><div></div></div>
     </div>
-    <div class="tiroPato" aria-live="polite">${formulaCorta(q.retos[m.i])} = ?</div>
-    ${entrada(false,'Resuelve antes de que escape',s.borrador,'Disparar')}
+    ${entrada(false,'Escribe el resultado de cualquier pato',s.borrador,'Disparar')}
   </div>`;
 }
 function montarPatos(q,m){
-  const c=$('.campoPato canvas');
-  if(c)pintarVuelo(c,q,m);
-}
-function pintarVuelo(c,q,m,acierto=null,k=0){
-  const ctx=c.getContext('2d'),p=q.bandada[m.i],atlas=sprites['pato'+p.color];
-  const limite=M.plazoPato(q,m.i),u=Math.min(m.t/limite,1);
-  const reducido=sinMovimiento();
-  ctx.clearRect(0,0,800,398);
-  const escape=acierto===false,caida=acierto===true;
-  if(atlas){
-    const t=reducido?0:m.t;
-    const aleteo=[0,1,2,1][Math.floor((t+k*.74)*9)%4];
-    const inclinado=u<.13||u>.87;
-    const pose=caida?(k<.36?9:10):escape?6+aleteo:(inclinado?3:0)+aleteo;
-    const [x,y,w,h]=cuadrosPato[pose],escala=158/Math.max(w,h);
-    let cx=104+592*u,cy=201-p.altura*29+Math.sin(t*2.35)*18+Math.max(0,1-u/.13)*40-Math.max(0,u-.87)*312;
-    if(escape)cy-=300*k;
-    if(caida)cy+=Math.max(0,(k-.36)/.64)**2*332;
-    ctx.save();ctx.translate(p.rumbo?800-cx:cx,cy);if(p.rumbo)ctx.scale(-1,1);
-    ctx.imageSmoothingQuality='high';
-    ctx.drawImage(atlas,x,y,w,h,-w*escala/2,-h*escala/2,w*escala,h*escala);
-    if(caida&&k<.36){
-      ctx.strokeStyle='#f08a1f';ctx.lineWidth=6;ctx.lineCap='round';
-      for(let i=0;i<10;i++){
-        ctx.rotate(Math.PI/5);ctx.beginPath();ctx.moveTo(80,0);ctx.lineTo(89+k*55,0);ctx.stroke();
-      }
-    }
-    ctx.restore();
+  const campo=$('.campoPato');
+  if(!campo)return;
+  // El fondo y los rótulos son independientes del fotograma de las alas.
+  for(const nodo of campo.querySelectorAll('[data-pato]')){
+    nodo.lienzo=nodo.querySelector('canvas');
   }
-  ctx.fillStyle='#cf782e';ctx.fillRect(0,343,800,55);
-  ctx.fillStyle='#eb9e3d';ctx.fillRect(0,353,800,9);
-  ctx.fillStyle='#469447';ctx.fillRect(0,322,800,27);
-  ctx.fillStyle='#8fce45';
-  ctx.beginPath();ctx.moveTo(0,335);
-  for(let i=0;i<82;i++) {ctx.lineTo(i*10+4,323-i*17%22);ctx.lineTo(i*10+10,325)}
-  ctx.lineTo(800,335);ctx.fill();
-  const reloj=$('.tiempoPato'),restante=Math.ceil((1-u)*limite*(s.repaso?1.6:1))+' s';
-  if(reloj.textContent!==restante)reloj.textContent=restante;
-  $('.limitePato div').style.transform='scaleX('+(1-u)+')';
+  pintarVuelo(campo,q,m);
+}
+function posePato(nodo,p,pose,izquierda){
+  const atlas=sprites['pato'+p.color];
+  if(!atlas||nodo.pose===pose&&nodo.izq===izquierda)return;
+  nodo.pose=pose;nodo.izq=izquierda;
+  const c=nodo.lienzo,ctx=c.getContext('2d');
+  const [x,y,w,h]=cuadrosPato[pose],escala=Math.min(240/w,220/h);
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.save();ctx.translate(120,110);if(izquierda)ctx.scale(-1,1);
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(atlas,x,y,w,h,-w*escala/2,-h*escala/2,w*escala,h*escala);
+  ctx.restore();
+}
+// Hasta dos aves por altura. Las de una misma fila mantienen la separación
+// incluso al girar. Los rótulos siguen al ave sin tapar la fila vecina.
+function trayectoriaPato(n,j,p,t,cruce,reducido){
+  const fila=n===2?j:Math.floor(j/2);
+  const doble=n===4||n===3&&!fila;
+  const tramo=doble?26:64;
+  const inicio=18+(doble?38*(j%2):0);
+  const vuelta=(fila*.32+t/cruce*(64/tramo))%2;
+  const espejo=!!p.rumbo!==!!fila;
+  const izquierda=espejo!==(vuelta>1);
+  const avance=1-Math.abs(1-vuelta);
+  const x=inicio+tramo*(espejo?1-avance:avance);
+  const a=p.fase*2*Math.PI;
+  const y=(n===1?14:3+fila*40)+(reducido?0:Math.sin(a+t*2.1)*(n===1?7:2.1));
+  return {x,y,izquierda};
+}
+function pintarVuelo(campo,q,m){
+  const vuelo=q.vuelos[m.i],limite=M.plazoPato(q,m.i);
+  const reducido=sinMovimiento(),cruce=M.crucePato(q,m.i);
+  for(const id of m.activos){
+    const nodo=campo.querySelector('[data-pato="'+id+'"]');
+    const p=q.retos[id],j=vuelo.indexOf(id);
+    const {x,y,izquierda}=trayectoriaPato(vuelo.length,j,p,m.t,cruce,reducido);
+    nodo.style.transform=`translate3d(${x-50}%,${y}%,0)`;
+    const alas=reducido?1:[0,1,2,1][Math.floor((p.fase+m.t)*9)%4];
+    const sube=!reducido&&(m.t<.67||limite-m.t<.63);
+    posePato(nodo,p,(sube?3:0)+alas,izquierda);
+  }
+  const reloj=campo.querySelector('.tiempoPato'),resto=Math.max(0,limite-m.t);
+  const segundos=Math.ceil(resto*(s.repaso?1.6:1))+' s';
+  if(reloj.textContent!==segundos)reloj.textContent=segundos;
+  campo.classList.toggle('apuroPato',resto<=3);
+  campo.querySelector('.limitePato div').style.transform='scaleX('+resto/limite+')';
 }
 function avanzarPatos(q,m,dt){
-  const c=$('.campoPato canvas');
-  if(!c||!sprites['pato'+q.bandada[m.i].color])return;
+  const campo=$('.campoPato');
+  if(!campo||!m.activos.every(id=>sprites['pato'+q.retos[id].color]))return;
   m.t+=dt/(s.repaso?1.6:1);
-  if(m.t>=M.plazoPato(q,m.i))return finDeVuelo(q,m,false);
-  pintarVuelo(c,q,m);
+  pintarVuelo(campo,q,m);
+  if(m.t>=M.plazoPato(q,m.i))escaparPatos(q,m);
+}
+function retirarPato(q,id,acierto){
+  const nodo=$('[data-pato="'+id+'"]'),p=q.retos[id];
+  const inicio=performance.now(),reducido=sinMovimiento();
+  nodo.classList.add(acierto?'aciertoPato':'escapePato');
+  nodo.querySelector('b').textContent=acierto?'✓ '+M.producto(p):M.formula(p);
+  nodo.setAttribute('aria-hidden','true');
+  const c=nodo.lienzo,izquierda=nodo.izq;
+  function salida(){
+    if(!nodo.isConnected)return;
+    const k=Math.min(1,(performance.now()-inicio)/(acierto?620:830));
+    const pose=acierto?k<.36?9:10:6+[0,1,2,1][Math.floor(k*9)%4];
+    posePato(nodo,p,pose,izquierda);
+    if(!reducido)c.style.transform=acierto?
+      `translateY(${Math.max(0,k-.34)**2*820}%)`:`translateY(${-k*k*530}%)`;
+    if(k<1)requestAnimationFrame(salida);
+    else nodo.remove();
+  }
+  salida();
 }
 function dispararPato(q,m,n){
-  const p=q.retos[m.i];
-  if(n!==M.producto(p)){
-    anotarError(p);mensaje('¡Prueba otra vez antes de que escape!');guardar();return;
+  if(!m.activos.every(id=>sprites['pato'+q.retos[id].color]))return;
+  const id=M.buscarPato(q,m.activos,n);
+  if(id===undefined){
+    anotarError(m.activos.length===1?q.retos[m.activos[0]]:null);
+    mensaje('Ningún pato tiene ese resultado. ¡Prueba otra vez!');guardar();return;
   }
-  finDeVuelo(q,m,true);
+  m.activos.splice(m.activos.indexOf(id),1);
+  m.bien++;golpeSonoro(160);tocar();retirarPato(q,id,true);
+  const entrada=$('#respuesta');
+  $('#mensaje').textContent='';s.borrador='';entrada.value='';
+  if(!m.activos.length)return finDeVuelo(q,m,true);
+  // No se bloquea el formulario ni se reinicia el reloj mientras cae el pato.
+  guardar();
+  entrada.focus({preventScroll:true});
+}
+function escaparPatos(q,m){
+  const perdidos=m.activos.length;
+  m.vidas=Math.max(0,m.vidas-perdidos);
+  m.escapados=(m.escapados||0)+perdidos;
+  for(const id of m.activos){
+    retirarPato(q,id,false);
+    const formula=M.formula(q.retos[id]);
+    if(!m.revisar.includes(formula))m.revisar.push(formula);
+  }
+  m.errores+=perdidos;tocar(false);
+  $('.saludMQ').innerHTML='♥'.repeat(m.vidas)+'<i>'+'♥'.repeat(q.vidas-m.vidas)+'</i>';
+  $('.saludMQ').setAttribute('aria-label',m.vidas+' vidas');
+  $('#mensaje').textContent=perdidos===1?'Se escapó un pato. Pierdes una vida.':`Se escaparon ${perdidos} patos.`;
+  finDeVuelo(q,m,false);
 }
 function finDeVuelo(q,m,ok){
-  const p=q.retos[m.i],c=$('.campoPato canvas');
-  if(ok){m.bien++;golpeSonoro(160);tocar()}else{m.vidas--;anotarError(p)}
-  $('#mensaje').textContent=ok?'¡Le diste!':'¡Se escapó! Pierdes una vida.';
-  $('.tiroPato').textContent=formulaCorta(p)+' = '+M.producto(p);
   $('#respuesta').readOnly=true;$('#resolver button').disabled=true;
-  const inicio=performance.now(),reducido=sinMovimiento();
-  function animacion(){
-    if(!c.isConnected)return;
-    const k=reducido?0:Math.min(1,(performance.now()-inicio)/810);
-    pintarVuelo(c,q,m,ok,k);
-    if(!reducido&&k<1)requestAnimationFrame(animacion);
-  }
-  animacion();
-  despues(ok?840:1360,()=>{
+  despues(ok?675:1380,()=>{
     m.i++;m.t=0;
-    if(m.i<q.meta&&m.vidas>0)return actualizarJuego();
+    if(m.i<q.meta&&m.vidas>0){
+      m.activos=q.vuelos[m.i].slice();
+      return actualizarJuego();
+    }
     const victoria=m.vidas>0;
     calificar(victoria,victoria?'¡Completaste las rondas!':'¡Te quedaste sin vidas!',false,
-      `Acertaste ${m.bien} de ${m.i} vuelos.`);
+      `Acertaste ${m.bien} de ${m.bien+(m.escapados||0)} patos.`);
   },true);
+}
+/* Ajustes de sesión y controles de los minijuegos.
+   Los ejercicios normales mantienen sus campos de texto y número del navegador. */
+function resumenDuracion(n){
+  const {largos,minijuegos,ejercicios}=M.distribucion(n);
+  return `<div class="tramosDuracion">${largos.map((cantidad,d)=>`<div class="tramoD${d}">
+      <strong>${cantidad}</strong><span>${niveles[d].nombre}</span><small>${[15,25,60][d]} %</small>
+    </div>`).join('')}</div>
+    <div class="mezclaDuracion"><span>${icono('juego',20)}<b>${minijuegos}</b> minijuegos</span>
+      <span>${icono('lista',18)}<b>${ejercicios}</b> ejercicios</span></div>`;
+}
+function elegirDuracion(){
+  const anterior=leer(clave(M.DINAMICO));
+  const cuenta=anterior?.ruta?.reduce((a,e)=>a+e.retos.length,0);
+  const n=M.largosDinamicos.includes(cuenta)?cuenta:100;
+  const reemplazo=anterior&&anterior.pantalla!=='fin';
+  abrir('Partida dinámica',`<p class="eligeTotal">¿Cuántos retos quieres jugar?</p>
+    <div class="opcionesTotal" role="group" aria-label="Cantidad de retos">${M.largosDinamicos.map(t=>
+      boton('duracion',t,'numeroTotal',t,`aria-pressed="${t===n}" aria-label="${t} retos"`)).join('')}</div>
+    <div class="datosTotal" aria-live="polite">${resumenDuracion(n)}</div>
+    <p class="reglaTotal">65 % minijuegos y 35 % ejercicios. Las cantidades se redondean al reto más cercano.</p>
+    ${reemplazo?'<p class="avisoReinicio">Al empezar, reemplazarás tu partida dinámica anterior.</p>':''}`,
+    'duracion',boton('iniciarDinamico',icono('jugar',18)+' Empezar · '+n+' retos','primario',n));
+  modal.scrollTop=0;
+}
+function cambiarDuracion(n){
+  if(modal.dataset.tipo!=='duracion'||!M.largosDinamicos.includes(n))return;
+  modal.querySelectorAll('.numeroTotal').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.valor===n)));
+  modal.querySelector('.datosTotal').innerHTML=resumenDuracion(n);
+  const btn=modal.querySelector('[data-accion="iniciarDinamico"]');
+  btn.dataset.valor=n;btn.innerHTML=icono('jugar',18)+' Empezar · '+n+' retos';
+}
+function alMenu(){
+  cerrar(false);
+  if(s){
+    soltarDireccion();
+    descontar();
+    completarAccion();
+    guardar();
+  }
+  $('#fiesta').replaceChildren();
+  inicio();
+}
+
+// Teclado compacto. Un solo destino activo por pantalla, incluso con dos puertas.
+function tecladoProducto(varios=false){
+  return `<div class="padProducto${varios?' conPaso':''}" role="group" aria-label="Teclado de números">
+    ${[1,2,3,4,5,6,7,8,9,0].map(n=>boton('cifraMQ',n,'numMQ',n)).join('')}
+    ${boton('cifraMQ',icono('borrar',22),'numMQ borrarMQ',-1,'aria-label="Borrar cifra"')}
+    ${varios?boton('cifraMQ',icono('seguir',20),'numMQ pasarMQ',10,'aria-label="Siguiente casilla"'):''}
+  </div>`;
+}
+const camposProducto='.juego input[data-campo],.juego input[data-puerta],.juego #respuesta';
+function destinoProducto(el){
+  if(!el||!el.isConnected||!el.matches(camposProducto))return;
+  const previo=$('.juego .destinoMQ');
+  if(previo!==el){
+    previo?.classList.remove('destinoMQ');
+    el.classList.add('destinoMQ');
+    if(el.value&&!el.matches('#respuesta'))el.dataset.reemplazar='1';
+  }
+  if(el.hasAttribute('data-puerta')){
+    s.m.monitorActivo=+el.dataset.puerta;
+    for(const panel of app.querySelectorAll('[data-monitor]')){
+      panel.classList.toggle('elegidoMQ',panel.contains(el));
+    }
+  }
+}
+function montarTeclas(){
+  if(!$('.juego .padProducto'))return;
+  const lista=[...app.querySelectorAll(camposProducto)];
+  if(!lista.length)return;
+  if(actual().tipo==='guardia'){
+    const m=s.m,pendiente=m.escrito.findIndex(x=>x!=='');
+    const lado=m.monitorActivo??(pendiente>=0?pendiente:actual().visitas[m.i].lado);
+    destinoProducto(lista[lado]);
+  }else destinoProducto(lista.find(el=>!el.value)||lista[0]);
+}
+function moverCasilla(el,confirmar){
+  const campos=[...app.querySelectorAll('[data-campo]')];
+  const otro=campos[campos.indexOf(el)+1]||campos.find(x=>!x.value);
+  if(otro)return destinoProducto(otro);
+  if(confirmar){
+    const listo=$('.resolverPareja')||$('.siguienteHoja')||$('.entregaMQ');
+    if(listo)return listo.click();
+  }
+  destinoProducto(campos[0]);
+}
+function escribirProducto(n,confirmar=false){
+  const el=$('.juego .destinoMQ');
+  if(!el||el.disabled||pendiente||modal.open||s?.pantalla!=='reto')return;
+  if(el.form?.querySelector('button[type=submit]')?.disabled)return;
+  if(n===10){
+    if(el.form)return el.form.requestSubmit();
+    return moverCasilla(el,confirmar);
+  }
+  let v=el.value;
+  if(n===-1)v=v.slice(0,-1);
+  else{
+    if(el.dataset.reemplazar||v==='0'||v.length===el.maxLength)v='';
+    v+=String(n);
+  }
+  delete el.dataset.reemplazar;
+  el.value=v;
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+  if($('#mensaje'))$('#mensaje').textContent='';
+  if(el.matches('[data-campo]')&&v.length===el.maxLength){
+    const campos=[...app.querySelectorAll('[data-campo]')];
+    const otro=campos[campos.indexOf(el)+1];
+    if(otro&&!otro.value)destinoProducto(otro);
+  }
+}
+function iniciarTeclas(){
+  app.addEventListener('focusin',e=>destinoProducto(e.target));
+  app.addEventListener('click',e=>{
+    const monitor=e.target.closest('[data-monitor]');
+    if(monitor)destinoProducto(monitor.querySelector('input'));
+    else if(e.target.matches(camposProducto)){
+      destinoProducto(e.target);
+      if(e.target.value)e.target.dataset.reemplazar='1';
+    }
+  });
+  // El teclado físico sigue sirviendo en una computadora. En el teléfono,
+  // readonly e inputmode=none evitan que se abra el teclado del sistema.
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||s?.pantalla!=='reto'||modal.open||pendiente)return;
+    const el=$('.juego .destinoMQ');
+    if(!el)return;
+    const k=e.key;
+    if(!/^\d$/.test(k)&&!['Enter','Backspace','Delete'].includes(k))return;
+    if(k==='Enter'&&e.target.matches('button:not([data-accion="cifraMQ"])'))return;
+    e.preventDefault();e.stopPropagation();
+    if(descontar()||e.repeat&&k==='Enter')return;
+    if(k!=='Enter'&&document.activeElement!==el)el.focus({preventScroll:true});
+    escribirProducto(k==='Enter'?10:k==='Backspace'||k==='Delete'?-1:+k,true);
+  },true);
+}
+/* El examen se vuelve a sortear cada vez. Funciona sin conexión usando la
+   impresión del navegador, que también permite guardar las hojas como PDF. */
+let nivelPapel=0,totalPapel=100;
+function prepararExamen(){
+  const enCurso=leer(clave(M.DINAMICO));
+  const n=enCurso?.ruta?.reduce((t,e)=>t+e.retos.length,0);
+  if(M.largosDinamicos.includes(n))totalPapel=n;
+  abrir('Imprimir ejercicios',`<p>Elige el nivel del examen. Los ejercicios se sortean de nuevo cada vez.</p>
+    <div class="nivelesPapel" role="group" aria-label="Nivel del examen">${M.modos.map((n,d)=>
+      boton('hojas',`<b>${n.nombre}</b><small></small>`,'tipoPapel',d)).join('')}</div>
+    <div class="largoPapel"><b>Retos de la partida dinámica</b>
+      <div class="opcionesTotal" role="group" aria-label="Retos en la partida">${M.largosDinamicos.map(t=>
+        boton('cantidadPapel',t,'numeroTotal',t,`aria-label="${t} retos"`)).join('')}</div>
+    </div><p class="resumenPapel" aria-live="polite"></p>
+    <p class="reglaTotal">Para obtener el PDF, elige «Guardar como PDF» al imprimir. Las respuestas y la escala de notas van al final.</p>`,
+    'impresion',boton('imprimirAhora',icono('imprimir',20)+' Imprimir o guardar PDF'));
+  elegirExamen(nivelPapel);
+  modal.scrollTop=0;
+}
+function longitudExamen(n){
+  if(!M.largosDinamicos.includes(n))return;
+  totalPapel=n;elegirExamen(M.DINAMICO);
+}
+function elegirExamen(d){
+  if(!M.modos[d])return;
+  nivelPapel=d;
+  for(const b of modal.querySelectorAll('.tipoPapel')){
+    const i=+b.dataset.valor;
+    b.setAttribute('aria-pressed',String(i===d));
+    b.querySelector('small').textContent=M.cantidadExamen(i,totalPapel)+' ejercicios';
+  }
+  modal.querySelector('.largoPapel').hidden=d!==M.DINAMICO;
+  for(const b of modal.querySelectorAll('.numeroTotal'))b.setAttribute('aria-pressed',String(+b.dataset.valor===totalPapel));
+  const n=M.cantidadExamen(d,totalPapel);
+  modal.querySelector('.resumenPapel').textContent=d===M.DINAMICO?
+    `De ${totalPapel} retos se imprimen los ${n} ejercicios. Se excluyen los ${totalPapel-n} minijuegos.`:
+    `${n} ejercicios de las tablas del 2 al ${niveles[d].max}, sin minijuegos.`;
+}
+const literalPDF=i=>'ABCD'[i];
+function alternativasPDF(q){
+  return `<div class="alternativasPDF">${q.opciones.map((n,i)=>`<span><b>${literalPDF(i)}</b> ${n}</span>`).join('')}</div>`;
+}
+// Las marcas son vectores, visibles incluso al imprimir sin fondos.
+function puntosPDF(n,grupo=false){
+  const columnas=grupo?Math.min(3,n):n,filas=Math.ceil(n/columnas);
+  const w=columnas*10+5,h=filas*10+5;
+  return `<svg class="puntosPDF" viewBox="0 0 ${w} ${h}" width="${w*.34}mm" height="${h*.34}mm" aria-label="${n} puntos">
+    ${grupo?`<rect x=".6" y=".6" width="${w-1.2}" height="${h-1.2}" rx="4" stroke="#687493" fill="none"/>`:''}
+    ${M.rango(n).map(i=>`<circle cx="${7.5+(i%columnas)*10}" cy="${7.5+Math.floor(i/columnas)*10}" r="3.05" fill="#1c2943"/>`).join('')}
+  </svg>`;
+}
+function historiaPDF(q){
+  const h=historias[q.escena],verbal=q.tipo==='palabras';
+  const fmt=n=>`<strong>${verbal?M.letras(n):n}</strong>`;
+  const indicacion={palabras:'Responde en letras',circulos:'Cuenta los círculos',compra:'Marca una alternativa'};
+  const dialogo=h.dialogo.map((linea,i)=>`<p><b>${esc(h.cargos[i%2])}</b> ${esc(linea).replace('{a}',fmt(q.a))
+    .replace('{b}',q.tipo==='circulos'?puntosPDF(q.b):fmt(q.b))}</p>`).join('');
+  return `<div class="historiaPDF"><h3>${esc(h.titulo)}</h3>${indicacion[q.tipo]?`<span class="pistaPDF">${indicacion[q.tipo]}</span>`:''}
+      <div class="dialogoPDF">${dialogo}</div><b>${esc(h.pregunta)}</b>
+      ${q.opciones?alternativasPDF(q):`<div class="respuestaPDF">Respuesta <i></i> ${esc(h.unidad)}</div>`}</div>`;
+}
+function preguntaPDF(q,i){
+  const raya='<i class="lineaPDF"></i>';
+  let cuerpo;
+  if(q.escena!==undefined)cuerpo=historiaPDF(q);
+  else if(q.tipo==='verificar'){
+    const igualdad=q.enLetras?`${M.letras(q.a)} por ${M.letras(q.b)} es igual a ${M.letras(q.valor)}`:
+      `${q.a} × ${q.b} = ${q.valor}`;
+    cuerpo=`<div><div class="vfPDF"><strong>${igualdad}</strong><span><i></i> Verdadero　 <i></i> Falso</span></div>
+      <div class="respuestaPDF">Si es falsa, corrige el resultado${q.enLetras?' en letras':''}. <i></i></div></div>`;
+  }else if(q.tipo==='puntos'){
+    cuerpo=`<div><div class="lineaEnunciado"><b>¿Cuántos puntos hay en total?</b>${raya}</div>
+      <div class="coleccionPDF">${puntosPDF(q.b,true).repeat(q.a)}</div></div>`;
+  }else if(q.tipo==='sumandos'){
+    cuerpo=`<div class="lineaEnunciado"><b>Suma.</b><strong>${Array(q.b).fill(q.a).join(' + ')} = ${raya}</strong></div>`;
+  }else if(q.opciones){
+    cuerpo=`<div class="lineaEnunciado"><b>Marca el resultado de ${q.a} × ${q.b}.</b>${alternativasPDF(q)}</div>`;
+  }else{
+    const primero=q.tipo==='primero',segundo=q.tipo==='segundo';
+    cuerpo=`<div class="lineaEnunciado"><b>${primero||segundo?'Completa el factor que falta.':'Calcula el producto.'}</b>
+      <strong>${primero?raya:q.a} × ${segundo?raya:q.b} = ${primero||segundo?M.producto(q):raya}</strong></div>`;
+  }
+  return `<article class="ejercicioPDF" data-ejercicio="${i+1}" data-formato="${q.tipo}">
+    <span class="indicePDF">${i+1}</span>${cuerpo}</article>`;
+}
+function solucionPDF(q,i){
+  const r=M.producto(q),h=historias[q.escena];
+  let valor=q.tipo==='palabras'?M.letras(r):M.esperada(q);
+  if(q.tipo==='verificar')valor=q.valor===r?'Verdadero':'Falso · '+(q.enLetras?M.letras(r):r);
+  if(q.opciones)valor=literalPDF(q.opciones.indexOf(r))+' · '+r;
+  return `<div class="clavePDF" data-solucion="${i+1}"><b>${i+1}.</b>
+    <div><strong>${valor}${h?' '+esc(h.unidad):''}</strong><span>${M.formula(q)}</span></div></div>`;
+}
+function escalaPDF(total){
+  const filas=M.escalaExamen(total),n=Math.ceil(filas.length/3);
+  return `<div class="escalaPDF">
+    <h2>Escala de notas</h2>
+    <p>Cuenta un punto por cada respuesta correcta. Busca el total de aciertos y lee la nota sobre 20.</p>
+    <div class="tablasNota">${M.rango(3).map(i=>`<table><thead><tr><th>Aciertos</th><th>Nota</th></tr></thead>
+    <tbody>${filas.slice(i*n,(i+1)*n).map(({desde,hasta,nota})=>`<tr><td>${desde===hasta?desde:desde+' a '+hasta}</td><td>${nota}</td></tr>`).join('')}</tbody>
+    </table>`).join('')}</div>
+    <div class="pieNota"><span>Nota = (aciertos × 20) ÷ ${total}. Redondea al entero más cercano.</span>
+      <b>Nota final ${'______'} / 20</b></div></div>`;
+}
+function crearFolio(raiz,datos,clave){
+  const pagina=document.createElement('div');
+  pagina.className='paginaPDF '+(clave?'solucionesPDF':'preguntasPDF');
+  pagina.innerHTML=`<div class="topePDF">
+      <div><small>MultiQuest · ${esc(datos.nivel)}</small><h1>${clave?'Solucionario':'Examen de multiplicación'}</h1></div>
+      <div class="codigoPDF"><b>${datos.n} ejercicios</b><span>Prueba ${datos.codigo}</span></div></div>
+    ${clave?'<div class="notaClave">Comprueba el número de la prueba antes de corregir. La escala de notas está en la última hoja.</div>':
+      '<div class="identidadPDF">Nombre <i></i> Fecha <i></i></div>'}
+    <div class="cuerpoPDF"></div>
+    <div class="piePDF"><span>${clave?'Guía de corrección':'MultiQuest · Matemática'}　/　${datos.codigo}</span><b></b></div>`;
+  raiz.appendChild(pagina);
+  return pagina.querySelector('.cuerpoPDF');
+}
+function paginarExamen(raiz,datos,filas,clave){
+  // La medida real de cada problema, incluidos sus dibujos, decide el salto.
+  const primera=crearFolio(raiz,datos,clave);
+  primera.innerHTML=filas.join('');
+  const bloques=[...primera.children].map(el=>({el,h:el.getBoundingClientRect().height}));
+  const alto=primera.getBoundingClientRect().height-6;
+  const grupos=[{suma:0,lista:[]}];
+  for(const b of bloques){
+    if(grupos.at(-1).suma+b.h>alto)grupos.push({suma:0,lista:[]});
+    grupos.at(-1).lista.push(b);grupos.at(-1).suma+=b.h;
+  }
+  // Compensa los espacios finales sin separar una pregunta ni partir la escala.
+  for(let j=grupos.length-1;j>0;j--){
+    const a=grupos[j-1],b=grupos[j];
+    while(a.lista.length>1){
+      const h=a.lista.at(-1).h;
+      if(b.suma+h>alto||a.suma-b.suma<=h)break;
+      b.lista.unshift(a.lista.pop());a.suma-=h;b.suma+=h;
+    }
+  }
+  primera.replaceChildren();
+  grupos.forEach((g,i)=>{
+    const cuerpo=i===0?primera:crearFolio(raiz,datos,clave);
+    cuerpo.append(...g.lista.map(b=>b.el));
+    cuerpo.parentNode.querySelector('.piePDF b').textContent=(clave?'Respuestas':'Examen')+' · '+(i+1)+' de '+grupos.length;
+  });
+}
+function imprimir(){
+  const items=M.examen(nivelPapel,historias,totalPapel);
+  const datos={n:items.length,codigo:M.azar(10000,99999),
+    nivel:M.modos[nivelPapel].nombre+(nivelPapel===M.DINAMICO?' · '+totalPapel+' retos':'')};
+  const raiz=$('#impresion');
+  cerrar(false);
+  raiz.replaceChildren();
+  raiz.classList.add('medirPDF');
+  try{
+    paginarExamen(raiz,datos,items.map(preguntaPDF),false);
+    const claves=items.map(solucionPDF);
+    const filas=M.rango(Math.ceil(claves.length/2)).map(i=>
+      `<div class="filaClave">${claves.slice(i*2,i*2+2).join('')}</div>`);
+    paginarExamen(raiz,datos,[...filas,escalaPDF(items.length)],true);
+  }finally{raiz.classList.remove('medirPDF')}
+  window.print();
 }
 iniciar();
 })();

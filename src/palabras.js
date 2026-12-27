@@ -5,7 +5,7 @@ function camposPareja(q,m,n){
     ${campoMQ(0,m.campos[0],q.tipo==='enigmas'?1:ancho,'Primer factor')}
     <span>×</span>${campoMQ(1,m.campos[1],q.tipo==='enigmas'?1:ancho,'Segundo factor')}
     <span>=</span>${tres?campoMQ(2,m.campos[2],3,'Producto'):`<strong>${n}</strong>`}
-    </div>${boton('parejaMQ',tres?'Resolver panel':'Comprobar', 'primario amplio resolverPareja')}`;
+    </div>${tecladoProducto(true)}${boton('parejaMQ',tres?'Resolver panel':'Comprobar', 'primario amplio resolverPareja')}`;
 }
 function avisoJuego(txt,mal=false){
   s.m.ultima=txt;
@@ -13,7 +13,7 @@ function avisoJuego(txt,mal=false){
 }
 function errorPareja(m,txt){
   m.errores++;tocar(false);avisoJuego(txt,true);guardar();
-  const el=$('[data-campo="0"]');if(el&&!matchMedia('(pointer: coarse)').matches)el.select();
+  const el=$('[data-campo="0"]');if(el){destinoProducto(el);el.dataset.reemplazar='1'}
 }
 function ruedaBotones(m,fichas,letra){
   return fichas.map((c,i)=>boton('usarMQ',c,'piezaMQ'+(m.usadas.includes(i)?' conectada':''),i,

@@ -73,6 +73,7 @@ function actualizarJuego(){
   s.borrador='';guardar();
   $('.panel').innerHTML=jugar();
   if(actual().aventura)montarAventura(actual(),s.m);
+  montarTeclas();
   if(!modal.open&&!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
 }
 function jugar(){
@@ -130,7 +131,7 @@ function tableroCuadro(q,m){
   const faltan=q.huecos.filter(i=>!m.completas[i]);
   if(!faltan.includes(m.seleccion))m.seleccion=faltan[0];
   const par=M.celda(m.seleccion,q.ancho),max=q.maximo??niveles[dificultad()].max;
-  const dinamico=q.prioridad!=null;
+  const dinamico=q.prioridad!=null||q.ancho>8;
   const fila=M.rango(dinamico?max-1:8,2);
   const ajuste=dinamico&&max!==9?` style="grid-template-columns:repeat(${max},minmax(0,1fr));width:min(100%,${max*54}px);margin:auto"`:'';
   return `<p class="consigna">${faltan.length===1?'Falta una casilla':'Faltan '+faltan.length+' casillas'}. Toca una para resolverla.</p>

@@ -51,7 +51,7 @@ function panelDeporte(q,m){
       <div class="conteo" role="status" hidden></div>
     </div>
     <div class="mensajeEstadio" role="status"></div>
-    ${bate?`<div class="teclasBate">${respuestasBate(q)}</div>${q.maximo?'<small>Teclado · 0 para 10 y − para 11</small>':''}`:''}
+    ${bate?`<div class="teclasBate">${respuestasBate(q)}</div>${q.maximo>9?'<small>Teclado · 0 para 10 y − para 11</small>':''}`:''}
   </div>`;
 }
 function teclaDeporte(e){

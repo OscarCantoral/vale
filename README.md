@@ -6,14 +6,14 @@ Abre **index.html** con el navegador del celular o de la computadora. El archivo
 
 En la portada pulsa **Minijuegos**, elige **Fácil**, **Intermedio** o **Avanzado** y toca el título que quieras. Encontrarás **Los 5 nuevos** en el primer grupo. Debajo aparecen otros 36. Despliega **Ver los otros 27 juegos** para acceder al resto. Al terminar puedes repetir, elegir otro juego o volver al inicio.
 
-La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que los cinco juegos nuevos participen en el sorteo, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
+Pulsa el logo de MultiQuest en la esquina superior izquierda para volver al menú. El juego guarda el avance de los niveles. La práctica libre termina al salir. Las puntuaciones y los recorridos guardados de los cuatro niveles se conservan. Si quieres que los cinco juegos nuevos participen en el sorteo, empieza un recorrido nuevo en **Dinámico**. Un recorrido ya sorteado mantiene su selección original.
 
 ## Jugar en familia
 
 1. Elige uno de los tres niveles por tablas o entra en **Dinámico** para mezclar preguntas y minijuegos desde el comienzo. En las historias pueden repartirse los dos cargos o leer ambos papeles en voz alta. Cada círculo representa una unidad.
 2. Si los números están escritos con letras, responde con letras. Se aceptan mayúsculas y palabras sin tildes. Si una igualdad es falsa, corrige el producto en el formato indicado.
 3. Al terminar cada ejercicio se muestra la multiplicación completa, incluso si hubo un error o se agotó el tiempo. Lee la igualdad en voz alta y pulsa **Ya lo leí**. El reloj se detiene durante la lectura.
-4. En Fácil, Intermedio y Avanzado, los minijuegos aparecen en la ronda final. Lee las instrucciones y pulsa **Empezar** cuando estés listo.
+4. Después de completar cada tabla hay minijuegos que practican esa misma tabla. La ronda final mezcla minijuegos y ejercicios. Lee las instrucciones y pulsa **Empezar** cuando estés listo.
 5. Al terminar el nivel puedes repasar los retos fallados sin el reloj general. Los juegos de movimiento dan más tiempo por acción en el repaso.
 
 **Pausa** permite seguir jugando, volver al inicio o reiniciar el nivel. También puedes usar Esc. Al cambiar de pestaña, el juego se pausa. Se conserva una partida por nivel en el mismo navegador cuando el almacenamiento local está disponible. Si cambias de navegador, mueves o renombras el archivo, borras los datos o usas una ventana privada, podrías perder acceso a esa partida.
@@ -22,41 +22,49 @@ Si el navegador ofrece actualizar una partida antigua, elige **Continuar la ante
 
 El **botón de destellos** junto al sonido activa o reduce las animaciones. Al abrir el juego por primera vez se usa la preferencia de movimiento del dispositivo. Puedes cambiarla en el juego y se recordará en este navegador. Si activas el sonido también se oyen los giros y las caídas de los dados.
 
-**Imprimir ejercicios** genera 30 historias con las soluciones al final. Los precios son de juego. Las historias de las clínicas usan peluches, muñecos y unidades imaginarias.
+**Imprimir ejercicios** permite elegir el nivel y generar una prueba diferente cada vez. Consulta la sección de exámenes más abajo. Los precios son de juego. Las historias de las clínicas usan peluches, muñecos y unidades imaginarias.
 
 ## Recorridos por tablas
 
-| Nivel | Ejercicios en cada tabla | Ronda final | Total de retos | Reloj por ejercicio |
-| --- | --- | --- | ---: | --- |
-| Fácil | 6 en la del 2, 6 en la del 3 y 8 en la del 4 | 6 ejercicios y 4 minijuegos | 30 | Sin límite |
-| Intermedio | 8 en cada tabla del 2 al 4 y 11 en cada una del 5 y el 6 | 9 ejercicios y 6 minijuegos | 61 | 30 a 60 s |
-| Avanzado | 11 en cada tabla del 2 al 4, 14 en las del 5 y el 6 y 17 en cada una del 7 al 9 | 13 ejercicios y 9 minijuegos | 134 | 5 a 20 s de base |
+| Nivel | Tablas | Multiplicadores | Por tabla | Ronda final | Retos | Reloj por ejercicio |
+| --- | --- | --- | --- | --- | ---: | --- |
+| Fácil | 2 a 4 | 2 a 6 | 5 ejercicios y 1 juego | 2 ejercicios y 8 juegos | 28 | Sin límite |
+| Intermedio | 2 a 6 | 2 a 9 | 8 ejercicios y 2 juegos | 4 ejercicios y 12 juegos | 66 | 30 a 60 s |
+| Avanzado | 2 a 11 | 2 a 11 | 10 ejercicios y 3 juegos hasta el 6, 12 ejercicios y 4 juegos a partir del 7 | 5 ejercicios y 18 juegos | 168 | 5 a 20 s de base |
 
 **Tiempo extra en Avanzado.** Tanto en el nivel por tablas como en el último tramo de Dinámico, el juego cuenta las palabras del diálogo y de la pregunta. Las historias de 25 a 34 palabras suman 4 segundos y las de 35 o más suman 6. Si tienes que escribir el resultado en letras, recibes otros 4 segundos. Por ejemplo, una historia de 40 palabras que pide una respuesta en letras pasa de 5 a 15 segundos cuando el sorteo da el mínimo.
 
 La etiqueta verde muestra los segundos que el reloj ya incluye. En verdadero o falso, los 4 segundos de escritura se suman al pedir una corrección en letras. El tiempo extra se concede una sola vez, incluso al pausar o reabrir la partida. Los minijuegos conservan sus tiempos y los repasos siguen sin reloj general.
 
-En Fácil puede repetirse una multiplicación con otro formato. En Intermedio y Avanzado, cada tabla recorre los multiplicadores del 2 al 9 una vez en orden aleatorio antes de repetirlos. Así, en las tablas del 2, 3 y 4 de Intermedio se resuelven ocho multiplicaciones distintas.
+Cada tabla recorre sus multiplicadores una vez en orden aleatorio. En las tablas del 7 al 11, además de las diez operaciones de ×2 a ×11, se añaden dos preguntas con un factor oculto. Por ejemplo, tras calcular 7 × 5, puedes encontrar «___ × 7 = 35». Los minijuegos de cada tabla pueden reutilizar sus operaciones.
 
-En la ronda final se mezclan los ejercicios y los minijuegos al azar. Cada minijuego ocupa un lugar, aunque tenga varias rondas. Los juegos de esa ronda se eligen sin repetir. Al terminar el recorrido aparece **¡Lo lograste! ¡Felicidades!** y puedes repasar los errores.
+En la ronda final se mezclan los ejercicios y los minijuegos al azar. Cada minijuego ocupa un lugar, aunque tenga varias rondas. Los juegos de esa ronda se eligen sin repetir. Al terminar puedes repasar tus errores. El resultado incluye los aciertos sobre el total y la nota redondeada sobre 20.
 
 ## Dinámico
 
-El planeta rosa con audífonos abre una partida independiente. Cada partida nueva tiene **entre 134 y 164 retos**, con 72 a 87 ejercicios y 62 a 77 minijuegos. Si continúas una partida guardada, conservas el recorrido y tu avance. Las preguntas pendientes de Avanzado ya reciben el tiempo extra.
+El planeta rosa abre el selector de duración. Se empieza con un 15 % de retos fáciles, se sigue con un 25 % intermedio y se termina con un 60 % avanzado. Cada tramo mezcla tablas, ejercicios y minijuegos. El objetivo global es un 65 % de minijuegos y un 35 % de ejercicios. Si un porcentaje produce fracciones, el reparto se ajusta a retos enteros sin cambiar la duración elegida.
 
-El tramo **Avanzado de Dinámico** incorpora 6 minijuegos y 2 preguntas adicionales. Por ejemplo, una partida de 152 retos se reparte en 20 fáciles, 40 intermedios y 92 avanzados.
+| Retos | Fácil | Intermedio | Avanzado | Minijuegos | Ejercicios en pantalla y en el PDF |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 | 8 | 12 | 30 | 33 | 17 |
+| 60 | 9 | 15 | 36 | 39 | 21 |
+| 70 | 11 | 17 | 42 | 46 | 24 |
+| 85 | 13 | 21 | 51 | 55 | 30 |
+| 100 | 15 | 25 | 60 | 65 | 35 |
+| 120 | 18 | 30 | 72 | 78 | 42 |
+| 140 | 21 | 35 | 84 | 91 | 49 |
 
-En el último tramo aparecen el 10 y el 11 como factores tanto en los ejercicios como en los minijuegos. El 1 solo puede salir en los minijuegos de ese tramo, salvo en **Completa el cuadro**, que usa filas y columnas del 2 al 11. En **El factor secreto** ambos factores siguen siendo de una cifra. Los tres niveles por tablas y las prácticas individuales mantienen sus rangos habituales.
+Los 68 minijuegos se sortean sin repetir hasta agotar el catálogo. Antes del segundo y tercer tramo verás un aviso. El cronómetro espera a que empieces. Si continúas una partida, se conservan su duración, su orden y tus puntos.
 
-| Tramo | Dificultad | Retos | Tablas | Reloj por ejercicio |
-| --- | --- | ---: | --- | --- |
-| 1 de 3 | Fácil | 17 a 22 | Del 2 al 4 | Sin límite |
-| 2 de 3 | Intermedio | 34 a 44 | Del 2 al 6, con prioridad para el 5 y el 6 | 30 a 60 s |
-| 3 de 3 | Avanzado | 83 a 98 | Del 2 al 11, con prioridad del 7 al 11 | 5 a 20 s de base y tiempo extra |
+Solo algunos minijuegos de Avanzado, como las invasiones, las carreras y los patos, incluyen de vez en cuando un 0 o un 1. Los ejercicios normales, la panadería y **Completa el cuadro** usan factores de 2 en adelante.
 
-Cada tramo intercala los dos tipos de retos desde el inicio, con las tablas en desorden. Antes del segundo y del tercer tramo verás un aviso con los nuevos tiempos. Puedes empezar el tramo o seguir después. El reloj espera a que empieces.
+## Exámenes y corrección
 
-Los 68 minijuegos entran en el sorteo de Dinámico. Se reparten sin repetir hasta agotar el catálogo. Si el recorrido tiene entre 62 y 67 espacios para minijuegos, quedarán fuera entre uno y seis títulos al azar. Puedes jugar cualquiera desde **Minijuegos**.
+En el menú principal pulsa **Imprimir ejercicios** y selecciona el nivel. Fácil tiene 17 preguntas, Intermedio 44 y Avanzado 115. En Dinámico elige también la duración de la partida y revisa la última columna de la tabla. Pulsa **Imprimir o guardar PDF**. Para crear un archivo, elige **Guardar como PDF** en tu navegador. Las hojas están preparadas para papel A4.
+
+Cada examen incluye solo ejercicios y cuenta los de la ronda final. Se combinan los once formatos del juego, entre ellos los problemas con diálogo, las agrupaciones de puntos, las sumas, el cálculo directo, los dos tipos de factor oculto, las alternativas y las igualdades verdaderas o falsas. Los ejercicios de la misma prueba usan historias distintas. Tras cubrir las tablas, las preguntas adicionales piden factores ocultos. En Avanzado hay cien pares ordenados distintos y quince preguntas adicionales. Dos preguntas que pidan el mismo factor con el mismo dato conocido cuentan como una sola, incluso si se invierte el orden.
+
+Las respuestas empiezan en una hoja aparte. Comprueba que el código de la prueba coincida con el del solucionario. La última página contiene una tabla con todos los totales posibles de aciertos y la nota sobre 20. Cada pregunta vale un punto. Calcula **(aciertos × 20) ÷ total de preguntas** y redondea al entero más cercano. Por ejemplo, en Intermedio, 11 de 44 equivalen a 5/20 y 22 de 44 a 10/20.
 
 ## Dos formas de descubrir la multiplicación
 
@@ -77,11 +85,15 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 | Mutantes radiactivos | Escribe el resultado de una de las operaciones para disparar al mutante correspondiente. | 7 mutantes | 14 mutantes | 20 mutantes |
 | Regata de juguete | Elige el barquito de uno de los dos niños. Acertar le da impulso. | 5 impulsos | 8 impulsos | 12 impulsos |
 | Carrera de carritos | Elige tu carrito y resuelve las multiplicaciones para adelantar al rival. | 5 impulsos | 8 impulsos | 12 impulsos |
-| Patos al vuelo | Responde antes de que cada pato escape. Cada ronda es más rápida. | 3 rondas de 2 | 4 rondas de 3 | 5 rondas de 4 |
+| Patos al vuelo | Resuelve la cuenta que vuela encima de cada pato. | 3 rondas de 1 | 6 rondas de 2 | 9 rondas de 1 a 4 |
 
 **La panadería.** Consulta el precio por unidad en el mostrador. Si el pan cuesta S/ 2 y el cliente pide S/ 10 de pan, ve a la cocina, toma una bolsa y pulsa cinco veces el cajón del pan. Para corregir el pedido puedes quitar la última pieza o vaciar la bolsa. Vuelve al mostrador y pulsa **Entregar**. Cada cliente reacciona al recibir su bolsa. Para ganar, entrega correctamente más de la mitad de los pedidos.
 
-**Patos al vuelo.** Empiezas con tres vidas. En la primera ronda cada pato tarda 12, 9 o 7 segundos en escapar, según el nivel. Cada ronda reduce el plazo en 0,55 segundos. Escribe el producto y pulsa **Disparar** o Intro. Puedes volver a intentarlo mientras siga en el aire. Cada escape cuesta una vida. Ganas si terminas todas las rondas con alguna vida.
+**Patos al vuelo.** En cada ronda todos los patos aparecen a la vez. Escribe el resultado que corresponde a uno de ellos y pulsa **Disparar** o Intro. Las cuentas de una misma ronda tienen resultados distintos. Puedes disparar en cualquier orden y seguir respondiendo mientras cae un pato. Si fallas, puedes volver a intentarlo. Empiezas con tres vidas y pierdes una por cada pato que siga volando cuando se acabe el tiempo.
+
+En Fácil sale un pato por ronda y en Intermedio salen dos. En Avanzado se sortea el tamaño del grupo en cada ronda. Hay un 20 % de probabilidad de ver un pato, 40 % de ver dos, 35 % de ver tres y 5 % de ver cuatro.
+
+Los patos aceleran con las rondas. El tiempo de respuesta inicial para un pato es de 12, 9 o 7 segundos según el nivel. Se restan 0,35 segundos por ronda y se añaden 3 segundos por cada pato adicional. El reloj sigue corriendo después de un acierto hasta que no queden patos o se acabe el tiempo.
 
 ### Turnos de noche, Benito y plagas
 
@@ -254,7 +266,7 @@ Busca la respuesta entre las figuras de color intenso. El grupo que viene detrá
 
 En Fácil, la velocidad de la carrera, la canasta y el baile es constante. En Intermedio sube gradualmente y en Avanzado empieza más alta y aumenta más rápido. Cada paso del baile dura 7 segundos en Fácil. En Intermedio pasa de 5,3 a 3,6 segundos y en Avanzado de 3,8 a 2,2 segundos.
 
-En celular, usa los botones en pantalla. Para las invasiones, los meteoritos, el baile y el ninja puedes usar el teclado físico o el teclado de números integrado. La respuesta se procesa al completar las cifras.
+En los minijuegos, usa el teclado numérico integrado para responder multiplicaciones sin abrir el teclado del teléfono. Si hay varias casillas, toca la que deseas completar o usa el botón de avance. Los ejercicios normales conservan el teclado del dispositivo. Para las invasiones, los meteoritos, el baile y el ninja puedes usar el teclado físico o el teclado de números integrado. La respuesta se procesa al completar las cifras.
 
 | Vidas o fallos disponibles | Fácil | Intermedio | Avanzado |
 | --- | ---: | ---: | ---: |
@@ -266,7 +278,7 @@ En celular, usa los botones en pantalla. Para las invasiones, los meteoritos, el
 | El monstrito nocturno | 5 | 4 | 3 |
 | El sapo glotón, Exterminador de plagas y Patos al vuelo | 3 | 3 | 3 |
 
-En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado y Patos al vuelo mide cada vuelo. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
+En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado y Patos al vuelo tiene un reloj para cada grupo de patos. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
 
 ## Editar el proyecto
 
@@ -274,7 +286,9 @@ En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos j
 | --- | --- |
 | `src/historias.json` | Guiones con dos cargos, cuatro intervenciones, pregunta, unidad y materiales. |
 | `src/motor.js` | Niveles, cantidades de retos, vidas, rondas, velocidades, tableros, números en letras y cálculo de tiempos. |
-| `src/app.js` | Pantallas, lectura, reloj, sonido, repaso, impresión y guardado local. |
+| `src/app.js` | Pantallas, lectura, reloj, sonido, repaso y guardado local. |
+| `src/controles.js` y `src/controles.css` | Acceso al menú, selector de duración, teclado táctil y marcador final. |
+| `src/examen.js` y `src/examen.css` | Selección de nivel y duración, páginas A4, solucionario y tabla de notas. |
 | `src/minijuegos.js` | Inicio y cierre de minijuegos, cuadro, caja, tres en raya y puente. |
 | `src/sorteos.js`, `src/sorteos.css` | Animaciones de los rodillos, dados 3D, ruleta y efectos de los demás juegos. |
 | `src/retos.js` | Boleta, sopa de letras, fichas, candados y bóveda. |
@@ -310,7 +324,7 @@ En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos j
 | `src/nunito.woff` y `src/OFL.txt` | Tipografía y licencia SIL Open Font License. |
 | `test/motor.test.js` | Pruebas de recorridos, formatos, intervalos de tiempo, tableros y generación de juegos. |
 
-En `src/motor.js`, `cantidades` define los ejercicios por tabla y `niveles` define el tamaño de la ronda final y el reloj. El número de juegos de cada ronda se fija en `juegosFinales`. En `camino` se sortean de 45 a 60 pares de ejercicio y minijuego. La función `dinamico` incluye 10 ejercicios y 2 minijuegos adicionales en el reparto de `tramosDinamicos`, que traslada la mitad del primer tramo al último. Después añade al último tramo las 17 preguntas y los 15 minijuegos acumulados en las ampliaciones. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
+En `src/motor.js`, `cantidades` y `porTabla` indican cuántos ejercicios y juegos hay en cada tabla. `niveles` configura los multiplicadores, el tamaño de la ronda final y el reloj. `juegosFinales` establece los juegos de cada ronda final. `distribucion` reparte las duraciones de `largosDinamicos`. `examen` prepara los ejercicios de la prueba y `escalaExamen` usa la misma función `notaSobre20` que el marcador final. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
 
 En `src/motor.js`, la función `generarAventura` configura la panadería, los vuelos, las carreras y los dos juegos nocturnos. Las oleadas del mutante se preparan con `poblarZombis`. Para las noches puedes ajustar `plazo` (segundos por aparición), `tregua` (pausa entre visitantes), `bateria` (segundos que dura la carga con una puerta cerrada), `vidas` y `cuota` (aciertos necesarios por defensa). Las funciones `moverPuerta` y `relojGuardia` resuelven los dos monitores y el gasto de energía.
 

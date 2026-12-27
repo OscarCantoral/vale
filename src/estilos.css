@@ -256,20 +256,6 @@ summary{cursor:pointer;list-style-position:inside}
   .bienvenida p{font-size:14px}
   .pie{margin:12px auto}
 }
-@media print{
-  @page{margin:13mm}
-  body,html{color:black;background:white;margin:0;padding:0}
-  body>*{display:none!important}
-  #impresion{display:block!important;font:10.5pt/1.25 system-ui}
-  #impresion h1{font-size:18pt}
-  #impresion article{break-inside:avoid;border-bottom:1px solid #aaa;padding:10px 0}
-  #impresion .guion{display:block;margin:5px 0}
-  #impresion .dialogo{display:block;font-size:10pt;color:#111;background:white;padding:1px 0}
-  #impresion .dialogo b{font-size:10pt;color:black;margin-right:8px}
-  #impresion .pregunta{font-size:11pt;margin-bottom:7px}
-  #impresion section{break-before:page}
-  #impresion section p{margin:6px 0}
-}
 @media(max-width:760px),(max-height:720px){
   body.partida{overflow-x:clip}
   .estado:has(#tiempo){position:sticky;top:0;z-index:3;background:linear-gradient(#171747,#1c1d54);border-radius:12px;padding:5px 7px}

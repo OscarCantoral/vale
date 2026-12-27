@@ -138,10 +138,11 @@ function panelGuardia(q,m){
     <div class="mandosMQ">${ladosMQ.map((nombre,i)=>`<form data-monitor="${i}" class="mandoMQ" novalidate>
       <label for="puerta${i}"><b>${nombre}</b><span></span></label>
       ${q.cuota>1?'<div class="listaCuentas"></div>':''}
-      <div class="teclasGuardia"><input type="text" autocomplete="off" maxlength="3" inputmode="numeric" id="puerta${i}" enterkeyhint="go"
+      <div class="teclasGuardia"><input type="text" autocomplete="off" maxlength="3" readonly inputmode="none" id="puerta${i}" enterkeyhint="go"
        placeholder="?" data-puerta="${i}" value="${esc(m.escrito[i])}"><button type="submit"></button></div>
       <small></small></form>`).join('')}</div>
     <div class="avisoGuardia" role="status">${esc(m.aviso)}</div>
+    ${tecladoProducto()}
   </div>`;
 }
 function refrescarPuertas(q,m){
@@ -164,6 +165,7 @@ function refrescarPuertas(q,m){
 function enviarMonitor(q,m,i){
   if(i!==0&&i!==1||!listaNoche('guardia'))return;
   const input=$('#puerta'+i),valor=input.value.trim();
+  destinoProducto(input);
   if(!/^\d{1,3}$/.test(valor)){input.focus();actualizarRotulo('.avisoGuardia','Escribe el resultado de ese lado.');return}
   const anterior=M.cuentaPuerta(q,m,i);
   const ok=M.moverPuerta(q,m,i,Number(valor));

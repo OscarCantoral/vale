@@ -158,9 +158,9 @@ function rodarDados(valores){
 function lanzar(q,m){
   if(m.b||pendiente)return;
   const max=q.maximo??niveles[dificultad(q)].max,min=q.minimoFactor??2,rueda=q.tipo==='ruleta';
-  // Solo el primer factor de Dinámico da prioridad a las nuevas tablas.
-  const n=M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:min,max);
-  const segundo=rueda?null:M.azar(min,max);
+  const fijos=q.tiradas?.[m.i];
+  const n=fijos?(m.a?fijos.b:fijos.a):M.azar(q.prioridad&&!m.a&&Math.random()<.75?q.prioridad:min,max);
+  const segundo=rueda?null:(fijos?.b??M.azar(min,max));
   document.querySelectorAll('[data-accion="azar"]').forEach(el=>el.disabled=true);
   $('.accionar').textContent=rueda?'Girando…':q.tipo==='dados'?'Lanzando…':'Girando rodillos…';
   $('.pistaSorteo').classList.add('enMarcha');

@@ -1,8 +1,9 @@
 /* Actividades de las tablas 10 y 11. */
 .matrizGrande{gap:2px}
 .matrizGrande>*{font-size:clamp(11px,3vw,16px);padding:0;min-width:0;letter-spacing:-.04em}
-.teclasBate:has(button:nth-child(11)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,430px);margin-inline:auto}
-.teclasBate:has(button:nth-child(11)) button{width:100%}
+.teclasBate:has(button:nth-child(10)){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,430px);margin-inline:auto}
+.teclasBate:has(button:nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.teclasBate:has(button:nth-child(10)) button{width:100%}
 .rueda:has(b:nth-of-type(10)) b{font-size:clamp(18px,6.2cqw,26px)}
 .cursoMQ{margin:12px auto 18px;display:flex;align-items:center;justify-content:space-between;max-width:430px;gap:18px;color:#494877;font-size:15px}
 .cursoMQ>div{background:#eeeafc;border-radius:15px;height:8px;flex:1}

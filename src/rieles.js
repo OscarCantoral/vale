@@ -67,7 +67,7 @@ function montarRieles(q,m){
   }else{
     dibujarRieles(q,m);
     const input=$('#respuesta');
-    if(input&&m.t<0){input.readOnly=true;$('#resolver button').disabled=true}
+    if(input&&m.t<0){input.disabled=true;$('#resolver button').disabled=true}
   }
 }
 function controlRieles(q,m,a,v){
@@ -87,7 +87,7 @@ function impulsar(q,m,n){
   const input=$('#respuesta');
   input.value='';$('#mensaje').textContent='';
   $('.retoRiel').textContent=m.i===q.meta?'¡Último impulso!':formulaCorta(q.retos[m.i])+' = ?';
-  if(m.i===q.meta){input.readOnly=true;$('#resolver button').disabled=true}
+  if(m.i===q.meta){input.disabled=true;$('#resolver button').disabled=true}
   else input.focus({preventScroll:true});
   premio($('.via'+m.equipo+' .carroMQ'),8);
   guardar();
@@ -99,7 +99,7 @@ function avanzarRieles(q,m,dt){
   if(previo<0&&m.t>=0){
     const campo=$('#respuesta');
     if(campo){
-      campo.readOnly=false;$('#resolver button').disabled=false;
+      campo.disabled=false;$('#resolver button').disabled=false;
       if(!matchMedia('(pointer: coarse)').matches)campo.focus({preventScroll:true});
     }
     tocar();

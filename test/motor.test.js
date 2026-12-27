@@ -50,7 +50,50 @@ for(const d of [0,1,2])for(const enLetras of [false,true]){
   assert.equal(M.ampliarTiempo(q,d,historias,true),0);
   assert.equal(q.segundos,previo+(enLetras&&d===2?4:0));
 }
-const cuentas=[[6,6,8,10],[8,8,8,11,11,15],[11,11,11,14,14,17,17,17,22]];
+const cuentas=[[6,6,6,10],[10,10,10,10,10,16],[13,13,13,13,13,16,16,16,16,16,23]];
+assert.deepEqual(cuentas.map(a=>a.reduce((s,n)=>s+n)),[28,66,168]);
+for(const [a,b,nota] of [[0,28,0],[21,28,15],[65,66,20],[123,168,15],[46,85,11],[49,50,20],[140,140,20]])assert.equal(M.notaSobre20(a,b),nota);
+function paresDeJuego(q){
+  const pares=[];
+  function recorrer(x){
+    if(!x||typeof x!=='object')return;
+    if(Number.isInteger(x.a)&&Number.isInteger(x.b))pares.push(x);
+    else Object.values(x).forEach(recorrer);
+  }
+  recorrer(q);
+  return pares;
+}
+function comprobarFactores(q,d,tabla){
+  const pares=paresDeJuego(q);
+  if(tabla)assert(pares.length>0,q.tipo);
+  const limite=tabla?[6,9,11][d]:[4,6,11][d];
+  let faciles=0;
+  for(const p of pares){
+    if(tabla)assert.equal(p.a,tabla,q.tipo);
+    assert(Math.min(p.a,p.b)>=0&&Math.max(p.a,p.b)<=limite,q.tipo);
+    if(Math.min(p.a,p.b)<2){
+      assert(d===2&&M.admiteBreves(q.tipo),q.tipo);
+      assert(Math.max(p.a,p.b)>=2);
+      faciles++;
+    }
+  }
+  if(faciles)assert(faciles<=Math.ceil(pares.length/8));
+  if(q.tipo==='cuadro'){
+    assert.equal(q.minimoFactor,2);
+    for(const k of q.huecos){
+      const p=M.celda(k,q.ancho);
+      assert(Math.min(p.a,p.b)>=2&&Math.max(p.a,p.b)<=(q.ancho?11:9));
+    }
+  }
+  if(q.tipo==='figuras')assert(q.figuras.flat().every(v=>v>=2));
+  if(q.tipo==='panaderia')assert(q.retos.every(p=>p.a>=2&&p.b>=2));
+  return pares;
+}
+for(let d=0;d<3;d++)for(const t of M.juegosTabla)for(let a=2;a<=M.niveles[d].max;a++){
+  const q=M.minijuego(t,d,false,a);
+  comprobarFactores(q,d,a);
+  if(q.oleadas)assert.equal(q.retos.length,q.meta);
+}
 const casos=new Set();
 assert.equal(M.juegos.length,68);
 assert.equal(new Set(M.juegos).size,68);
@@ -67,7 +110,13 @@ const pista={fichas:[3,1,4,2]};
 assert(M.aceptaCifras(pista,[3,4,1,2],2));
 assert(M.aceptaCifras(pista,[4,3,1,2],2));
 assert(!M.aceptaCifras(pista,[2,6,1,2],2));
-const metas={panaderia:[3,5,7],patos:[6,12,20],carritos:[5,8,12],barcos:[5,8,12],guardia:[4,7,10],cuarto:[5,8,11],benito:[4,8,12],plagas:[5,9,14],estudiante:[5,10,20],enigmas:[4,8,15],orbita:[3,6,10],frase:[1,3,6],raspa:[3,7,13],paquetes:[2,4,6],rieles:[5,8,12],tortugas:[5,8,12],caracoles:[5,8,12],sapo:[5,9,14],rescate:[4,6,8],bomba:[3,5,7]};
+const metas={panaderia:[3,5,7],patos:[3,6,9],carritos:[5,8,12],barcos:[5,8,12],guardia:[4,7,10],cuarto:[5,8,11],benito:[4,8,12],plagas:[5,9,14],estudiante:[5,10,20],enigmas:[4,8,15],orbita:[3,6,10],frase:[1,3,6],raspa:[3,7,13],paquetes:[2,4,6],rieles:[5,8,12],tortugas:[5,8,12],caracoles:[5,8,12],sapo:[5,9,14],rescate:[4,6,8],bomba:[3,5,7]};
+// Comprobar los 100 resultados del sorteo sin depender del azar.
+for(let d=0;d<=2;d++){
+  const cantidades=[0,0,0,0];
+  for(let n=1;n<=100;n++)cantidades[M.cantidadPatos(d,n)-1]++;
+  assert.deepEqual(cantidades,[[100,0,0,0],[0,100,0,0],[20,40,35,5]][d]);
+}
 function comprobarAventura(q,d){
   assert.equal(q.meta,metas[q.tipo][d]);
   if(q.tipo==='panaderia'){
@@ -75,10 +124,29 @@ function comprobarAventura(q,d){
     q.retos.forEach((p,j)=>{assert.equal(p.a,q.precios[p.item]);assert(p.b>=2);assert.equal(p.cliente,j)});
   }
   if(q.tipo==='patos'){
-    assert.equal(q.vidas,3);assert.equal(q.meta/q.porRonda,d+3);
-    assert.equal(q.bandada.length,q.meta);
-    assert.equal(new Set(q.bandada.slice(0,4).map(x=>x.color)).size,4);
-    assert(M.plazoPato(q,q.porRonda)<M.plazoPato(q,0));
+    assert.equal(q.vidas,3);
+    assert.equal(q.segundos,0);
+    assert.equal(q.vuelos.length,q.meta);
+    assert.deepEqual(q.vuelos.flat(),M.rango(q.retos.length));
+    for(const [r,ids] of q.vuelos.entries()){
+      if(d===2)assert(ids.length>=1&&ids.length<=4);
+      else assert.equal(ids.length,d+1);
+      const aves=ids.map(id=>q.retos[id]);
+      assert.equal(new Set(aves.map(M.producto)).size,ids.length);
+      assert.equal(new Set(aves.map(p=>p.color)).size,ids.length);
+      assert(aves.every(p=>[0,1,2,3].includes(p.color)));
+      if(r)assert(M.crucePato(q,r)<M.crucePato(q,r-1));
+      assert(M.crucePato(q,r)>4);
+      assert.equal(M.plazoPato(q,r),M.crucePato(q,r)+3*(ids.length-1));
+      const activos=ids.slice();
+      assert.equal(M.buscarPato(q,activos,-1),undefined);
+      for(const id of ids.slice().reverse()){
+        const respuesta=M.producto(q.retos[id]);
+        assert.equal(M.buscarPato(q,activos,respuesta),id);
+        activos.pop();
+        assert.equal(M.buscarPato(q,activos,respuesta),undefined);
+      }
+    }
   }
   if(M.esCarrera(q.tipo))assert.equal(q.impulso,[1.18,1,.86][d]);
   if(M.esCarrera(q.tipo))assert.equal(q.duracion,[65,58,49][d]);
@@ -152,7 +220,7 @@ function comprobarAventura(q,d){
   if(q.cajas){
     assert.equal(q.cajas.length,q.meta);
     for(const c of q.cajas)assert(c.length>=1&&c.length<=10);
-  }else assert.equal(q.retos.length,q.tipo==='guardia'?(4*q.meta+4)*q.cuota:q.tipo==='cuarto'?q.meta*q.cuota:q.meta);
+  }else if(q.tipo!=='patos')assert.equal(q.retos.length,q.tipo==='guardia'?(4*q.meta+4)*q.cuota:q.tipo==='cuarto'?q.meta*q.cuota:q.meta);
   for(const p of (q.cajas?.flat()||q.retos)){
     assert(Math.min(p.a,p.b)>=q.minimoFactor&&Math.max(p.a,p.b)<=q.maximo);
     if(q.tipo==='enigmas'){
@@ -170,7 +238,7 @@ function comprobarAventura(q,d){
   }
 }
 for(const [d,n] of M.niveles.entries()){
-  const esperados=[4,6,9][d];
+  const esperados=[8,12,18][d];
   const tiempos=new Set(), formatos=new Set(), vacios=new Set(), cantidades=new Set();
   function permitido(p){
     for(const f of [p.a,p.b])assert(f>=2&&f<=n.max&&Number.isInteger(f));
@@ -186,12 +254,25 @@ for(const [d,n] of M.niveles.entries()){
     for(const [j,etapa] of camino.entries()){
       if(etapa.tabla){
         assert.equal(etapa.tabla,j+2);
-        if(d)assert.deepEqual(etapa.retos.slice(0,8).map(r=>r.b).sort(),M.rango(8,2));
-        if(!d)assert.equal(new Set(etapa.retos.map(q=>q.b+'-'+q.tipo)).size,etapa.retos.length);
+        const a=etapa.tabla,limite=[6,9,11][d];
+        const cantidad=d===0?5:d===1?8:a<=6?10:12;
+        const k=d===0?1:d===1?2:a<=6?3:4;
+        const preguntas=etapa.retos.slice(0,cantidad),juegos=etapa.retos.slice(cantidad);
+        assert(preguntas.every(q=>!q.juego));
+        assert.deepEqual(preguntas.slice(0,limite-1).map(q=>q.b).sort((x,y)=>x-y),M.rango(limite-1,2));
+        assert.equal(new Set(preguntas.map(q=>q.a+'x'+q.b)).size,cantidad);
+        preguntas.forEach((q,i)=>assert(i<limite-1?q.a===a:q.b===a&&q.tipo==='primero'&&q.a!==a));
+        assert.equal(juegos.length,k);
+        assert.equal(new Set(juegos.map(q=>q.tipo)).size,k);
+        assert(juegos.every(q=>q.juego&&q.tabla===a));
       }
       for(const q of etapa.retos){
         if(q.juego){
-          assert.equal(etapa.tabla,null);
+          comprobarFactores(q,d,etapa.tabla);
+          if(etapa.tabla){
+            if(q.aventura)comprobarAventura(q,d);
+            continue;
+          }
           if(q.tipo==='bomba')assert.equal(q.segundos,[60,55,49][d]);
           else assert(d===0||M.esCarrera(q.tipo)||M.nocturno(q.tipo)||q.tipo==='patos'?q.segundos===0:q.segundos>n.reloj[1]);
           casos.add(d+'-'+q.tipo);
@@ -202,11 +283,11 @@ for(const [d,n] of M.niveles.entries()){
             assert(q.abajo.some((n,i)=>n!==M.producto(q.pares[i])));
             q.pares.forEach(p=>{permitido(p);assert(q.abajo.includes(M.producto(p)))});
           }else if(q.tipo==='cuadro'){
-            const limit=[39,55,64][d];
+            const limit=[39,55,45][d];
             vacios.add(q.huecos.length);
             assert(q.huecos.length>0&&q.huecos.length<=limit);
             assert.equal(q.huecos.length,new Set(q.huecos).size);
-            q.huecos.forEach(i=>{const p=M.celda(i);assert(Math.min(p.a,p.b)>=2&&Math.max(p.a,p.b)<=9);assert(p.a<=n.max||p.b<=n.max)});
+            q.huecos.forEach(i=>{const p=M.celda(i,q.ancho);assert(Math.min(p.a,p.b)>=2&&Math.max(p.a,p.b)<=(d===2?11:9));assert(p.a<=n.max||p.b<=n.max)});
           }else if(q.tipo==='tres'){
             assert.equal(q.casillas.length,9);q.casillas.forEach(permitido);
           }else if(q.tipo==='puente'){
@@ -336,7 +417,7 @@ for(const [d,n] of M.niveles.entries()){
                 assert.equal(inicio,q.meta);
               }
               assert.equal(q.retos.length,q.meta);
-              q.retos.forEach(permitido);
+              if(!M.admiteBreves(q.tipo))q.retos.forEach(permitido);
             }else if(q.tipo==='sopa'){
               assert.equal(new Set(q.objetivos.map(p=>p.palabra)).size,q.meta);
               assert.equal(q.celdas.length,q.lado*q.lado);
@@ -366,14 +447,12 @@ for(const [d,n] of M.niveles.entries()){
           continue;
         }
         tiempos.add(comprobarTiempo(q,d));formatos.add(q.tipo);
-        if(etapa.tabla){
-          assert.equal(q.a,etapa.tabla);assert(q.b>=2&&q.b<=9);
-        }else permitido(q);
+        assert(q.a>=2&&q.a<=n.max&&q.b>=2&&q.b<=n.hasta);
         if(q.opciones){
           assert.equal(new Set(q.opciones).size,4);
           assert.equal(q.opciones.filter(x=>x===M.producto(q)).length,1);
         }
-        if(q.tipo==='verificar')assert(q.valor>0&&q.valor<=81);
+        if(q.tipo==='verificar')assert(q.valor>0&&q.valor<=121);
         if(q.escena!==undefined)assert(historias[q.escena]);
         assert(M.esperada(q)>0&&Number.isInteger(M.esperada(q)));
         assert(M.esPalabra(M.letras(M.producto(q)),M.producto(q)));
@@ -382,7 +461,7 @@ for(const [d,n] of M.niveles.entries()){
   }
   assert.equal(tiempos.size,[1,31,16][d]);
   assert.equal(formatos.size,11);
-  assert(vacios.has([39,55,64][d]));
+  assert(vacios.has([39,55,45][d]));
   assert.deepEqual([...cantidades].sort((a,b)=>a-b),[esperados]);
   console.log(n.nombre,'·',cuentas[d].reduce((a,b)=>a+b),'retos · 350 recorridos correctos');
 }
@@ -394,89 +473,50 @@ for(let i=0;i<100;i++){
 }
 console.log('Pruebas superadas.',historias.length,'guiones y',casos.size,'combinaciones de nivel y minijuego.');
 
-// Partimos de las mismas rutas de 45 a 60 pares, con los 32 retos nuevos solo al final.
+// Comprueba las siete duraciones y los repartos enteros, también en 50, 70 y 85.
 assert.equal(M.modos[M.DINAMICO].nombre,'Dinámico');
-for(let pares=45;pares<=60;pares++){
-  for(let intento=0;intento<25;intento++){
-    const ruta=M.camino(M.DINAMICO,historias,(a,b)=>{assert.equal(a,45);assert.equal(b,60);return pares});
-    assert.equal(ruta.length,3);
-    const mezcla=ruta.flatMap(e=>e.retos);
-    assert.equal(mezcla.length,pares*2+44);
-    const juegos=mezcla.filter(q=>q.juego);
-    assert.equal(juegos.length,pares+17);
-    assert.equal(mezcla.filter(q=>!q.juego).length,pares+27);
-    assert.equal(new Set(juegos.map(q=>q.tipo)).size,Math.min(68,juegos.length));
-    for(let i=0;i<juegos.length;i+=M.juegos.length){
-      const lote=juegos.slice(i,i+M.juegos.length);
-      assert.equal(new Set(lote.map(q=>q.tipo)).size,lote.length);
-    }
-    for(let i=1;i<juegos.length;i++)assert.notEqual(juegos[i-1].tipo,juegos[i].tipo);
+const repartos=[[50,8,12,30,33],[60,9,15,36,39],[70,11,17,42,46],[85,13,21,51,55],
+  [100,15,25,60,65],[120,18,30,72,78],[140,21,35,84,91]];
+assert.deepEqual(M.largosDinamicos,repartos.map(r=>r[0]));
+assert.throws(()=>M.camino(M.DINAMICO,historias,51),RangeError);
+for(const [total,f,i,a,j] of repartos){
+  for(let intento=0;intento<70;intento++){
+    const ruta=M.camino(M.DINAMICO,historias,total),todos=ruta.flatMap(e=>e.retos);
+    assert.deepEqual(ruta.map(e=>e.retos.length),[f,i,a]);
+    assert.equal(todos.length,total);
+    const juegos=todos.filter(q=>q.juego),ej=todos.filter(q=>!q.juego);
+    assert.equal(juegos.length,j);assert.equal(ej.length,total-j);
+    assert.equal(new Set(ej.map(q=>q.a+'x'+q.b)).size,ej.length);
+    assert.equal(new Set(juegos.map(q=>q.tipo)).size,Math.min(j,68));
+    const factores=new Set();
     for(const [d,e] of ruta.entries()){
-      const n=M.niveles[d],max=d===2?11:n.max;
       assert.equal(e.tramo,d+1);
-      const preguntas=e.retos.filter(q=>!q.juego);
-      function anterior(cantidad){
-        const tercio=Math.round(cantidad/3),corto=Math.floor(tercio/2);
-        const medio=Math.round(2*cantidad/3)-tercio;
-        return [corto,medio,cantidad-corto-medio][d];
-      }
-      const juegosPrevios=anterior(pares+2),preguntasPrevias=anterior(pares*2+12)-juegosPrevios;
-      assert.equal(preguntas.length,preguntasPrevias+(d===2?17:0));
-      assert.equal(e.retos.length-preguntas.length,juegosPrevios+(d===2?15:0));
-      assert(preguntas.length>=9);
-      if(d===0)assert(e.retos.length>=17&&e.retos.length<=22);
-      if(d===1)assert(e.retos.length>=34&&e.retos.length<=44);
-      if(d===2)assert(e.retos.length>=83&&e.retos.length<=98);
-      assert.deepEqual([...new Set(preguntas.map(q=>q.a))].sort((a,b)=>a-b),M.rango(max-1,2));
-      if(d){
-        const foco=d===1?5:7;
-        assert(preguntas.filter(p=>p.a>=foco).length>=preguntas.length*2/3);
-      }
+      const cuota=e.retos.filter(q=>q.juego).length;
+      assert(Math.abs(cuota-e.retos.length*.65)<1);
       for(const q of e.retos){
         assert.equal(q.dificultad,d);
-        assert.equal(q.segundos===0,d===0&&q.tipo!=='bomba'||M.esCarrera(q.tipo)||M.nocturno(q.tipo)||q.tipo==='patos');
         if(q.juego){
-          if(q.accion)assert.equal(q.meta,M.nuevos[q.tipo][2][d]);
-          if(q.rondas)assert.equal(q.rondas,n.rondas);
+          for(const p of comprobarFactores(q,d,null))factores.add(p.a).add(p.b);
           if(q.aventura)comprobarAventura(q,d);
-          if(d===2){assert.equal(q.maximo,11);assert.equal(q.minimoFactor,q.tipo==='cuadro'?2:1)}
-          if(q.tipo==='cuadro')assert(q.huecos.length&&q.huecos.every(i=>{
-            const p=M.celda(i,q.ancho);
-            return Math.min(p.a,p.b)>=2&&Math.max(p.a,p.b)<=max;
-          }));
-          if(M.esHorda(q.tipo)){
-            let i=0;
-            for(const k of q.oleadas){
-              const respuestas=q.retos.slice(i,i+k).map(p=>String(M.producto(p)));
-              assert.equal(respuestas.length,k);
-              respuestas.forEach((v,j)=>assert(!respuestas.some((u,l)=>j!==l&&u.startsWith(v))));
-              i+=k;
-            }
-            assert.equal(i,q.meta);
-          }
         }else{
-          assert(Math.min(q.a,q.b)>=2&&Math.max(q.a,q.b)<=max);
           comprobarTiempo(q,d);
+          assert(q.a>=2&&q.a<=M.niveles[d].max&&q.b>=2&&q.b<=M.niveles[d].hasta);
         }
       }
     }
+    assert(factores.has(0)&&factores.has(1));
   }
 }
-console.log('Dinámico · 400 recorridos de 134 a 164 retos. Avanzado incluye 2 preguntas y 6 minijuegos más que la edición anterior.');
-
+console.log('Dinámico · 490 recorridos de 50, 60, 70, 85, 100, 120 y 140 retos.');
 // Cobertura de las tablas y los límites propios de cada reto nuevo.
 for(const t of M.aventuras){
   for(const d of [0,1,2]){
     const libre=M.minijuego(t,d);
-    assert.equal(libre.minimoFactor,2);
+    comprobarFactores(libre,d,null);
     assert.equal(libre.maximo,M.niveles[d].max);
     comprobarAventura(libre,d);
   }
   comprobarAventura(M.minijuego(t,2,true),2);
-}
-for(const t of ['estudiante','raspa','rieles']){
-  const q=M.minijuego(t,2,true);
-  for(const numero of [1,10,11])assert(q.retos.slice(0,7).some(p=>p.a===numero));
 }
 const grande=M.minijuego('cuadro',2,true);
 assert.equal(grande.ancho,10);
@@ -492,7 +532,7 @@ for(const [n,pct] of [[0,0],[39,0],[40,2],[49,2],[50,5],[59,5],[60,10],[69,10],[
   const turno=M.juegaNova(p,['A'],pct/100);
   assert(turno.letra&&turno.letra!=='A');
 }
-console.log('Tablas del 1, 10 y 11, notas, pistas y turnos de Nova verificados.');
+console.log('Factores de 0 a 11, notas, pistas y turnos de Nova verificados.');
 // Ensaya oleadas completas, disparos inequívocos y perfiles de velocidad.
 for(let d=0;d<3;d++){
   for(const t of ['zombis','ovnis','chatarra','aranas','mutante'])for(let k=0;k<200;k++){
@@ -534,3 +574,53 @@ for(let d=0;d<3;d++){
   }
 }
 console.log('3000 invasiones y las curvas de velocidad de la pista, la canasta y el baile verificadas.');
+
+// El papel incluye únicamente ejercicios, con la misma cantidad que en pantalla.
+const formatosPDF=['historia','palabras','circulos','directa','verificar','primero','segundo','alternativas','compra','puntos','sumandos'].sort();
+const examenes=[[0,100,17],[1,100,44],[2,100,115],...repartos.map(([n,,,,j])=>[3,n,n-j])];
+for(const [d,total,n] of examenes){
+  assert.equal(M.cantidadExamen(d,total),n);
+  for(let intento=0;intento<50;intento++){
+    const hoja=M.examen(d,historias,total);
+    assert.equal(hoja.length,n);
+    assert.deepEqual([...new Set(hoja.map(q=>q.tipo))].sort(),formatosPDF);
+    const verificar=hoja.filter(q=>q.tipo==='verificar');
+    assert.equal(new Set(verificar.map(q=>q.enLetras)).size,2);
+    assert.equal(new Set(verificar.map(q=>q.valor===M.producto(q))).size,2);
+    const pares=new Set(),incognitas=new Set(),textos=new Set();
+    for(const q of hoja){
+      const nivel=M.niveles[q.dificultad??d];
+      assert(!q.juego&&q.a>=2&&q.b>=2&&q.a<=nivel.hasta&&q.b<=nivel.hasta);
+      if(q.a>nivel.max)assert(q.tipo==='primero'&&q.b<=nivel.max);
+      const par=q.a+'x'+q.b;
+      const clave=q.tipo==='primero'?'F'+par:q.tipo==='segundo'?'F'+q.b+'x'+q.a:'P'+par;
+      assert(!incognitas.has(clave),clave);
+      incognitas.add(clave);
+      pares.add(par);
+      if(q.escena!==undefined){
+        assert(historias[q.escena]&&!textos.has(q.escena));
+        textos.add(q.escena);
+      }
+      if(q.opciones)assert.equal(q.opciones.filter(v=>v===M.producto(q)).length,1);
+    }
+    assert.equal(pares.size,d===2?100:n);
+    if(d===M.DINAMICO){
+      const {largos,cuotas}=M.distribucion(total);
+      assert.deepEqual(hoja.map(q=>q.dificultad),largos.flatMap((l,i)=>Array(l-cuotas[i]).fill(i)));
+    }else{
+      const {max,hasta}=M.niveles[d];
+      for(let a=2;a<=max;a++)for(let b=2;b<=hasta;b++)assert(pares.has(a+'x'+b));
+    }
+  }
+  const escala=M.escalaExamen(n);
+  for(let aciertos=0;aciertos<=n;aciertos++){
+    const notas=escala.filter(r=>aciertos>=r.desde&&aciertos<=r.hasta);
+    assert.equal(notas.length,1);
+    assert.equal(notas[0].nota,Math.round(20*aciertos/n));
+  }
+}
+assert.equal(M.notaSobre20(20,40),10);
+assert.equal(M.notaSobre20(10,40),5);
+assert.equal(M.notaSobre20(22,44),10);
+assert.equal(M.notaSobre20(11,44),5);
+console.log('500 exámenes sin preguntas duplicadas. Soluciones, formatos y escalas del 0 al 20 verificados.');

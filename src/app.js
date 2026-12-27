@@ -7,6 +7,7 @@ const boton=(accion,txt,clase='primario',valor='',extra='')=>`<button type="butt
 const redondo=(accion,nombre,alt)=>boton(accion,icono(nombre,22),'redondo','',`title="${alt}" aria-label="${alt}"`);
 const tiempo=seg=>Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');
 const nombreEtapa=e=>e.tramo?'Tramo '+e.tramo+'/3':e.super?'Partida anterior':e.tabla?'Tabla del '+e.tabla:'Ronda aleatoria';
+const necesitaActualizar=p=>(p.version||0)<13&&!p.continuarAnterior;
 const clave=d=>'multiquest.4.partida.'+d;
 const guardados={};
 let s=null, marca=0, pendiente=null, audio, silenciarAviso;
@@ -56,7 +57,7 @@ function celebrar(){
 function barra(){
   // En los sustos se usa el MP3 adjunto. El altavoz tiene la última palabra.
   if(leer('multiquest.audio')==null)sonido=!!(s&&['presentacion','reto','lectura'].includes(s.pantalla)&&M.nocturno(actual().tipo));
-  $('#barra').innerHTML=`<div class="marca">${cohete}<span>Multi<b>Quest</b></span></div>
+  $('#barra').innerHTML=`<button type="button" class="marca" data-accion="menuPrincipal" aria-label="MultiQuest · Volver al menú principal" title="Volver al menú principal">${cohete}<span>Multi<b>Quest</b></span></button>
   <nav aria-label="Opciones">${boton('efectos',icono(sinMovimiento()?'sinEfectos':'efectos',22),'redondo','',`title="${sinMovimiento()?'Activar':'Reducir'} animaciones" aria-label="Animaciones" aria-pressed="${!sinMovimiento()}"`)}${boton('sonido',icono(sonido?'sonido':'silencio',22),'redondo','',`title="${sonido?'Desactivar':'Activar'} sonido" aria-label="Sonido" aria-pressed="${sonido}"`)}
   ${s?redondo('pausa',s.pantalla==='fin'?'casa':'pausa',s.pantalla==='fin'?'Volver al inicio':'Pausar partida'):redondo('ayuda','ayuda','Cómo jugar')}</nav>`;
 }
@@ -70,12 +71,12 @@ function inicio(){
   <div class="mundos">${M.modos.map((n,d)=>{
     const partida=leer(clave(d));
     const enCurso=partida&&partida.pantalla!=='fin';
-    const texto=enCurso?((partida.version||0)<11?'Elegir partida':'Continuar'):partida?'Volver a jugar':'Jugar';
-    const info=enCurso?((partida.version||0)<11?'Partida anterior':nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
+    const texto=enCurso?(necesitaActualizar(partida)?'Elegir partida':'Continuar'):partida?'Volver a jugar':'Jugar';
+    const info=enCurso?(necesitaActualizar(partida)?'Partida anterior':nombreEtapa(partida.ruta[partida.etapa])):partida?'Nivel completado':'';
     return `<button class="mundo d${d}" data-accion="nivel" data-valor="${d}" type="button">
       <span class="ilustracion"><span class="chispas"></span>${planeta(d)}<span class="estrellas">${estrella(31).repeat(d+1)}</span></span>
       <span class="datos"><strong>${n.nombre}</strong><span>Tablas del 2 al ${n.max}</span>
-      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'3 tramos · 134–164 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
+      <span class="duracion">${icono(d===M.DINAMICO?'juego':n.reloj?'reloj':'infinito',18)} ${d===M.DINAMICO?'Elige de 50 a 140 retos':d===2?'5 a 20 s de base':n.reloj?n.reloj[0]+' a '+n.reloj[1]+' s por pregunta':'Sin cronómetro'}</span></span>
       <span class="jugar">${icono('jugar',18)} ${texto}</span>
       ${info?`<span class="progresoGuardado">${info}</span>`:''}
     </button>`;
@@ -98,11 +99,12 @@ function cerrar(reanudar=true){
 }
 function ayuda(){
   abrir('Cómo jugar',`<div class="instrucciones">
-  <p>${icono('lista')}<span><b>Elige un nivel.</b> En los tres primeros avanzas una tabla a la vez. En <b>Dinámico</b> pasas de Fácil a Intermedio y terminas en Avanzado. Cada partida nueva tiene de 72 a 87 ejercicios y de 62 a 77 minijuegos. El último tramo incluye las tablas del 10 y del 11. La del 1 se reserva para los minijuegos de ese tramo, excepto el cuadro. Puedes pausar y continuar en este navegador.</span></p>
+  <p>${icono('lista')}<span><b>Elige un nivel.</b> En Fácil, Intermedio y Avanzado, termina cada tabla con sus minijuegos y completa la ronda aleatoria. En <b>Dinámico</b> eliges de 50 a 140 retos. Empiezas en Fácil (15 %), sigues en Intermedio (25 %) y terminas en Avanzado (60 %). El 65 % son minijuegos. Puedes pausar y continuar en este navegador.</span></p>
   <p>${icono('reloj')}<span><b>Tiempo extra en Avanzado.</b> Las historias reciben 4 o 6 segundos más según su extensión. Escribir en letras añade otros 4 segundos. El reloj ya incluye el tiempo extra.</span></p>
   <p>${icono('libro')}<span><b>Reparte los papeles.</b> En una historia puedes leer los dos cargos o compartir uno con quien te acompañe. Si ves círculos, cuéntalos.</span></p>
+  <p>${icono('bien')}<span><b>Tu nota sobre 20.</b> Cada ejercicio o minijuego vale un acierto. Al terminar verás tus aciertos y la nota redondeada. En Avanzado puedes encontrar algún 0 o 1 en los juegos de acción.</span></p>
   <p>${icono('voz')}<span><b>Lee en voz alta</b> la multiplicación completa después de cada respuesta. El reloj se detiene al mostrar la solución.</span></p>
-  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los tres primeros niveles aparecen en la ronda final. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
+  <p>${icono('juego')}<span><b>Descubre ${M.juegos.length} minijuegos.</b> En la portada, pulsa <b>Minijuegos</b> para practicar uno sin cambiar el avance de tus niveles. En los minijuegos puedes responder con las teclas en pantalla. Para volver al inicio, toca el logo de MultiQuest. El botón de destellos regula las animaciones. Corta el cable, Patos al vuelo y los dos juegos nocturnos tienen cuenta regresiva incluso en Fácil.</span></p>
   </div>`,'ayuda',boton('cerrar','¡Entendido!'));
 }
 function pausar(){
@@ -118,19 +120,22 @@ function pausar(){
     boton('cerrar',icono('jugar',17)+' Seguir jugando')+boton('inicio',icono('casa',18)+' Volver al inicio','suave')+
     (s.repaso?boton('volverResumen','Volver al resumen','texto'):boton('confirmarReinicio','Reiniciar nivel','texto')));
 }
-function partida(d,nueva=false,repaso=null,continuarAnterior=false){
+function partida(d,nueva=false,repaso=null,continuarAnterior=false,cantidad=null){
   cerrar(false);cancelarAnimacion();
   const existente=nueva||repaso?null:leer(clave(d));
   if(existente&&existente.pantalla!=='fin'){
-    if((existente.version||0)<11&&!continuarAnterior){
-      abrir('Tienes una partida guardada','<p>Puedes conservar tu recorrido y tus puntos o empezar otro con los cinco minijuegos nuevos en el sorteo. Si empiezas de nuevo, se reemplaza el avance de este nivel.</p>','version',
+    if(necesitaActualizar(existente)&&!continuarAnterior){
+      abrir('Tienes una partida guardada','<p>Conserva tus puntos y tu recorrido anterior o empieza con la nueva distribución de ejercicios y minijuegos. Si empiezas de nuevo, se reemplaza el avance de este nivel.</p>','version',
         boton('anterior','Continuar la anterior','suave',d)+boton('renovar','Empezar el nuevo recorrido','primario',d));
       return;
     }
     s=existente;
+    if(continuarAnterior)s.continuarAnterior=true;
     if(!s.version){
       // Mantiene el marcador y la posición. Cambian las actividades pendientes de la edición anterior.
       s.version=6;s.ruta=M.camino(d,historias);
+      s.etapa=Math.min(s.etapa,s.ruta.length-1);
+      s.paso=Math.min(s.paso,etapa().retos.length-1);
       s.errores=s.errores.filter(({q})=>q.tipo!=='cuadro'&&q.a!==1&&q.b!==1);
       if(s.pantalla==='lectura')siguiente();
       else if(s.pantalla==='entre'){guardar();render()}
@@ -145,7 +150,8 @@ function partida(d,nueva=false,repaso=null,continuarAnterior=false){
     }
     render();return;
   }
-  s={d,version:11,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias),etapa:0,paso:0,
+  if(!repaso&&d===M.DINAMICO&&!M.largosDinamicos.includes(cantidad))return elegirDuracion();
+  s={d,version:13,ruta:repaso?[{tabla:null,retos:repaso}]:M.camino(d,historias,cantidad),etapa:0,paso:0,
      puntos:0,racha:0,mejor:0,errores:[],repaso:!!repaso};
   comenzar();
   if(!duradero&&!repaso)aviso('El avance se conserva mientras esta pestaña siga abierta.');
@@ -204,6 +210,7 @@ function progreso(){
     <span>Reto ${numero} de ${tope}</span></div></div>`;
 }
 function render(){
+  if(s.pantalla==='presentacion'||s.pantalla==='reto')actualizarPatosPrevios(actual(),s.m);
   barra();
   document.body.className='partida d'+dificultad()+(s.d===M.DINAMICO?' mixta':'');
   let html;
@@ -229,6 +236,7 @@ function render(){
   if(s.pantalla==='reto'&&actual().deporte){mostrarEleccion(actual(),s.m);dibujarDeporte(actual(),s.m)}
   if(s.pantalla==='reto'&&actual().aventura)montarAventura(actual(),s.m);
   if(s.pantalla==='lectura'&&actual().tipo==='sapo')pintarEstadoSapo(s.resultado.ok);
+  if(s.pantalla==='reto'&&actual().juego)montarTeclas();
   subir();activarTiempo();
   if(!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
 }
@@ -246,10 +254,12 @@ function historia(q){
   <h2 class="pregunta">${esc(h.pregunta)}</h2>`;
 }
 function entrada(palabras=false,label='',valor='',texto='Comprobar'){
+  const juego=!!actual().juego;
   return `<form id="resolver" novalidate>
   <label for="respuesta">${label||(palabras?'Escribe el resultado en letras':'Escribe tu respuesta')}</label>
-  <div class="contestar"><input aria-describedby="mensaje" id="respuesta" type="text" inputmode="${palabras?'text':'numeric'}" maxlength="${palabras?50:3}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="${palabras?'En letras':'?'}" value="${esc(valor)}">
+  <div class="contestar"><input aria-describedby="mensaje" id="respuesta" type="text" ${juego?'readonly inputmode="none"':`inputmode="${palabras?'text':'numeric'}"`} maxlength="${palabras?50:3}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="${palabras?'En letras':'?'}" value="${esc(valor)}">
   <button class="primario" type="submit">${texto} ${icono('bien',18)}</button></div>
+  ${juego?tecladoProducto():''}
   </form><div id="mensaje" class="mensaje" role="status"></div>`;
 }
 function operacion(q){
@@ -286,7 +296,9 @@ function preguntar(q){
 function mensaje(txt){
   const el=$('#mensaje');
   if(el)el.textContent=txt;
-  $('#respuesta')?.select();
+  const input=$('#respuesta');
+  if(input?.readOnly)input.dataset.reemplazar='1';
+  else input?.select();
 }
 function responder(){
   if(!s||s.pantalla!=='reto'||pendiente||modal.open||descontar())return;
@@ -353,7 +365,7 @@ function entre(){
     return `<div class="centro resumen ascenso">${planeta(proxima.tramo-1,'etapa')}
       ${cabecera('Dinámico · Tramo '+proxima.tramo+' de 3',medio?'¡Subes a Intermedio!':'¡Llegaste a Avanzado!')}
       <div class="tiempoTramo">${icono('reloj',24)} ${medio?'Se activa el cronómetro':'Ahora tienes menos tiempo'}</div>
-      <p>${medio?'De 30 a 60 segundos por ejercicio. Practicarás del 2 al 6, sobre todo el 5 y el 6.':'De 5 a 20 segundos de base. Sumas 4 o 6 segundos por historia y 4 más al escribir en letras. Practicarás hasta la tabla del 11. El 1 solo aparece en minijuegos, salvo en el cuadro.'}</p>
+      <p>${medio?'De 30 a 60 segundos por ejercicio. Practicarás las tablas del 2 al 6.':'De 5 a 20 segundos de base. Sumas 4 o 6 segundos por historia y 4 más al escribir en letras. Practicarás hasta la tabla del 11. A veces saldrá un 0 o un 1 en los juegos de acción.'}</p>
       <p>Los minijuegos tienen su propio tiempo. El reloj se detiene al mostrar la solución.</p>
       ${boton('etapa','Empezar el tramo '+proxima.tramo+' '+icono('seguir'),'primario amplio')}
       ${boton('inicio','Seguir después','texto')}</div>`;
@@ -371,21 +383,14 @@ function final(){
     boton('otra','Volver a jugar','suave amplio')+boton('inicio','Volver al inicio','texto');
   return `<div class="centro resumen">${planeta(s.d,'fin')}
   ${cabecera(M.modos[s.d].nombre,s.repaso?'¡Repaso terminado!':'¡Lo lograste! ¡Felicidades!')}
-  <div class="marcador">${estrella(40)} ${s.puntos} / ${total()}</div><p>Retos acertados · Mejor racha de ${s.mejor}</p>
+  <div class="balanceMQ">
+    <div><span>Retos acertados</span><div class="marcador">${estrella(27)} ${s.puntos} / ${total()}</div></div>
+    <div><span>Nota final</span><div class="notaFinal">${M.notaSobre20(s.puntos,total())} <small>/ 20</small></div></div>
+  </div><p>Mejor racha de ${s.mejor} ${s.mejor===1?'acierto':'aciertos'}</p>
   ${acciones}
   ${revisar.length?`<div class="fallos"><h2>Para seguir practicando</h2>${revisar.map(({q,respuesta})=>`<div><b>${q.juego?ficha(q).nombre:M.formula(q)}</b> <span>${esc(respuesta)}</span></div>`).join('')}</div>`:''}</div>`;
 }
 
-function imprimir(d){
-  const guiones=M.barajar(M.rango(historias.length)).slice(0,30);
-  const items=guiones.map(escena=>({
-    tipo:'historia',escena,a:M.azar(2,niveles[d].max),b:M.azar(2,9)
-  }));
-  const hoja=$('#impresion');
-  hoja.innerHTML=`<h1>MultiQuest · ${niveles[d].nombre}</h1>`+items.map((q,i)=>`<article><h3>${i+1}. ${esc(historias[q.escena].titulo)}</h3>${historia(q)}<p>______ × ______ = ______</p></article>`).join('')+
-    `<section><h2>Soluciones para acompañantes</h2>${items.map((q,i)=>`<p>${i+1}. ${M.formula(q)} · ${esc(historias[q.escena].unidad)}</p>`).join('')}</section>`;
-  cerrar(false);window.print();
-}
 function pulsar(el){
   const a=el.dataset.accion, v=Number(el.dataset.valor);
   if(el.disabled||(!modal.contains(el)&&modal.open))return;
@@ -396,22 +401,25 @@ function pulsar(el){
     aviso(preferenciaEfectos?'Animaciones activadas':'Animaciones reducidas');return;
   }
   if(a==='sonido'){sonido=!sonido;escribir('multiquest.audio',sonido);if(!sonido)detenerGrito();barra();tocar();return}
+  if(a==='menuPrincipal'||a==='inicio')return alMenu();
+  if(a==='duracion')return cambiarDuracion(v);
+  if(a==='iniciarDinamico'&&M.largosDinamicos.includes(v))return partida(M.DINAMICO,true,null,false,v);
   if(a==='ayuda')return ayuda();
   if(a==='catalogo')return catalogo();
   if(a==='nivelLibre')return elegirNivelLibre(v);
   if(a==='juegoLibre')return jugarLibre(v);
   if(a==='cerrar')return cerrar();
-  if(a==='imprimir')return abrir('Imprimir ejercicios','<p>Escoge un nivel para generar 30 historias con las soluciones en una hoja aparte.</p>','impresion',
-    niveles.map((n,i)=>boton('hojas',n.nombre,'suave',i)).join(''));
-  if(a==='hojas')return imprimir(v);
+  if(a==='imprimir')return prepararExamen();
+  if(a==='hojas')return elegirExamen(v);
+  if(a==='cantidadPapel')return longitudExamen(v);
+  if(a==='imprimirAhora')return imprimir();
   if(a==='nivel')return partida(v);
   if(a==='anterior')return partida(v,false,null,true);
   if(a==='renovar')return partida(v,true);
   if(!s)return;
-  if(a==='inicio'){cerrar(false);guardar();inicio();return}
   if(a==='pausa')return pausar();
   if(a==='volverResumen'&&s.repaso){cerrar(false);cancelarAnimacion();s=leer(clave(s.d));render();return}
-  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Se borrará el avance de esta partida y se sortearán entre 134 y 164 retos nuevos.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
+  if(a==='confirmarReinicio')return abrir('¿Reiniciar el nivel?',s.d===M.DINAMICO?'<p>Podrás elegir otra duración. Se reemplazará tu avance al empezar la nueva partida.</p>':'<p>Se borrará el avance de esta partida y empezarás por la tabla del 2.</p>','reiniciar',boton('otra','Sí, reiniciar')+boton('cerrar','Seguir jugando','suave'));
   if(a==='otra')return partida(s.d,true);
   if(a==='repaso'&&s.pantalla==='fin')return partida(s.d,false,M.barajar(s.errores.map(e=>e.q)));
   if(a==='repetirVuelo'&&s.pantalla==='lectura'&&actual().tipo==='luna')return repetirVuelo();
@@ -420,6 +428,7 @@ function pulsar(el){
   if(a==='empezarJuego'&&s.pantalla==='presentacion')return empezarJuego();
   if(s.pantalla!=='reto'||pendiente||descontar())return;
   const q=actual();
+  if(a==='cifraMQ'&&q.juego)return escribirProducto(v);
   if(q.juego)return accionJuego(a,v);
   if(a==='alternativa')return calificar(v===M.producto(q),String(v));
   if(a==='validez'){
@@ -429,6 +438,7 @@ function pulsar(el){
   }
 }
 function iniciar(){
+  iniciarTeclas();
   configurarRetos();
   configurarAventuras();
   $('#cielo').innerHTML=cielo();

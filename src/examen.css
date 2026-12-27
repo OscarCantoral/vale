@@ -1,0 +1,77 @@
+dialog[data-tipo=impresion]{width:min(475px,94vw);padding:clamp(16px,4vw,27px)}
+dialog[data-tipo=impresion] h2{font-size:clamp(20px,6vw,25px)}
+.nivelesPapel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 19px}
+.tipoPapel{flex-direction:column;gap:1px;padding:10px 6px;background:#f1efff;color:#46329d;border:2px solid transparent;font-size:18px;box-shadow:0 3px #d5cff4}
+.tipoPapel small{font-size:14px;font-weight:700}
+.tipoPapel[aria-pressed=true]{background:#6650dc;color:white;box-shadow:0 3px #4433a0}
+.largoPapel{font-size:15px}
+.largoPapel .opcionesTotal{margin:8px 0 16px}
+dialog .resumenPapel{color:var(--tinta);font-weight:900}
+@media(max-width:360px){
+ .nivelesPapel{gap:9px}
+ .tipoPapel{font-size:16px}
+ dialog[data-tipo=impresion] p{font-size:14px}
+}
+/* Las mismas dimensiones se usan al medir la vista previa y al imprimir en A4. */
+#impresion.medirPDF{display:block!important;position:absolute;top:0;left:-20000px;visibility:hidden}
+#impresion{font:10.5pt/1.3 Arial,Helvetica,sans-serif;color:#18243e;background:white;letter-spacing:0;text-align:left}
+#impresion .paginaPDF{display:flex;flex-direction:column;width:185mm;height:269mm;break-inside:avoid;page-break-inside:avoid}
+#impresion .paginaPDF+.paginaPDF{break-before:page;page-break-before:always}
+.topePDF,.piePDF,.identidadPDF,.pieNota,.vfPDF,.lineaEnunciado{display:flex;align-items:center;justify-content:space-between;gap:3mm}
+.topePDF{border-bottom:.6mm solid #433286;padding:0 0 3mm}
+.topePDF small{font:bold 10pt Arial,sans-serif;color:#483692}
+#impresion h1,#impresion h2,#impresion h3{font-family:Nunito,Arial,sans-serif;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+#impresion h1{font-size:19pt;margin-top:.6mm}
+#impresion h2{font-size:15pt}
+#impresion h3{display:inline;font-size:11.8pt;color:#362973;letter-spacing:0}
+.codigoPDF{display:grid;text-align:right;gap:.8mm}
+.codigoPDF span,.piePDF{font-size:9pt;color:#484967}
+.identidadPDF,.notaClave{height:12.5mm;line-height:1.3;border-bottom:1px solid #93a0ba;font-size:10pt;flex:none}
+.identidadPDF{font-weight:bold}
+.identidadPDF i,.respuestaPDF i,.lineaPDF{display:inline-block;min-width:20mm;height:5mm;border-bottom:1px solid #354159}
+.identidadPDF i:first-child,.respuestaPDF i{flex:1}
+.identidadPDF i:last-child{width:38mm}
+.notaClave{display:flex;align-items:center}
+.cuerpoPDF{flex:1;min-height:0}
+.piePDF{border-top:.4mm solid #756b9a;line-height:1;padding-top:2.3mm}
+.piePDF b{color:#312568}
+.ejercicioPDF{margin:0;padding:3.2mm 0;display:grid;grid-template-columns:9mm 1fr;gap:2.5mm;border-bottom:1px solid #c8ccda;break-inside:avoid}
+.indicePDF{display:grid;place-items:center;width:8.5mm;height:7.4mm;font:bold 10pt Arial,sans-serif;color:#433286;border:1.2px solid #8175b1;border-radius:2mm}
+.pistaPDF{margin-left:3mm;font-size:9pt;color:#075952;font-weight:bold}
+.dialogoPDF{margin:1.6mm 0;line-height:1.27}
+.dialogoPDF p+p{margin-top:.4mm}
+.dialogoPDF b{font-size:9pt;margin-right:1.4mm;color:#3f4764}
+.dialogoPDF b:after{content:" ·"}
+.dialogoPDF strong{color:#372784;font-weight:700}
+.respuestaPDF{display:flex;align-items:baseline;gap:2mm;margin-top:1.7mm;font-size:10pt;color:#323959}
+.alternativasPDF{display:flex;gap:6mm;align-items:center;line-height:1;font-size:11pt}
+.historiaPDF .alternativasPDF{margin-top:2.5mm}
+.alternativasPDF b{display:inline-block;text-align:center;border:.32mm solid #727792;border-radius:100%;width:6mm;line-height:5.4mm;font-size:9pt;color:#363458;margin-right:.9mm}
+.lineaEnunciado,.vfPDF{min-height:7.4mm}
+.lineaEnunciado strong{font-size:13pt;letter-spacing:.025em}
+.vfPDF strong{max-width:105mm}
+.vfPDF span{font-size:10pt;white-space:nowrap}
+.vfPDF i{display:inline-block;width:4.5mm;height:4.5mm;border:.3mm solid #5d6481;vertical-align:middle}
+.puntosPDF{display:inline-block;vertical-align:middle;flex:none}
+.coleccionPDF{display:flex;align-items:center;gap:2.4mm;margin-top:1.5mm}
+.filaClave{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #c2c9d7;break-inside:avoid}
+.clavePDF{display:flex;align-items:center;font-size:10pt;gap:1.4mm;padding:1.75mm 1.5mm 1.75mm 0;min-height:9.4mm}
+.clavePDF+.clavePDF{border-left:1px solid #c2c9d7;padding-left:2mm}
+.clavePDF>b{width:8mm;flex:none;color:#473787;text-align:center}
+.clavePDF>div{display:flex;align-items:center;justify-content:space-between;gap:2mm;flex:1}
+.clavePDF span{color:#444d69;font-size:9pt;white-space:nowrap}
+.escalaPDF{break-inside:avoid;padding-top:5mm}
+.escalaPDF p{margin-top:1.5mm;font-size:10pt}
+.tablasNota{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-block:3mm}
+.tablasNota table{width:100%;border-collapse:collapse;text-align:center}
+.tablasNota table :is(th,td){border:1px solid #a3abc2;padding:1.3mm 1mm;font-size:10pt}
+.tablasNota th{color:#312568;background:#f0effb}
+.tablasNota td+td{color:#064e49;font-weight:bold}
+.pieNota{font-size:9.5pt}
+.pieNota b{white-space:nowrap;font-size:11pt}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ html,body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;background:#fff!important;color:black;overflow:visible!important}
+ body>*{display:none!important}
+ #impresion{display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
