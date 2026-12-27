@@ -142,22 +142,38 @@ function comprobarAventura(q,d){
     assert.equal(new Set(q.pasillos.slice(0,8)).size,8);
     assert.equal(q.grupos.length,q.meta);
     assert.equal(q.grupos.flat().filter(v=>!v.fantasma).length,q.objetivo);
-    assert.deepEqual([...new Set(q.grupos.map(g=>g.length))].sort(),M.rango(d+1,1));
-    for(let n=1;n<=d+1;n++){
-      for(let f=0;f<=n;f++)assert(q.grupos.some(gr=>gr.length===n&&gr.filter(v=>v.fantasma).length===f));
+    assert.equal(q.maxVisitantes,[1,2,4][d]);
+    assert.equal(q.duracionCierre,3);
+    assert.deepEqual([...new Set(q.grupos.map(g=>g.length))].sort(),M.rango(q.maxVisitantes,1));
+    const tipos=q.grupos.map(g=>g.map(v=>v.fantasma?'F':'H').join(''));
+    for(const t of ['H','F',...d?['HH','HF','FF']:[],...d===2?['HHF','HFF','HHFF']:[]])assert(tipos.includes(t));
+    const humanos=q.grupos.flat().filter(v=>!v.fantasma);
+    assert(humanos.some(v=>v.llega<q.plazo));
+    assert(humanos.some(v=>v.llega>q.plazo+q.duracionCierre));
+    if(d>0){
+      assert(q.grupos.some(f=>f[0].inicio>=.5&&f.some(v=>v.inicio<=.33&&!v.fantasma)));
+      assert(q.grupos.some(f=>f[0].inicio<=.33));
     }
-    if(d>0)assert(q.grupos.some(g=>g.some(v=>v.fantasma)&&g.some(v=>!v.fantasma)));
-    for(const grupo of q.grupos){
-      assert.equal(new Set(grupo.map(v=>v.persona)).size,grupo.length);
+    for(const [piso,grupo] of q.grupos.entries()){
+      assert.equal(new Set(grupo.map(v=>v.persona)).size,Math.min(3,grupo.length));
       assert.deepEqual(grupo.map(v=>v.carril).sort(),M.rango(grupo.length));
+      if(grupo.length===4)assert(Math.abs(grupo[0].carril-grupo[3].carril)>=2);
+      const primero=grupo.find(v=>v.fantasma);
       for(const [j,v] of grupo.entries()){
         assert([0,1,2].includes(v.persona));
-        assert(v.revela>=2&&v.revela+.56<v.llega-2);
+        if(!d)assert.equal(v.inicio,.20);
+        else assert(v.inicio>.1&&v.inicio<.7);
+        if(v.fantasma){
+          assert(v.revela>=2.3&&v.revela+.56<v.llega-1.9);
+          if(d<2)assert(v.revela<=primero.llega-3.49);
+          if(tipos[piso]==='HHFF')assert(primero.llega-v.revela<=3.51);
+        }
+        if(!v.fantasma||v===primero)assert(v.llega<q.plazo||v.llega>q.plazo+q.duracionCierre+.8);
         if(j){
           const ant=grupo[j-1];
-          assert(ant.llega<v.llega);
+          assert(ant.llega<v.llega&&ant.inicio>=v.inicio);
           if(ant.fantasma)assert(v.fantasma);
-          if(v.fantasma&&!ant.fantasma)assert(v.llega-ant.llega>=4);
+          if(v.fantasma&&!ant.fantasma)assert(v.llega-ant.llega>=3.999);
         }
       }
     }
@@ -787,7 +803,21 @@ for(let d=0;d<3;d++){
       }
       assert.equal(M.resolverAscensor(q,m,0),null);
       assert(M.listoAscensor(q,m));
+      assert(!M.reabrirAscensor(q,m));
       for(let j=0;j<admitir;j++){
+        if(grupo[j].llega>=m.limite){
+          assert.equal(M.tiempoAscensor(q,m,m.limite-m.t+1.4),'cerrando');
+          assert(M.cerrandoAscensor(q,m));
+          const ancho=M.anchoPuertaAscensor(q,m),tiempo=m.t;
+          assert(ancho>0&&ancho<1);
+          m=JSON.parse(JSON.stringify(m));
+          assert(M.reabrirAscensor(q,m));
+          assert.equal(M.anchoPuertaAscensor(q,m),ancho);
+          assert.equal(m.t,tiempo);
+          assert(!M.reabrirAscensor(q,m));
+          assert(M.listoAscensor(q,m));
+          assert.equal(m.sub,q.cuota);
+        }
         // Se cuenta al cruzar el umbral, jamás antes ni dos veces.
         M.tiempoAscensor(q,m,grupo[j].llega-m.t-.01);
         assert.equal(m.rescatados,previos+j);
@@ -816,8 +846,8 @@ for(let d=0;d<3;d++){
     assert.equal(M.tiempoAscensor(q,m,1.1),deseados>=8?'victoria':'derrota');
     assert(!m.intruso);assert.equal(M.tiempoAscensor(q,m,70),null);
   }
-  // Cualquier fantasma termina el viaje, aunque ya estén todos a salvo
-  // o el cierre se haya habilitado. Los humanos suben sin intervención.
+  // Sin reabrir solo pasan los que llegan antes del cierre. Un fantasma
+  // que cruza el umbral causa derrota incluso tras 15 rescates.
   for(const [i,fila] of q.grupos.entries()){
     for(const listo of [true,false]){
       const m={};
@@ -825,18 +855,61 @@ for(let d=0;d<3;d++){
       M.tiempoAscensor(q,m,1.4);
       if(listo)for(let k=0;k<q.cuota;k++)M.resolverAscensor(q,m,M.producto(M.cuentaAscensor(q,m)));
       const fantasma=fila.find(v=>v.fantasma);
-      if(fantasma){
-        m.rescatados=15-fila.filter(v=>!v.fantasma).length;
-        assert.equal(M.tiempoAscensor(q,m,fantasma.llega),'derrota');
+      const tarde=(fantasma??fila.at(-1)).llega>q.plazo;
+      if(tarde){
+        M.tiempoAscensor(q,m,q.plazo+.4);
+        assert(M.cerrandoAscensor(q,m));
+        assert.equal(M.reabrirAscensor(q,m),listo);
+      }
+      if(tarde&&!listo){
+        assert.equal(M.tiempoAscensor(q,m,3),'cierre');
+        assert.equal(m.motivo,'tiempo');
+        assert.equal(M.anchoPuertaAscensor(q,m),0);
+        assert.equal(m.rescatados,fila.filter(v=>!v.fantasma&&v.llega<q.plazo).length);
+        assert.equal(m.fuera,fila.filter(v=>!v.fantasma&&v.llega>q.plazo).length);
+        assert(!M.reabrirAscensor(q,m));
+      }else if(fantasma){
+        m.rescatados=15-fila.filter(v=>!v.fantasma).length+m.entraron;
+        assert.equal(M.tiempoAscensor(q,m,fantasma.llega-m.t+.001),'derrota');
         assert(m.intruso);assert.equal(m.rescatados,15);
         assert(!M.cerrarAscensor(q,m));
         assert.equal(M.tiempoAscensor(q,m,100),null);
       }else{
-        assert.equal(M.tiempoAscensor(q,m,q.plazo),'cierre');
+        assert.equal(M.tiempoAscensor(q,m,fila.at(-1).llega-m.t+.001),'cierre');
         assert.equal(m.rescatados,fila.length);assert(m.automatico);
+        assert.equal(m.motivo,'completo');
       }
     }
   }
+  // La última respuesta se acepta mientras se están cerrando las hojas.
+  const p={};
+  M.iniciarAscensor(q,p);p.i=q.grupos.findIndex(g=>g.some(v=>!v.fantasma&&v.llega>q.plazo));
+  M.tiempoAscensor(q,p,1.4);
+  M.tiempoAscensor(q,p,q.plazo+2.9);
+  for(let k=0;k<q.cuota;k++){
+    assert(!M.reabrirAscensor(q,p));
+    assert(M.resolverAscensor(q,p,M.producto(M.cuentaAscensor(q,p))));
+  }
+  assert(M.reabrirAscensor(q,p));
+  M.tiempoAscensor(q,p,.4);
+  const ancho=M.anchoPuertaAscensor(q,p);
+  assert(ancho>.4&&ancho<.6);
+  assert(M.cerrarAscensor(q,p));
+  assert.equal(M.anchoPuertaAscensor(q,p),ancho);
+  assert.equal(p.motivo,'manual');
+  assert(!M.reabrirAscensor(q,p));
+  // Las partidas del formato anterior conservan la parada iniciada.
+  const anterior=JSON.parse(JSON.stringify(q));
+  delete anterior.duracionCierre;delete anterior.maxVisitantes;
+  for(const v of anterior.grupos.flat())delete v.inicio;
+  const guardado={i:1,estadoAsc:'visita',t:3.7,entraron:0,sub:d,rescatados:1};
+  const llega=anterior.grupos[1][0].llega;
+  assert(M.actualizarAscensor(anterior,guardado,d));
+  assert.equal(anterior.grupos[1][0].llega,llega);
+  assert.equal(anterior.grupos[1][0].inicio,.20);
+  assert.equal(guardado.sub,d);assert.equal(guardado.t,3.7);assert.equal(guardado.rescatados,1);
+  assert.equal(guardado.limite,q.plazo);
+  assert(!M.actualizarAscensor(anterior,guardado,d));
   const previo={tipo:'ascensor',tabla:3,vidas:3,visitas:[],meta:[4,6,8][d]},m={vidas:2,rescatados:d+1,rechazados:1};
   assert(M.actualizarAscensor(previo,m,d));
   assert(!M.actualizarAscensor(previo,m,d));
@@ -845,4 +918,4 @@ for(let d=0;d<3;d++){
   assert(previo.retos.every(p=>p.a===3));
   assert.equal(m.vidas,undefined);
 }
-console.log('Ascensor verificado en tres niveles con cierre manual, entrada automática, 15 rescates, mayoría, derrota inmediata y partidas guardadas.');
+console.log('Ascensor verificado en tres niveles con cierre automático y manual, reapertura, distancias, grupos de hasta cuatro, rescates, derrota y partidas guardadas.');

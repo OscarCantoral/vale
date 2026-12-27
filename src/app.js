@@ -213,8 +213,9 @@ function render(){
   if(s.pantalla==='presentacion'||s.pantalla==='reto'){
     actualizarPatosPrevios(actual(),s.m);
     if(M.actualizarDuelo(actual(),s.m,dificultad()))guardar();
-    if(M.actualizarAscensor(actual(),s.m,dificultad())){s.borrador='';guardar()}
   }
+  if(['presentacion','reto','lectura'].includes(s.pantalla)&&actual().tipo==='ascensor'&&
+    (s.pantalla!=='lectura'||s.m?.intruso)&&M.actualizarAscensor(actual(),s.m,dificultad()))guardar();
   barra();
   document.body.className='partida d'+dificultad()+(s.d===M.DINAMICO?' mixta':'');
   let html;
@@ -470,9 +471,14 @@ function iniciar(){
   document.addEventListener('keydown',e=>{
     if(modal.open||!s)return;
     if(e.key==='Escape'){e.preventDefault();pausar();return}
-    if(e.code==='Space'&&s.pantalla==='reto'&&actual().tipo==='ascensor'&&M.listoAscensor(actual(),s.m)&&
+    if((e.code==='Space'||e.code==='KeyA')&&activo('ascensor')&&M.listoAscensor(actual(),s.m)&&
       !e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('nav,#barra')){
-      e.preventDefault();if(!e.repeat)pulsarCierreAsc(actual(),s.m);
+      if(e.code==='Space'&&e.target.closest('.abrirAsc'))return;
+      e.preventDefault();
+      if(!e.repeat){
+        if(e.code==='KeyA')pulsarAperturaAsc(actual(),s.m);
+        else pulsarCierreAsc(actual(),s.m);
+      }
       return;
     }
     if(s.pantalla==='reto'&&actual().tipo==='cuadro'){

@@ -22,6 +22,7 @@ function emblemaAscensor(){
     <path d="M12 16v18m15-18v18" stroke="#60999a" stroke-width="2"/></svg>`;
 }
 function presentacionAscensor(q,f){
+  const segundos=String(s.repaso?q.plazo*16/10:q.plazo).replace('.',',');
   const cuentas=q.cuota===1?'1 multiplicación':q.cuota+' multiplicaciones';
   return `<div class="inicioAsc">
     <div class="posterAsc"><canvas width="1280" height="720" aria-hidden="true"></canvas>
@@ -29,9 +30,9 @@ function presentacionAscensor(q,f){
     </div>
     <div class="reglasAsc">
       <div class="fichaAsc">${f.cuenta}<span>${cuentas} por piso</span></div>
-      <p>Las puertas se abren solas. Resuelve ${q.cuota===1?'la cuenta':'las cuentas'} para habilitar <b>Cerrar</b>. Observa quién sigue caminando y quién empieza a flotar.</p>
-      <div class="claveAsc"><b>Humanos<small>Deja que entren solos.</small></b><b>Fantasmas<small>Cierra antes de que entren.</small></b></div>
-      <p class="ayudaAsc">Si vienen juntos, deja pasar a los humanos y luego cierra. Si entra un fantasma, pierdes al instante.</p>
+      <p>Las puertas se abren solas y empiezan a cerrarse a los ${segundos} s. Resuelve ${q.cuota===1?'la multiplicación':'las multiplicaciones'} para activar ambos botones.</p>
+      <div class="claveAsc"><b>${senalPuertaAsc(true)} Abrir<small>Si las puertas se cierran y falta un humano.</small></b><b>${senalPuertaAsc(false)} Cerrar<small>Antes de que entre un fantasma.</small></b></div>
+      <p class="ayudaAsc">Los humanos pasan primero. Sigue mirando a los de atrás. Algunos dejan de caminar y flotan. Si entra un solo fantasma, pierdes.</p>
       <p class="metaAsc">Llega al piso 1 con al menos ${q.minimoRescate} de los ${q.objetivo} humanos.</p>
       ${boton('empezarJuego',icono('jugar',18)+'Iniciar descenso','primario iniciarAsc')}
     </div></div>`;
@@ -43,9 +44,10 @@ function montarPortadaAsc(q){
     if(c.isConnected)pintarAscensor(c,q,{estadoAsc:'bajada',t:0,i:0,sub:0,entraron:0});
   });
 }
-function senalCierreAsc(){
+function senalPuertaAsc(abrir){
+  const flechas=abrir?'M5 12 15 4V20ZM27 12 17 4V20Z':'M15 12 5 4V20ZM17 12 27 4V20Z';
   return `<svg viewBox="0 0 32 24" width="27" height="21" fill="currentColor" aria-hidden="true">
-    <path d="M1 2H3V22H1ZM29 2H31V22H29ZM15 12 5 4V20ZM17 12 27 4V20Z"/></svg>`;
+    <path d="M1 2H3V22H1ZM29 2H31V22H29Z${flechas}"/></svg>`;
 }
 function panelAscensor(q,m){
   return `<div class="moduloAsc">
@@ -77,7 +79,7 @@ function operacionAsc(q,m,j){
 function textoCierreAsc(q,m){
   const faltan=q.grupos[m.i].filter(v=>!v.fantasma).length-m.entraron;
   const bloqueados=q.grupos[m.i].filter(v=>v.fantasma).length;
-  if(faltan)return ['Cerraste muy pronto',faltan===1?'Una persona se quedó fuera.':faltan+' personas se quedaron fuera.','errorAsc'];
+  if(faltan)return [m.motivo==='tiempo'?'Se cerraron las puertas':'Cerraste muy pronto',faltan===1?'Una persona se quedó fuera.':faltan+' personas se quedaron fuera.','errorAsc'];
   const titulo=bloqueados?(bloqueados===1?'¡Fantasma bloqueado!':'¡Fantasmas bloqueados!'):
     (m.entraron===1?'¡Pasajero a salvo!':'¡Pasajeros a salvo!');
   return [titulo,'Bajando al piso '+(M.pisoAscensor(q,m)-1)+'…','aciertoAsc'];
@@ -87,20 +89,23 @@ function controlesAscensor(q,m,c){
   $('.nivelAsc').textContent='Piso '+String(M.pisoAscensor(q,m)).padStart(2,'0');
   $('.rescateAsc b').textContent=m.rescatados+' / '+q.objetivo;
   const estado=(titulo,info,clase='')=>`<div class="estadoAsc ${clase}" role="status"><b>${titulo}</b><span>${info}</span></div>`;
+  const temporizador='<span class="tiempoPuertaAsc"></span>';
   if(fase==='bajada'){
     host.innerHTML=estado('Abriendo las puertas…','Observa el pasillo.');
   }else if(fase==='visita'&&m.sub<q.cuota){
-    const bloqueo=boton('puertaAsc',senalCierreAsc()+'Cerrar','cerrarAsc bloqueoAsc',0,'disabled aria-label="Cerrar ascensor, resuelve el panel para habilitarlo"');
-    host.innerHTML=`<div class="pasosAsc"><span>Operación <b>${m.sub+1} de ${q.cuota}</b></span>${bloqueo}</div>`+
+    host.innerHTML=`<div class="pasosAsc"><span>Operación <b>${m.sub+1} de ${q.cuota}</b></span>${temporizador}</div>`+
       entrada(false,formulaCorta(M.cuentaAscensor(q,m))+' =',s.borrador,m.sub+1<q.cuota?'Seguir':'Validar');
     montarTeclas();
     if(!modal.open&&!matchMedia('(pointer: coarse)').matches)$('#respuesta')?.focus({preventScroll:true});
   }else if(fase==='visita'){
     host.innerHTML=`<div class="decisionAsc">
-      <b role="status">✓ Cierre habilitado</b>
-      <span>Deja pasar a los humanos.<br>Cierra antes de que entre un fantasma.</span>
-      ${boton('puertaAsc',senalCierreAsc()+'Cerrar ascensor','cerrarAsc',0,'aria-keyshortcuts="Space"')}
-      <small>También puedes pulsar la barra espaciadora.</small>
+      <div class="pasosAsc"><b>✓ Panel listo</b>${temporizador}</div>
+      <span class="ayudaPuertaAsc" role="status"></span>
+      <div class="botonesPuertaAsc">
+        ${boton('abrirAsc',senalPuertaAsc(true)+'Abrir','abrirAsc',1,'disabled aria-keyshortcuts="A"')}
+        ${boton('puertaAsc',senalPuertaAsc(false)+'Cerrar','cerrarAsc',0,'aria-keyshortcuts="Space"')}
+      </div>
+      <small><kbd>A</kbd> Abrir <kbd>Espacio</kbd> Cerrar</small>
       </div>`;
   }else if(fase==='cierre'){
     host.innerHTML=estado(...textoCierreAsc(q,m));
@@ -118,9 +123,27 @@ function actualizarRelojAsc(q,m){
   actualizarRotulo('.segAsc span',activo?Math.ceil(resto*(s.repaso?1.6:1))+' s':'—');
   $('.segAsc small').hidden=!activo;
   $('.segAsc').classList.toggle('alertaAsc',activo&&resto<=3);
-  const desde=m.entraron?q.grupos[m.i][m.entraron-1].llega:0;
-  const proporcion=activo?resto/(llegada-desde):m.estadoAsc==='bajada'?1:0;
+  const modulo=$('.moduloAsc');
+  const cerrando=M.cerrandoAscensor(q,m);
+  const abriendo=activo&&m.reabiertaEn!==null&&m.t-m.reabiertaEn<.8;
+  const hasta=activo?Math.max(0,m.limite-m.t):0;
+  const margen=s.repaso?1.6:1;
+  const falta=Math.max(0,m.limite+q.duracionCierre-m.t);
+  modulo.classList.toggle('enCierreAsc',cerrando);
+  modulo.classList.toggle('porCerrarAsc',activo&&!cerrando&&hasta<=2);
+  const proporcion=cerrando?falta/q.duracionCierre:activo?hasta/q.plazo:m.estadoAsc==='bajada'?1:0;
   $('.limiteAsc i').style.transform='scaleX('+proporcion+')';
+  if(!activo)return;
+  const indicacion=cerrando?'Cerrando · '+(Math.ceil(falta*margen*10)/10).toFixed(1).replace('.',',')+' s':
+    abriendo?'Abriendo…':'Cierre en '+Math.ceil(hasta*margen)+' s';
+  actualizarRotulo('.tiempoPuertaAsc',indicacion);
+  const abrir=$('.abrirAsc');
+  if(!abrir)return;
+  abrir.disabled=!cerrando;
+  const ayuda=cerrando?'Si aún falta un humano, pulsa Abrir antes de que se junten las puertas.':
+    m.reabiertaEn!==null?'Deja subir a los humanos. Cierra antes de que entre un fantasma.':
+    'Deja pasar a los humanos. Si ves un fantasma, cierra antes de que llegue.';
+  actualizarRotulo('.ayudaPuertaAsc',ayuda);
 }
 function responderAsc(q,m,n){
   const c=$('.escenaAsc');
@@ -134,6 +157,11 @@ function responderAsc(q,m,n){
   }
   s.borrador='';tocar();
   controlesAscensor(q,m,c);guardar();
+}
+function pulsarAperturaAsc(q,m){
+  const c=$('.escenaAsc');
+  if(!c?.listo||!M.reabrirAscensor(q,m))return;
+  golpeSonoro(450,.06);actualizarRelojAsc(q,m);pintarAscensor(c,q,m);guardar();
 }
 function pulsarCierreAsc(q,m){
   const c=$('.escenaAsc');
@@ -170,14 +198,17 @@ function avanzarAscensor(q,m,dt){
   if(!c?.listo)return;
   const evento=M.tiempoAscensor(q,m,dt/(s.repaso&&m.estadoAsc==='visita'?1.6:1));
   if(evento==='victoria'||evento==='derrota')return finAscensor(q,m);
-  if(evento==='pasajero'||evento==='cierre'&&m.automatico){
+  if(evento==='pasajero'||evento==='cierre'&&m.motivo==='completo'){
     // Mantener intactos el teclado y lo que se está escribiendo mientras suben.
     actualizarRotulo('.rescateAsc b',m.rescatados+' / '+q.objetivo);
     if(!sinMovimiento())$('.rescateAsc').animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:400});
     golpeSonoro(820,.06);guardar();
   }
   if(evento==='cierre')return finalizarParadaAsc(q,m,c);
-  if(evento&&evento!=='pasajero'){
+  if(evento==='cerrando'){
+    // Se puede terminar la cuenta mientras la puerta se mueve.
+    golpeSonoro(151,.085);actualizarRelojAsc(q,m);guardar();
+  }else if(evento&&evento!=='pasajero'){
     if(evento==='visita'||evento==='llegada')golpeSonoro(650,.05);
     controlesAscensor(q,m,c);guardar();
   }
@@ -234,12 +265,6 @@ function pantallaAsc(ctx,q,m){
   }
   ctx.restore();
 }
-function aperturaAsc(m){
-  if(m.estadoAsc==='llegada')return 0;
-  if(m.estadoAsc==='bajada')return curvaMQ((m.t-.35)/.96);
-  if(m.estadoAsc==='cierre')return 1-curvaMQ((m.t-(m.automatico ? .64:0))/.76);
-  return 1;
-}
 function metalAsc(ctx,abierta,w,h){
   if(abierta>=1)return;
   // Las dos planchas del fondo se juntan en el centro. Las de delante
@@ -255,22 +280,22 @@ function metalAsc(ctx,abierta,w,h){
 }
 // El pasillo y la cabina comparten coordenadas. El umbral es y = 1.
 // Solo las personas que todavía están en el pasillo se recortan al hueco.
-const alturaAsc=[.81,.70,.52];
+const alturaAsc=[.81,.70,.62];
 function poseAsc(v,n,lugar,t){
   const [px,py]=fugasAsc[lugar];
   const reducido=sinMovimiento();
   const cambio=v.fantasma?curvaMQ((t-v.revela)/.56):0;
   const u=entreNoche(t/v.llega);
-  const escala=.2+.8*u;
-  const carril=(v.carril-(n-1)/2)*(n===2?.39:.316);
+  const escala=v.inicio+(1-v.inicio)*u;
+  const carril=(v.carril-(n-1)/2)*[0,0,.39,.316,.246][n];
   // Al transformarse se conserva el lado del último paso.
   const caminata=v.fantasma?Math.min(t,v.revela):t;
-  const ritmo=caminata*[2.05,1.68,2.36][v.persona];
+  const ritmo=caminata*[2.05,1.68,2.36][v.persona]+v.carril*.37;
   const espejo=!reducido&&Math.floor(ritmo)%2===1?-1:1;
   const oscilacion=reducido?0:Math.sin(ritmo*Math.PI)*(1-cambio);
   const flota=reducido?0:Math.sin((t-v.revela)*3.45)*.011*cambio;
   const alto=alturaAsc[v.persona]*escala;
-  const x=px+(.5-px)*u+carril*(.29+.71*u)+oscilacion*.009*escala;
+  const x=px+(.5-px)*u+carril*(.095+.905*escala)+oscilacion*.009*escala;
   const y=py+(1.018-py)*escala-Math.abs(oscilacion)*alto*.014+flota-.022*cambio;
   return {x,y,alto,espejo,cambio};
 }
@@ -310,7 +335,7 @@ function cruzarUmbralAsc(ctx,v,n,lugar,t,w,h){
 function pintarAscensor(c,q,m,susto=0){
   const ctx=c.getContext('2d',{alpha:false}),w=535,h=593;
   const fila=q.grupos[m.i]||[],lugar=q.pasillos[m.i];
-  const abierta=aperturaAsc(m);
+  const abierta=M.anchoPuertaAscensor(q,m);
   const cerrando=m.estadoAsc==='cierre';
   const t=cerrando?m.instante:m.estadoAsc==='bajada'?0:m.t;
   const intruso=m.intruso?fila[m.entraron]:null;

@@ -40,6 +40,7 @@ function montarAventura(q,m){
 }
 function controlAventura(q,m,a,v){
   if(q.tipo==='ascensor'&&a==='puertaAsc')return pulsarCierreAsc(q,m);
+  if(q.tipo==='ascensor'&&a==='abrirAsc')return pulsarAperturaAsc(q,m);
   if(q.tipo==='heroes'&&a==='otroRival'&&M.siguienteDuelo(q,m))return actualizarJuego();
   if(q.tipo==='panaderia')return accionPan(q,m,a,v);
   if(q.tipo==='estudiante')return accionExamen(q,m,a,v);

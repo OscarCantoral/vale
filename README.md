@@ -93,21 +93,22 @@ Las cantidades de las tres últimas columnas indican los objetivos de cada parti
 
 El indicador rojo marca el piso actual. El objetivo es llevar a los 15 humanos hasta el piso 1. Ganas con 8 o más a salvo. Si entra un solo fantasma, la partida termina al instante, incluso si ya rescataste a la mayoría.
 
-| Nivel | Visitantes por piso | Multiplicaciones para habilitar el cierre | Tiempo hasta la entrada del primer fantasma, si lo hay |
+| Nivel | Visitantes por piso | Multiplicaciones por piso | Inicio del cierre automático |
 | --- | ---: | ---: | ---: |
-| Fácil | 1 | 1 | 10 s |
-| Intermedio | 1 o 2 | 2 | 14 s |
-| Avanzado | De 1 a 3 | 3 | 18 s |
+| Fácil | 1 | 1 | A los 10 s |
+| Intermedio | 1 o 2 | 2 | A los 14 s |
+| Avanzado | De 1 a 4 | 3 | A los 18 s |
 
-Las puertas se abren solas. Todos empiezan caminando. Si un visitante se transforma en fantasma, aparece niebla a sus pies, deja de caminar y flota. Mira el reloj para saber cuánto falta para que el próximo visitante llegue a la puerta.
+El ascensor se abre solo al llegar a cada piso. **Llega en** indica cuánto falta para que el siguiente visitante cruce el umbral. **Cierre en** indica cuándo empezarán a cerrarse las puertas. En Fácil, todos salen del fondo. En Intermedio y Avanzado pueden salir del fondo o de más cerca, incluso a distintas distancias en el mismo piso.
 
-Resuelve las operaciones del panel de la derecha. Si te equivocas en una, corrígela. Al terminar se habilita **Cerrar ascensor**. Puedes pulsar el botón o la barra espaciadora en cualquier momento del resto de la parada.
+Resuelve las multiplicaciones del panel. Si te equivocas, vuelve a intentarlo. Puedes terminar la última cuenta incluso mientras se cierran las puertas. Una vez resueltas, tienes dos controles para el resto de la parada.
 
-- Si todos son humanos, espera. Suben solos y las puertas se cierran detrás del último pasajero.
-- Si todos son fantasmas, cierra antes de que llegue el primero.
-- Si vienen juntos, los humanos llegan primero. El contador **A salvo** aumenta en cuanto cada uno cruza el umbral. Tienes cuatro segundos desde que entra el último humano hasta que llega el primer fantasma. Si cierras demasiado pronto, las personas que siguen en el pasillo se quedan fuera.
+- **Abrir** (tecla **A**) se activa durante los 3 segundos del cierre automático. Úsalo si todavía falta un humano. Las puertas vuelven a abrirse desde donde estaban y el tiempo de cierre vuelve a empezar. Los visitantes siguen avanzando y conservas tus respuestas. Si las puertas llegan a juntarse, el ascensor baja y los que no llegaron se quedan fuera.
+- **Cerrar** (barra espaciadora) deja fuera a quienes aún están en el pasillo y termina la parada. Si todos son humanos, las puertas se cierran solas tras la entrada del último pasajero.
 
-Cada piso tiene sus propias cuentas. Hay ocho pasillos que se sortean sin repetir hasta agotar los ocho. En el repaso dispones de un 60 % más de tiempo para responder.
+Todos empiezan caminando. Algunos se transforman en el trayecto. En Avanzado pueden hacerlo casi al final. Los fantasmas dejan de dar pasos y flotan entre la niebla. En grupos mixtos, los humanos siempre van delante. Desde que cruza el último humano hasta que llega el primer fantasma tienes cuatro segundos. El contador **A salvo** aumenta al cruzar el umbral.
+
+Cada descenso usa los ocho pasillos en orden aleatorio. En un grupo de cuatro se repite una de las tres figuras al otro lado del pasillo. En el repaso, tanto los recorridos como los tiempos de las puertas duran un 60 % más.
 
 **Duelo de héroes**
 
@@ -310,7 +311,7 @@ En los minijuegos, usa el teclado numérico integrado para responder multiplicac
 | Duelo de héroes, por rival | 6 | 6 | 6 |
 | Ascensor de medianoche, fantasmas que pueden entrar | 0 | 0 | 0 |
 
-En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado. El reloj de Patos al vuelo se reinicia por grupo, el de Duelo de héroes por operación y el de Ascensor de medianoche con cada llegada a la puerta. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
+En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos juegos nocturnos miden cada aparición por separado. El reloj de Patos al vuelo se reinicia por grupo, el de Duelo de héroes por operación y los de Ascensor de medianoche indican por separado la próxima llegada y el cierre automático. En los demás minijuegos de Intermedio y Avanzado, el reloj general se calcula según su duración, su cantidad de objetivos y, cuando corresponda, sus vidas. Se detiene durante las animaciones que bloquean los controles. En Fácil los juegos de acción se mueven a su propio ritmo, sin límite general de tiempo.
 
 ## Editar el proyecto
 
@@ -360,7 +361,7 @@ En las cinco carreras de impulsos el rival marca el límite de tiempo. Los dos j
 
 En `src/motor.js`, `cantidades` y `porTabla` indican cuántos ejercicios y juegos hay en cada tabla. `niveles` configura los multiplicadores, el tamaño de la ronda final y el reloj. `juegosFinales` establece los juegos de cada ronda final. `distribucion` reparte las duraciones de `largosDinamicos`. `examen` prepara los ejercicios de la prueba y `escalaExamen` usa la misma función `notaSobre20` que el marcador final. La función `ampliarTiempo` aplica los segundos de lectura y escritura en Avanzado. Las funciones `documentos` y `revisarHoja` preparan y califican las hojas de supervisión y los pedidos de Papá Noel.
 
-En `src/motor.js`, `prepararAscensor` sortea las paradas, `tiempoAscensor` registra las entradas y `cerrarAscensor` deja fuera a quienes todavía no cruzaron el umbral. En `src/ascensor.js`, `alturaAsc` define el tamaño relativo del hombre, la anciana y el niño. `poseAsc` se encarga de los pasos y la flotación. `cruzarUmbralAsc` dibuja a los pasajeros dentro de la cabina, delante del marco y las puertas.
+En `src/motor.js`, `prepararAscensor` sortea las paradas, `distribuirLlegadas` ordena los recorridos, `tiempoAscensor` registra las entradas y el cierre automático, `reabrirAscensor` invierte el movimiento de las puertas y `cerrarAscensor` deja fuera a quienes todavía no cruzaron el umbral. En `src/ascensor.js`, `alturaAsc` define el tamaño relativo del hombre, la anciana y el niño. `poseAsc` se encarga de los pasos y la flotación. `cruzarUmbralAsc` dibuja a los pasajeros dentro de la cabina, delante del marco y las puertas.
 
 En `src/recursos/`, `ascCabina.webp` ocupa 1280 × 720 píxeles. Las planchas `ascMetal0` y `ascMetal1` van al frente, la primera a la izquierda. Detrás van `ascMetal2` y `ascMetal3`. Los ocho fondos van de `ascPasillo0.webp` a `ascPasillo7.webp`. Cada `ascHumano` tiene su `ascFantasma` con el mismo número, del 0 al 2, en orden de hombre, anciana y niño. Los seis PNG llevan transparencia.
 

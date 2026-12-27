@@ -3,7 +3,7 @@ function fichaNueva(q){
   const [nombre,,,reglas]=M.nuevos[q.tipo];
   const unidad=({panaderia:'clientes',barcos:'impulsos',carritos:'impulsos',mutante:'mutantes',patos:'patos',guardia:'visitas',cuarto:'rondas',benito:'preguntas',plagas:'insectos',estudiante:'preguntas',enigmas:'adivinanzas',orbita:'palabras',frase:q.meta===1?'frase':'frases',raspa:'cartillas',paquetes:'regalos',rieles:'impulsos',tortugas:'impulsos',caracoles:'impulsos',sapo:'insectos',bomba:'cortes',rescate:'bloques',ovnis:'ovnis',chatarra:'satélites',aranas:'arañas',baraja:'rondas',moda:'prendas',planilla:'planillas',logistica:'sedes',equipos:'sedes',obras:'obras',luna:'controles',cena:'familias',regalos:'listas',tarjetas:'operaciones',lobo:'hombres lobo',momia:'momias',mezcla:'monstruos',meteoritos:'meteoritos',veterinaria:'pacientes',figuras:'rondas',profe:'exámenes',bateo:'bateos',porteria:'tiros',penal:'tiros',alien:'extraterrestres',vampiro:'vampiros',zombis:'zombis',baile:'pasos',topos:'topos',sopa:'palabras',candado:q.meta===1?'candado':'candados',boveda:'giros',fichas:'fichas',tren:'cargas',ninja:'globos'})[q.tipo]||'aciertos';
   let cuenta=q.meta+' '+unidad;
-  if(q.tipo==='ascensor')cuenta='Piso '+(q.meta+1)+' → 1 · '+(q.cuota===1?'1 visitante':'1 a '+q.cuota+' visitantes')+' por piso';
+  if(q.tipo==='ascensor')cuenta='Piso '+(q.meta+1)+' → 1 · '+(q.maxVisitantes===1?'1 visitante':'1 a '+q.maxVisitantes+' visitantes')+' por piso';
   if(q.tipo==='heroes')cuenta=q.meta===1?'1 rival':q.meta+' rivales';
   if(q.tipo==='patos')cuenta=q.meta+' rondas · '+['1 pato','2 patos juntos','1 a 4 patos'][dificultad(q)];
   if(q.tipo==='guardia')cuenta+=' · '+(q.cuota??1)+((q.cuota??1)===1?' cuenta':' cuentas')+' por puerta';
